@@ -9,8 +9,15 @@
     time: 24h # i really just want people to read the guidebook please please please
   guides: [ CosmicCult ]
 
-- type: antag
-  id: CosmicAntagColossus
-  name: ghost-role-information-colossus-name
-  antagonist: true
-  objective: ghost-role-colossus-objective
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: CosmicCultist
+  prefRoles: [ CosmicAntagCultist ]
+  blacklist:
+    components:
+    - AntagImmune
+    - BibleUser
+  components:
+  - type: CosmicCult
+  mindRoles:
+  - MindRoleCosmicCult

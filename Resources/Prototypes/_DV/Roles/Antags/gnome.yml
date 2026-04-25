@@ -1,0 +1,12 @@
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Gnome
+  spawnerPrototype: SpawnPointGnome
+  pickPlayer: false
+  mindRoles:
+  - MindRoleGhostRoleFreeAgent
+  components:
+  - type: EmitSoundOnSpawn
+    sound: /Audio/Effects/bodyfall3.ogg
+  - type: SpawnOnTrigger
+    proto: EffectFlashBluespace
