@@ -8,6 +8,26 @@
   - !type:OverallPlaytimeRequirement
     time: 24h # works for thief works for me
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Hitman
+  spawnerPrototype: SpawnPointGhostRoboNeuroticist
+  pickPlayer: true
+  allowNonHumans: true
+  multiAntagSetting: NotExclusive
+  startingGear: HitmanGear
+  prefRoles: [ Hitman ]
+  briefing:
+    text: hitman-role-greeting-human
+    color: yellow
+    sound: /Audio/_DV/Ambience/Antag/hitman_briefing_piano_between.ogg
+  components:
+  - type: AutoImplant
+    implants:
+    - HitmanCardImplant
+  mindRoles:
+  - MindRoleHitman
+
 - type: startingGear
   id: HitmanGear
   storage:

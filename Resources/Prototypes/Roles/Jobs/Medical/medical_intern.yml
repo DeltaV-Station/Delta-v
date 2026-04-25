@@ -6,12 +6,11 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 5h
+      time: 5h # DeltaV - Was 10h
       inverted: true # stop playing intern if you're good at med!
   startingGear: MedicalInternGear
   icon: "JobIconMedicalIntern"
   supervisors: job-supervisors-medicine
-  canBeAntag: true # DeltaV - Can be antagonist
   access:
   - Medical
   - Maintenance
@@ -23,11 +22,8 @@
     #id: MedicalInternPDA # DeltaV: different PDAs in loadouts
     neck: ClothingNeckNoviceMark # imp
     ears: ClothingHeadsetMedical
-    belt: ClothingBeltMedicalFilled
+    belt: ClothingBeltMedicalFilled # DeltaV
     pocket2: BookMedicalReferenceBook
-  #storage:
-    #back:
-    #- Stuff
 
 - type: chameleonOutfit
   id: MedicalInternChameleonOutfit
