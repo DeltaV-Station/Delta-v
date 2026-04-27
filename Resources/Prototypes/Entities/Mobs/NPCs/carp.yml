@@ -265,9 +265,10 @@
           amount: 4
         - id: MaterialToothSharkminnow1
           amount: 3
-        - id: MaterialChitinSharkminnow1 # DeltaV
+        # Moffstation - Start - SalvCraft
+        - id: MaterialHideSharkminnow
           amount: 1
-          maxAmount: 4
+        # Moffstation - End
     - type: MeleeWeapon
       damage:
         types:

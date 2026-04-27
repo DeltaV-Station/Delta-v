@@ -1,0 +1,22 @@
+- type: entity
+  parent: [ClothingShoesBootsMagBase, BaseCargoContraband]
+  id: ClothingShoesBootsMagSharkminnow
+  name: Sharkminnow magboots
+  description: A pair of modified magboots covered in the leather of a Sharkminnow. It's slip and slide properties still temporarily active reduce almost all of the friction while keeping the user firmly attached.
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Clothing/Shoes/magboots-sharkminnow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Moffstation/Clothing/Shoes/magboots-sharkminnow.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: Item
+    sprite: null
+    size: Normal
+  - type: StaticPrice
+    price: 5000
+  - type: Construction
+    graph: ClothingShoesBootsMagSharkminnow
+    node: shoes
