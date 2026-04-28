@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ DrinkBaseMaterialCardboard, SolutionNormal, DrinkBase, DrinkBaseOpenable, DrinkVisualsOpenable, DrinkBaseEmptyTrash ]
+  parent: [ DrinkBaseMaterialCardboard, SolutionSmall, DrinkBase, DrinkBaseOpenable, DrinkVisualsOpenable, DrinkBaseEmptyTrash ]
   id: DrinkCartonBase
   components:
   - type: Openable
@@ -21,11 +21,11 @@
 
 - type: entity
   abstract: true
-  parent: [SolutionSmall, DrinkCartonBase ]
-  id: DrinkCartonSmallBase
+  parent: [SolutionNormal, DrinkCartonBase ]
+  id: DrinkCartonNormalBase
   components:
   - type: Item
-    size: Small
+    size: Normal
   - type: Tag # DeltaV - Service Borg Module; DrinkBottle allows cartons to be stocked in dispensers
     tags:
     - Ingredients
@@ -33,8 +33,8 @@
 
 - type: entity
   abstract: true
-  parent: DrinkCartonSmallBase
-  id: DrinkCartonSmallBaseFull
+  parent: DrinkCartonNormalBase
+  id: DrinkCartonNormalBaseFull
   suffix: Full
   components:
   - type: Tag
@@ -67,7 +67,7 @@
 # Small carton
 
 - type: entity
-  parent: [DrinkBaseMaterialPlastic, DrinkCartonSmallBase]
+  parent: [DrinkBaseMaterialPlastic, DrinkCartonBase]
   id: DrinkCartonLime
   name: lime juice
   description: Sweet-sour goodness.
@@ -89,7 +89,7 @@
     tags: [ ]
 
 - type: entity
-  parent: DrinkCartonSmallBase
+  parent: DrinkCartonBase
   id: DrinkCartonOrange
   name: orange juice
   description: Full of vitamins and deliciousness!
@@ -111,7 +111,7 @@
     tags: [ ]
 
 - type: entity
-  parent: DrinkCartonSmallBase
+  parent: DrinkCartonBase
   id: DrinkCartonTomato
   name: tomato juice
   description: Well, at least it LOOKS like tomato juice. You can't tell with all that redness.
@@ -133,7 +133,7 @@
     tags: []
 
 - type: entity
-  parent: DrinkCartonSmallBaseFull
+  parent: DrinkCartonBaseFull
   id: DrinkCoconutWaterCarton
   name: coconut water
   description: It's the inside of the coconut that counts.
@@ -147,7 +147,7 @@
     sprite: Objects/Consumable/Drinks/coconutwater.rsi
 
 - type: entity
-  parent: DrinkCartonSmallBase
+  parent: DrinkCartonBase
   id: DrinkCartonCream
   name: milk cream
   description: It's cream. Made from milk. What else did you think you'd find in there?
@@ -169,7 +169,7 @@
     tags: [ ]
 
 - type: entity
-  parent: [DrinkBaseMaterialPlastic, DrinkCartonSmallBaseFull]
+  parent: [DrinkBaseMaterialPlastic, DrinkCartonBaseFull]
   id: DrinkJuiceLemonCarton
   name: lemon juice
   description: First it's sour, then it's still sour.
@@ -183,7 +183,7 @@
     sprite: Objects/Consumable/Drinks/lemonjuice.rsi
 
 - type: entity
-  parent: DrinkCartonSmallBaseFull
+  parent: DrinkCartonBaseFull
   id: DrinkJuicePineappleCarton
   name: pineapple juice
   description: Tastes like a tropical vacation far from space.
@@ -199,7 +199,7 @@
 # Normal sized cartons
 
 - type: entity
-  parent: [DrinkBaseMaterialPlastic, DrinkCartonBase] # Looks like a plastic jug, fight me
+  parent: [DrinkBaseMaterialPlastic, DrinkCartonNormalBase] # Looks like a plastic jug, fight me
   id: DrinkCartonMilk
   name: milk
   description: An opaque white liquid produced by the mammary glands of mammals.
@@ -221,7 +221,7 @@
     tags: [ ]
 
 - type: entity
-  parent: DrinkCartonBase
+  parent: DrinkCartonNormalBase
   id: DrinkCartonSoyMilk
   name: soy milk
   description: White and nutritious soy goodness!
@@ -243,7 +243,7 @@
     tags: [ ]
 
 - type: entity
-  parent: [DrinkBaseMaterialPlastic, DrinkCartonBase]
+  parent: [DrinkBaseMaterialPlastic, DrinkCartonNormalBase]
   id: DrinkCartonOatMilk
   name: oat milk
   description: It's oat milk. Tan and nutritious goodness!
