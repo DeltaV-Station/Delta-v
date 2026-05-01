@@ -149,7 +149,6 @@
   - type: SolutionTransfer
     canSend: false # No giving away infinite space cleaner!
   - type: SolutionRegeneration
-    solution: drink
     duration: 5 # Delta-V - Refill borg's mega spray 1 full use per 5 seconds
     generated:
       reagents:
