@@ -35,11 +35,11 @@ namespace Content.Server.GameTicking
 {
     public sealed partial class GameTicker
     {
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly SharedJobSystem _jobs = default!;
-        [Dependency] private readonly AdminSystem _admin = default!;
-        [Dependency] private readonly RadioSystem _radio = default!; // DeltaV - radio announcements
-        [Dependency] private readonly SharedStationSystem _station = default!; // DeltaV - radio announcements
+        [Dependency] private IAdminManager _adminManager = default!;
+        [Dependency] private SharedJobSystem _jobs = default!;
+        [Dependency] private AdminSystem _admin = default!;
+        [Dependency] private RadioSystem _radio = default!; // DeltaV - radio announcements
+        [Dependency] private SharedStationSystem _station = default!; // DeltaV - radio announcements
 
         public static readonly EntProtoId ObserverPrototypeName = "MobObserver";
         public static readonly EntProtoId AdminObserverPrototypeName = "AdminObserver";
