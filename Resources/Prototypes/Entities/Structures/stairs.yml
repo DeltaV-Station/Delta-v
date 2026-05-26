@@ -17,10 +17,12 @@
   suffix: Steel
   description: The greatest invention since rocket-propelled grenades.
   components:
+  # DeltaV - Start - Stairs construction
+  - type: Stair
   - type: Anchorable
     flags:
     - Anchorable
-  - type: Rotatable
+  # DeltaV - End - Stairs construction
   - type: Sprite
     sprite: _DV/Structures/stairs.rsi # Delta V - Resprite stairs
     state: stairs_steel
@@ -47,10 +49,15 @@
             max: 4
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  # DeltaV - Start - Stairs Construction
+  - type: Construction
+    graph: Stairsbase
+    node: stairsMetal
+  # DeltaV - End
 
 - type: entity
   id: StairStage
-  parent: Stairs
+  parent: Stairs # DeltaV - Stairs Construction
   suffix: Steel, stage
   components:
   - type: Sprite
@@ -67,10 +74,15 @@
     sprite: _DV/Structures/stairs.rsi # Delta V - Resprite stairs
     state: stairs_white
     drawdepth: FloorTiles
+  # DeltaV - Start - Stairs Construction
+  - type: Construction
+    graph: Stairsbase
+    node: stairMetalWhite
+  # DeltaV - End
 
 - type: entity
   id: StairStageWhite
-  parent: Stairs
+  parent: StairWhite # DeltaV - Stairs Construction
   suffix: White, stage
   components:
   - type: Sprite
@@ -87,10 +99,15 @@
     sprite: _DV/Structures/stairs.rsi # Delta V - Resprite stairs
     state: stairs_dark
     drawdepth: FloorTiles
+  # DeltaV - Start - Stairs Construction
+  - type: Construction
+    graph: Stairsbase
+    node: stairMetalDark
+  # DeltaV - End
 
 - type: entity
   id: StairStageDark
-  parent: Stairs
+  parent: StairDark # DeltaV - Stairs Construction
   suffix: Dark, stage
   components:
   - type: Sprite
@@ -107,10 +124,17 @@
     sprite: _DV/Structures/stairs.rsi # Delta V - Resprite stairs
     state: stairs_wood
     drawdepth: FloorTiles
+  # DeltaV - Start - Stairs Construction
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Construction
+    graph: Stairsbase
+    node: stairWood
+  # DeltaV - End
 
 - type: entity
   id: StairStageWood
-  parent: Stairs
+  parent: StairWood # DeltaV - Stairs Construction
   suffix: Wood, stage
   components:
   - type: Sprite
