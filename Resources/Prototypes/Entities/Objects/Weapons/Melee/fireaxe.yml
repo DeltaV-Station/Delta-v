@@ -7,7 +7,6 @@
   - type: Tag
     tags:
     - FireAxe
-  - type: Sharp
   - type: Execution
     doAfterDuration: 4.0
   - type: Sprite
@@ -41,8 +40,10 @@
     - suitStorage
   - type: Tool
     qualities:
-      - Prying
-      - Axing # DeltaV - The return of fireaxe prying
+    - Prying
+    - Axing # DeltaV - The return of fireaxe prying
+    - Slicing
+    - Sawing
   - type: ToolTileCompatible
   - type: Prying
   - type: UseDelay
