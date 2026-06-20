@@ -24,16 +24,19 @@ public sealed partial class CCVars
     ///     If it is is false, only the admin's ckey will be displayed in the ahelp.
     /// </summary>
     /// <seealso cref="AdminUseCustomNamesAdminRank"/>
-    /// <seealso cref="AhelpAdminPrefixWebhook"/>
     public static readonly CVarDef<bool> AhelpAdminPrefix =
         CVarDef.Create("ahelp.admin_prefix", false, CVar.SERVERONLY);
 
     /// <summary>
+    /// Maximum possible amount of candidates to show for admin help "quick info" links.
+    /// </summary>
+    public static readonly CVarDef<int> AhelpMaxQuickInfoCandidates =
+        CVarDef.Create("ahelp.max_quick_info_candidates", 30, CVar.SERVERONLY);
+    // DeltaV - Upstream removed this in #44319, but our bwoink/cwoink override-name paths still use it
+    /// <summary>
     ///     Should the administrator's position be displayed in the webhook.
     ///     If it is is false, only the admin's ckey will be displayed in webhook.
     /// </summary>
-    /// <seealso cref="AdminUseCustomNamesAdminRank"/>
-    /// <seealso cref="AhelpAdminPrefix"/>
     public static readonly CVarDef<bool> AhelpAdminPrefixWebhook =
         CVarDef.Create("ahelp.admin_prefix_webhook", false, CVar.SERVERONLY);
 }
