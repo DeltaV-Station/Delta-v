@@ -25,7 +25,6 @@ public sealed partial class PricingSystem : EntitySystem // DeltaV - Made partia
 {
     [Dependency] private IConsoleHost _consoleHost = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
@@ -134,7 +133,7 @@ public sealed partial class PricingSystem : EntitySystem // DeltaV - Made partia
         double price = 0;
         foreach (var (id, quantity) in component.MaterialComposition)
         {
-            price += _prototypeManager.Index<MaterialPrototype>(id).Price * quantity;
+            price += ProtoMan.Index<MaterialPrototype>(id).Price * quantity;
         }
         return price;
     }
@@ -145,14 +144,14 @@ public sealed partial class PricingSystem : EntitySystem // DeltaV - Made partia
 
         if (recipe.Result is { } result)
         {
-            price += GetEstimatedPrice(_prototypeManager.Index(result));
+            price += GetEstimatedPrice(ProtoMan.Index(result));
         }
 
         if (recipe.ResultReagents is { } resultReagents)
         {
             foreach (var (reagent, amount) in resultReagents)
             {
-                price += (_prototypeManager.Index(reagent).PricePerUnit * amount).Double();
+                price += (ProtoMan.Index(reagent).PricePerUnit * amount).Double();
             }
         }
 
@@ -285,7 +284,7 @@ public sealed partial class PricingSystem : EntitySystem // DeltaV - Made partia
             var solution = soln.Comp.Solution;
             foreach (var (reagent, quantity) in solution.Contents)
             {
-                if (!_prototypeManager.TryIndex<ReagentPrototype>(reagent.Prototype, out var reagentProto))
+                if (!ProtoMan.TryIndex<ReagentPrototype>(reagent.Prototype, out var reagentProto))
                     continue;
 
                 // TODO check ReagentData for price information?
@@ -307,7 +306,7 @@ public sealed partial class PricingSystem : EntitySystem // DeltaV - Made partia
         {
             foreach (var (reagent, quantity) in solution.Contents)
             {
-                if (!_prototypeManager.TryIndex<ReagentPrototype>(reagent.Prototype, out var reagentProto))
+                if (!ProtoMan.TryIndex<ReagentPrototype>(reagent.Prototype, out var reagentProto))
                     continue;
 
                 // TODO check ReagentData for price information?
