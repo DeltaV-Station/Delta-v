@@ -1,7 +1,7 @@
 - type: entity
   name: rat king
   id: MobRatKing
-  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, BaseSlicingRefinable ] # DeltaV - node Crawling
+  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, BaseSlicingRefinable, MobNightVision ] # DeltaV - node Crawling
   description: He's da rat. He make da roolz.
   components:
   - type: CombatMode

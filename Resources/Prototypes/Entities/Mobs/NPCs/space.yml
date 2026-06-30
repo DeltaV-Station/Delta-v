@@ -1,7 +1,7 @@
 - type: entity
   name: basic
   id: MobSpaceBasic
-  parent: SimpleSpaceMobBase
+  parent: [ SimpleSpaceMobBase, MobNightVision ]
   abstract: true
   description: It looks friendly. Why don't you give it a hug?
   components:
@@ -495,7 +495,7 @@
       Unsexed: SheepSpace
 
 - type: entity
-  parent: [SimpleSpaceMobBase, BaseMobAnimal, SolutionVermin, DVNodeCrawler] # DeltaV - node crawling
+  parent: [SimpleSpaceMobBase, BaseMobAnimal, SolutionVermin, DVNodeCrawler, MobNightVision] # DeltaV - node crawling
   id: MobSnail
   name: snail
   description: Revolting unless you're french.
