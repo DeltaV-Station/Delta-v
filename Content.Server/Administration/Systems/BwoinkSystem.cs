@@ -126,7 +126,7 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, DCCVars.DiscordReplyColor, OnDiscordReplyColorChanged, true);
             Subs.CVar(_config, DCCVars.DiscordChannelLinkUrl, url => _channelLinkUrl = url.TrimEnd('/'), true); // DeltaV
 
-            _sawmill = IoCManager.Resolve<ILogManager>().GetSawmill("AHELP");
+            _sawmill = LogManager.GetSawmill("AHELP");
 
             var defaultParams = new AHelpMessageParams(
                 string.Empty,
@@ -755,7 +755,7 @@ namespace Content.Server.Administration.Systems
 
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
-                
+
             _afkManager.PlayerDidAction(senderSession);
 
             var bwoinkParams = new BwoinkParams(message,
