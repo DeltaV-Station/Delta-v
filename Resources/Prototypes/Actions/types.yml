@@ -432,6 +432,20 @@
     useDelay: 1
     itemIconStyle: BigAction
 
+- type: entity
+  parent: BaseAction
+  id: ActionToggleNightVision
+  name: Toggle night vision
+  description: Toggles the night vision on and off.
+  components:
+  - type: Action
+    useDelay: 2
+    icon:
+      sprite: Interface/Actions/night_vision.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:ToggleNightVisionEvent {}
+
 # DeltaV - We do not have tail wagging action.
 #- type: entity
 #  parent: ActionToggleWagging
