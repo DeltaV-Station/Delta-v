@@ -262,6 +262,7 @@ public sealed partial class MindSystem : SharedMindSystem
         if (entity != null)
         {
             component!.Mind = mindId;
+            component.LastMind = mindId;
             component.HasMind = true;
             component.OriginalMind ??= mindId; // DeltaV
             mind.OwnedEntity = entity;
