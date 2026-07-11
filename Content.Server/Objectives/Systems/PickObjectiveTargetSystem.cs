@@ -6,7 +6,6 @@ using Content.Server.GameTicking.Rules;
 using Content.Server.Revolutionary.Components;
 using Robust.Shared.Random;
 using System.Linq;
-using Content.Shared.Objectives.Systems;
 
 namespace Content.Server.Objectives.Systems;
 
@@ -16,8 +15,8 @@ namespace Content.Server.Objectives.Systems;
 /// </summary>
 public sealed partial class PickObjectiveTargetSystem : EntitySystem
 {
-    [Dependency] private TargetObjectiveSystem _objective = default!;
-    [Dependency] private TargetSystem _target = default!;
+    [Dependency] private TargetObjectiveSystem _target = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {
@@ -61,7 +60,7 @@ public sealed partial class PickObjectiveTargetSystem : EntitySystem
         }
         // END DeltaV
 
-        _objective.SetTarget(ent.Owner, targetComp.Target.Value);
+        _target.SetTarget(ent.Owner, targetComp.Target.Value);
     }
 
     private void OnRandomPersonAssigned(Entity<PickRandomPersonComponent> ent, ref ObjectiveAssignedEvent args)
@@ -78,7 +77,7 @@ public sealed partial class PickObjectiveTargetSystem : EntitySystem
             return;
 
         // couldn't find a target :(
-        if (_target.PickFromPool(ent.Comp.Pool, ent.Comp.Filters, args.MindId) is not {} picked)
+        if (_mind.PickFromPool(ent.Comp.Pool, args.MindId, ent.Comp.Conditions) is not {} picked)
         {
             args.Cancelled = true;
             return;
@@ -94,6 +93,6 @@ public sealed partial class PickObjectiveTargetSystem : EntitySystem
         }
         // END DeltaV
 
-        _objective.SetTarget(ent, picked, target);
+        _target.SetTarget(ent, picked, target);
     }
 }
