@@ -83,6 +83,7 @@
     availableModes:
     - SemiAuto
     - FullAuto
+    selectedMode: FullAuto # Override of BaseWeaponPistol to default to full-auto
   - type: ItemSlots
     slots:
       gun_magazine:
