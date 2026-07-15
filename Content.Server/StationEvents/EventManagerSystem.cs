@@ -373,7 +373,7 @@ public sealed partial class EventManagerSystem : EntitySystem
         }
         // Nyano - End modified code block.
 
-        if (_roundEnd.IsRoundEndRequested() && !stationEvent.OccursDuringRoundEnd)
+        if (_roundEnd.IsRoundEndRequested() && !stationEvent.OccursDuringRoundEnd && !_roundEnd.CanCallOrRecall())
         {
             return false;
         }
