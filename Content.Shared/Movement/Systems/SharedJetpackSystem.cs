@@ -64,7 +64,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem // DeltaV - Mad
             if (transform.GridUid == gridUid && ev.HasGravity &&
                 _jetpackQuery.TryGetComponent(user.Jetpack, out var jetpack))
             {
-                _popup.PopupClient(Loc.GetString("jetpack-to-grid"), uid, uid);
+                _popup.PopupEntity(Loc.GetString("jetpack-to-grid"), uid, uid);
 
                 SetEnabled(user.Jetpack, jetpack, false, uid);
             }
@@ -98,7 +98,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem // DeltaV - Mad
         {
             SetEnabled(component.Jetpack, jetpack, false, uid);
 
-            _popup.PopupClient(Loc.GetString("jetpack-to-grid"), uid, uid);
+            _popup.PopupEntity(Loc.GetString("jetpack-to-grid"), uid, uid);
         }
     }
 
