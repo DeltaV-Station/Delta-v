@@ -1,4 +1,6 @@
-﻿namespace Content.Shared.Security;
+﻿using Robust.Shared.Serialization;
+
+namespace Content.Shared.Security;
 
 /// <summary>
 /// Status used in Criminal Records.
@@ -13,6 +15,7 @@
 /// DeltaV - Subpoenaed - the person has been subpoenaed by the Justice Dept. 
 /// Eliminated - the person has been eliminated and should not be healed
 /// </summary>
+[Serializable, NetSerializable]
 public enum SecurityStatus : byte
 {
     None,
