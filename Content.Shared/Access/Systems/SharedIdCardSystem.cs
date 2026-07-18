@@ -26,6 +26,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private MetaDataSystem _metaSystem = default!;
     [Dependency] private SharedJobStatusSystem _jobStatus = default!;
+    [Dependency] private SharedAgentIdCardSystem _agentIdCard = default!;
     [Dependency] private SharedSubdermalIdCardSystem _subdermalId = default!; // DeltaV - Subdermal ID Cards
 
     // CCVar.
@@ -78,10 +79,8 @@ public abstract partial class SharedIdCardSystem : EntitySystem
     private void OnHandleState(Entity<IdCardComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         // Try to update the job status icon of the player owning the ID, if any.
-        if (HasComp<PdaComponent>(Transform(ent).ParentUid))
-            _jobStatus.UpdateStatus(Transform(Transform(ent).ParentUid).ParentUid); //ID is inside a PDA
-        else
-            _jobStatus.UpdateStatus(Transform(ent).ParentUid); //ID is held/directly in the ID slot
+        _jobStatus.UpdateIdHolderStatus(ent);
+        _agentIdCard.UpdateUi(ent);
     }
 
     /// <summary>
@@ -144,6 +143,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
     /// If provided with a player's EntityUid to the player parameter, adds the change to the admin logs.
     /// Actually works with the LocalizedJobTitle DataField and not with JobTitle.
     /// </remarks>
+    /// <returns> True if the job title changed, false if nothing changed. </returns>
     public bool TryChangeJobTitle(EntityUid uid, string? jobTitle, IdCardComponent? id = null, EntityUid? player = null)
     {
         if (!Resolve(uid, ref id))
@@ -162,7 +162,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
         }
 
         if (id.LocalizedJobTitle == jobTitle)
-            return true;
+            return false;
         id.LocalizedJobTitle = jobTitle;
         Dirty(uid, id);
         UpdateEntityName(uid, id);
@@ -175,6 +175,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
         return true;
     }
 
+    /// <returns> True if the job icon changed, false if nothing changed. </returns>
     public bool TryChangeJobIcon(EntityUid uid, JobIconPrototype jobIcon, IdCardComponent? id = null, EntityUid? player = null)
     {
         if (!Resolve(uid, ref id))
@@ -184,7 +185,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
 
         if (id.JobIcon == jobIcon.ID)
         {
-            return true;
+            return false;
         }
 
         id.JobIcon = jobIcon.ID;
@@ -239,6 +240,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
     /// <remarks>
     /// If provided with a player's EntityUid to the player parameter, adds the change to the admin logs.
     /// </remarks>
+    /// <returns> True if the name changed, false if nothing changed. </returns>
     public bool TryChangeFullName(EntityUid uid, string? fullName, IdCardComponent? id = null, EntityUid? player = null)
     {
         if (!Resolve(uid, ref id))
@@ -256,7 +258,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem
         }
 
         if (id.FullName == fullName)
-            return true;
+            return false;
         id.FullName = fullName;
         Dirty(uid, id);
         UpdateEntityName(uid, id);
