@@ -104,9 +104,6 @@
   - type: ActiveRadio
     receiveAllChannels: true
     globalReceive: true
-  - type: Tag
-    tags:
-    - BypassInteractionRangeChecks
   - type: NightVision
     netsync: false
     enabled: false
@@ -129,8 +126,10 @@
   components:
   - type: Spectral
   - type: Tag
-    tags: # BAD: Intentional removal of inherited tag
+    tags:
     - AllowGhostShownByEvent
+    - AllowPortalTraversal
+    - PreventPortalCollision
   - type: RadarConsole # DeltaV
     maxRange: 256
     followEntity: true
