@@ -1754,5 +1754,68 @@ Entries:
   id: 214
   time: '2026-06-05T15:24:37.0000000+00:00'
   url: https://github.com/space-wizards/space-station-14/pull/44243
+- author: PJB3005
+  changes:
+  - message: When a character name gets mentioned in an adminhelp message, the game will now attempt to provide a "quick info" link for the relevant player/entity.
+    type: Add
+  id: 215
+  time: '2026-06-20T23:47:06.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44319
+- author: Axionyxx
+  changes:
+  - message: Trust score and account creation date are now displayed in the player panel
+    type: Add
+  id: 216
+  time: '2026-06-21T20:23:20.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44317
+- author: PJB3005
+  changes:
+  - message: admin_overlay command to enable/disable admin overlay from scripts
+    type: Add
+  id: 217
+  time: '2026-06-21T22:16:12.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44326
+- author: PJB3005
+  changes:
+  - message: Admin logs now have their timezone displayed in local time rather than UTC
+    type: Fix
+  id: 218
+  time: '2026-06-22T14:49:24.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44332
+- author: PJB3005
+  changes:
+  - message: '"Respawn" admin action has been renamed to "return to lobby." Similar related actions have had tooltips added to clarify behavior.'
+    type: Tweak
+  id: 219
+  time: '2026-06-23T01:10:43.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44333
+- author: PJB3005
+  changes:
+  - message: '"Admin only" and "Play sound" options when sending bwoinks now work properly if the UI is popped out'
+    type: Fix
+  id: 220
+  time: '2026-06-23T18:21:02.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44334
+- author: JustinWinningham
+  changes:
+  - message: Admin panel now groups like types when sorting on 'Role Type' column
+    type: Fix
+  id: 221
+  time: '2026-06-26T03:02:06.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/43897
+- author: ScarKy0
+  changes:
+  - message: Aghosts can now open several storage UIs at once. To bring back previous behaviour remove your "BypassOpenStorageLimit" tag.
+    type: Add
+  id: 222
+  time: '2026-06-29T09:16:25.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44404
+- author: Samuka-C
+  changes:
+  - message: Added a new button to the server tab which toggles dead chat!
+    type: Add
+  id: 223
+  time: '2026-06-29T19:22:11.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44367
 Name: Admin
 Order: 3
