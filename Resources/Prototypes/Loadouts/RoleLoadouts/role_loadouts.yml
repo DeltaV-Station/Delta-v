@@ -9,6 +9,7 @@
   - CaptainOuterClothing
   - CaptainGloves # DeltaV
   - CaptainShoes # DeltaV
+  - AssistiveItems
   - Survival
   - Trinkets
   - CaptainJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -26,6 +27,7 @@
   - HoPGloves # DeltaV
   - HoPShoes # DeltaV
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - HoPJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -58,6 +60,7 @@
   - PassengerPDADelta # DeltaV
   - PassengerShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - PassengerJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -74,6 +77,7 @@
   - BartenderOuterClothing
   - BartenderPDADelta # DeltaV
   - BartenderGlasses # DeltaV - replaces Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - BartenderJobTrinkets
@@ -88,6 +92,7 @@
   - ServiceWorkerJumpsuit # DeltaV, was BartenderJumpsuit
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - ServiceWorkerJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -105,6 +110,7 @@
   - ChefPDADelta # DeltaV
   - ChefShoes # DeltaV - Adding group for chef shoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - ChefJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -118,6 +124,7 @@
   - LibrarianJumpsuit
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - LibrarianJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -131,6 +138,7 @@
   - LawyerJumpsuit
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - LawyerJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -149,6 +157,7 @@
   - ChaplainOuterClothing
   - ChaplainBible
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - ChaplainJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -166,6 +175,7 @@
   - CommonBackpack
   - JanitorOuterClothing
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - JanitorJobTrinkets
@@ -181,6 +191,7 @@
   - BotanistBackpack
   - BotanistOuterClothing
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - BotanistJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -200,6 +211,7 @@
   - ClownPDADelta # DeltaV
   - ClownShoes
   - Glasses
+  - AssistiveItems
   - SurvivalClown
   - Trinkets
   - ClownJobTrinkets
@@ -218,6 +230,7 @@
   - MimeBelt
   - MimeShoes # DeltaV
   - Glasses
+  - AssistiveItems
   - SurvivalMime
   - Trinkets
   - MimeJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -230,11 +243,12 @@
   - MusicianJumpsuit
   - CommonBackpack
   - MusicianOuterClothing
+  - Instruments
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - MusicianJobTrinkets # DeltaV - Keep job plushies as job trinkets
-  - Instruments
   - GroupSpeciesBreathTool
 
 # Cargo
@@ -249,6 +263,7 @@
   - QuartermasterOuterClothing
   - QuartermasterShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - QuartermasterJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -266,6 +281,7 @@
   - CargoTechnicianShoes
   - CargoPDADelta # DeltaV - Was CargoTechnicianID
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - CargoTechnicianJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -282,6 +298,7 @@
   - SalvagePDADelta # DeltaV
   - SalvageSpecialistShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - SalvageSpecialistJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -299,6 +316,7 @@
   - ChiefEngineerOuterClothing
   - ChiefEngineerGloves # DeltaV
   - ChiefEngineerShoes
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
   - ChiefEngineerJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -312,6 +330,7 @@
   - TechnicalAssistantJumpsuit
   - StationEngineerBackpack
   - StationEngineerShoes # DeltaV
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
   - TechnicalAssistantJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -328,6 +347,7 @@
   - StationEngineerOuterClothing
   - StationEngineerShoes
   - StationEngineerID
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
   - StationEngineerJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -344,6 +364,7 @@
   - AtmosphericTechnicianOuterClothing
   - AtmosPDADelta # DeltaV
   - AtmosphericTechnicianShoes
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
   - AtmosphericTechnicianJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -362,6 +383,7 @@
   - ScientistGloves
   - ResearchDirectorShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - ResearchDirectorJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -380,6 +402,7 @@
   - ScientistShoes
   - ScientistPDA
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - ScientistJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -392,6 +415,7 @@
   - ResearchAssistantJumpsuit
   - ScientistBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - ResearchAssistantJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -409,6 +433,7 @@
   - SecurityBelt
   - HeadofSecurityOuterClothingDeltaV # DeltaV - Was HeadofSecurityOuterClothing
   - HeadofSecurityShoes # DeltaV - Was SecurityShoes
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - HeadofSecurityJobTrinkets
@@ -429,6 +454,7 @@
   - WardenOuterClothingDeltaV # DeltaV - Was WardenOuterClothing
   - SecurityGloves # DeltaV - Security can start with gloves
   - SecurityShoes
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - WardenJobTrinkets
@@ -450,6 +476,7 @@
   - SecurityShoes
   - SecurityPDA
   - SecurityBelt
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - SecurityJobTrinkets
@@ -468,6 +495,7 @@
   - SecurityBackpack
   - DetectiveOuterClothingDeltaV # DeltaV - Was DetectiveOuterClothing
   - SecurityShoes
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - DetectiveJobTrinkets
@@ -484,6 +512,7 @@
   - SecurityGloves # DeltaV - Security can start with gloves
   - SecurityCadetJumpsuit
   - SecurityBackpack
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - SecurityCadetJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -499,6 +528,7 @@
   - ReporterOuterClothing
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - ReporterJobTrinkets # DeltaV - Keep job plushies as job trinkets
@@ -519,6 +549,7 @@
   - PsychologistBelt
   # End DeltaV additions
   - Glasses
+  - AssistiveItems
   - SurvivalMedical # DeltaV - Was Survival
   - Trinkets
   - PsychologistJobTrinkets # DeltaV - Keep job plushies as job trinkets
