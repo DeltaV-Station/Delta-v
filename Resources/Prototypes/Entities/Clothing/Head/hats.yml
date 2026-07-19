@@ -38,8 +38,8 @@
     sprite: Clothing/Head/Hats/beret_french.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/beret_french.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: FrenchAccent
+# - type: FrenchAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
   - type: Tag
     tags:
     - PetWearable
@@ -523,11 +523,9 @@
     tags:
     - PetWearable
     - CorgiWearable
-# DeltaV Start - Removal of AccentClothing
-#  - type: AddAccentClothing
-#    accent: ReplacementAccent
-#    replacement: pirate
-# DeltaV End.
+# - type: ReplacementAccent # DeltaV - remove clothing-forced accents
+#   accent: pirate
+#   relayAccent: true
 
 - type: entity
   parent: ClothingHeadBase
@@ -611,8 +609,8 @@
     sprite: Clothing/Head/Hats/sombrero.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/sombrero.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: SpanishAccent
+# - type: SpanishAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
   - type: Tag
     tags:
     - PetWearable
@@ -700,8 +698,8 @@
   - type: Clothing
     sprite: Clothing/Head/Hats/ushanka.rsi
   - type: Appearance
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: RussianAccent
+# - type: RussianAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
   - type: Foldable
     canFoldInsideContainer: true
   - type: FoldableClothing
@@ -1080,11 +1078,9 @@
     sprite: Clothing/Head/Hats/piratetricord.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/piratetricord.rsi
-# DeltaV Start - Removal of AccentClothing
-#  - type: AddAccentClothing
-#    accent: ReplacementAccent
-#    replacement: pirate
-# DeltaV End.
+# - type: ReplacementAccent # DeltaV - remove clothing-forced accents
+#   accent: pirate
+#   relayAccent: true
 
 - type: entity
   parent: ClothingHeadBase
@@ -1363,9 +1359,9 @@
       sprite: Clothing/Head/Hats/cowboyhatbrown.rsi
     - type: Clothing
       sprite: Clothing/Head/Hats/cowboyhatbrown.rsi
-#    - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#      accent: ReplacementAccent
-#      replacement: cowboy
+#   - type: ReplacementAccent # DeltaV - remove clothing-forced accents
+#     accent: cowboy
+#     relayAccent: true
     - type: Tag
       tags:
       - PetWearable
