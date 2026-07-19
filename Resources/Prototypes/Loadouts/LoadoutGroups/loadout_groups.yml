@@ -1,5 +1,15 @@
 # Miscellaneous
 - type: loadoutGroup
+  id: Glasses
+  name: loadout-group-glasses
+  minLimit: 0
+  loadouts:
+  - Glasses
+  - GlassesJamjar
+  - GlassesJensen
+  - GlassesCheapSunglasses # DeltaV
+
+- type: loadoutGroup
   id: Trinkets
   name: loadout-group-trinkets
   minLimit: 0
@@ -39,12 +49,6 @@
   - ClothingNeckTransPin
   - ClothingNeckAutismPin
   - ClothingNeckGoldAutismPin
-  - OffsetCane
-  - OffsetCaneWood
-  - OffsetCaneClown
-  - OffsetCaneMime
-  - OffsetCaneNT
-  - Cane
   - TowelColorWhite
   # Begin DeltaV Additions
   # (Towels used to be in upstream but got removed in PR #42536)
@@ -69,7 +73,6 @@
   - AACTablet
   - GoldRing
   - SilverRing
-  - WhiteCane
   - CDDogtags # taken from Cosmatic Drift
   - TapeRecorder
   - ClothingHeadHatUshanka
@@ -86,14 +89,18 @@
   # End DeltaV Additions
 
 - type: loadoutGroup
-  id: Glasses
-  name: loadout-group-glasses
+  id: AssistiveItems
+  name: loadout-group-assistive-items
   minLimit: 0
+  maxLimit: 1 # Increase this limit in the future once there's more assistive items than just canes!
   loadouts:
-  - Glasses
-  - GlassesJamjar
-  - GlassesJensen
-  - GlassesCheapSunglasses # DeltaV
+  - OffsetCane
+  - OffsetCaneWood
+  - OffsetCaneClown
+  - OffsetCaneMime
+  - OffsetCaneNT
+  - Cane
+  - WhiteCane # DeltaV - moved from Trinkets with the other canes
 
 - type: loadoutGroup
   id: GroupTankHarness
