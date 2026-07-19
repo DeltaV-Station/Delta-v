@@ -1063,8 +1063,8 @@
     sprite: Clothing/Uniforms/Jumpsuit/pirate.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuit/pirate.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: PirateAccent
+# - type: PirateAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
 
 - type: entity
   parent: ClothingUniformBase

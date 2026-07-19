@@ -356,9 +356,8 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
-  # DeltaV - remove forced accents
-  #- type: AddAccentClothing
-  #  accent: BarkAccent
+# - type: BarkAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
 
 - type: entity
   parent: ClothingOuterBase

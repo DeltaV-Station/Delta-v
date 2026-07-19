@@ -200,8 +200,8 @@
     sprite: Clothing/Head/Misc/fancycrown.rsi
   - type: StaticPrice
     price: 3000
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: MobsterAccent
+# - type: MobsterAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
 
 - type: entity
   parent: [ ClothingHeadBase, BaseSyndicateContraband ]
@@ -216,8 +216,8 @@
     sprite: Clothing/Head/Hats/catears.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/catears.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: OwOAccent
+# - type: OwOAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
   - type: StaticPrice
     price: 15000
 
@@ -240,8 +240,8 @@
     sprite: Clothing/Head/Hats/catears.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/catears.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: OwOAccent
+# - type: OwOAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
 
 - type: entity
   parent: BaseToggleAction
@@ -260,8 +260,8 @@
     sprite: Clothing/Head/Hats/dogears.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/dogears.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: BarkAccent
+# - type: BarkAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
 
 - type: entity
   parent: ClothingHeadBase
