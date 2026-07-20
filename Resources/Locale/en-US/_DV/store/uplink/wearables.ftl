@@ -24,3 +24,7 @@ uplink-voice-mask-desc = A gas mask that lets you adjust your voice to whoever y
 
 uplink-chameleon-armor-name = Chameleon Armored Vest
 uplink-chameleon-armor-desc = A chameleon vest that offers moderate protection against most forms of security brutality. Be aware the protection is detectable by thorough examination.
+
+# Moved from the upstream uplink catalog in the #44806 split
+uplink-holster-name = Shoulder Holster
+uplink-holster-desc = A deep shoulder holster capable of holding many types of ballistics.

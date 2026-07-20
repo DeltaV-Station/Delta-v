@@ -12,3 +12,11 @@ uplink-syndicate-law-desc = "Recruit" the A.I. to support the Syndicate's cause.
 
 uplink-universal-pinpointer-name = Universal Pinpointer
 uplink-universal-pinpointer-desc = For those who keep forgetting where they put their stashes in space.
+
+# Moved from the upstream uplink catalog in the #44806 split
+uplink-whitehole-grenade-name = Whitehole Grenade
+uplink-whitehole-grenade-desc = Grenade that repulses everything around for about 10 seconds. Very useful in small rooms and for chasing someone.
+
+uplink-super-surplus-bundle-name = Super Surplus Crate
+# DeltaV - Was 125
+uplink-super-surplus-bundle-desc = Contains 175 telecrystals worth of completely random Syndicate items.
