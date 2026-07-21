@@ -576,7 +576,6 @@
   components:
   - type: Clothing
     sprite: Clothing/Head/Hats/santahat.rsi
-  - type: Appearance
   - type: HideLayerClothing
     layers:
       Hair: HEAD
@@ -701,7 +700,6 @@
   components:
   - type: Clothing
     sprite: Clothing/Head/Hats/ushanka.rsi
-  - type: Appearance
 # - type: RussianAccent # DeltaV - remove clothing-forced accents
 #   relayAccent: true
   - type: Foldable
