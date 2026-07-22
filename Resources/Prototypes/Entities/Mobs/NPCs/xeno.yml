@@ -2,7 +2,7 @@
 - type: entity
   name: burrower
   id: MobXeno
-  parent: [ SimpleSpaceMobBase, MobNightVision ]
+  parent: [ SimpleSpaceMobBase, MobNightVision, BaseMobDestructible ]
   description: They mostly come at night. Mostly.
   components:
   - type: Insulated
@@ -394,7 +394,7 @@
 
 - type: entity
   name: space adder
-  parent: [SimpleSpaceMobBase, BaseSlicingRefinable, MobNightVision] # DeltaV - Added nightvision to animals
+  parent: [SimpleSpaceMobBase, BaseSlicingRefinable, MobNightVision, BaseMobDestructible] # DeltaV - Added nightvision to animals
   id: MobPurpleSnake
   description: A menacing purple snake from Kepler-283c.
   components:
@@ -503,7 +503,7 @@
 - type: entity
   name: lone praetorian
   description: The last of its kind.
-  parent: SimpleSpaceMobBase
+  parent: [SimpleSpaceMobBase, BaseMobDestructible]
   id: MobXenoLonePraetorianNoGhost
   components:
   - type: Insulated
