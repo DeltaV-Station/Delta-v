@@ -1,4 +1,22 @@
 - type: entity
+  abstract: true
+  id: BaseHoloSign
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: TimedDespawn
+    lifetime: 90
+  - type: Clickable
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+
+- type: entity
   parent: BaseHolosign # DeltaV
   id: HolosignWetFloor
   name: wet floor sign
@@ -57,6 +75,14 @@
   # END DeltaV
   - type: Airtight
     noAirWhenFullyAirBlocked: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   id: HoloPeel
@@ -68,7 +94,6 @@
     sprite: Structures/Holo/peel.rsi
     state: icon
   - type: Physics
-    bodyType: Static
     canCollide: true
   - type: Slippery
   - type: StepTrigger
@@ -108,7 +133,6 @@
   description: A barrier of hard light that blocks movement, but pretty weak.
   components:
     - type: Physics
-      bodyType: Static
       canCollide: true
     - type: Sprite
       sprite: Structures/Holo/security.rsi
@@ -135,6 +159,14 @@
       color: red
     # END DeltaV
     - type: Climbable
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 30
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
 
 - type: entity
   id: HolosignForcefield
@@ -143,7 +175,6 @@
   description: A powerful temporal containment field that doesn't let anything through, not even a tesla or singularity.
   components:
   - type: Physics
-    bodyType: Static
     canCollide: true
   - type: Sprite
     sprite: Structures/Holo/field.rsi
