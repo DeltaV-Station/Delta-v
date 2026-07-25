@@ -4,8 +4,6 @@ using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
 using Content.Server.Nyanotrasen.Chat; // DeltaV
-using Content.Server.Speech.EntitySystems;
-using Content.Server.Speech.Components; // DeltaV
 using Content.Server.Station.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration;
@@ -17,6 +15,8 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Players.RateLimiting;
 using Content.Shared.Speech.Hushing; // DeltaV
 using Content.Shared._DV.Chat; // DeltaV - chat enhancements
+using Content.Shared.Speech.Components; // DeltaV - BlockListeningComponent
+using Content.Shared.Speech.EntitySystems;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
