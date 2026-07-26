@@ -401,6 +401,7 @@
     walkModifier: 0.7 # DeltaV - .6 to .7
     sprintModifier: 0.7 # DeltaV - .6 to .7
     weightlessAcceleration: 0.7 # DeltaV - .6 to .7, matching walk/sprint
+    zeroGravityModifier: 0.7 # DeltaV - .6 to .7, matching walk/sprint
   - type: UseDelay
     delay: 1.5
   - type: Sprite
