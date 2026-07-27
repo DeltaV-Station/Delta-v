@@ -32,7 +32,7 @@ alert-level-gamma-announcement = Central Command has called the Gamma Alert; the
 alert-level-gamma-instructions = All civilians are to immediately seek their nearest head for transportation to a secure location.
 
 alert-level-delta = Delta
-alert-level-delta-announcement = Station scuttling is imminent, or there is another existential crisis affecting the station. All crew and passengers must be evacuated as applicable. Martial Law is now in effect.
+alert-level-delta-nuke-announcement = Station scuttling is imminent, or there is another existential crisis affecting the station. All crew and passengers must be evacuated as applicable. Martial Law is now in effect.
 alert-level-delta-instructions = Crewmembers are advised to listen to heads of staff for more information.
 
 ## DeltaV - Epsilon rewrite
