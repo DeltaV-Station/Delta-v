@@ -315,7 +315,7 @@
 
 - type: entity
   name: bluespace beaker
-  parent: [SolutionGinormous, BaseBeakerMetallic]
+  parent: [SolutionGinormous, BaseBeakerMetallic] # Bluespace items hold 8x the solution of regular items (240u a tile)
   description: Powered by experimental bluespace technology.
   id: BluespaceBeaker
   components:
@@ -331,6 +331,8 @@
     difficulty: 4
     recipes:
     - BluespaceBeaker
+  - type: Item
+    size: Normal
 
 - type: entity
   name: dropper
