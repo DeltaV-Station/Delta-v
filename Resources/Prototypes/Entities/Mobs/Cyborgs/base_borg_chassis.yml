@@ -219,7 +219,7 @@
       isLooped: true
   - type: PointLight
     enabled: false # DeltaV - comment to prevent upstream removing, borg id chips
-    mask: /Textures/Effects/LightMasks/cone.png
+    lightMask: ConeSingle
     autoRot: true
     radius: 4
     netsync: false
