@@ -1,3 +1,4 @@
+using System.Threading;
 using Content.Server._DV.Station.Components;
 using Content.Server._DV.Station.Systems;
 using Content.Server.AlertLevel;
@@ -9,6 +10,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Station;
 using Robust.Shared.Configuration;
+using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server._DV.Communications;
 
@@ -20,6 +22,8 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private AlertLevelSystem _alertLevel = default!;
     [Dependency] private StationExfiltrationSystem _stationExfiltration = default!;
+
+    private CancellationTokenSource? _thresholdUpdateTokenSource;
 
     public override void Initialize()
     {
@@ -60,7 +64,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         }
     }
 
-    private void OnRoundEndChanged(RoundEndSystemChangedEvent ev)
+    private void OnRoundEndChanged(RoundEndSystemChangedEvent? ev)
     {
         var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -69,6 +73,23 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
             comp.ExpectedEvacuationDuration = _roundEnd.ExpectedShuttleLength;
             comp.ShuttlesCallable = ShuttlesCallable();
             Dirty(uid, comp);
+        }
+
+        var recallThreshold = _configuration.GetCVar(CCVars.EmergencyRecallTurningPoint);
+
+        _thresholdUpdateTokenSource?.Cancel();
+
+        // Queue up the next update for ShuttleCallable (necessary for the recall threshold)
+        if (ev is { } && _roundEnd.ShuttleTimeLeft is { } left && _roundEnd.ExpectedShuttleLength is { } expected) {
+            var shuttleCutoffExpected = expected.TotalSeconds * recallThreshold;
+            var shuttleCutoff = left.TotalSeconds - shuttleCutoffExpected;
+            if (shuttleCutoff > 0) {
+                _thresholdUpdateTokenSource = new CancellationTokenSource();
+                Timer.Spawn(TimeSpan.FromSeconds(shuttleCutoff), () =>
+                {
+                    OnRoundEndChanged(null);
+                }, _thresholdUpdateTokenSource.Token);
+            }
         }
     }
 
@@ -119,7 +140,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
             || _roundEnd.ExpectedShuttleLength is not { } expected)
             return false;
 
-        return !(left.TotalSeconds / expected.TotalSeconds < recallThreshold);
+        return !((int) left.TotalSeconds / expected.TotalSeconds <= recallThreshold);
     }
 
     protected override void OnAlertLevel(Entity<DVCommunicationsConsoleComponent> ent, ref DVCommunicationsConsoleAlertLevelMessage args)
