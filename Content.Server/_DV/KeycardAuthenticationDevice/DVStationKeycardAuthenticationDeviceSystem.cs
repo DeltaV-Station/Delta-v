@@ -30,7 +30,11 @@ public sealed partial class DVStationKeycardAuthenticationDeviceSystem : SharedD
     {
         base.Mayday(station);
 
+        if (_alertLevel.GetLevel(station) == MaydayAlertLevel)
+            return;
+
         _alertLevel.SetLevel(station.Owner, MaydayAlertLevel, true, true, true, true);
+        var alertLevel = Comp<AlertLevelComponent>(station);
         var level = ProtoMan.Index(MaydayAlertLevel);
         _roundEnd.RequestRoundEnd(level.ShuttleTime, null, null, false, cantRecall: true);
 
