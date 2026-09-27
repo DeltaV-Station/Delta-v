@@ -25,14 +25,6 @@ public sealed partial class CrawlUnderObjectsSystem : EntitySystem
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private TurfSystem _turf = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, DownAttemptEvent>(CancelWhenSneaking);
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, StandAttemptEvent>(CancelWhenSneaking);
-    }
-
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<CrawlUnderObjectsComponent> ent, ref MapInitEvent args)
     {
@@ -58,10 +50,16 @@ public sealed partial class CrawlUnderObjectsSystem : EntitySystem
             args.Cancelled = true;
     }
 
-    private void CancelWhenSneaking<TEvent>(Entity<CrawlUnderObjectsComponent> ent, ref TEvent args) where TEvent : CancellableEntityEventArgs
+    [SubscribeLocalEvent]
+    private void OnDownAttempt(Entity<CrawlUnderObjectsComponent> ent, ref DownAttemptEvent args)
     {
-        if (ent.Comp.Enabled)
-            args.Cancel();
+        SetEnabled(ent, false);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnStandAttempt(Entity<CrawlUnderObjectsComponent> ent, ref StandAttemptEvent args)
+    {
+        SetEnabled(ent, false);
     }
 
     [SubscribeLocalEvent]
@@ -77,9 +75,8 @@ public sealed partial class CrawlUnderObjectsSystem : EntitySystem
         if (args.OldMobState != MobState.Alive || !ent.Comp.Enabled)
             return;
 
-        // crawling prevents downing, so when you go crit/die stop crawling and force downing
+        // Disable on crit/death
         SetEnabled(ent, false);
-        _standing.Down(ent);
     }
 
     [SubscribeLocalEvent]
