@@ -199,9 +199,11 @@
     - DNASolutionScannable
   - type: PuddleFootPrints # DeltaV- Begin updates from EE Blood Puddle
 
+# DeltaV Start - Footprints
 - type: entity
-  name: footstep
+  parent: SolutionTiny
   id: Footstep
+  name: footstep
   save: false
   description: Trace of liquid
   components:
@@ -229,9 +231,8 @@
         layer:
         - SlipLayer
         hard: false
-  - type: SolutionContainerManager
-    solutions:
-      step: { maxVol: 2 }
+  - type: Solution
+    id: step
   - type: Puddle
     solution: step
   - type: Appearance
@@ -243,3 +244,4 @@
     ignoreWhitelist:
       components:
       - InputMover
+# DeltaV - End.
