@@ -1,12 +1,10 @@
 - type: entity
-  categories: [ HideSpawnMenu ] # mail isnt meant to be spawned manually
-  parent: BaseItem
   abstract: true
+  parent: BaseItem
   id: BaseMail
-#  name: mail-item-name-unaddressed # DeltaV - use fluent attributes instead
+  categories: [ HideSpawnMenu ] # mail isnt meant to be spawned manually
   components:
   - type: Item
-#    size: Normal # Frontier
     storedRotation: -90
   - type: Mail
   - type: AccessReader
@@ -99,13 +97,11 @@
   - type: CargoSellBlacklist # Frontier
   - type: Edible # Frontier - Moth food
     requiresSpecialDigestion: true
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 1
-        reagents:
-        - ReagentId: Nothing
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: fiber
+        Quantity: 10
   - type: StealTarget
     stealGroup: Mail
 
