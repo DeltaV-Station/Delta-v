@@ -168,6 +168,8 @@
   - type: Damageable
     damageContainer: HumanoidSilicon
     damageModifierSet: HumanoidSilicon
+  - type: Injurable
+    damageContainer: HumanoidSilicon
   - type: ZombieImmune
   - type: Deathgasp
     prototype: SiliconDeathgasp
