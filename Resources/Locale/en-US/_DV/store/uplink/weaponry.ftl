@@ -29,3 +29,6 @@ uplink-pacifier-bundle-desc = A compact grenade launcher that fires cluster bomb
 
 uplink-aks74u-bundle-name = AKS-74U Bundle
 uplink-aks74u-bundle-desc = A surpringly common half-millenia old carbine. Comes with a spare .30 rifle magazine.
+
+uplink-akm-bundle-name = AKM Bundle
+uplink-akm-bundle-desc = An ancient relic of a rifle that can still take a beating. Comes bundled with 2 spare .30 rifle magazines.

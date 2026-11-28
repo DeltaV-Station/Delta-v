@@ -76,6 +76,21 @@
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
+  id: ClothingBackpackDuffelSyndicateFilledAKM
+  name: AKM bundle
+  description: An ancient relic of a rifle that can still take a beating. Comes with 3 magazines.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponRifleAk
+        - id: MagazineLightRifle
+          amount: 2
+
+
+- type: entity
+  parent: ClothingBackpackDuffelSyndicateBundle
   id: ClothingBackpackDuffelSyndicateFilledAks74u
   name: AKS-74U bundle
   description: A surpringly common half-millenia old carbine. Comes with a spare .30 rifle magazine.
