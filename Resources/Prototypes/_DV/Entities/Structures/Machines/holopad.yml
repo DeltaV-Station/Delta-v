@@ -199,6 +199,16 @@
   - type: PageSender
     autoLinkJobs: [Marshal, Prosecutor, Detective]
 
+- type: entity
+  parent: Holopad
+  id: HolopadSecurityArmorer
+  suffix: Armorer
+  components:
+  - type: Label
+  currentLabel: holopad-security-armorer
+  - type: PageSender
+  autoLinkJobs: [Armorer]
+
 #Logistics
 - type: entity
   parent: Holopad
