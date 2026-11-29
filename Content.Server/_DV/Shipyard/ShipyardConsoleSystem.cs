@@ -61,6 +61,17 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
             }
         }
 
+        if (ent.Comp.UseTokens)
+        {
+            if (ent.Comp.Tokens < vessel.TokenPrice)
+            {
+                var popup = Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.TokenPrice));
+                Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
+                Audio.PlayPvs(ent.Comp.DenySound, ent);
+                return;
+            }
+        }
+
         if (purchasingGrid is not { } grid
             || !_shipyard.TrySendShuttle(grid, vessel.Path, out var shuttle))
         {

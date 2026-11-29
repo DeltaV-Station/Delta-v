@@ -20,3 +20,4 @@ vessel-category-shipping = Shipping
 vessel-category-transport = Transport
 vessel-category-centcomm = CentComm
 vessel-category-ert = ERT
+vessel-category-nuclear-operative = Nuclear Operative
