@@ -4,8 +4,8 @@
 - type: playTimeTracker
   id: JobChiefJustice
 
-#- type: playTimeTracker # DeltaV - justice rework
-#  id: JobClerk
+- type: playTimeTracker
+  id: JobClerk
 
 - type: playTimeTracker
   id: JobProsecutor
@@ -15,6 +15,9 @@
 
 - type: playTimeTracker
   id: JobJusticeWarden
+
+- type: playTimeTracker
+  id: JobJusticeDetective
 
 - type: playTimeTracker
   id: JobMarshal
