@@ -17,7 +17,7 @@
   canBeAntag: false
   icon: "JobIconClerk"
   supervisors: job-supervisors-warden
-  whitelisted: true
+  whitelisted: false # Should be re-enabled in like a week or so, to deal with the whitelisting first.
   access:
   - Justice
   - Marshal
