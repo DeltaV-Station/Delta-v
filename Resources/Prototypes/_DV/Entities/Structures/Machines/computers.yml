@@ -256,10 +256,11 @@
   parent: ComputerShipyard
   id: ComputerShipyardNukie
   name: nuclear operative shipyard console
-  description: Used to purchase shuttles for nuclear operatives to use. Uses vouchers to purchase ships.
+  description: Used to purchase shuttles for nuclear operatives to use. Uses tokens to purchase ships.
   components:
   - type: ShipyardConsole
     useTokens: true
+    singleUse: true
     channel: Syndicate
     useStationFunds: false
     categories:
