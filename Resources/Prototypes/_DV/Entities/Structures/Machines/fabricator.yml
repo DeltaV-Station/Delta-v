@@ -34,8 +34,9 @@
         type: WiresBoundUserInterface
   - type: Fabricator
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: WiresVisuals
   - type: WiresPanel
   - type: Wires

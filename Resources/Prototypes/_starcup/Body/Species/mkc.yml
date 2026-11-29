@@ -166,7 +166,6 @@
   - type: MKCComponentRemoval
   # Begin DeltaV - move components from BaseSpeciesMobSilicon
   - type: Damageable
-    damageContainer: HumanoidSilicon
     damageModifierSet: HumanoidSilicon
   - type: Injurable
     damageContainer: HumanoidSilicon
