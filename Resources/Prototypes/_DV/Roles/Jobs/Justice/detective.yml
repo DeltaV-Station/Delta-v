@@ -7,7 +7,7 @@
   - !type:RoleTimeRequirement
     role: JobSecurityOfficer
     time: 5h
-  startingGear: DetectiveGear
+  startingGear: JusticeDetectiveGear
   icon: "JobIconDetective"
   supervisors: job-supervisors-cj
   canBeAntag: false
@@ -22,7 +22,7 @@
     implants: [ MindShieldImplant ]
 
 - type: startingGear
-  id: DetectiveGear
+  id: JusticeDetectiveGear
   equipment:
     id: DetectivePDA
     gloves: ClothingHandsGlovesForensic
@@ -35,7 +35,7 @@
     - ForensicScanner
 
 - type: chameleonOutfit
-  id: DetectiveChameleonOutfit
+  id: JusticeDetectiveChameleonOutfit
   job: Detective
   hasMindShield: true
   equipment:

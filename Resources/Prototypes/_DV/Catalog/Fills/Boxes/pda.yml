@@ -95,8 +95,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: LawyerPDA
-          amount: 2
+        - id: AttorneyPDA
         - id: ProsecutorPDA
         - id: JusticeWardenPDA
         - id: DetectivePDA
