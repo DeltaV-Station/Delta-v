@@ -90,7 +90,7 @@
   - !type:JobRequirementLoadoutEffect
     requirement:
       !type:RoleTimeRequirement
-      role: JobLawyer
+      role: JobAttorney # DeltaV - Switched to Attorney. Was JobLawyer
       time: 72000 # 20hr
   storage:
     back:
@@ -339,7 +339,7 @@
   - !type:JobRequirementLoadoutEffect
     requirement:
       !type:RoleTimeRequirement
-      role: JobDetective
+      role: JobJusticeDetective # DeltaV - Switched to Justice version. Was JobDetective
       time: 72000 # 20hr
   storage:
     back:

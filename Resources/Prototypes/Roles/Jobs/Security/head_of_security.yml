@@ -5,7 +5,7 @@
   playTimeTracker: JobHeadOfSecurity
   requirements:
     - !type:RoleTimeRequirement
-      role: JobArmorer # DeltaV - Change to armorer
+      role: JobArmorer # DeltaV - Change to armorer. Was JobWarden
       time: 1h
     #- !type:RoleTimeRequirement # DeltaV - Moved to Justice
     #  role: JobDetective

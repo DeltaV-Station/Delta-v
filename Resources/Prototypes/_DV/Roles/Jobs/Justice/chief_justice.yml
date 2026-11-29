@@ -5,7 +5,7 @@
   playTimeTracker: JobChiefJustice
   requirements:
     - !type:RoleTimeRequirement
-      role: JobLawyer
+      role: JobAttorney
       time: 10h
     - !type:RoleTimeRequirement
       role: JobJusticeWarden
