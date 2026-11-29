@@ -117,7 +117,15 @@
       fix2:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.28125,-0.28125,0.5,-0.5"
+          bounds: "0.5,-0.5,0.28125,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer
+      fix3:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0.28125,-0.28125,-0.28125,-0.5"
         mask:
         - FullTileMask
         layer:
@@ -212,7 +220,7 @@
     damageOverlay:
       sprite: _DV/Structures/Windows/cracks_end.rsi
   - type: Occluder
-    boundingBox: "-0.5,-0.5,-0.5,-0.5"
+    boundingBox: "-0.5,-0.5,0.5,0.5"
   - type: Construction
     graph: WindowDirectionalEndRecipes
     node: reinforcedTintedWindowEnd

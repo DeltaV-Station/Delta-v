@@ -219,6 +219,9 @@
   - type: Sprite
     sprite: _DV/Structures/Wallmounts/signs.rsi
     state: direction_turbine
+
+- type: entity
+  parent: BaseSign
   id: SignHoldingCells
   name: holding cells
   description: A sign indicating where the holding cells is.

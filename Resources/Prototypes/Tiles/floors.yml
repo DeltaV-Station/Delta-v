@@ -1809,7 +1809,7 @@
   isSubfloor: false
   deconstructTools: [ Cutting ]
   footstepSounds:
-    collection: FootstepGrass
+    collection: FootstepGrass # DeltaV
   itemDrop: FloorTileItemMowedAstroGrass
 
 - type: tile
@@ -1819,7 +1819,7 @@
   isSubfloor: false
   deconstructTools: [ Cutting ]
   footstepSounds:
-    collection: FootstepGrass
+    collection: FootstepGrass # DeltaV
   itemDrop: FloorTileItemJungleAstroGrass
 
 - type: tile

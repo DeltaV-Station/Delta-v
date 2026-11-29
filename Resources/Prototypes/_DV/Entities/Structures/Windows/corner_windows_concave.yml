@@ -204,7 +204,7 @@
     damageOverlay:
       sprite: _DV/Structures/Windows/cracks_corners_concave.rsi
   - type: Occluder
-    boundingBox: "-0.5,-0.5,-0.5,-0.5"
+    boundingBox: "-0.5,-0.5,0.5,0.5"
   - type: Construction
     graph: WindowCornerRecipesConcave
     node: reinforcedTintedWindowCorner

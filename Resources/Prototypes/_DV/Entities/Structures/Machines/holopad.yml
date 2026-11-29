@@ -205,9 +205,9 @@
   suffix: Armorer
   components:
   - type: Label
-  currentLabel: holopad-security-armorer
+    currentLabel: holopad-security-armorer
   - type: PageSender
-  autoLinkJobs: [Armorer]
+    autoLinkJobs: [Armorer]
 
 #Logistics
 - type: entity
