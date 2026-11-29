@@ -84,7 +84,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             if (_category != null && !vessel.Categories.Contains(_category.Value.Id))
                 continue;
 
-            var vesselEntry = new VesselRow(vessel, access, isFree: !entity.Comp.UseStationFunds);
+            var vesselEntry = new VesselRow(vessel, access, isFree: !entity.Comp.UseStationFunds, useTokens: entity.Comp.UseTokens);
             vesselEntry.OnPurchasePressed += () => OnPurchased?.Invoke(vessel.ID);
             Vessels.AddChild(vesselEntry);
         }
@@ -115,7 +115,10 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
 
     public void UpdateState(ShipyardConsoleState state)
     {
-        BankAccountLabel.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", state.Balance.ToString()));
+        if (state.TokenUse)
+            BankAccountLabel.Text = Loc.GetString("shipyard-console-menu-tokens-amount", ("amount", state.Tokens.ToString()));
+        else
+            BankAccountLabel.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", state.Balance.ToString()));
         PopulateProducts(Console);
     }
 }

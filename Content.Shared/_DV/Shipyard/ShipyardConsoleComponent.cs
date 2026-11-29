@@ -59,4 +59,16 @@ public sealed partial class ShipyardConsoleComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public int Tokens = 0;
+
+    /// <summary>
+    /// If true, you can only use it to buy one shuttle.
+    /// </summary>
+    [DataField]
+    public bool SingleUse = false;
+
+    /// <summary>
+    /// Stores if the console has been used or not.
+    /// </summary>
+    [DataField]
+    public bool Used = false;
 }

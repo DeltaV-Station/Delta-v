@@ -1,8 +1,11 @@
 using Content.Shared.Access.Systems;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Shipyard.Prototypes;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Shipyard;
 
@@ -12,7 +15,9 @@ namespace Content.Shared.Shipyard;
 /// </summary>
 public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] protected SharedAudioSystem Audio = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
@@ -20,6 +25,8 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+
+        SubscribeLocalEvent<ShipyardConsoleComponent, InteractUsingEvent>(OnInteractUsing);
 
         Subs.BuiEvents<ShipyardConsoleComponent>(ShipyardConsoleUiKey.Key,
             subs =>
@@ -46,5 +53,16 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 
     protected virtual void TryPurchase(Entity<ShipyardConsoleComponent> ent, EntityUid user, VesselPrototype vessel)
     {
+    }
+
+    private void OnInteractUsing(Entity<ShipyardConsoleComponent> ent, ref InteractUsingEvent args)
+    {
+        if (HasComp<ShipTokenComponent>(args.Used))
+        {
+            Audio.PlayPredicted(ent.Comp.ConfirmSound, ent, args.User);
+            ent.Comp.Tokens += 1;
+            PredictedQueueDel(args.Used);
+            args.Handled = true;
+        }
     }
 }
