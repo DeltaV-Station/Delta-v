@@ -41,6 +41,15 @@
   - type: GridFill
     path: /Maps/_DV/Shuttles/Misc/glacier_surface_shuttle.yml
 
+# Hammurabi only
+- type: entity
+  parent: AirlockExternalGlassShuttleMining
+  id: AirlockExternalGlassShuttleHammurabiFilled
+  suffix: Hammurabi, Filled, Locked
+  components:
+  - type: GridFill
+    path: /Maps/_DV/Shuttles/Misc/glacier_surface_shuttle.yml #comeback
+
 # DeltaV specific roles
 - type: entity
   parent: AirlockScience
@@ -196,6 +205,51 @@
     containers:
       board: [ DoorElectronicsMarshal ]
 
+- type: entity
+  parent: AirlockJustice
+  id: AirlockMarshalSecurityLocked
+  suffix: Marshal/Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMarshalSecurity ]
+
+- type: entity
+  parent: AirlockJusticeGlass
+  id: AirlockMarshalSecurityGlassLocked
+  suffix: Marshal/Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMarshalSecurity ]
+
+- type: entity
+  parent: AirlockExternal
+  id: AirlockExternalMarshalLocked
+  suffix: External, Marshal, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMarshal ]
+
+- type: entity
+  parent: AirlockExternalGlass
+  id: AirlockExternalMarshalGlassLocked
+  suffix: External, Glass, Marshal, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMarshal ]
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: AirlockExternalMarshalShuttleLocked
+  suffix: External, Glass, Marshal, Docking, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMarshal ]
+
 # Maintenance
 - type: entity
   parent: AirlockMaintCommandLocked
@@ -271,6 +325,25 @@
     containers:
       board: [ DoorElectronicsMarshal ]
 
+- type: entity
+  parent: AirlockMaintJusticeLocked
+  id: AirlockMaintMarshalSecurityLocked
+  suffix: Marshal/Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMarshalSecurity ]
+
+- type: entity
+  parent: AirlockMaintCommandLocked
+  id: AirlockMaintEVALocked
+  suffix: EVA, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsExternal ]
+
+#Misc
 - type: entity
   parent: AirlockSecurity
   id: AirlockCorpsmanLocked
@@ -433,7 +506,6 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsSurgeryResearch ]
-
 
 - type: entity
   parent: AirlockMaintMedLocked
@@ -721,7 +793,6 @@
     containers:
       board: [ DoorElectronicsSecurity ]
 
-
 # Station-Specific Airlocks
 - type: entity
   parent: HighSecDoor
@@ -776,6 +847,24 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsChiefJustice ]
+
+- type: entity
+  parent: HighSecDoor
+  id: HighSecJusticeWardenLocked
+  suffix: Justice Warden, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsJusticeWarden ]
+
+- type: entity
+  parent: HighSecDoor
+  id: HighSecChiefEngineerLocked
+  suffix: ChiefEngineer, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsChiefEngineer ]
 
 # Syndicate
 - type: entity
