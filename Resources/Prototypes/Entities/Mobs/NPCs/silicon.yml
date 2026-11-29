@@ -9,6 +9,7 @@
     groups:
       Acidic: [Touch]
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: MovedByPressure
   - type: Physics
@@ -205,7 +206,7 @@
         mask:
         - MobMask
         layer: # DeltaV - let honkbots be shot and wideswung
-        - MobMask
+        - SmallMobLayer
   - type: Construction
     graph: HonkBot
     node: bot
