@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Radezolid
-  changes:
-  - message: The turret at the syndicate ruin is no longer on the outside.
-    type: Tweak
-  id: 2245
-  time: '2026-04-14T12:14:43.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5655
 - author: SirWarock, AeraAulin, BarryNorfolk
   changes:
   - message: Refactored EVERYTHING PSIONIC RELATED! THE PSIONIC REFACTOR IS HERE OH
@@ -4453,4 +4446,11 @@
   id: 2744
   time: '2026-11-28T20:45:10.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6793
+- author: Creb206
+  changes:
+  - message: Removed Vox hue limits, now the birds can be colorful. Rejoice.
+    type: Remove
+  id: 2745
+  time: '2026-11-29T18:39:24.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6499
 Order: 1
