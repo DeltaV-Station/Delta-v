@@ -1,7 +1,7 @@
 - type: entity
+  abstract: true
   id: OrganGrindable
   name: OrganGrindable
-  abstract: true
   components:
   - type: Extractable
     juiceSolution:
@@ -9,11 +9,12 @@
         reagents:
           - ReagentId: Protein
             Quantity: 15
+
 - type: entity
+  abstract: true
   parent: OrganGrindable
   id: OrganGrindableBrain
   name: GrindableBrain
-  abstract: true
   components:
   - type: Extractable
     juiceSolution:
@@ -23,11 +24,12 @@
             Quantity: 15
           - ReagentId: GreyMatter
             Quantity: 5
+
 - type: entity
+  abstract: true
   parent: OrganGrindable
   id: OrganGrindableEyes
   name: OrganGrindableEyes
-  abstract: true
   components:
   - type: Extractable
     juiceSolution:
@@ -39,11 +41,12 @@
              Quantity: 2
            - ReagentId: Protein
              Quantity: 2
+
 - type: entity
+  abstract: true
   parent: OrganGrindable
   id: OrganGrindableHeart
   name: GrindableHeart
-  abstract: true
   components:
   - type: Extractable
     juiceSolution:
