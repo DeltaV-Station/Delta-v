@@ -218,6 +218,8 @@
     - id: RubberStampProsec
     - id: RubberStampMantis
     - id: RubberStampPsychologist
+    - id: RubberStampChemist
+    - id: RubberStampDoctor
     - id: RubberStampSyndicate
     - id: RubberStampTrader
     - id: RubberStampWarden
@@ -265,3 +267,13 @@
         - !type:NestedSelector
           tableId: LockerFillParamedic
         - id: ClothingOuterHardsuitVoidParamed
+
+- type: entity
+  id: LockerWallMarshalFilled
+  parent: WallLockerMarshal
+  suffix: Filled
+  components:
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:NestedSelector
+          tableId: LockerFillMarshal

@@ -122,7 +122,6 @@
   - type: AccessReader
     access: [["Engineering"]]
 
-
 - type: entity
   parent: BaseWallLockerDeltaV
   id: WallLockerBotany
@@ -220,6 +219,18 @@
     access: [["Justice"]]
 
 - type: entity
+  parent: BaseWallLockerDeltaV
+  id: WallLockerMarshal
+  name: marshal wall locker
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: justice
+    stateDoorClosed: justice_door
+    stateDoorOpen: justice_open
+  - type: AccessReader
+    access: [["Marshal"]]
+
+- type: entity
   parent: ClosetWallBlack
   id: StampLockerListeningPost
   name: stamp closet
@@ -277,7 +288,7 @@
     stateDoorClosed: surg_door
     stateDoorOpen: surg_open
   - type: AccessReader
-    access: [["Surgery"]]
+    access: [["Medical"], ["Surgery"]] # Added medical until surgeon returns
 
 - type: entity
   id: LockerWallParamedic

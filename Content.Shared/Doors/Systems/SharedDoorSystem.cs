@@ -329,6 +329,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (door.State == DoorState.Welded)
             return false;
 
+        if (Paused(uid))
+            return false;
+
         var ev = new BeforeDoorOpenedEvent() { User = user };
         RaiseLocalEvent(uid, ev);
         if (ev.Cancelled)
@@ -436,6 +439,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (door.State is DoorState.Welded or DoorState.Closed)
             return false;
 
+        if (Paused(uid))
+            return false;
+
         var ev = new BeforeDoorClosedEvent(door.PerformCollisionCheck, partial);
         RaiseLocalEvent(uid, ev);
         if (ev.Cancelled)
@@ -454,6 +460,8 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
         if (!SetState(uid, DoorState.Closing, door))
             return;
+
+        SetCollidable(uid, true, door); // DeltaV - doors are solid as soon as we start closing
 
         if (predicted)
             Audio.PlayPredicted(door.CloseSound, uid, user, AudioParams.Default.WithVolume(-5));

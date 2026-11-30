@@ -136,6 +136,12 @@ public sealed partial class DCCVars
     public static readonly CVarDef<bool> ShowStunVisuals =
         CVarDef.Create("game.see_stun_visuals", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// <summary>
+    /// Whether you see interaction particles
+    /// </summary>
+    public static readonly CVarDef<bool> HideInteractionParticles =
+        CVarDef.Create("game.see_interaction_particles", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
     /*
      * Traits
      */
@@ -221,6 +227,12 @@ public sealed partial class DCCVars
     /// </summary>
     public static readonly CVarDef<bool> EnablePresetCooldowns =
         CVarDef.Create("game.enable_preset_cooldowns", false, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     The amount of time a player must wait after spawning as a vent critter ghost role before spawning as another one
+    /// </summary>
+    public static readonly CVarDef<TimeSpan> VentCritterGhostRoleSpawnCooldown =
+        CVarDef.Create("ghost.vent_critter_spawn_cooldown", TimeSpan.FromMinutes(3), CVar.SERVERONLY);
 
     /// <summary>
     /// A string containing a list of newline-separated strings to be highlighted in the chat. Use this instead of Wizden's CVar.
@@ -331,4 +343,10 @@ public sealed partial class DCCVars
     /// </summary>
     public static readonly CVarDef<float> SsdIndicatorRecentAfterSeconds =
         CVarDef.Create("deltav.ssd.recent_after_seconds", 300f, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    /// Whether the round end is an OOC vote.
+    /// </summary>
+    public static readonly CVarDef<bool> RoundEndIsOOCVote =
+        CVarDef.Create("deltav.round_end_is_ooc_vote", false, CVar.SERVER);
 }

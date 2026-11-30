@@ -22,7 +22,7 @@
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
-      toggleable-under-clothing: !type:ContainerSlot {}
+      toggleable-under-clothing: !type:ContainerSlot { } # DeltaV - Hats under Helmets
       storagebase: !type:Container
         ents: []
 
@@ -98,6 +98,12 @@
     sprite: _DV/Clothing/OuterClothing/WinterCoats/hoscoat.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/WinterCoats/hoscoat.rsi
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot { }
+      toggleable-under-clothing: !type:ContainerSlot { } # DeltaV - Hats under Helmets
+      storagebase: !type:Container
+        ents: [ ]
 
 - type: entity
   parent: ClothingOuterWinterWarden
@@ -109,6 +115,12 @@
     sprite: _DV/Clothing/OuterClothing/WinterCoats/armourercoat.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/WinterCoats/armourercoat.rsi
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot { }
+      toggleable-under-clothing: !type:ContainerSlot { } # DeltaV - Hats under Helmets
+      storagebase: !type:Container
+        ents: [ ]
 
 - type: entity
   parent: ClothingOuterArmoredWinterCoat
@@ -155,3 +167,14 @@
   - type: TemperatureProtection # Doesn't inherit ClothingOuterWinterCoat because we don't want pockets on this
     heatingCoefficient: 1.1
     coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoatLong
+  id: ClothingOuterFurCoatMime
+  name: mime's furred coat
+  description: A warm coat designed for mimes with expensive taste.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/OuterClothing/WinterCoats/mimefurcoat.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/OuterClothing/WinterCoats/mimefurcoat.rsi

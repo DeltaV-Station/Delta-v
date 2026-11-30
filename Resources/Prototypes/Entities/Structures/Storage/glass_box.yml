@@ -61,6 +61,7 @@
   - type: Repairable
     fuelCost: 15
     doAfterDelay: 5
+    qualityNeeded: Welding # DeltaV
   - type: Lock
   - type: LockVisuals
   - type: DamageVisuals
@@ -70,8 +71,9 @@
     damageOverlay:
       sprite: Structures/Storage/glassbox.rsi
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Glass
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: MeleeSound
     soundGroups:
       Brute:
@@ -176,6 +178,8 @@
   - type: Climbable
   - type: Damageable
     damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger: # Excess damage, don't spawn entities

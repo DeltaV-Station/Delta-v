@@ -45,7 +45,7 @@
     graph: WeaponTurretSyndicateDisposable
     node: disposableTurret
   - type: Repairable
-    qualityNeeded: "Anchoring"
+    qualityNeeded: Anchoring
     doAfterDelay: 3
   - type: TriggerOnEmptyGunshot
   - type: ExplodeOnTrigger
@@ -112,6 +112,7 @@
       SoundTargetInLOS: !type:SoundPathSpecifier
         path: /Audio/Animals/snake_hiss.ogg
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: Destructible
     thresholds:

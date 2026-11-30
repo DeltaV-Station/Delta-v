@@ -74,38 +74,6 @@
     item: OffsetCane
 
 - type: trait
-  id: ArmAmputeeLeft
-  name: trait-amputee-left-arm-name
-  description: trait-amputee-left-arm-desc
-  category: Disabilities
-  conditions:
-  - !type:TraitDependencyCondition
-    conflicts:
-      - ArmAmputeeRight # TODO: AmputeeComponent doesn't stack, should be an effect instead
-  effects:
-  - !type:AddCompsEffect
-    components:
-    - type: Amputee
-      removeBodyPart: Arm
-      partSymmetry: Left
-
-- type: trait
-  id: ArmAmputeeRight
-  name: trait-amputee-right-arm-name
-  description: trait-amputee-right-arm-desc
-  category: Disabilities
-  conditions:
-  - !type:TraitDependencyCondition
-    conflicts:
-      - ArmAmputeeLeft
-  effects:
-  - !type:AddCompsEffect
-    components:
-    - type: Amputee
-      removeBodyPart: Arm
-      partSymmetry: Right
-
-- type: trait
   id: Dysgraphia
   name: trait-dysgraphia-name
   description: trait-dysgraphia-desc
@@ -114,6 +82,17 @@
   - !type:AddCompsEffect
     components:
     - type: BlockWriting
+
+## It feels a lil weird putting snoring here, but it feels like the most natural place without creating a whole new category for one trait...
+- type: trait
+  id: Snoring
+  name: trait-snoring-name
+  description: trait-snoring-desc
+  category: Disabilities
+  effects:
+  - !type:AddCompsEffect
+    components:
+    - type: Snoring
 
 - type: trait
   id: PainNumbness
@@ -134,3 +113,29 @@
   - !type:ApplyStatusEffect
     statusEffects:
     - StatusEffectHemophiliaTrait
+
+- type: trait
+  id: BadCough
+  name: trait-badcough-name
+  description: trait-badcough-desc
+  category: Disabilities
+  effects:
+  - !type:AddCompsEffect
+    components:
+    - type: AutoEmote
+      emotes:
+      - BadCough
+
+- type: trait
+  id: NormalDrinker
+  name: trait-normal-drinker-name
+  description: trait-normal-drinker-desc
+  category: Disabilities
+  cost: 2
+  effects:
+  - !type:RemCompsEffect
+    components:
+    - MessyDrinker
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Vulpkanin

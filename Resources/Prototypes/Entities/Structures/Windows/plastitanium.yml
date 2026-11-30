@@ -120,9 +120,11 @@
   - type: Repairable
     fuelCost: 15
     doAfterDelay: 3
+    qualityNeeded: Welding
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: RGlass
+  - type: Injurable
+    damageContainer: StructuralInorganic
 
 - type: entity
   id: PlastitaniumWindowDiagonalBase
@@ -215,6 +217,8 @@
   - type: Repairable
     fuelCost: 15
     doAfterDelay: 3
+    qualityNeeded: Welding
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: RGlass
+  - type: Injurable
+    damageContainer: StructuralInorganic

@@ -28,8 +28,9 @@
     buckleOffset: "0,-0.05"
   - type: Pullable
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -375,6 +376,11 @@
       visible: false
   - type: Item
     size: Huge
+    shape: #imp
+    - 0,0,3,0 
+    storedSprite: #imp
+      sprite: Structures/Furniture/folding_chair.rsi
+      state: storage
   - type: Appearance
   - type: MeleeWeapon
     damage:
@@ -421,8 +427,9 @@
     graph: Seat
     node: stoolCard
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: Card
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:

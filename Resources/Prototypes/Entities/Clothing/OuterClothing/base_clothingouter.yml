@@ -154,6 +154,7 @@
     slots: OUTERCLOTHING
   - type: HideLayerClothing
     slots:
+    - RArmExtension # Delta V - Added for the hideable Harpy Wings
     - Tail
   - type: CosmicTransmutable # DeltaV
     transmutesTo: ClothingOuterHardsuitCosmicCult
@@ -219,4 +220,6 @@
   id: ClothingOuterBaseMedium
   components:
   - type: Item
-    size: Huge
+    size: Large
+    shape:
+    - 0,0,2,3

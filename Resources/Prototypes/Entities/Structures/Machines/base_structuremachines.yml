@@ -23,8 +23,9 @@
         layer:
         - MachineLayer
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -58,6 +59,7 @@
     prob: 0.25
     count: 2
 # ES End
+  - type: TooShortForUIBlacklist #imp
 
 - type: entity
   abstract: true

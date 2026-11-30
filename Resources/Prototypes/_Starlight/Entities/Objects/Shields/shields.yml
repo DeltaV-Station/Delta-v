@@ -41,6 +41,7 @@
       soundHit:
         path: "/Audio/Weapons/smash.ogg"
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -98,12 +99,13 @@
       attackRate: 0.50 # Large and heavy but god help you if someone hits you with this thing.
       damage:
         types:
-          Blunt: 20    
+          Blunt: 20
     - type: ClothingSpeedModifier
       walkModifier: 0.7
       sprintModifier: 0.5
     - type: HeldSpeedModifier
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -163,8 +165,9 @@
     - type: MeleeWeapon
       damage:
         types:
-          Blunt: 12 
+          Blunt: 12
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -215,6 +218,7 @@
       sprintModifier: 0.9
     - type: HeldSpeedModifier
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -276,6 +280,7 @@
         types:
           Blunt: 10
     - type: Damageable
+    - type: Injurable
       damageContainer: Shield
     - type: Destructible
       thresholds:
@@ -299,6 +304,7 @@
                 SheetSteel:
                   min: 2
                   max: 3
-    - type: Construction
-      graph: MakeshiftShield
-      node: makeshiftShield
+  # DeltaV - Make unobtainable
+  #- type: Construction
+  #  graph: MakeshiftShield
+  #  node: makeshiftShield
