@@ -60,7 +60,7 @@
   parent: BaseFloorPlanet
   name: tiles-grass-planet-floor-purple
   sprite: /Textures/_DV/Tiles/Planet/Grass/Colors/Purple/purplegrass.png
-  edgeSpritePriority: 0
+  edgeSpritePriority: 2
   edgeSprites:
     SouthEast: /Textures/_DV/Tiles/Planet/Grass/Colors/Purple/single_edge.png
     NorthEast: /Textures/_DV/Tiles/Planet/Grass/Colors/Purple/single_edge.png
@@ -79,7 +79,7 @@
   parent: BaseFloorPlanet
   name: tiles-grass-planet-floor-red
   sprite: /Textures/_DV/Tiles/Planet/Grass/Colors/Red/redgrass.png
-  edgeSpritePriority: 0
+  edgeSpritePriority: 2
   edgeSprites:
     SouthEast: /Textures/_DV/Tiles/Planet/Grass/Colors/Red/single_edge.png
     NorthEast: /Textures/_DV/Tiles/Planet/Grass/Colors/Red/single_edge.png
