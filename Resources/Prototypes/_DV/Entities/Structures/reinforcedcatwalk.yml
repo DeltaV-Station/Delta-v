@@ -30,8 +30,9 @@
     graph: CatwalkReinforced
     node: CatwalkReinforced
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:

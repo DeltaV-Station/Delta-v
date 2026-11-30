@@ -72,8 +72,9 @@
     state: assembly
   - type: InteractionOutline
   - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
     damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallicStrong
   - type: Destructible
     thresholds:
     - trigger:
