@@ -20,8 +20,6 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IPlacementManager _placementMan = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
-    [Dependency] private EntityManager _entManager = default!;
 
     private readonly EntityWhitelistSystem _whitelistSystem;
 
@@ -30,7 +28,7 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
     public QuickConstructionBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
         IoCManager.InjectDependencies(this);
-        _whitelistSystem = _entManager.System<EntityWhitelistSystem>();
+        _whitelistSystem = EntMan.System<EntityWhitelistSystem>();
     }
 
     protected override void Open()
@@ -71,9 +69,9 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
                 continue;
 
             // check for entity whitelist
-            if (_playerManager.LocalSession == null
-                    || _playerManager.LocalEntity == null
-                    || _whitelistSystem.IsWhitelistFail(prototype.EntityWhitelist, _playerManager.LocalEntity.Value))
+            if (PlayerManager.LocalSession == null
+                    || PlayerManager.LocalEntity == null
+                    || _whitelistSystem.IsWhitelistFail(prototype.EntityWhitelist, PlayerManager.LocalEntity.Value))
             {
                 continue;
             }
