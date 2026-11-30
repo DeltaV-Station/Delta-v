@@ -15,3 +15,6 @@ uplink-antimaterial-hipen-desc = A box of 5 specialized rounds for use with the 
 
 uplink-antimaterial-toxin-name = cartridge (.60 anti-material poison tip)
 uplink-antimaterial-toxin-desc = A singular anti-material cartridge with 15 units of, oddly, bungo toxin within the tip. The poison will quickly kill the target in under a minute. Very useful for assassinations.
+
+uplink-30-rifle-name = Rifle magazine (.30 rifle)
+uplink-30-rifle-desc = a magazine made to hold .30 rifle rounds, with a 30 round capacity.

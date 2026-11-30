@@ -57,3 +57,12 @@
       blacklist:
         tags:
           - NukeOpsUplink
+
+  id: UplinkMagazineLightRifle
+  name: uplink-30-rifle-name
+  description: uplink-30-rifle-desc
+  productEntity: MagazineLightRifle
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkAmmo
