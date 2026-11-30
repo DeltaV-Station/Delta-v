@@ -1,3 +1,4 @@
+using Content.Shared._DV.Clothing.Components;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Verbs;
 using JetBrains.Annotations;
@@ -14,7 +15,10 @@ public sealed partial class HideLayerClothingSystem
     [PublicAPI]
     public void SetHideOverride(Entity<HideLayerClothingComponent> ent, bool state)
     {
-        ent.Comp.BlockLayerHide = state;
+        if (!TryComp<HideLayerClothingToggleComponent>(ent, out var toggle))
+            return;
+
+        toggle.Active = state;
 
         // try to get the wearer of the clothing
         if (TryComp(ent, out ClothingComponent? clothing)
@@ -23,10 +27,10 @@ public sealed partial class HideLayerClothingSystem
         {
             // update the layer state on the wearer
             var wearer = Transform(ent).ParentUid;
-            SetLayerVisibility((ent, ent.Comp, clothing), wearer, !state);
+            SetLayerVisibility((ent, ent.Comp, clothing), wearer, state);
         }
 
-        Dirty(ent);
+        Dirty(ent, toggle);
     }
 
     private void OnGetAlternativeVerb(Entity<HideLayerClothingComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -35,16 +39,24 @@ public sealed partial class HideLayerClothingSystem
             return;
 
         // don't add the verb if we can't override
-        if (!ent.Comp.AllowOverride)
+        if (!TryComp<HideLayerClothingToggleComponent>(ent, out var toggle))
             return;
 
         args.Verbs.Add(new AlternativeVerb
         {
-            Text = ent.Comp.BlockLayerHide
-                ? Loc.GetString("hidelayerclothing-component-toggle-off")
-                : Loc.GetString("hidelayerclothing-component-toggle-on"),
-            Act = () => SetHideOverride(ent, !ent.Comp.BlockLayerHide),
+            Text = toggle.Active
+                ? Loc.GetString("hidelayerclothing-component-toggle-on")
+                : Loc.GetString("hidelayerclothing-component-toggle-off"),
+            Act = () => SetHideOverride(ent, !toggle.Active),
             Priority = -1, // so that alt click works as before (mostly the justice helmet's power cell eject)
         });
+    }
+
+    private bool ShouldHideLayers(EntityUid uid)
+    {
+        if (!TryComp<HideLayerClothingToggleComponent>(uid, out var toggle))
+            return true;
+
+        return toggle.Active;
     }
 }
