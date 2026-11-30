@@ -25,6 +25,7 @@ public sealed class RespawnSystem : EntitySystem
     [Dependency] private readonly IAdminManager _admin = default!;
 
     private float _respawnTime = 0f;
+    private readonly float _observerTimeMultiplier = 3f; // DeltaV - Observers should have a longer time to get into a round than normal respawners.
 
     // Frontier: struct for respawn lookup
     private sealed class RespawnData
@@ -69,10 +70,10 @@ public sealed class RespawnSystem : EntitySystem
     /// <summary>
     /// DeltaV: Sets the respawn time for a player to the full death cooldown.
     /// </summary>
-    public void SetDeathRespawnTime(NetUserId player)
+    public void SetDeathRespawnTime(NetUserId player, bool isObserver = false)
     {
         var respawnData = GetRespawnData(player);
-        SetRespawnTime(player, ref respawnData, _timing.CurTime + TimeSpan.FromSeconds(_respawnTime));
+        SetRespawnTime(player, ref respawnData, _timing.CurTime + TimeSpan.FromSeconds(isObserver ? _respawnTime * _observerTimeMultiplier : _respawnTime));
     }
 
     private void OnMindRemoved(EntityUid entity, MindContainerComponent _, MindRemovedMessage e)
