@@ -199,7 +199,7 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
 
                 OilQuality = ent.Comp.OilQuality,
 
-                CookingItems = [..ent.Comp.CookingItems.Keys.Select(item => EntityManager.GetNetEntity(item))],
+                CookingItems = [..ent.Comp.CookingItems.Keys.Select(item => GetNetEntity(item))],
                 Capacity = ent.Comp.MaxItems,
 
                 MinimumVolume = ent.Comp.MinimumOilVolume,
