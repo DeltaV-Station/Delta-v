@@ -4,9 +4,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._DEN.QuickConstruction.Prototypes;
 [Prototype]
+
 public sealed partial class QuickConstructionCategoryPrototype : IPrototype
 {
-    [ViewVariables]
     [IdDataField]
     public string ID { get; private set; } = default!;
 
