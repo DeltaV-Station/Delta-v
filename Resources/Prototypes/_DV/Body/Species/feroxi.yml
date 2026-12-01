@@ -65,7 +65,7 @@
       Heart: OrganAnimalHeart
       Stomach: OrganFeroxiStomach
       Liver: OrganAnimalLiver
-      Kidneys: OrganHumanKidneys
+      Kidneys: OrganAnimalKidneys
   - type: HumanoidProfile
     species: Feroxi
 
@@ -117,6 +117,10 @@
     pulseTime: 5
     activateSound: null
     deactivateSound: null
+  - type: CreamPied
+    sprite:
+      sprite: _DV/Effects/creampie.rsi
+      state: creampie_feroxi
 
 - type: entity
   parent: OrganBase

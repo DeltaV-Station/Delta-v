@@ -67,11 +67,9 @@
       Heart: OrganAnimalHeart
       Stomach: OrganAnimalStomach
       Liver: OrganAnimalLiver
-      Kidneys: OrganHumanKidneys
+      Kidneys: OrganAnimalKidneys
   - type: HumanoidProfile
     species: Rodentia
-  - type: ScaleVisuals
-    speciesScale: 0.8, 0.8
 
 - type: entity
   parent:
@@ -138,6 +136,10 @@
   - type: DrawDepthVisualizer
     key: enum.SneakingVisuals.Sneaking
     depth: SmallMobs
+  - type: CreamPied
+    sprite:
+      sprite: _DV/Effects/creampie.rsi
+      state: creampie_rodentia
 
 - type: entity
   parent: OrganBase
