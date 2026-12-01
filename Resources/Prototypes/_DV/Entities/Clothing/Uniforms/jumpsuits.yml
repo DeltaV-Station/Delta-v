@@ -338,13 +338,13 @@
   - type: Clothing
     sprite: _DV/Clothing/Uniforms/Jumpsuit/security_alt.rsi
 
-# Warden alt uniforms
+# Armorer alt uniforms
 
 - type: entity
   parent: ClothingUniformRollableBase
   id: ClothingUniformJumpsuitWardenWhite
-  name: white warden's jumpsuit
-  description: A cool white shirt with blue markings and warden's markings and epaulettes.
+  name: white armorer's jumpsuit
+  description: A cool white shirt with blue markings and armorer's markings and epaulettes.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/armourer_white.rsi
@@ -354,8 +354,8 @@
 - type: entity
   parent: ClothingUniformRollableBase
   id: ClothingUniformJumpsuitWardenGrey
-  name: grey warden's jumpsuit
-  description: Charcoal pants, a grey shirt, and white warden's markings and epaulettes.
+  name: grey armorer's jumpsuit
+  description: Charcoal pants, a grey shirt, and white armorer's markings and epaulettes.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/armourer_grey.rsi
@@ -365,8 +365,8 @@
 - type: entity
   parent: ClothingUniformRollableBase
   id: ClothingUniformJumpsuitWardenTurtle
-  name: warden's turtleneck
-  description: A comfortable and tight-fitting turtleneck for those with the patience to reach the position of Warden.
+  name: armorer's turtleneck
+  description: A comfortable and tight-fitting turtleneck for those with the patience to reach the position of Armorer.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/armourer_alt.rsi
@@ -855,3 +855,63 @@
     sprite: _DV/Clothing/Uniforms/Jumpsuit/chef_kimono.rsi
   - type: Clothing
     sprite: _DV/Clothing/Uniforms/Jumpsuit/chef_kimono.rsi
+
+# Warden
+
+- type: entity
+  parent: ClothingUniformRollableBase
+  id: ClothingUniformJumpsuitJusticeWardenMaroon
+  name: warden's maroon jumpsuit
+  description: A maroon and black jumpsuit, with the warden's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_maroon.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_maroon.rsi
+
+- type: entity
+  parent: ClothingUniformRollableBase
+  id: ClothingUniformJumpsuitJusticeWardenWhite
+  name: warden's white jumpsuit
+  description: A white and maroon jumpsuit, with the warden's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_white.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_white.rsi
+
+- type: entity
+  parent: ClothingUniformRollableBase
+  id: ClothingUniformJumpsuitJusticeWardenSuit
+  name: warden's formal wear
+  description: A ceremony black suit with maroon details and white pants, has a golden warden's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_suit.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_suit.rsi
+
+# Marshal
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitMarshalMaroon
+  name: marshal's maroon jumpsuit
+  description: A maroon and black jumpsuit, with the marshal's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/marshal_maroon.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/marshal_maroon.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitMarshalKhaki
+  name: marshal's khaki jumpsuit
+  description: A khaki and black jumpsuit, with the marshal's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/marshal_khaki.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/marshal_khaki.rsi
+

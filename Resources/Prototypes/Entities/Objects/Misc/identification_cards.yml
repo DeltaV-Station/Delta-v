@@ -480,7 +480,7 @@
   parent: IDCardStandard
   id: WardenIDCard
   name: warden ID card
-  suffix: Security # DeltaV
+  categories: [HideSpawnMenu] # DeltaV
   components:
   - type: Sprite
     layers:
@@ -489,7 +489,7 @@
       color: *color-security-top
     - state: stripe_bottom
       color: *color-security-bottom
-    - sprite: *icon-rsi-dv # DeltaV - Sec Icon Resprite
+    - sprite: *icon-rsi
       offset: *icon-offset
       state: Warden
   - type: PresetIdCard

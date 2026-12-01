@@ -199,7 +199,7 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 10h
-    Warden:
+    Armorer:
     - !type:RoleTimeRequirement # Make them experienced in proper officer work.
       role: JobSecurityOfficer
       time: 10h

@@ -703,7 +703,8 @@
 - type: entity
   parent: HolopadSecurity # DeltaV
   id: HolopadSecurityWarden
-  suffix: Warden, Security # DeltaV - Added security.
+  suffix: Warden
+  categories: [HideSpawnMenu] # DeltaV
   components:
   - type: Label
     currentLabel: holopad-security-warden

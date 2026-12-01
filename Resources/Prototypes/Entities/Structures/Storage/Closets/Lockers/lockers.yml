@@ -339,7 +339,7 @@
   id: LockerWarden
   parent: LockerBaseSecureDeltaV # DeltaV - resprite security lockers
   name: warden's locker
-  suffix: Security # DeltaV
+  categories: [HideSpawnMenu] # DeltaV
   components:
   - type: Appearance
   - type: EntityStorageVisuals

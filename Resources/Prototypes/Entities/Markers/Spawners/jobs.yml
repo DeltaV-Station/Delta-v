@@ -456,7 +456,7 @@
   id: SpawnPointWarden
   parent: SpawnPointJobBase
   name: warden
-  suffix: Security # DeltaV
+  categories: [HideSpawnMenu] # DeltaV
   components:
   - type: SpawnPoint
     job_id: Warden

@@ -327,7 +327,7 @@
   - !type:JobRequirementLoadoutEffect
     requirement:
       !type:RoleTimeRequirement
-      role: JobJusticeWarden # DeltaV - Was JobWarden
+      role: JobArmorer # DeltaV - Was JobWarden
       time: 72000 # 20hr
   storage:
     back:

@@ -8,9 +8,6 @@
       role: JobAttorney
       time: 10h
     - !type:RoleTimeRequirement
-      role: JobJusticeWarden
-      time: 5h
-    - !type:RoleTimeRequirement
       role: JobProsecutor
       time: 10h
     - !type:RoleTimeRequirement

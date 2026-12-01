@@ -50,22 +50,22 @@
 - type: roleLoadout
   id: JobArmorer
   groups:
-  - SecurityHead
-  - SecurityNeck # DeltaV
-  - SecurityJumpsuit
-  - SecurityBackpack
+  - WardenHead
+  - SecurityNeck
+  - WardenJumpsuit
+  - CommonBackpack
   - SecurityBelt
-  - SecurityOuterClothingDeltaV # DeltaV - Switched to DeltaV version, was WardenOuterClothing
-  - SecurityGloves # DeltaV - Security can start with gloves
+  - WardenOuterClothingDeltaV
+  - SecurityGloves
   - SecurityShoes
-  - SecurityEyewear # DeltaV - Security eyewear with prescription options
-  - SurvivalSecurity
+  - SecurityEyewear
+  - Survival
   - Trinkets
   - WardenJobTrinkets
-  - GroupSpeciesBreathToolSecurity
-  - SecurityAllFirearm # DeltaV - loadouts
-  - SecurityAllAmmo # DeltaV - loadouts
-  - SecurityUtility # DeltaV - loadouts
+  - GroupSpeciesBreathTool
+  - SecurityAllFirearm
+  - SecurityAllAmmo
+  - SecurityUtility
 
 # Medical
 - type: roleLoadout
@@ -116,8 +116,6 @@
   - SecurityEyewear
   - Survival
   - Trinkets
-  - WardenJobTrinkets
-  - WardenJobTrinkets
   - GroupSpeciesBreathTool
   - SecurityAllFirearm
   - SecurityAllAmmo

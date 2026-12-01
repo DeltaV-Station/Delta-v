@@ -322,19 +322,28 @@
 - type: entity
   parent: DresserLargeCommand
   id: DresserJusticeWardenFilledDV
-  suffix: Filled, Justice Warden
+  suffix: Filled, Warden
   components:
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
         children:
         # Jumpsuits
+        - id: ClothingUniformJumpsuitJusticeWardenMaroon
+        - id: ClothingUniformJumpsuitJusticeWardenWhite
+        - id: ClothingUniformJumpsuitJusticeWardenSuit
+        - id: ClothingUniformJumpskirtJusticeWardenMaroon
+        - id: ClothingUniformJumpskirtJusticeWardenWhite
+        - id: ClothingUniformJumpskirtJusticeWardenSuit
         # Hats
+        - id: ClothingHeadHatBeretJusticeWarden
         # Eyes
         - id: ClothingEyesGlassesSunglasses
         # Outerwear
+        - id: ClothingOuterCoatJusticeWarden
+        - id: ClothingOuterCoatJusticeWardenBlack
         # Shoes
-        - id: ClothingShoesBootsWinterSec
+        - id: ClothingShoesBootsWinterWarden
         - id: ClothingShoesBootsJack
         # Extras
         - id: BookSpaceLaw

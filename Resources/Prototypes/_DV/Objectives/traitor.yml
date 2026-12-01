@@ -60,7 +60,7 @@
     # Steal from the warden? This will go peacefully
     difficulty: 3
   - type: NotJobRequirement
-    jobs: [ Warden ]
+    jobs: [ Armorer ]
   - type: StealCondition
     stealGroup: WeaponEnergyShotgun
     owner: job-name-warden
