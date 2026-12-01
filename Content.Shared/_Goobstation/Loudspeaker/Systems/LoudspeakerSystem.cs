@@ -40,17 +40,17 @@ public sealed class LoudSpeakerSystem : EntitySystem
         if (!args.SlotFlags.HasFlag(comp.RequiredSlot))
             return;
 
-        EnsureComp<Components.LoudspeakerHolderComponent>(args.Equipee).Loudspeakers.Add(uid);
+        EnsureComp<Components.LoudspeakerHolderComponent>(args.EquipTarget).Loudspeakers.Add(uid); // Delta V - Equipee -> EquipTarget
     }
 
     private void OnUnequipped(EntityUid uid, Components.LoudspeakerComponent comp, GotUnequippedEvent args)
     {
-        if (!TryComp<Components.LoudspeakerHolderComponent>(args.Equipee, out var holder))
+        if (!TryComp<Components.LoudspeakerHolderComponent>(args.EquipTarget, out var holder)) // Delta V - Equipee -> EquipTarget
             return;
 
         holder.Loudspeakers.Remove(uid);
 
-        DoRemovalCheck(args.Equipee, holder);
+        DoRemovalCheck(args.EquipTarget, holder); // Delta V - Equipee -> EquipTarget
     }
 
     private void OnEquippedHands(EntityUid uid, Components.LoudspeakerComponent comp, GotEquippedHandEvent args)
