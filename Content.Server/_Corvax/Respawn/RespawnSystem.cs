@@ -13,7 +13,8 @@ using Robust.Shared.Player; // Frontier
 using Content.Shared.Ghost; // Frontier
 using Content.Server.Administration.Managers; // Frontier
 using Content.Server.Administration; // Frontier
-using Content.Shared.GameTicking; // Frontier
+using Content.Shared.GameTicking;
+using Content.Shared.Players; // Frontier
 
 namespace Content.Server._Corvax.Respawn;
 
@@ -23,6 +24,7 @@ public sealed class RespawnSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IAdminManager _admin = default!;
+    [Dependency] private readonly SharedGameTicker _gameTicker = default!; // DeltaV - Observer Round Start Calc
 
     private float _respawnTime = 0f;
     private readonly float _observerTimeMultiplier = 2f; // DeltaV - Observers should have a longer time to get into a round than normal respawners.
@@ -63,17 +65,38 @@ public sealed class RespawnSystem : EntitySystem
         if (!_player.TryGetSessionByEntity(entity, out var session))
             return;
 
+        var respawnTime = CalculateRespawnTime(session); // DeltaV - New Respawn Time considering Observers
+
         var respawnData = GetRespawnData(session.UserId);
-        SetRespawnTime(session.UserId, ref respawnData, _timing.CurTime + TimeSpan.FromSeconds(_respawnTime));
+        SetRespawnTime(session.UserId, ref respawnData, respawnTime); // DeltaV - Moved Conditional Code into respawnTime Variable
+    }
+
+    /// <summary>
+    /// DeltaV: Gets the Respawn Time in regard to Observers and a Grace Period
+    /// </summary>
+    private TimeSpan CalculateRespawnTime(ICommonSession session)
+    {
+        var respawnTime = _timing.CurTime + TimeSpan.FromSeconds(_respawnTime);
+        if (session.ContentData() is { JoinedAsObserver: true })
+        {
+            var curRoundTime = _timing.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
+            var observerRespawnTime = TimeSpan.FromSeconds(_respawnTime * _observerTimeMultiplier);
+            var gracePeriodEnd =  _gameTicker.RoundStartTimeSpan + observerRespawnTime.Multiply(2);
+
+            respawnTime = MathHelper.Max(respawnTime,
+                MathHelper.Min(observerRespawnTime, gracePeriodEnd.Subtract(curRoundTime) )); // Just... give them the 10-min respawn if they join/die as an observer 40 min into the round
+        }
+
+        return respawnTime;
     }
 
     /// <summary>
     /// DeltaV: Sets the respawn time for a player to the full death cooldown.
     /// </summary>
-    public void SetDeathRespawnTime(NetUserId player, bool isObserver = false)
+    public void SetDeathRespawnTime(NetUserId player)
     {
         var respawnData = GetRespawnData(player);
-        SetRespawnTime(player, ref respawnData, _timing.CurTime + TimeSpan.FromSeconds(isObserver ? _respawnTime * _observerTimeMultiplier : _respawnTime));
+        SetRespawnTime(player, ref respawnData, (_timing.CurTime + TimeSpan.FromSeconds(_respawnTime)).Multiply(_observerTimeMultiplier));
     }
 
     private void OnMindRemoved(EntityUid entity, MindContainerComponent _, MindRemovedMessage e)
