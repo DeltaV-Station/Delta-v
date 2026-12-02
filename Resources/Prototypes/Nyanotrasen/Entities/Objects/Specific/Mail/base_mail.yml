@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ BaseItem, SolutionSmall ]
+  parent: [ BaseItem, SolutionSmall, SolutionFood ]
   id: BaseMail
   categories: [ HideSpawnMenu ] # mail isnt meant to be spawned manually
   components:
@@ -100,7 +100,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: fiber
+      - ReagentId: Fiber
         Quantity: 10
   - type: StealTarget
     stealGroup: Mail
