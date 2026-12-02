@@ -172,8 +172,8 @@
   suffix: Harpy
 
 - type: entity
-  id: OrganHarpyMetabolizer
   abstract: true
+  id: OrganHarpyMetabolizer
   components:
   - type: Metabolizer
     metabolizerTypes: [ Harpy ]
