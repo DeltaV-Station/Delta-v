@@ -78,12 +78,8 @@
         - ReagentId: Omnizine
           Quantity: 20
       # Begin DeltaV additions
-      omnizinecigarette:
-        reagents:
-        - ReagentId: Nicotine
-          Quantity: 10
   - type: Extractable
-    grindableSolutionName: omnizinecigarette
+    grindableSolutionName: null
     # End DeltaV additions
 
 - type: entity
