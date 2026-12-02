@@ -1,13 +1,13 @@
 - type: entity
   abstract: true
-  parent: DrinkCartonSmallBaseFull
-  id: DrinkCartonSmallBaseFullUnclosable
+  parent: DrinkCartonBaseFull
+  id: DrinkCartonBaseFullUnclosable
   components:
   - type: Openable
     closeable: false
 
 - type: entity
-  parent: DrinkCartonSmallBaseFullUnclosable
+  parent: DrinkCartonBaseFullUnclosable
   id: DrinkJuiceOrangeJuicebox
   name: orange juice box
   description: A great source of vitamins. Stay healthy!
@@ -21,7 +21,7 @@
     sprite: _DV/Objects/Consumable/Drinks/juiceboxorange.rsi
 
 - type: entity
-  parent: DrinkCartonSmallBaseFullUnclosable
+  parent: DrinkCartonBaseFullUnclosable
   id: DrinkJuicePineappleJuicebox
   name: pineapple juice box
   description: Everyone's favourite juice.
@@ -35,7 +35,7 @@
     sprite: _DV/Objects/Consumable/Drinks/juiceboxpineapple.rsi
 
 - type: entity
-  parent: DrinkCartonSmallBaseFullUnclosable
+  parent: DrinkCartonBaseFullUnclosable
   id: DrinkJuiceAppleJuicebox
   name: apple juice box
   description: Sweet apple juice. Don't be late for school!
@@ -49,7 +49,7 @@
     sprite: _DV/Objects/Consumable/Drinks/juiceboxapple.rsi
 
 - type: entity
-  parent: DrinkCartonSmallBaseFullUnclosable
+  parent: DrinkCartonBaseFullUnclosable
   id: DrinkJuiceGrapeJuicebox
   name: grape juice box
   description: Tasty grape juice in a fun little container. Non-alcoholic!
@@ -63,7 +63,7 @@
     sprite: _DV/Objects/Consumable/Drinks/juiceboxgrape.rsi
 
 - type: entity
-  parent: DrinkCartonSmallBaseFullUnclosable
+  parent: DrinkCartonBaseFullUnclosable
   id: DrinkChocolateJuicebox
   name: chocolate milk juice box
   description: Tasty chocolate juice and milk in a small box. Contains Theobromine.
