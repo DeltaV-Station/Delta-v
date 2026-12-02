@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: BaseItem
+  parent: [ BaseItem, SolutionSmall ]
   id: BaseMail
   categories: [ HideSpawnMenu ] # mail isnt meant to be spawned manually
   components:
