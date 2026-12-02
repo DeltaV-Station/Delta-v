@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: SirWarock
-  changes:
-  - message: Fixed non-psionics from hearing telepathy!
-    type: Fix
-  id: 2247
-  time: '2026-04-16T00:22:17.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5674
 - author: Cepelinas1
   changes:
   - message: Barber Scissors are now printable in service techfabs! The Bald will
@@ -4414,4 +4407,13 @@
   id: 2746
   time: '2026-12-01T22:55:45.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6770
+- author: JustTNE
+  changes:
+  - message: Windoors can once again close
+    type: Fix
+  - message: Radiation no longer gets projected into random parts of the station
+    type: Fix
+  id: 2747
+  time: '2026-12-02T13:15:23.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6803
 Order: 1
