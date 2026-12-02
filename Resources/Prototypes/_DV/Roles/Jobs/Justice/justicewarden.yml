@@ -45,6 +45,7 @@
   storage:
     back:
     - Flash
+    - WeaponDisabler
 
 - type: chameleonOutfit
   id: JusticeWardenChameleonOutfit
@@ -53,10 +54,10 @@
   equipment:
     id: JusticeWardenPDA
     ears: ClothingHeadsetJustice
-    head: ClothingHeadHatWarden
-    mask: ClothingMaskGas
+    head: ClothingHeadHatBeretJusticeWarden
+    mask: ClothingMaskGasSecurity
     outerClothing: ClothingOuterCoatWarden
-    jumpsuit: ClothingUniformJumpsuitWarden
+    jumpsuit: ClothingUniformJumpsuitJusticeWardenMaroon
     neck: ClothingNeckScarfStripedRed
     gloves: ClothingHandsGlovesCombat
     shoes: ClothingShoesBootsJack

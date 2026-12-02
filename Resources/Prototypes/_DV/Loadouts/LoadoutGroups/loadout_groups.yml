@@ -590,6 +590,101 @@
   - LeatherShoes
   - LaceupShoes
 
+## Marshal
+- type: loadoutGroup
+  id: MarshalHat
+  name: loadout-group-marshal-hat
+  minLimit: 0
+  loadouts:
+  - MarshalCap
+  - MarshalHat
+
+- type: loadoutGroup
+  id: MarshalUniform
+  name: loadout-group-marshal-uniform
+  loadouts:
+  - MarshalJumpsuitMaroon
+  - MarshalJumpsuitKhaki
+  - MarshalJumpskirtMaroon
+  - MarshalJumpskirtKhaki
+
+## Warden
+- type: loadoutGroup
+  id: JusticeWardenHat
+  name: loadout-group-justice-warden-hat
+  minLimit: 0
+  loadouts:
+  - JusticeWardenBeret
+
+- type: loadoutGroup
+  id: JusticeWardenUniform
+  name: loadout-group-justice-warden-uniform
+  loadouts:
+  - JusticeWardenJumpsuitMaroon
+  - JusticeWardenJumpsuitWhite
+  - JusticeWardenJumpsuitSuit
+  - JusticeWardenJumpskirtMaroon
+  - JusticeWardenJumpskirtWhite
+  - JusticeWardenJumpskirtSuit
+
+- type: loadoutGroup
+  id: JusticeWardenOuter
+  name: loadout-group-justice-military-outerclothing
+  loadouts:
+  - JusticeWardenCoat
+  - JusticeWardenCoatBlack
+  - PlateCarrier
+  - DuraVest
+  - ArmorVestSlim
+
+## General
+- type: loadoutGroup
+  id: JusticeMilitaryShoes
+  name: loadout-group-justice-military-shoes
+  loadouts:
+  - JackBoots
+  - CombatBoots
+
+- type: loadoutGroup
+  id: JusticeMilitaryOuterclothing
+  name: loadout-group-justice-military-outerclothing
+  loadouts:
+  - PlateCarrier
+  - DuraVest
+  - ArmorVestSlim
+
+- type: loadoutGroup
+  id: JusticeMilitaryEyewear # TODO: Re-sprite
+  name: loadout-group-justice-military-eyewear
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - SecurityGlasses
+  - PrescriptionSecurityGlasses
+  - SecurityHud
+  - SecurityEyePatchHud
+  - PrescriptionSecurityHud
+
+- type: loadoutGroup
+  id: JusticeUtility
+  name: loadout-group-justice-military-utility
+  minLimit: 0
+  maxLimit: 4
+  loadouts:
+  - FlashBangLoadout
+  - TearGasLoadout
+  - StingerGrenadeLoadout
+  - SecHoloProjectorLoadout
+  - HandcuffsLoadout
+  - SecLiteLoadout
+
+- type: loadoutGroup
+  id: JusticeMilitaryBelt
+  name: loadout-group-justice-military-belt
+  loadouts:
+  - SecurityBelt
+  - SecurityWebbing
+
 # Engineering
 ## Station Engineer
 - type: loadoutGroup

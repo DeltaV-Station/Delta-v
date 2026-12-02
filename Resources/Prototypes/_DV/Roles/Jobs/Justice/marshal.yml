@@ -33,10 +33,10 @@
   equipment:
     id: MarshalPDA
     ears: ClothingHeadsetJustice
-    belt: ClothingBeltSecurityFilled
   storage:
     back:
     - Flash
+    - WeaponDisabler
 
 - type: chameleonOutfit
   id: MarshalChameleonOutfit
@@ -46,8 +46,8 @@
     eyes: ClothingEyesGlassesSecurity
     id: MarshalPDA
     ears: ClothingHeadsetJustice
-    head: ClothingHeadPrisonGuard
-    jumpsuit: ClothingUniformJumpsuitPrisonGuard
-    mask: ClothingMaskGas
+    head: ClothingHeadHatMarshalCap
+    jumpsuit: ClothingUniformJumpsuitMarshalMaroon
+    mask: ClothingMaskGasSecurity
     gloves: ClothingHandsGlovesColorBlack
     shoes: ClothingShoesBootsJack

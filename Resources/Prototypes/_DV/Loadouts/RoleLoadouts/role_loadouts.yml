@@ -105,36 +105,34 @@
 - type: roleLoadout
   id: JobJusticeWarden
   groups:
-  - WardenHead
-  - SecurityNeck
-  - WardenJumpsuit
+  - JusticeWardenHat
+  - JusticeWardenUniform
   - CommonBackpack
-  - SecurityBelt
-  - WardenOuterClothingDeltaV
-  - SecurityGloves
-  - SecurityShoes
-  - SecurityEyewear
+  - JusticeMilitaryBelt
+  - JusticeWardenOuter
+  - JusticeMilitaryShoes
+  - JusticeMilitaryEyewear
   - Survival
   - Trinkets
-  - GroupSpeciesBreathTool
+  - GroupSpeciesBreathToolSecurity
   - SecurityAllFirearm
   - SecurityAllAmmo
-  - SecurityUtility
+  - JusticeUtility
 
 - type: roleLoadout
   id: JobMarshal
   groups:
-  - PrisonGuardHead
-  - PrisonGuardJumpsuit
+  - MarshalHat
+  - MarshalUniform
   - CommonBackpack
-  - ClerkOuterClothing
-  - SecurityGloves
-  - SecurityShoes
-  - SecurityEyewear
+  - JusticeMilitaryOuterclothing
+  - JusticeMilitaryShoes
+  - JusticeMilitaryEyewear
+  - JusticeMilitaryBelt
   - Survival
   - Trinkets
   - GroupSpeciesBreathToolSecurity
-  - SecurityUtility
+  - JusticeUtility
 
 - type: roleLoadout
   id: JobProsecutor
