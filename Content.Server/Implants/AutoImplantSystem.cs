@@ -16,6 +16,6 @@ public sealed class AutoImplantSystem : EntitySystem
     private void OnMapInit(EntityUid uid, AutoImplantComponent comp, MapInitEvent args)
     {
         _subdermalImplant.AddImplants(uid, comp.Implants);
-        RemComp<AutoImplantComponent>(uid);
+        //RemComp<AutoImplantComponent>(uid); // Removed in the Upstream PR #43962
     }
 }
