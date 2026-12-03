@@ -60,15 +60,16 @@
   category: cargoproduct-category-name-atmospherics
   group: market
 
-- type: cargoProduct
-  id: AtmosphericsLiquidCarbonDioxide
-  icon:
-    sprite: Structures/Storage/canister.rsi
-    state: black
-  product: LiquidCarbonDioxideCanister
-  cost: 1800 # much less deadly than the plasma can (this has been tested) even though this is cold+poison
-  category: cargoproduct-category-name-atmospherics
-  group: market
+# DeltaV - Remove from cargo catalog.
+#- type: cargoProduct
+#  id: AtmosphericsLiquidCarbonDioxide
+#  icon:
+#    sprite: Structures/Storage/canister.rsi
+#    state: black
+#  product: LiquidCarbonDioxideCanister
+#  cost: 1800 # much less deadly than the plasma can (this has been tested) even though this is cold+poison
+#  category: cargoproduct-category-name-atmospherics
+#  group: market
 
 - type: cargoProduct
   id: AtmosphericsStorage
