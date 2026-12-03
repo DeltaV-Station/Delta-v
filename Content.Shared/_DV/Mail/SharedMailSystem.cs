@@ -306,7 +306,7 @@ public abstract class SharedMailSystem : EntitySystem
 
     private void OnOpenWithTool(Entity<MailComponent> ent, ref MailToolUseDoAfterEvent args)
     {
-        if (!ent.Comp.IsLocked)
+        if (args.Cancelled || !ent.Comp.IsLocked)
             return;
 
         UnlockMail(ent, args.User, true);
