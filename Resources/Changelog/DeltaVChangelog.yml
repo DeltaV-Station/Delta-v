@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: Cepelinas1
-  changes:
-  - message: Barber Scissors are now printable in service techfabs! The Bald will
-      rise.
-    type: Add
-  id: 2248
-  time: '2026-04-16T19:37:07.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5672
 - author: This_Is_Gray, Darklyac
   changes:
   - message: New external and high security airlock sounds have been added to the
@@ -4416,4 +4408,11 @@
   id: 2747
   time: '2026-12-02T13:15:23.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6803
+- author: nlaky
+  changes:
+  - message: Cancelling the doafter for cutting open mail no longer opens it anyways
+    type: Fix
+  id: 2748
+  time: '2026-12-03T08:03:20.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6813
 Order: 1
