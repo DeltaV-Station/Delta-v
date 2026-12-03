@@ -184,7 +184,8 @@
 - type: entity
   parent: DefaultStationBeaconSecurity
   id: DefaultStationBeaconWardensOffice
-  suffix: Warden's Office, Security # DeltaV - Added security.
+  suffix: Warden's Office
+  categories: [HideSpawnMenu] # DeltaV
   components:
   - type: NavMapBeacon
     defaultText: station-beacon-warden

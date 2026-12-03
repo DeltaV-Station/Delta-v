@@ -193,13 +193,13 @@
   - type: Clothing
     sprite: _DV/Clothing/Uniforms/Jumpskirt/security_alt.rsi
 
-# Warden alt uniforms
+# Armorer alt uniforms
 
 - type: entity
   parent: ClothingUniformSkirtRollableBase
   id: ClothingUniformJumpskirtWardenWhite
-  name: white warden's jumpskirt
-  description: A cool white shirt with blue markings and warden's epaulettes.
+  name: white armorer's jumpskirt
+  description: A cool white shirt with blue markings and armorer's epaulettes.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/armourer_white.rsi
@@ -209,8 +209,8 @@
 - type: entity
   parent: ClothingUniformSkirtRollableBase
   id: ClothingUniformJumpskirtWardenGrey
-  name: grey warden's jumpskirt
-  description: Charcoal skirt, a grey shirt, and white warden's markings and epaulettes.
+  name: grey armorer's jumpskirt
+  description: Charcoal skirt, a grey shirt, and white armorer's markings and epaulettes.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/armourer_grey.rsi
@@ -220,8 +220,8 @@
 - type: entity
   parent: ClothingUniformRollableBase
   id: ClothingUniformJumpskirtWardenTurtle
-  name: warden's turtleneck
-  description: A comfortable and tight-fitting turtleneck for those with the patience to reach the position of Warden.
+  name: armorer's turtleneck
+  description: A comfortable and tight-fitting turtleneck for those with the patience to reach the position of Armorer.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/armourer_alt.rsi
@@ -542,3 +542,62 @@
     sprite: _DV/Clothing/Uniforms/Jumpskirt/mime_turtleneck_skirt.rsi
   - type: Clothing
     sprite: _DV/Clothing/Uniforms/Jumpskirt/mime_turtleneck_skirt.rsi
+
+# Warden
+
+- type: entity
+  parent: ClothingUniformRollableBase
+  id: ClothingUniformJumpskirtJusticeWardenMaroon
+  name: warden's maroon jumpskirt
+  description: A maroon and black jumpskirt, with the warden's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_maroon.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_maroon.rsi
+
+- type: entity
+  parent: ClothingUniformRollableBase
+  id: ClothingUniformJumpskirtJusticeWardenWhite
+  name: warden's white jumpskirt
+  description: A white and maroon jumpskirt, with the warden's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_white.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_white.rsi
+
+- type: entity
+  parent: ClothingUniformRollableBase
+  id: ClothingUniformJumpskirtJusticeWardenSuit
+  name: warden's formal wear
+  description: A ceremony black suit with maroon details and white skirt, has a golden warden's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_suit.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_suit.rsi
+
+# Marshal
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpskirtMarshalMaroon
+  name: marshal's maroon jumpskirt
+  description: A maroon and black jumpskirt, with the marshal's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/marshal_maroon.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/marshal_maroon.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpskirtMarshalKhaki
+  name: marshal's khaki jumpskirt
+  description: A khaki and black jumpskirt, with the marshal's rank insignia
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/marshal_khaki.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpskirt/marshal_khaki.rsi

@@ -159,6 +159,16 @@ loadout-group-clerk-neck = Clerk neck
 loadout-group-clerk-outerclothing = Clerk outer clothing
 loadout-group-clerk-shoes = Clerk shoes
 
+loadout-group-justice-warden-hat = Warden hat
+loadout-group-justice-warden-uniform = Warden uniform
+loadout-group-marshal-hat = Marshal hat
+loadout-group-marshal-uniform = Marshal uniform
+loadout-group-justice-military-shoes = Justice shoes
+loadout-group-justice-military-outerclothing = Justice outer clothing
+loadout-group-justice-military-eyewear = Justice eyewear
+loadout-group-justice-military-belt = Justice belt
+loadout-group-justice-military-utility = Justice utility
+
 loadout-group-prosecutor-jumpsuit = Prosecutor jumpsuit
 loadout-group-prosecutor-neck = Prosecutor neck
 loadout-group-prosecutor-outer-clothing = Prosecutor outer clothing

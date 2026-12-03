@@ -1,0 +1,45 @@
+- type: job
+  id: JusticeDetective
+  name: job-name-detective
+  description: job-description-detective
+  playTimeTracker: JobJusticeDetective
+  requirements:
+  - !type:RoleTimeRequirement
+    role: JobSecurityOfficer
+    time: 5h
+  startingGear: JusticeDetectiveGear
+  icon: "JobIconDetective"
+  supervisors: job-supervisors-cj
+  canBeAntag: false
+  access:
+  - Security # I feel this shouldn't be here.
+  - Maintenance
+  - Detective
+  - Cryogenics
+  - External
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant ]
+
+- type: startingGear
+  id: JusticeDetectiveGear
+  equipment:
+    id: DetectivePDA
+    gloves: ClothingHandsGlovesForensic
+    ears: ClothingHeadsetSecurity
+    belt: ClothingBeltHolster
+  storage:
+    back:
+    - Flash
+    - ForensicPad
+    - ForensicScanner
+
+- type: chameleonOutfit
+  id: JusticeDetectiveChameleonOutfit
+  job: Detective
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatFedoraBrown
+    mask: ClothingMaskGasSecurity
+    neck: ClothingNeckTieDet
+    gloves: ClothingHandsGlovesForensic

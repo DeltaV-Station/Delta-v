@@ -8,8 +8,12 @@
     - SpaceLawSentences
     - CrimeModifiers
     - SpaceLawCrimesReferences
+    - SLawDefinitions
+    - ControlledISA
+    - SecurityandJusticeRegulations
+    - Hearings
 
-# Child Entry
+# Space Law Quick Reference
 - type: guideEntry
   id: ProceduralDefense
   name: space-law-procedural-defense
@@ -29,3 +33,185 @@
   id: SpaceLawCrimesReferences
   name: space-law-criminal-reference-name
   text: /ServerInfo/Guidebook/_DV/SpaceLaw/SpaceLaw/CrimeReferences.xml
+
+# Definitions
+- type: guideEntry
+  id: SLawDefinitions
+  name: space-law-definitions-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/Definitions.xml
+
+# Controlled ISA Main Directory and Subdirectories
+
+- type: guideEntry
+  id: ControlledISA
+  name: space-law-controlled-items-substances-areas-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/ControlledISA.xml
+  priority: 1
+  children:
+  - ControlledItems
+  - ControlledSub
+  - ControlledArms
+  - DepartmentalDisp
+  - HSA
+
+- type: guideEntry
+  id: DepartmentalDisp
+  name: space-law-departamental-dispensations-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/DepartmentalDisp/DepartmentalDisp.xml
+  children:
+  - LogisticsDisp
+  - ResearchDisp
+  - MedicalDisp
+
+  # Security And Justice Regulations Directories
+
+- type: guideEntry
+  id: SecurityandJusticeRegulations
+  name: space-law-security-justice-regulations-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/SecurityandJusticeRegulations.xml
+  priority: 1
+  children:
+  - SecurityJurisdiction
+  - ProbableCause
+  - RulesOfEngagement
+  - MartialLaw
+  - ArmoryProcedure
+  - TreatmentOfPrisoners
+  - ArrestandSentencing
+  - AppealsParolePardons
+  - PressingCriminalCharges
+  - Warrants
+  - Injunctions
+  - InformedConsent
+
+# Hearings Main Directory
+- type: guideEntry
+  id: Hearings
+  name: space-law-hearings-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/Hearings/Hearings.xml
+  priority: 1
+  children:
+  - HearingProcedure
+
+  ## Controlled ISA Entries
+
+- type: guideEntry
+  id: ControlledItems
+  name: space-law-controlled-items-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/ControlledItems.xml
+
+
+- type: guideEntry
+  id: ControlledSub
+  name: space-law-controlled-substances-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/ControlledSub.xml
+
+
+- type: guideEntry
+  id: ControlledArms
+  name: space-law-controlled-armaments-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/ControlledArms.xml
+
+
+- type: guideEntry
+  id: HSA
+  name: space-law-hsa-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/HighSecurity.xml
+
+
+### Departmental Dispensations Entries
+
+- type: guideEntry
+  id: LogisticsDisp
+  name: space-law-logistics-dispensation-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/DepartmentalDisp/LogisticsDisp.xml
+
+
+- type: guideEntry
+  id: ResearchDisp
+  name: space-law-research-dispensation-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/DepartmentalDisp/ResearchDisp.xml
+
+
+- type: guideEntry
+  id: MedicalDisp
+  name: space-law-medical-dispensation-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/ControlledISA/DepartmentalDisp/MedicalDisp.xml
+
+
+## Security And Justice Regulations entries
+- type: guideEntry
+  id: SecurityJurisdiction
+  name: space-law-security-jurisdiction-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/SecurityJurisdiction.xml
+
+
+- type: guideEntry
+  id: ProbableCause
+  name: space-law-probable-cause-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/ProbableCause.xml
+
+
+- type: guideEntry
+  id: RulesOfEngagement
+  name: space-law-roe-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/RulesOfEngagement.xml
+
+
+- type: guideEntry
+  id: MartialLaw
+  name: space-law-martial-law-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/MartialLaw.xml
+
+
+- type: guideEntry
+  id: ArmoryProcedure
+  name: space-law-armory-procedure-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/ArmoryProcedure.xml
+
+
+- type: guideEntry
+  id: TreatmentOfPrisoners
+  name: space-law-treatment-prisoners-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/TreatmentOfPrisoners.xml
+
+
+- type: guideEntry
+  id: ArrestandSentencing
+  name: space-law-arresting-sentencing-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/ArrestandSentencing.xml
+
+
+- type: guideEntry
+  id: AppealsParolePardons
+  name: space-law-appeals-parole-pardons-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/AppealsParolePardons.xml
+
+
+- type: guideEntry
+  id: PressingCriminalCharges
+  name: space-law-pressing-criminal-charges-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/PressingCriminalCharges.xml
+
+
+- type: guideEntry
+  id: Warrants
+  name: space-law-warrants-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/Warrants.xml
+
+
+- type: guideEntry
+  id: Injunctions
+  name: space-law-injuctions-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/Injunctions.xml
+
+- type: guideEntry
+  id: InformedConsent
+  name: space-law-informed-consent-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/SecurityandJusticeRegulations/InformedConsent.xml
+
+## Hearings Entries
+- type: guideEntry
+  id: HearingProcedure
+  name: space-law-hearing-procedure-name
+  text: /ServerInfo/Guidebook/_DV/SpaceLaw/Hearings/HearingProcedure.xml

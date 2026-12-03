@@ -1,8 +1,8 @@
 - type: entity
   parent: [ClothingOuterCoatStasecWarden, BaseSecurityContraband] # Same as ClothingOuterCoatWarden, without ClothingOuterWinterCoatToggleable from ClothingOuterWinterWarden
   id: ClothingLongcoatWarden
-  name: warden's armored longcoat
-  description: A black double-breasted longcoat with silver buttons, bands and cuffs, specifically designed for the warden. Security longcoats sport protective plates underneath, but are fairly heavy.
+  name: armorer's armored longcoat
+  description: A black double-breasted longcoat with silver buttons, bands and cuffs, specifically designed for the armorer. Security longcoats sport protective plates underneath, but are fairly heavy.
   components:
   - type: Sprite
     sprite: _Floof/Clothing/OuterClothing/Longcoats/warden.rsi

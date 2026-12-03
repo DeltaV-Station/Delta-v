@@ -384,3 +384,27 @@
     sprite: _DV/Clothing/OuterClothing/Coats/labcoat_pharmacist.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/labcoat_pharmacist.rsi
+
+## Warden
+
+- type: entity
+  parent: ClothingOuterCoatWarden
+  id: ClothingOuterCoatJusticeWarden
+  name: warden's coat
+  description: A sturdy, coat designed to protect a warden from any brig-bound threats.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/OuterClothing/Coats/armoredcoat_warden.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/OuterClothing/Coats/armoredcoat_warden.rsi
+
+- type: entity
+  parent: ClothingOuterCoatWarden
+  id: ClothingOuterCoatJusticeWardenBlack
+  name: warden's black coat
+  description: A sturdy, coat designed to protect a warden from any brig-bound threats. Now in black!
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/OuterClothing/Coats/armoredcoat_warden_black.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/OuterClothing/Coats/armoredcoat_warden_black.rsi

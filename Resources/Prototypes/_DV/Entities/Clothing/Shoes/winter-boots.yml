@@ -204,8 +204,18 @@
 
 - type: entity
   parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterArmorer
+  name: armorer's winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsarmorer.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsarmorer.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
   id: ClothingShoesBootsWinterWarden
-  name: Warden's winter boots
+  name: warden's winter boots
   components:
   - type: Sprite
     sprite: _DV/Clothing/Shoes/Boots/winterbootswarden.rsi
