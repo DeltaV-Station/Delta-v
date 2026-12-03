@@ -28,7 +28,7 @@
   #  maxInitialInfectedGrace: 450
   #- type: ZombifyOnDeath
   #- type: IncurableZombie
-  #- type: InitialInfected
+  - type: InitialInfected
   - type: AutoImplant # Let them communicate to come up with a plan of action
     implants:
     - RadioSyndicateImplant
