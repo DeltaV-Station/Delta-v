@@ -78,8 +78,8 @@
     - type: GuideHelp
       guides:
       - MixingAndFiltering
-    - type: ExtensionCableReceiver
-    - type: ApcPowerReceiver #DV Nerf filter, free power is a lie
+    - type: ExtensionCableReceiver #DeltaV require power
+    - type: ApcPowerReceiver #DeltaV require power
       powerLoad: 50
 
 - type: entity
@@ -180,8 +180,8 @@
     - type: GuideHelp
       guides:
       - MixingAndFiltering
-    - type: ExtensionCableReceiver
-    - type: ApcPowerReceiver #DV Nerf mixer, free power is a lie
+    - type: ExtensionCableReceiver #DeltaV require power
+    - type: ApcPowerReceiver #DeltaV require power
       powerLoad: 50
 
 - type: entity
