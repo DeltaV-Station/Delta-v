@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Linq;
 using Content.Client.Construction;
 using Content.Client.UserInterface.Controls;
@@ -8,19 +9,20 @@ using Content.Shared.Whitelist;
 using JetBrains.Annotations;
 using Robust.Client.Placement;
 using Robust.Client.UserInterface;
-using Robust.Client.Player;
 using Robust.Shared.Collections;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Toolshed.TypeParsers;
 
 namespace Content.Client._DEN.QuickConstruction.UI;
 
 [UsedImplicitly]
 public sealed partial class QuickConstructionBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IPlacementManager _placementMan = default!;
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!; // Delta V - Readonly due to older engine version
+    [Dependency] private readonly IPlacementManager _placementMan = default!; // Delta V - Readonly due to older engine version
 
+    private readonly ConstructionSystem _constructionSystem; // Delta V - Inject construction system
     private readonly EntityWhitelistSystem _whitelistSystem;
 
     private SimpleRadialMenu? _menu;
@@ -28,6 +30,7 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
     public QuickConstructionBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
         IoCManager.InjectDependencies(this);
+        _constructionSystem = EntMan.System<ConstructionSystem>(); // Delta V - Inject construction system
         _whitelistSystem = EntMan.System<EntityWhitelistSystem>();
     }
 
@@ -37,12 +40,17 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
 
         if (!EntMan.TryGetComponent<QuickConstructableComponent>(Owner, out var quickConstructable)
             || !_prototypeManager.TryIndex(quickConstructable.Category, out var prototype))
+        {
+            Close(); // Delta V - close before return
             return;
-
-        var models = ConvertToButtons(prototype.ConstructionEntries, prototype.CategoryEntries);
+        }
+        // Delta V - Function changed from ConvertToButtons to CreateMenuButtons, and args from categoryEntries + constructionEntries to quickConstructable.Category
+        var models = CreateCategoryButtons(quickConstructable.Category);
+        // End Delta v
 
         if (!models.Any())
         {
+            Close(); // Delta V - close before return
             return;
         }
 
@@ -52,19 +60,72 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
         _menu.OpenOverMouseScreenPosition();
     }
 
-    private IEnumerable<RadialMenuOptionBase> ConvertToButtons(
-        List<ProtoId<ConstructionPrototype>> constructionEntries,
-        List<ProtoId<QuickConstructionCategoryPrototype>> categoryEntries)
+    // Delta V - Separate ConvertToButtons into two functions: CreateMenuButtons and CreateConstructionButtons
+    // Recursive behaviour was removed in favour of the two-pass approach
+    private IEnumerable<RadialMenuOptionBase> CreateCategoryButtons(
+        ProtoId<QuickConstructionCategoryPrototype> topCategory)
     {
-        var constructionSystem = EntMan.System<ConstructionSystem>();
+        // we go in two passes: first pass we go forward, iterating out the categories breadth first and flattening them into a list of categories by depth
+        // second pass, we go in reverse, converting the categories into their menu options and rebuilding the tree as a radial menu
+        // the reason we need these two passes is that nested layers don't support adding new buttons after instantiation
+        // so we can't create category buttons before iterating out their sub-options
 
-        ValueList<RadialMenuActionOptionBase> constructionButtons = [];
-        Dictionary<QuickConstructionCategoryPrototype, List<RadialMenuOptionBase>> categoryButtons = [];
+        // our flat list of categories, starting with our top-level category
+        var categoryEntries = new List<ProtoId<QuickConstructionCategoryPrototype>> { topCategory };
 
+        // map our completed menu options to their prototype ID
+        var categoryMapping = new Dictionary<ProtoId<QuickConstructionCategoryPrototype>, List<RadialMenuOptionBase>>();
+
+        // first pass
+        var categoryIndex = 0;
+        while (categoryIndex < categoryEntries.Count)
+        {
+            if (categoryMapping.ContainsKey(categoryEntries[categoryIndex])
+                || !_prototypeManager.TryIndex(categoryEntries[categoryIndex], out var categoryProto))
+                continue;
+            
+            // add category to dictionary so we can check if it exists. we only want one of each category in the whole tree
+            categoryMapping[categoryEntries[categoryIndex]] = new();
+
+            foreach (var subcategory in categoryProto.CategoryEntries)
+            {
+                categoryEntries.Add(subcategory);
+            }
+            categoryIndex++;
+        }
+
+        // second pass
+        foreach (var categoryId in categoryEntries.AsEnumerable().Reverse())
+        {
+            if (!_prototypeManager.TryIndex(categoryId, out var categoryProto))
+                continue;
+
+            categoryMapping[categoryId] = CreateConstructionButtons(categoryProto.ConstructionEntries);
+
+            foreach (var subcategory in categoryProto.CategoryEntries)
+            {
+                if (!_prototypeManager.TryIndex(subcategory, out var subcategoryProto)
+                    || !categoryMapping.TryGetValue(subcategory, out var subcategoryButtons))
+                    continue;
+
+                categoryMapping[categoryId].Add(new RadialMenuNestedLayerOption(subcategoryButtons)
+                {
+                    IconSpecifier = RadialMenuIconSpecifier.With(subcategoryProto.Icon),
+                    ToolTip = Loc.GetString(subcategoryProto.Name),
+                });
+            }
+        }
+
+        return categoryMapping[topCategory];
+    }
+
+    List<RadialMenuOptionBase> CreateConstructionButtons(List<ProtoId<ConstructionPrototype>> constructionEntries)
+    {
+        var constructionButtons = new List<RadialMenuOptionBase>();
         foreach (var constructionEntry in constructionEntries)
         {
             if (!_prototypeManager.TryIndex(constructionEntry, out var prototype)
-                || !constructionSystem.TryGetRecipePrototype(constructionEntry, out var recipePrototypeId)
+                || !_constructionSystem.TryGetRecipePrototype(constructionEntry, out var recipePrototypeId) // Delta V - Inject construction system
                 || !_prototypeManager.TryIndex(recipePrototypeId, out var recipePrototype))
                 continue;
 
@@ -83,53 +144,15 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
             };
             constructionButtons.Add(topLevelActionOption);
         }
-
-
-        foreach (var categoryEntry in categoryEntries)
-        {
-            if (!_prototypeManager.TryIndex(categoryEntry, out var prototype))
-                continue;
-
-            if (categoryButtons.TryGetValue(prototype, out var list))
-                continue;
-
-
-            list = ConvertToButtons(prototype.ConstructionEntries, prototype.CategoryEntries).ToList();
-            if (list.Count > 0)
-            {
-                categoryButtons.Add(prototype, list);
-            }
-        }
-
-        var models = new RadialMenuOptionBase[constructionButtons.Count + categoryButtons.Count];
-        var modelIndex = 0;
-
-        foreach (var (prototype, buttonList) in categoryButtons)
-        {
-            models[modelIndex] = new RadialMenuNestedLayerOption(buttonList)
-            {
-                IconSpecifier = RadialMenuIconSpecifier.With(prototype.Icon),
-                ToolTip = Loc.GetString(prototype.Name),
-            };
-            modelIndex++;
-        }
-
-        foreach (var action in constructionButtons)
-        {
-            models[modelIndex] = action;
-            modelIndex++;
-        }
-
-        return models;
+        return constructionButtons;
     }
+    // End Delta V
 
     private void HandlePlacement(ConstructionPrototype proto)
     {
-        var constructionSystem = EntMan.System<ConstructionSystem>();
-
         if (proto.Type == ConstructionType.Item)
         {
-            constructionSystem.TryStartItemConstruction(proto.ID);
+            _constructionSystem.TryStartItemConstruction(proto.ID);  // Delta V - Inject construction system
             return;
         }
 
@@ -138,7 +161,7 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
             IsTile = false,
             PlacementOption = proto.PlacementMode,
         },
-        new ConstructionPlacementHijack(constructionSystem, proto)); // Delta v - Remove 'constructionSystem' arg once upstream commit ad45661 is merged
+        new ConstructionPlacementHijack(_constructionSystem, proto)); // Delta v - Remove '_constructionSystem' arg once upstream commit ad45661 is merged
 
         _menu?.Close();
     }

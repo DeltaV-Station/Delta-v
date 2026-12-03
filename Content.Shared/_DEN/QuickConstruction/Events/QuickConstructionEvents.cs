@@ -7,4 +7,3 @@ public enum QuickConstructionUiKey : byte
 {
     Key,
 }
-
