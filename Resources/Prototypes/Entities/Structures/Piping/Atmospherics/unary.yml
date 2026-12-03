@@ -237,6 +237,9 @@
         Secondary: GasOutletInjectorAlt1
         Tertiary: GasOutletInjectorAlt2
     - type: NodeCrawlVentAccess # DeltaV
+    - type: ExtensionCableReceiver #DeltaV require power
+    - type: ApcPowerReceiver #DeltaV require power
+      powerLoad: 50
 
 - type: entity
   parent: [ BaseMachinePowered, ConstructibleMachine ]
