@@ -4,11 +4,11 @@
   weights:
     Dragon: 1
     Revenant: 0.2 # DeltaV - Was 1 but Revenant is too weak right now to be considered major threat
-    Colossus: 1 # DeltaV
-    LoneOp: 1 # DeltaV
-    HonkShuttle: 0.01 # DeltaV - Honkmother posessed me to do this
-    Roboneuro: 0.4 # DeltaV - Snowballing antag
-    NinjaBackup: 0.25 # DeltaV -  Rare enough to hopefully not have a chain effect of infinite ninjas + call in threat doesnt always roll
+    Colossus: 1 # DeltaV start
+    LoneOp: 1
+    HonkShuttle: 0.01
+    Roboneuro: 0.4
+    NinjaBackup: 0.25 # DeltaV end -  Rare enough to hopefully not have a chain effect of infinite ninjas + call in threat doesnt always roll
 
 - type: ninjaHackingThreat
   id: Dragon
