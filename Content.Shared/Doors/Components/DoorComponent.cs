@@ -137,12 +137,10 @@ public sealed partial class DoorComponent : Component
 
     #region Graphics
 
-    // ES START
-    // rename keys and add new keys so we dont step on other animations
-    /// <summary>
-    /// The key used when playing door opening/closing animations.
-    /// </summary>
-    public const string OpenCloseKey = "door_animation_openclose";
+
+    public const string OpenKey = "door_animation_open";
+
+    public const string CloseKey = "door_animation_close";
 
     /// <summary>
     /// The key used when playing door deny animations.
@@ -153,7 +151,6 @@ public sealed partial class DoorComponent : Component
     /// The key used when playing door emag animations.
     /// </summary>
     public const string EmagKey = "door_animation_emag";
-    // ES END
 
     /// <summary>
     /// The sprite state used for the door when it's open.
@@ -166,7 +163,7 @@ public sealed partial class DoorComponent : Component
     /// The sprite states used for the door while it's open.
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly)]
-    public List<(DoorVisualLayers, string)> OpenSpriteStates = default!;
+    public List<(Enum, string)> OpenSpriteStates = default!;
 
     /// <summary>
     /// The sprite state used for the door when it's closed.
@@ -179,7 +176,7 @@ public sealed partial class DoorComponent : Component
     /// The sprite states used for the door while it's closed.
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly)]
-    public List<(DoorVisualLayers, string)> ClosedSpriteStates = default!;
+    public List<(Enum, string)> ClosedSpriteStates = default!;
 
     /// <summary>
     /// The sprite state used for the door when it's opening.
@@ -303,6 +300,20 @@ public sealed partial class DoorComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField]
     public bool ClickOpen = true;
+
+    /// <summary>
+    /// If true, the door closing check will try to match only entities intersecting the door's first fixture.
+    /// If false, the door will check the full tile the door is on.
+    /// </summary>
+    [DataField]
+    public bool CheckFixtureCollision;
+
+    /// <summary>
+    /// If true, the door will be able to close over entities with the MachineLayer fixture layer.
+    /// Useful for windoors or other thin doors.
+    /// </summary>
+    [DataField]
+    public bool AllowMachineLayer;
 
     [DataField(customTypeSerializer: typeof(ConstantSerializer<DrawDepthTag>))]
     public int OpenDrawDepth = (int) DrawDepth.DrawDepth.Doors;
