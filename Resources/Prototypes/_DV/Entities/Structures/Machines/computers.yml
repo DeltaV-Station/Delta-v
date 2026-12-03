@@ -251,3 +251,31 @@
   - type: MappingCategories
     categories:
     - Syndicate
+
+- type: entity
+  parent: ComputerShipyard
+  id: ComputerShipyardNukie
+  name: nuclear operative shipyard console
+  description: Used to purchase shuttles for nuclear operatives to use. Uses tokens to purchase ships.
+  components:
+  - type: ShipyardConsole
+    useTokens: true
+    singleUse: true
+    channel: Syndicate
+    useStationFunds: false
+    categories:
+    - NuclearOperative
+    defaultCategory: NuclearOperative
+  - type: AccessReader
+    access: [[ NuclearOperative ]]
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      sprite: _DV/Structures/Machines/computers.rsi
+      state: shipyard-syndicate
+    - map: ["computerLayerKeys"]
+      state: syndie_key

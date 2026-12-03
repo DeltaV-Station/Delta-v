@@ -1,4 +1,5 @@
 using Content.Shared.Access.Systems;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Shipyard.Prototypes;
 using Content.Shared.Whitelist;
@@ -22,6 +23,8 @@ public abstract class SharedShipyardConsoleSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+
+        SubscribeLocalEvent<ShipyardConsoleComponent, InteractUsingEvent>(OnInteractUsing);
 
         Subs.BuiEvents<ShipyardConsoleComponent>(ShipyardConsoleUiKey.Key,
             subs =>
@@ -48,5 +51,16 @@ public abstract class SharedShipyardConsoleSystem : EntitySystem
 
     protected virtual void TryPurchase(Entity<ShipyardConsoleComponent> ent, EntityUid user, VesselPrototype vessel)
     {
+    }
+
+    private void OnInteractUsing(Entity<ShipyardConsoleComponent> ent, ref InteractUsingEvent args)
+    {
+        if (HasComp<ShipTokenComponent>(args.Used))
+        {
+            Audio.PlayPredicted(ent.Comp.ConfirmSound, ent, args.User);
+            ent.Comp.Tokens += 1;
+            PredictedQueueDel(args.Used);
+            args.Handled = true;
+        }
     }
 }
