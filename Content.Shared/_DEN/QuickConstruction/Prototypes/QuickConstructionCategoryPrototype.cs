@@ -14,7 +14,7 @@ public sealed partial class QuickConstructionCategoryPrototype : IPrototype
     /// Name used when nested under another category
     /// </summary>
     [DataField]
-    public string Name = string.Empty;
+    public LocId Name = string.Empty; // Delta V -  string to LocId
     /// <summary>
     /// Icon used when nested under another category
     /// </summary>
