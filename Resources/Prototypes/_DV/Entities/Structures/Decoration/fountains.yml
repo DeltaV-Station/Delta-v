@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ SolutionTank, SolutionTile ]
+  parent: [ BaseStructure, SolutionTank, SolutionTile ]
   id: BaseFountainLargeRound
   components:
   - type: Sprite
@@ -47,6 +47,15 @@
     - state: large-round-top
     - state: large-round-top-overlay
     - state: large-round-flows
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.5
+        density: 400
+        layer:
+        - WallLayer
 
 - type: entity
   parent: BaseFountainLargeRound
