@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: This_Is_Gray, Darklyac
-  changes:
-  - message: New external and high security airlock sounds have been added to the
-      game, replacing upstream's.
-    type: Add
-  id: 2249
-  time: '2026-04-16T20:12:19.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5621
 - author: Darklyac, Cepelinas1
   changes:
   - message: Changed Epsilon alert sound to be slightly more scary.
@@ -4415,4 +4407,12 @@
   id: 2748
   time: '2026-12-03T08:03:20.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6813
+- author: nlaky
+  changes:
+  - message: Fixed the tesla guidebook incorrectly stating that constant PA input
+      is required
+    type: Tweak
+  id: 2749
+  time: '2026-12-03T23:00:31.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6812
 Order: 1
