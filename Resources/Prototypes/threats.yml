@@ -3,12 +3,12 @@
   id: NinjaThreats
   weights:
     Dragon: 1
-    Revenant: 0.2 # DeltaV - Was 1 but Revenant is too weak right now to be considered major threat
+    Revenant: 0.3 # DeltaV - Was 1 but Revenant is too weak right now to be considered major threat
     Colossus: 1 # DeltaV start
     LoneOp: 1
     HonkShuttle: 0.01
     Roboneuro: 0.4
-    NinjaBackup: 0.25 # DeltaV end -  Rare enough to hopefully not have a chain effect of infinite ninjas + call in threat doesnt always roll
+    NinjaBackup: 0.1 # DeltaV end -  Rare enough to hopefully not have a chain effect of infinite ninjas + call in threat doesnt always roll
 
 - type: ninjaHackingThreat
   id: Dragon
