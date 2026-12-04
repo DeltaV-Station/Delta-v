@@ -111,7 +111,7 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
                 categoryMapping[categoryId].Add(new RadialMenuNestedLayerOption(subcategoryButtons)
                 {
                     IconSpecifier = RadialMenuIconSpecifier.With(subcategoryProto.Icon),
-                    ToolTip = Loc.GetString(subcategoryProto.Name),
+                    ToolTip = subcategoryProto.Name == null ? subcategoryProto.Name : Loc.GetString(subcategoryProto.Name) // tooltip can be null for e.g. top level category
                 });
             }
         }
@@ -140,7 +140,7 @@ public sealed partial class QuickConstructionBoundUserInterface : BoundUserInter
             var topLevelActionOption = new RadialMenuActionOption<ConstructionPrototype>(HandlePlacement, prototype)
             {
                 IconSpecifier = RadialMenuIconSpecifier.With(recipePrototype),
-                ToolTip = prototype.Name,
+                ToolTip = prototype.Name
             };
             constructionButtons.Add(topLevelActionOption);
         }
