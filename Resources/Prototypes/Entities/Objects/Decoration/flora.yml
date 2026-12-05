@@ -92,13 +92,6 @@
           Log:
             min: 2
             max: 8
-      # Start DeltaV - Add chance for gnomes to spawn from trees
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          SpawnMobGnome:
-            min: 1
-            max: 1
-      # End DeltaV
   - type: TypingIndicator # Add diona typing indicator here so that diona players keep the same typing bubble when polymorphed into a tree.
     proto: diona
 

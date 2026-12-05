@@ -111,9 +111,13 @@
       - state: gnome
         sprite: _DV/Mobs/Animals/gnome.rsi
   - type: EntityTableSpawner
-    table: !type:AllSelector
-      prob: 0.05
+    table: !type:GroupSelector
+      prob: 0.5
       children:
       - id: MobGnome
+        weight: 5
         amount: !type:RangeNumberSelector
-          range: 2, 8
+          range: 1, 3
+      - id: MobGnome
+        amount: !type:RangeNumberSelector
+          range: 4, 8
