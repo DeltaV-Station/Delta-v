@@ -150,7 +150,7 @@
 # Mid round antag spawns
 - type: entity
   abstract: true
-  parent: BaseGameRule
+  parent: BaseAntagGhostRoleRule
   id: BaseMidRoundAntag
   components:
   - type: StationEvent
