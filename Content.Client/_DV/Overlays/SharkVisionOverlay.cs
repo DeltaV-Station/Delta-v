@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client.Body.Systems;
 using Content.Client.Stealth;
 using Content.Shared._DV.Overlays.Components;
 using Content.Shared.Body.Components;
@@ -22,7 +23,6 @@ public sealed class SharkVisionOverlay : Overlay
     [Dependency] private readonly IEntityManager _entity = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
 
     private readonly TransformSystem _transform;
     private readonly StealthSystem _stealth;
@@ -89,36 +89,18 @@ public sealed class SharkVisionOverlay : Overlay
     private void GetVisionEntities(ProtoId<ReagentPrototype>[] bloodPrototypes, MapId mapId, Angle eyeRot)
     {
         _entries.Clear();
-        var entities = _entity.EntityQueryEnumerator<SolutionContainerManagerComponent, SpriteComponent, TransformComponent>();
-        while (entities.MoveNext(out var uid, out var body, out var sprite, out var xform))
+        var entities = _entity.EntityQueryEnumerator<BloodstreamComponent, SpriteComponent, TransformComponent>();
+        while (entities.MoveNext(out var uid, out var bloodstream, out var sprite, out var xform))
         {
             if (!CanSee(uid, sprite))
                 continue;
 
             // Luckily, players are also SolutionContainerManagerComponent, so let's check for a bloodstream and check for bleeds
-            if (_entity.TryGetComponent<BloodstreamComponent>(uid, out var bloodstream) && bloodstream.BleedAmount <= 0)
+            if (bloodstream.BleedAmount <= 0)
                 continue;
 
-            // Should always be true but I'm just simplifying a future if statement
-            if (!_entity.TryGetComponent<SolutionContainerManagerComponent>(uid, out var solutionContainer))
-                continue;
-
-            if (solutionContainer.Containers == null)
-                continue;
-
-            var bloodFound = false;
             // Someone calculate the Big O notation of this lmao
-            foreach (var individualContainer in solutionContainer.Containers)
-            {
-                if (_solution.TryGetSolution((uid, solutionContainer), individualContainer, out var _, out var solution))
-                {
-                    var reagentsInContainer = solution.GetReagentPrototypes(_proto).ToDictionary();
-                    bloodFound = reagentsInContainer.Keys.Any(reagentKey => bloodPrototypes.Any(x => reagentKey == x));
-                }
-
-                if (bloodFound)
-                    break; // We don't need to keep searching if the entity has blood in at least one container
-            }
+            var bloodFound = bloodstream.BloodReferenceSolution.Contents.Any(reagentKey => bloodPrototypes.Any(x => reagentKey.Reagent.Prototype == x));
 
             if (!bloodFound)
                 continue;

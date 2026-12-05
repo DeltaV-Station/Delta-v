@@ -19,7 +19,7 @@
     - RoboNeuroticistMalpractice
 
 - type: entity
-  parent: BorgHypo
+  parent: [ SolutionHypospraySmall, BorgHypo ]
   id: SyndicateNocturineHypo
   name: nocturine hypo
   description: A self-refilling injector for rapid administration of nocturine to victms.
@@ -27,13 +27,11 @@
   - type: Sprite
     sprite: Objects/Specific/Medical/hypospray.rsi
     state: borghypo_s
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nocturine
-          Quantity: 20
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nocturine
+        Quantity: 20
   - type: SolutionRegeneration
     solution: hypospray
     generated:

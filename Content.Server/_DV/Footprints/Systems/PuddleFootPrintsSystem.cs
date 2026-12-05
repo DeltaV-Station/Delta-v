@@ -52,7 +52,7 @@ public sealed class PuddleFootPrintsSystem : EntitySystem
         if (!TryComp<PuddleComponent>(puddle, out var puddleComp))
             return;
 
-        if (!TryComp<SolutionContainerManagerComponent>(puddle, out var solutionManager))
+        if (!TryComp<SolutionManagerComponent>(puddle, out var solutionManager))
             return;
 
         if (!_solutionContainer.ResolveSolution((puddle, solutionManager),

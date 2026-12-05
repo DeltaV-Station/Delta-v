@@ -1,0 +1,7 @@
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: RatKing
+  spawnerPrototype: SpawnPointGhostRatKing
+  pickPlayer: false
+  mindRoles:
+  - MindRoleGhostRoleSoloAntagonist

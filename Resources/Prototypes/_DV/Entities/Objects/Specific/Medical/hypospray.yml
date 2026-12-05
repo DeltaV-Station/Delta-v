@@ -4,13 +4,11 @@
   name: SRT pacifying agent injector
   description: A self-refilling injector for rapid administration of riot control agents.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10
-        reagents:
-        - ReagentId: Amnestizine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Amnestizine
+        Quantity: 10
   - type: SolutionRegeneration
     solution: hypospray
     generated:
@@ -39,13 +37,11 @@
   name: SRT nanite injector
   description: A extremely expensive self-refilling injector for combat related trauma treatment.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 20
-        reagents:
-        - ReagentId: CombatNanites
-          Quantity: 20
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CombatNanites
+        Quantity: 20
   - type: SolutionRegeneration
     solution: hypospray
     generated:
