@@ -165,7 +165,7 @@
     minPlayers: 20
     minTotalPlayers: 40 # DeltaV
   - type: LoadMapRule
-    mapPath: /Maps/Nonstations/nukieplanet.yml
+    mapPath: /Maps/_DV/Nonstations/nukieworld.yml # DeltaV - Was: /Maps/Nonstations/nukieplanet.yml
   - type: NukieOperation # DeltaV - Nukie operations!
     operations: NukieOperations
   - type: AntagSelection
