@@ -3,7 +3,6 @@ using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Starlight;
 
@@ -14,7 +13,7 @@ public sealed partial class ShadekinComponent : Component
     [DataField]
     public ProtoId<AlertPrototype> ShadekinAlert = "Shadekin";
 
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), ViewVariables(VVAccess.ReadOnly), AutoPausedField]
+    [ViewVariables(VVAccess.ReadOnly), AutoPausedField]
     public TimeSpan NextUpdate = TimeSpan.Zero;
 
     [DataField]
