@@ -10,6 +10,6 @@
 - type: ghostRoleRaffleSettings
   id: short
   settings:
-    initialDuration: 15
+    initialDuration: 0 # Delta V - nobody wants to wait 15 years for a slime role
     joinExtendsDurationBy: 0
-    maxDuration: 15
+    maxDuration: 0 # Delta V
