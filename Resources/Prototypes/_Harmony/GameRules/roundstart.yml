@@ -8,7 +8,7 @@
       prob: 0.5
 
 - type: entity
-  parent: BaseGameRule
+  parent: BaseRoundstartAntagRule
   id: Conspirators
   components:
   - type: GameRule

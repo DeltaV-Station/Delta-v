@@ -11,15 +11,14 @@
   - type: FishingSpot
     fishList: !type:NestedSelector
       tableId: ToiletFishingLootTable # TODO: Make a unique loot pool for pool water
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 10000
-        reagents:
-        - ReagentId: Water
-          Quantity: 9900
-        - ReagentId: Chlorine
-          Quantity: 100 # about 1/100 chlorine
+  - type: Solution
+    id: pool
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 7604
+      - ReagentId: Chlorine
+        Quantity: 76 # about 1/100 chlorine
   # chlorinated pool water is actually supposed to be 1-5 ppm of chlorine but solution
   # transfers and metabolism in ss14 round to the nearest 0.01 and the idea of poisoning
   # yourself by drinking pool water is fucking hysterical.

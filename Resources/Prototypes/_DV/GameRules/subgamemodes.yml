@@ -6,7 +6,7 @@
     agentName: hitman-round-end-agent-name
     selectionTime: JobsAssigned
     lateJoinAdditional: true
-    definitions:
+    antags:
     - !type:LinearAntagCount
       proto: Hitman
       playerRatio: 30 # A bit more impactful than thief which DV has at 25 so

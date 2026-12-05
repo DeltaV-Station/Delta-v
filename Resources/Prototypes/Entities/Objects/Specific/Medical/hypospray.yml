@@ -500,8 +500,8 @@
       reagents:
       - ReagentId: Saline
         Quantity: 10
-        - ReagentId: Salbutamol # Funkychem - was DexalinPlus
-          Quantity: 10
+      - ReagentId: Salbutamol # Funkychem - was DexalinPlus
+        Quantity: 10
 
 - type: entity
   parent: ChemicalMedipen

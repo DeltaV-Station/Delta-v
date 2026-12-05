@@ -150,7 +150,7 @@
 # Mid round antag spawns
 - type: entity
   abstract: true
-  parent: BaseGameRule
+  parent: BaseAntagGhostRoleRule
   id: BaseMidRoundAntag
   components:
   - type: StationEvent
@@ -170,6 +170,8 @@
     reoccurrenceDelay: 30
   - type: MidRoundAntagRule
     preferVentSpawns: true
+  - type: AntagSpawner
+    prototype: MobRatKing
   - type: AntagSelection
     antags:
     - !type:FixedAntagCount
@@ -370,7 +372,7 @@
     agentName: gnome-round-end-name
     antags:
     - !type:LinearAntagCount
-      proto: gnome
+      proto: Gnome
       range:
         min: 1
         max: 2

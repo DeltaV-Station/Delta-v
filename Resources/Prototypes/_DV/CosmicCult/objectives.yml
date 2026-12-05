@@ -4,6 +4,7 @@
   id: BaseCosmicCultObjective
   components:
   - type: Objective
+    unique: false
     difficulty: 1.5
     issuer: objective-issuer-cosmiccult
   - type: RoleRequirement
