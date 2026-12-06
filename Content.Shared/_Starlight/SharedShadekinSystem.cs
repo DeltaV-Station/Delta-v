@@ -28,7 +28,7 @@ public abstract class SharedShadekinSystem : EntitySystem
     /// expensive thing in this system (it scales with the number of ENTITIES in the circle, not lights),
     /// so don't leave it bigger than it needs to be.
     /// </summary>
-    protected const float MaxLightRange = 20f;
+    protected const float MaxLightRange = 15f;
 
     /// <summary>
     ///     How close a shadekin can get to a lamp before we just add the full power of the light to it.
