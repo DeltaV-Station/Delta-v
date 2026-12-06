@@ -13,6 +13,7 @@
   parent: RestrictedAntag
   id: Conspirator
   prefRoles:
+  - Conspirator
   - GenericTeamAntagonist # For antag ban purposes
   components:
   - type: Conspirator
