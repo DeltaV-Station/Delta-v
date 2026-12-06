@@ -14,7 +14,7 @@ public sealed partial class ShadekinComponent : Component
     [DataField]
     public ProtoId<AlertPrototype> ShadekinAlert = "Shadekin";
 
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), ViewVariables(VVAccess.ReadOnly), AutoPausedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), ViewVariables(VVAccess.ReadOnly), AutoPausedField, AutoNetworkedField]
     public TimeSpan NextUpdate = TimeSpan.Zero;
 
     [DataField]
@@ -43,4 +43,6 @@ public enum ShadekinState : byte
     Extreme = 5
 
 }
+
+public readonly record struct ShadekinExposureChanged;
 #endregion

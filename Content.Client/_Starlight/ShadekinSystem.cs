@@ -1,0 +1,34 @@
+﻿using System.Numerics;
+using Content.Shared._Starlight;
+using Robust.Client.GameObjects;
+using Robust.Shared.Map;
+
+namespace Content.Client._Starlight;
+
+public sealed class ShadekinSystem : SharedShadekinSystem
+{
+    /// <summary>
+    /// Reused between calls so we don't allocate a fresh HashSet per shadekin per update.
+    /// Update() is single threaded and GetLightExposure never re-enters itself, so sharing it is fine.
+    /// </summary>
+    private readonly HashSet<Entity<PointLightComponent>> _lightBuffer = new();
+
+    protected override void CollectValidLightsAt(MapId map, Vector2 position)
+    {
+        _lightBuffer.Clear();
+        ValidLights.Clear();
+        Lookup.GetEntitiesInRange(map, position, MaxLightRange, _lightBuffer, LookupFlags.Uncontained);
+
+        foreach (var (uid, comp) in _lightBuffer)
+        {
+            if (!comp.Enabled
+                || comp.Radius < 1
+                || comp.Energy <= 0)
+                continue;
+
+            ValidLights.Add(new(uid, comp));
+        }
+
+        _lightBuffer.Clear();
+    }
+}
