@@ -83,7 +83,7 @@ public abstract class SharedShadekinSystem : EntitySystem
         RemComp<AffectedByCPRComponent>(uid); // No lungs = no CPR
     }
 
-    protected void UpdateAlert(EntityUid uid, ShadekinComponent component, short state)
+    public void UpdateAlert(EntityUid uid, ShadekinComponent component, short state)
     {
         _alerts.ShowAlert(uid, component.ShadekinAlert, state);
     }
@@ -93,14 +93,14 @@ public abstract class SharedShadekinSystem : EntitySystem
     /// <summary>
     /// Return an illumination float value with is how many "energy" of light is hitting our ent.
     /// </summary>
-    protected float GetLightExposure(EntityUid uid) => GetLightExposure(uid, float.PositiveInfinity);
+    public float GetLightExposure(EntityUid uid) => GetLightExposure(uid, float.PositiveInfinity);
 
     /// <summary>
     /// Same as <see cref="GetLightExposure(EntityUid)"/>, but stops summing lights as soon as the total reaches
     /// <paramref name="stopAt"/>. The returned value is then only guaranteed to be >= stopAt, not exact.
     /// Use it when you only care about thresholds (like <see cref="Update"/> does).
     /// </summary>
-    protected float GetLightExposure(EntityUid uid, float stopAt)
+    public float GetLightExposure(EntityUid uid, float stopAt)
     {
         // only need to resolve this once
         var targetXform = Transform(uid);
@@ -136,7 +136,6 @@ public abstract class SharedShadekinSystem : EntitySystem
 
             var ratio = distSq * (1f / radSq);
             var attenuation = 1f - ratio * ratio;
-
             var energy = comp.Energy * attenuation * attenuation;
             if (energy <= 0.01f)
                 continue;
@@ -183,9 +182,7 @@ public abstract class SharedShadekinSystem : EntitySystem
             float coneLight;
             if (diff > cone.InnerWidth && diff < cone.OuterWidth)
             {
-                var angleAttenuation =
-                    (float)Math.Min(Math.Max(cone.OuterWidth - angleToTarget.Theta, 0f), cone.InnerWidth) /
-                    cone.OuterWidth;
+                var angleAttenuation = (float)Math.Min(Math.Max(cone.OuterWidth - angleToTarget.Theta, 0f), cone.InnerWidth) / cone.OuterWidth;
                 coneLight = energy * angleAttenuation;
             }
             else
@@ -197,7 +194,7 @@ public abstract class SharedShadekinSystem : EntitySystem
         return best;
     }
 
-    protected void SetPassiveBuff(EntityUid uid, ShadekinState state)
+    private void SetPassiveBuff(EntityUid uid, ShadekinState state)
     {
         if (!TryComp<PassiveDamageComponent>(uid, out var passive))
             return;
@@ -229,12 +226,12 @@ public abstract class SharedShadekinSystem : EntitySystem
         if (state == ShadekinState.Dark)
         {
             var nightVisionComponent = EnsureComp<NightVisionComponent>(uid);
-            nightVisionComponent.Color = Color.FromHex("#808080"); // Delta V - Change Night Vision Color
+            nightVisionComponent.Color =  Color.FromHex("#808080"); // Delta V - Change Night Vision Color
             Dirty(uid, nightVisionComponent);
         }
         else
         {
-            if (TryComp<NightVisionComponent>(uid, out var nightVision) && nightVision.IsActive)
+            if (TryComp<NightVisionComponent>(uid, out var nightVision) &&  nightVision.IsActive)
                 _flashSystem.Flash(uid, uid, uid, TimeSpan.FromSeconds(0.5 * (int)state), 0.5f);
             RemComp<NightVisionComponent>(uid);
         }
@@ -245,14 +242,13 @@ public abstract class SharedShadekinSystem : EntitySystem
         var damage = new DamageSpecifier();
         damage.DamageDict.Add("Heat", dmg);
         _damageable.TryChangeDamage(uid, damage, true, false);
+
     }
 
-    private void OnRefreshMovementSpeedModifiers(EntityUid uid,
-        ShadekinComponent component,
-        RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMovementSpeedModifiers(EntityUid uid, ShadekinComponent component, RefreshMovementSpeedModifiersEvent args)
     {
         if (component.CurrentState == ShadekinState.Low || component.CurrentState == ShadekinState.Annoying ||
-            component.CurrentState == ShadekinState.Dark || component.CurrentState == ShadekinState.Invalid)
+                component.CurrentState == ShadekinState.Dark || component.CurrentState == ShadekinState.Invalid)
             return;
 
         if (!TryComp<MovementSpeedModifierComponent>(uid, out var movement))
@@ -261,6 +257,7 @@ public abstract class SharedShadekinSystem : EntitySystem
         var sprintDif = movement.BaseWalkSpeed / movement.BaseSprintSpeed;
         args.ModifySpeed(1f, sprintDif);
     }
+
 
     private static ShadekinState GetStateByThreshold(ShadekinComponent component, float lightExposure)
     {
@@ -271,7 +268,7 @@ public abstract class SharedShadekinSystem : EntitySystem
         {
             if (threshold <= lightExposure && threshold >= best)
             {
-                best = (float)threshold;
+                best = (float) threshold;
                 returnState = shadekinState;
             }
         }
@@ -289,7 +286,7 @@ public abstract class SharedShadekinSystem : EntitySystem
         foreach (var (threshold, _) in component.Thresholds)
         {
             if (threshold > top)
-                top = (float)threshold;
+                top = (float) threshold;
         }
 
         return float.IsNegativeInfinity(top) ? float.PositiveInfinity : top;
