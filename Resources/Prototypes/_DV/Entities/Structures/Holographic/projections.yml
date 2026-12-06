@@ -28,6 +28,35 @@
           - !type:DoActsBehavior
             acts: [ "Destruction" ]
 
+# like the default holosign but no despawn to allow for mappers to add for decorations
+- type: entity
+  abstract: true
+  id: BaseHolosignStationary
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: PointLight
+    enabled: true
+    radius: 3
+    color: "#ffff00"
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 30
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]            
+
+
 - type: entity
   parent: BaseHolosign
   id: HolosignEng
@@ -88,3 +117,31 @@
     enabled: true
     radius: 3
     color: purple
+    
+- type: entity
+  id: HolosignSecurityStationary
+  parent: BaseHolosignStationary
+  name: stationary holographic barrier
+  description: A fixed barrier of hard light powered by an integrated holographic emitter.
+  components:
+    - type: Physics
+      bodyType: Static
+      canCollide: true
+    - type: Sprite
+      sprite: Structures/Holo/security.rsi
+      state: icon
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.3,-0.3,0.3,0.3"
+          mask:
+            - TableMask
+          layer:
+            - TableLayer
+    - type: PointLight
+      enabled: true
+      radius: 3
+      color: red
+    - type: Climbable
