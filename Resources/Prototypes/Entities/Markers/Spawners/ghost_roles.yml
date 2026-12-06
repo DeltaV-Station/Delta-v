@@ -27,8 +27,8 @@
     - MindRoleRatKing # DeltaV
     raffle:
       settings: default
-  - type: AntagSpawner
-    prototype: MobRatKing
+#  - type: GhostRoleMobSpawner # DeltaV - AntagSelectionRefactor
+#    prototype: MobRatKing
   - type: Sprite
     sprite: Markers/jobs.rsi
     layers:

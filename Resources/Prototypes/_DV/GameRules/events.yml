@@ -170,6 +170,8 @@
     reoccurrenceDelay: 30
   - type: MidRoundAntagRule
     preferVentSpawns: true
+  - type: AntagSpawner
+    prototype: MobRatKing
   - type: AntagSelection
     antags:
     - !type:FixedAntagCount
