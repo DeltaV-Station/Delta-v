@@ -44,5 +44,6 @@ public enum ShadekinState : byte
 
 }
 
+[ByRefEvent]
 public readonly record struct ShadekinExposureChanged;
 #endregion

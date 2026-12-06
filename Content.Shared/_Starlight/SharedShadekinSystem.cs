@@ -317,7 +317,8 @@ public abstract class SharedShadekinSystem : EntitySystem
                 component.CurrentState = newState;
                 Dirty(uid, component);
 
-                RaiseLocalEvent(uid, new ShadekinExposureChanged());
+                var ev = new ShadekinExposureChanged();
+                RaiseLocalEvent(uid, ref ev);
             }
 
             if (component.CurrentState == ShadekinState.Extreme)
@@ -325,7 +326,7 @@ public abstract class SharedShadekinSystem : EntitySystem
         }
     }
 
-    private void OnShadekinExposureChanged(EntityUid uid, ShadekinComponent component, ShadekinExposureChanged _)
+    private void OnShadekinExposureChanged(EntityUid uid, ShadekinComponent component, ref ShadekinExposureChanged _)
     {
         UpdateAlert(uid, component, (short)component.CurrentState);
 
