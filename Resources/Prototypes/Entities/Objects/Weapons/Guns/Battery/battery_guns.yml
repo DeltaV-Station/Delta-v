@@ -656,7 +656,7 @@
         shader: unshaded
   - type: Gun
     selectedMode: FullAuto
-    fireRate: 4.5
+    fireRate: 7 # DeltaV - was 4.5
     availableModes:
       - SemiAuto
       - FullAuto
@@ -664,7 +664,7 @@
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
   - type: BatteryAmmoProvider
     proto: BulletDisablerSmg
-    fireCost: 25
+    fireCost: 20 # DeltaV - was 25
   - type: MagazineVisuals
     magState: mag
     steps: 5
