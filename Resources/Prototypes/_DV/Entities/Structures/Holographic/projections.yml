@@ -54,7 +54,7 @@
           damage: 30
         behaviors:
           - !type:DoActsBehavior
-            acts: [ "Destruction" ]            
+            acts: [ "Destruction" ]
 
 
 - type: entity
@@ -117,7 +117,7 @@
     enabled: true
     radius: 3
     color: purple
-    
+
 - type: entity
   id: HolosignSecurityStationary
   parent: BaseHolosignStationary
