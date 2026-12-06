@@ -115,8 +115,8 @@ public abstract class SharedShadekinSystem : EntitySystem
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
     [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
+    [Dependency] private readonly OccluderSystem _occluder = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -204,7 +204,7 @@ public abstract class SharedShadekinSystem : EntitySystem
             if (energy <= 0f)
                 continue;
 
-            if (!_examine.InRangeUnOccluded(new MapCoordinates(originPos, mapId), targetCoords, comp.Radius, null))
+            if (!_occluder.InRangeUnoccluded(new MapCoordinates(originPos, mapId), targetCoords, comp.Radius, ignoreTouching: true))
                 continue;
 
             illumination += energy;
