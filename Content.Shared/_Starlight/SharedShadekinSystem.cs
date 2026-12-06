@@ -33,6 +33,16 @@ public abstract class SharedShadekinSystem : EntitySystem
     /// </summary>
     protected const float MaxLightRange = 20f;
 
+    /// <summary>
+    ///     How close a shadekin can get to a lamp before we just add the full power of the light to it.
+    /// </summary>
+    protected const float MinLightAttenuationRange = 0.5f;
+
+    /// <summary>
+    ///     <see cref="MinLightAttenuationRange"/>, but squared.
+    /// </summary>
+    protected const float MinLightAttenuationRangeSquared = MinLightAttenuationRange * MinLightAttenuationRange;
+
     private static readonly FrozenDictionary<string, LightCone[]> LightMasks = new Dictionary<string, LightCone[]>
     {
         ["/Textures/Effects/LightMasks/cone.png"] = [new(0, 30, 60)],
@@ -157,13 +167,27 @@ public abstract class SharedShadekinSystem : EntitySystem
 
             var (originPos, lightRot) = _transform.GetWorldPositionRotation(Transform(light));
 
-            var dist = Vector2.Distance(originPos, targetPos);
-            if (dist >= comp.Radius)
+            var distSq = Vector2.DistanceSquared(originPos, targetPos);
+            if (distSq < MinLightAttenuationRangeSquared)
+            {
+                illumination += comp.Energy;
+
+                if (illumination >= stopAt)
+                    break;
+
+                continue;
+            }
+
+            var radSq = comp.Radius * comp.Radius;
+            if (distSq >= radSq)
                 continue;
 
-            var ratio = dist / comp.Radius;
+            var ratio = distSq * (1f / radSq);
             var attenuation = 1f - ratio * ratio;
+
             var energy = comp.Energy * attenuation * attenuation;
+            if (energy <= 0.01f)
+                continue;
 
             if (comp.MaskPath is { } maskPath && LightMasks.TryGetValue(maskPath, out var cones))
             {
