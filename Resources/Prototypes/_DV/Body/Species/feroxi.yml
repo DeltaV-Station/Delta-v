@@ -42,6 +42,7 @@
 - type: entity
   parent: BaseSpeciesAppearance
   id: AppearanceFeroxi
+  categories: [ HideSpawnMenu ]
   name: feroxi appearance
   components:
   - type: InitialBody
@@ -104,7 +105,6 @@
     damage:
       types:
         Piercing: 7 # oooh scary extra damage~
-  - type: Perishable
   - type: Damageable
     damageModifierSet: Feroxi
   - type: TypingIndicator
@@ -127,6 +127,13 @@
   id: OrganFeroxi
   abstract: true
   suffix: Feroxi
+
+- type: entity
+  id: OrganFeroxiMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Feroxi, Animal ]
 
 - type: entity
   parent: OrganFeroxi
@@ -199,10 +206,9 @@
   id: OrganFeroxiFootRight
 
 - type: entity
-  parent: [ OrganBaseStomach, OrganFeroxiInternal ]
+  parent: [ OrganBaseStomach, OrganFeroxiInternal, OrganFeroxiMetabolizer ]
   id: OrganFeroxiStomach
   name: feroxian stomach
-  categories: [ HideSpawnMenu ]
   components:
   - type: Stomach
     specialDigestible:
@@ -212,40 +218,9 @@
       - Pill
       - Crayon
       - Paper
-  - type: Metabolizer
-    maxReagents: 3
-    metabolizerTypes: [ Feroxi, Animal ]
-  - type: SolutionContainerManager
-    solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
 
 - type: entity
-  parent: [ OrganBaseLungs, OrganFeroxiInternal ]
+  parent: [ OrganBaseLungs, OrganFeroxiInternal, OrganFeroxiMetabolizer ]
   id: OrganFeroxiLungs
   name: feroxian lungs and gills
   description: "A pair of amphibious lungs along with gills, filtering oxygen out of the air continuously."
-  components:
-  - type: Metabolizer
-    solutionOnBody: false
-    metabolizerTypes: [ Feroxi ]
-  - type: SolutionContainerManager
-    solutions:
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100
-        canReact: False
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5

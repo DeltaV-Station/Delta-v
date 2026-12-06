@@ -14,10 +14,8 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 5
     fillBaseName: fill-
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 5000
-        reagents:
-        - ReagentId: Water
-          Quantity: 5000
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 960

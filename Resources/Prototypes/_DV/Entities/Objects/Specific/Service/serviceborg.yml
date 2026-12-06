@@ -127,23 +127,21 @@
     - FoodRecipes
 
 - type: entity
-  parent: [ReagentPacketBase, ItemHeftyBase]
+  parent: [ ReagentPacketSmall, ItemHeftyBase ]
   id: ReagentContainerFlourBorg
   name: integrated flour bag
   suffix: Borg
   categories: [ DoNotMap ]
-  description: A renewing flour bag that regenerates its contents!
+  description: A smaller flour bag that regenerates its contents!
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/ingredients.rsi
     state: flour-big
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: Flour
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Flour
+        Quantity: 60
   - type: SolutionRegeneration
     solution: food
     duration: 20
@@ -153,8 +151,8 @@
         Quantity: 5
 
 - type: entity
-  id: BoozeDispenserBorg
   parent: BaseItem
+  id: BoozeDispenserBorg
   name: integrated booze dispenser
   suffix: Borg
   categories: [ DoNotMap ]
@@ -193,9 +191,9 @@
       - FitsInDispenser
       tags:
       - DrinkBottle
-    maxItemSize: Normal
+    maxItemSize: Large
     grid:
-    - 0,0,19,5
+    - 0,0,15,11
   - type: ApcPowerReceiver
     needsPower: false
     powerLoad: 0
@@ -254,9 +252,9 @@
     whitelist:
       tags:
       - DrinkBottle
-    maxItemSize: Normal
+    maxItemSize: Large
     grid:
-    - 0,0,19,5
+    - 0,0,15,11
   - type: ApcPowerReceiver
     needsPower: false
     powerLoad: 0

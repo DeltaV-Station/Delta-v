@@ -7,3 +7,19 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 24h
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: NTAgent
+  prefRoles: [ NTAgent ]
+  components:
+  - type: AutoImplant
+    implants:
+    - RadioImplantCentcomm
+    - NanolinkSubImplant
+  briefing:
+    text: NTAgent-role-greeting-human
+    color: lightblue
+    sound: /Audio/_DV/Ambience/Antag/centcomm_nt_agent.ogg
+  mindRoles:
+  - MindRoleNTAgent
