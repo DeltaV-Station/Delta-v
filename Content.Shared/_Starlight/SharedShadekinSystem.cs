@@ -22,8 +22,6 @@ namespace Content.Shared._Starlight;
 
 public abstract class SharedShadekinSystem : EntitySystem
 {
-    private readonly record struct LightCone(float Direction, float InnerWidth, float OuterWidth);
-
     /// <summary>
     /// How far around a shadekin we look for lights. A light can only matter if its own Radius reaches us,
     /// so this should be the biggest Radius of any light that can exist in-game. This query is by far the most
@@ -47,6 +45,17 @@ public abstract class SharedShadekinSystem : EntitySystem
         ["/Textures/Effects/LightMasks/cone.png"] = [new(0, 30, 60)],
         ["/Textures/Effects/LightMasks/double_cone.png"] = [new(0, 30, 60), new(180, 30, 60)],
     }.ToFrozenDictionary(StringComparer.Ordinal);
+
+    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
+    [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
+    [Dependency] private readonly OccluderSystem _occluder = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
 
     private static float GetMaskedEnergy(LightCone[] cones, Angle angleToTarget, float energy)
     {
@@ -110,19 +119,6 @@ public abstract class SharedShadekinSystem : EntitySystem
         return float.IsNegativeInfinity(top) ? float.PositiveInfinity : top;
     }
 
-    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
-    [Dependency] private readonly OccluderSystem _occluder = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-
-    protected abstract IEnumerable<Entity<SharedPointLightComponent>> GetValidLightsAt(MapId map, Vector2 position);
-
     public override void Initialize()
     {
         base.Initialize();
@@ -131,8 +127,44 @@ public abstract class SharedShadekinSystem : EntitySystem
         SubscribeLocalEvent<ShadekinComponent, AfterFlashedEvent>(OnShadekinFlashed); // Delta V - Prevent Chain Flashing
         SubscribeLocalEvent<ShadekinComponent, FlashDurationMultiplierEvent>(GetFlashModifier); // Delta V - Flash Modifier to Shadekin
 
-        SubscribeLocalEvent<ShadekinComponent, ShadekinExposureChanged>(OnShadekinExposureChanged);
+        SubscribeLocalEvent<ShadekinComponent, ShadekinExposureChangedEvent>(OnShadekinExposureChanged);
     }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<ShadekinComponent>();
+        while (query.MoveNext(out var uid, out var component))
+        {
+            if (_timing.CurTime < component.NextUpdate)
+                continue;
+
+            component.NextUpdate = _timing.CurTime + component.UpdateCooldown;
+            Dirty(uid, component);
+
+            var lightExposure = 0f;
+
+            if (!_container.IsEntityInContainer(uid))
+                lightExposure = GetLightExposure(uid, GetTopThreshold(component));
+
+            var newState = GetStateByThreshold(component, lightExposure);
+
+            if (component.CurrentState != newState)
+            {
+                component.CurrentState = newState;
+                Dirty(uid, component);
+
+                var ev = new ShadekinExposureChangedEvent();
+                RaiseLocalEvent(uid, ref ev);
+            }
+
+            if (component.CurrentState == ShadekinState.Extreme)
+                ApplyLightDamage(uid, 5);
+        }
+    }
+
+    protected abstract IEnumerable<Entity<SharedPointLightComponent>> GetValidLightsAt(MapId map, Vector2 position);
 
     /// <summary>
     /// Return an illumination float value with is how many "energy" of light is hitting our ent.
@@ -293,40 +325,7 @@ public abstract class SharedShadekinSystem : EntitySystem
         _damageable.TryChangeDamage(uid, damage, true, false);
     }
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var query = EntityQueryEnumerator<ShadekinComponent>();
-        while (query.MoveNext(out var uid, out var component))
-        {
-            if (_timing.CurTime < component.NextUpdate)
-                continue;
-
-            component.NextUpdate = _timing.CurTime + component.UpdateCooldown;
-
-            var lightExposure = 0f;
-
-            if (!_container.IsEntityInContainer(uid))
-                lightExposure = GetLightExposure(uid, GetTopThreshold(component));
-
-            var newState = GetStateByThreshold(component, lightExposure);
-
-            if (component.CurrentState != newState)
-            {
-                component.CurrentState = newState;
-                Dirty(uid, component);
-
-                var ev = new ShadekinExposureChanged();
-                RaiseLocalEvent(uid, ref ev);
-            }
-
-            if (component.CurrentState == ShadekinState.Extreme)
-                ApplyLightDamage(uid, 5);
-        }
-    }
-
-    private void OnShadekinExposureChanged(EntityUid uid, ShadekinComponent component, ref ShadekinExposureChanged _)
+    private void OnShadekinExposureChanged(EntityUid uid, ShadekinComponent component, ref ShadekinExposureChangedEvent _)
     {
         UpdateAlert(uid, component, (short)component.CurrentState);
 
@@ -351,4 +350,6 @@ public abstract class SharedShadekinSystem : EntitySystem
             RemComp<NightVisionComponent>(uid);
         }
     }
+
+    private readonly record struct LightCone(float Direction, float InnerWidth, float OuterWidth);
 }

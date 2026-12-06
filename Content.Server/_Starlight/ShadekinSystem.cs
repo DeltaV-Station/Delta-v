@@ -4,7 +4,6 @@ using Content.Server.Body.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 
-
 namespace Content.Server._Starlight;
 
 public sealed class ShadekinSystem : SharedShadekinSystem
