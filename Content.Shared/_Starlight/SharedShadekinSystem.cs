@@ -9,7 +9,6 @@ using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
-using Content.Shared.Examine;
 using Content.Shared.Flash;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
@@ -122,9 +121,7 @@ public abstract class SharedShadekinSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-    protected readonly HashSet<Entity<SharedPointLightComponent>> ValidLights = new();
-
-    protected abstract void CollectValidLightsAt(MapId map, Vector2 position);
+    protected abstract IEnumerable<Entity<SharedPointLightComponent>> GetValidLightsAt(MapId map, Vector2 position);
 
     public override void Initialize()
     {
@@ -158,10 +155,9 @@ public abstract class SharedShadekinSystem : EntitySystem
         var targetPos = _transform.GetWorldPosition(targetXform);
         var targetCoords = new MapCoordinates(targetPos, mapId);
 
-        CollectValidLightsAt(mapId, targetPos);
         var illumination = 0f;
 
-        foreach (var light in ValidLights)
+        foreach (var light in GetValidLightsAt(mapId, targetPos))
         {
             var comp = light.Comp;
 
@@ -213,7 +209,6 @@ public abstract class SharedShadekinSystem : EntitySystem
                 break;
         }
 
-        ValidLights.Clear(); // don't keep component refs alive between calls
         return illumination;
     }
 
