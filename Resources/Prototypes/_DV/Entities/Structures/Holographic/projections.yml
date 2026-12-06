@@ -123,6 +123,7 @@
   parent: BaseHolosignStationary
   name: stationary holographic barrier
   description: A fixed barrier of hard light powered by an integrated holographic emitter.
+  suffix: Mapping
   components:
     - type: Physics
       bodyType: Static
