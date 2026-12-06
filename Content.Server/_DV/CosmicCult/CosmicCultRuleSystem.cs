@@ -711,7 +711,7 @@ public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponen
 
         associatedComp.CultGamerule = rule;
 
-        _role.MindAddRole(mindId, MindRole, mind, true);
+        // _role.MindAddRole(mindId, MindRole, mind, true); # TODO FIX THIS WHY DOES IT ADD A MINDROLE HERE
 
         _antag.SendBriefing(uid, Loc.GetString("cosmiccult-role-roundstart-fluff"), Color.FromHex("#4cabb3"), _briefingSound);
         _antag.SendBriefing(uid, Loc.GetString("cosmiccult-role-short-briefing"), Color.FromHex("#cae8e8"), null);

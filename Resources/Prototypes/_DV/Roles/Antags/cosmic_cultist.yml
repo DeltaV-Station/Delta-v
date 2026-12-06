@@ -12,7 +12,8 @@
 - type: antagSpecifier
   parent: RestrictedAntag
   id: CosmicCultist
-  prefRoles: [ CosmicAntagCultist ]
+  prefRoles:
+  - CosmicAntagCultist
   blacklist:
     components:
     - AntagImmune
