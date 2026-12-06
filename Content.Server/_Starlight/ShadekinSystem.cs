@@ -15,10 +15,9 @@ public sealed class ShadekinSystem : SharedShadekinSystem
     /// </summary>
     private readonly HashSet<Entity<PointLightComponent>> _lightBuffer = new();
 
-    protected override void CollectValidLightsAt(MapId map, Vector2 position)
+    protected override IEnumerable<Entity<SharedPointLightComponent>> GetValidLightsAt(MapId map, Vector2 position)
     {
         _lightBuffer.Clear();
-        ValidLights.Clear();
         Lookup.GetEntitiesInRange(map, position, MaxLightRange, _lightBuffer, LookupFlags.Uncontained);
 
         foreach (var (uid, comp) in _lightBuffer)
@@ -28,7 +27,7 @@ public sealed class ShadekinSystem : SharedShadekinSystem
                 || comp.Energy <= 0)
                 continue;
 
-            ValidLights.Add(new(uid, comp));
+            yield return new(uid, comp);
         }
 
         _lightBuffer.Clear();
