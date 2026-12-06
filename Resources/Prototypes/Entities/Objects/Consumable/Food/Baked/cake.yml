@@ -40,7 +40,7 @@
       stash: !type:ContainerSlot {}
 
 - type: entity
-  parent: FoodCakeBase
+  parent: FoodInjectableBase # DeltaV - parent off of base food instead of cakes so you can't store things
   id: FoodCakeSliceBase
   abstract: true
   description: Just a slice of cake, it is enough for everyone.
@@ -48,6 +48,8 @@
   - type: FlavorProfile
     flavors:
       - sweet
+  - type: Sprite # DeltaV - added because it is no longer parented off of CakeBase
+    sprite: Objects/Consumable/Food/Baked/cake.rsi
   - type: Edible
   - type: SolutionContainerManager
     solutions:
