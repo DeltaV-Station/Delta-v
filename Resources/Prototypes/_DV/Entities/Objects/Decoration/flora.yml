@@ -90,3 +90,110 @@
     layers:
     - state: base_light
     - state: hydrangea
+
+- type: entity
+  parent: BaseTree
+  id: BaseGnomeTree
+  abstract: true
+  suffix: May Contain Gnomes
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/tree_fell.ogg
+          params:
+            volume: 5
+            variation: 0.05
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Log:
+            min: 2
+            max: 8
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SpawnMobGnome:
+            min: 1
+            max: 1
+
+- type: entity
+  parent: BaseGnomeTree
+  id: BaseGnomeTreeSnow
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Decoration/Flora/flora_treessnow.rsi
+    offset: 0,0.7
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.2,0.1,0.2" # DeltaV: make it smaller
+        density: 4000
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: BaseGnomeTree
+  id: BaseGnomeTreeLarge
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Decoration/Flora/flora_treeslarge.rsi
+    offset: 0,1.55
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.18,-0.2,0.18,0.2" # DeltaV: make it smaller
+        density: 2000
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: BaseGnomeTree
+  id: BaseGnomeTreeConifer
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Decoration/Flora/flora_treesconifer.rsi
+    offset: 0,1.15
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.2,0.1,0.2" # DeltaV: make it smaller
+        density: 3500
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: [BaseGnomeTree, FloraTree]
+  id: FloraTreeGnome
+
+- type: entity
+  parent: [BaseGnomeTreeSnow, FloraTreeSnow]
+  id: FloraTreeSnowGnome
+
+- type: entity
+  parent: [BaseGnomeTreeLarge, FloraTreeLarge]
+  id: FloraTreeLargeGnome
+
+- type: entity
+  parent: [BaseGnomeTreeConifer, FloraTreeConifer]
+  id: FloraTreeConiferGnome
