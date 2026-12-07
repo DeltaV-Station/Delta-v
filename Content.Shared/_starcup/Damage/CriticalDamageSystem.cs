@@ -65,7 +65,7 @@ public sealed class CriticalDamageSystem : EntitySystem
 
     private void TakeCriticalDamage(Entity<CriticalDamageComponent> ent)
     {
-        if (ent.Comp.CritDamageCycles >= 2)
+        if (ent.Comp.CritDamageCycles < 1)
             _adminLogger.Add(LogType.Asphyxiation, $"{ToPrettyString(ent):entity} started taking critical damage");
 
         _damageable.ChangeDamage(ent.Owner, ent.Comp.Damage, interruptsDoAfters: false, ignoreResistances: true);
