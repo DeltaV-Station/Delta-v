@@ -124,8 +124,13 @@ public abstract class SharedChameleonClothingSystem : EntitySystem
             EnsureComp<JobColorComponent>(uid, out var currentJobColor);
             currentJobColor.JobMap = jobColor.JobMap;
             currentJobColor.CurrentJobIcon = jobColor.CurrentJobIcon;
+            currentJobColor.ManualChange = jobColor.ManualChange;
             Dirty(uid, currentJobColor);
             _itemSystem.VisualsChanged(uid);
+        }
+        else
+        {
+            RemComp<JobColorComponent>(uid);
         }
 
         // appearance data logic
