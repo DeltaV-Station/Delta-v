@@ -21,6 +21,7 @@ using Robust.Shared.Random;
 using Content.Shared.Interaction; // Frontier
 using Content.Shared.Examine; // Frontier
 using Content.Shared.Power; // Frontier
+using Content.Shared._DV.Weapons.Ranged; // DeltaV
 
 namespace Content.Server.Weapons.Ranged.Systems;
 
@@ -81,6 +82,14 @@ public sealed partial class GunSystem : SharedGunSystem
         var mapAngle = mapDirection.ToAngle();
         var angle = GetRecoilAngle(Timing.CurTime, gun, mapDirection.ToAngle());
 
+        // Begin DeltaV - add a gun inaccuracy event for PlayerAccuracyModifierSystem
+        var inaccuracy = new GunInaccuracyEvent();
+        if (user is { } userVal)
+            RaiseLocalEvent(userVal, ref inaccuracy);
+
+        angle += inaccuracy.Angle;
+        // End DeltaV - add a gun inaccuracy event for PlayerAccuracyModifierSystem
+
         // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.
         var fromEnt = MapManager.TryFindGridAt(fromMap, out var gridUid, out _)
             ? TransformSystem.WithEntityId(fromCoordinates, gridUid)
@@ -112,7 +121,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     if (!cartridge.Spent)
                     {
                         var uid = Spawn(cartridge.Prototype, fromEnt);
-                        CreateAndFireProjectiles(uid, cartridge);
+                        CreateAndFireProjectiles(uid, cartridge, inaccuracy.Angle); // DeltaV - pass inaccuracy as an argument
 
                         RaiseLocalEvent(ent!.Value, new AmmoShotEvent()
                         {
@@ -140,7 +149,7 @@ public sealed partial class GunSystem : SharedGunSystem
                 case AmmoComponent newAmmo:
                     if (ent == null)
                         break;
-                    CreateAndFireProjectiles(ent.Value, newAmmo);
+                    CreateAndFireProjectiles(ent.Value, newAmmo, inaccuracy.Angle); // DeltaV - pass inaccuracy as an argument
 
                     break;
                 case HitscanAmmoComponent:
@@ -172,15 +181,15 @@ public sealed partial class GunSystem : SharedGunSystem
             Shooter = user, //starlight
         });
 
-        void CreateAndFireProjectiles(EntityUid ammoEnt, AmmoComponent ammoComp)
+        void CreateAndFireProjectiles(EntityUid ammoEnt, AmmoComponent ammoComp, Angle inaccuracy) // DeltaV - pass inaccuracy as an argument
         {
             if (TryComp<ProjectileSpreadComponent>(ammoEnt, out var ammoSpreadComp))
             {
                 var spreadEvent = new GunGetAmmoSpreadEvent(ammoSpreadComp.Spread);
                 RaiseLocalEvent(gun, ref spreadEvent);
 
-                var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2,
-                    mapAngle + spreadEvent.Spread / 2, ammoSpreadComp.Count);
+                var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2 + inaccuracy,
+                    mapAngle + spreadEvent.Spread / 2 + inaccuracy, ammoSpreadComp.Count); // DeltaV - use inaccuracy for spread projectiles
 
                 ShootOrThrow(ammoEnt, angles[0].ToVec(), gunVelocity, gun, user);
                 shotProjectiles.Add(ammoEnt);

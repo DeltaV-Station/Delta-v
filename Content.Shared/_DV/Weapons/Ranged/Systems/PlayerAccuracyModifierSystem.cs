@@ -1,23 +1,23 @@
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared._DV.Weapons.Ranged.Components;
+using Robust.Shared.Random;
 
 namespace Content.Shared._DV.Weapons.Ranged.Systems;
 
-public sealed class GunAccuracyModifierSystem : EntitySystem
+public sealed class PlayerAccuracyModifierSystem : EntitySystem
 {
+    [Dependency] private readonly IRobustRandom _random = default!;
+
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PlayerAccuracyModifierComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers);
+        SubscribeLocalEvent<PlayerAccuracyModifierComponent, GunInaccuracyEvent>(OnGunInaccuracyEvent);
     }
 
-    private void OnGunRefreshModifiers(Entity<PlayerAccuracyModifierComponent> ent, ref GunRefreshModifiersEvent args)
+    public void OnGunInaccuracyEvent(Entity<PlayerAccuracyModifierComponent> ent, ref GunInaccuracyEvent args)
     {
-        var maxSpread = MathHelper.DegreesToRadians(ent.Comp.MaxSpreadAngle);
-        args.MinAngle = Math.Clamp(args.MinAngle * ent.Comp.SpreadMultiplier, 0f, maxSpread);
-        args.MaxAngle = Math.Clamp(args.MaxAngle * ent.Comp.SpreadMultiplier, 0f, maxSpread);
-
-        args.AngleIncrease *= ent.Comp.SpreadMultiplier;
+        var random = _random.NextFloat(-0.5f, 0.5f);
+        args.Angle += ent.Comp.MaxSpreadAngle.Theta * random;
     }
 }
