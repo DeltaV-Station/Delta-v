@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Stxcking
-  changes:
-  - message: Replaced Intercom Sprite with Upstream's and made it Directional.
-    type: Tweak
-  id: 2251
-  time: '2026-04-25T16:43:21.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5658
 - author: sheepism
   changes:
   - message: The advanced microwave is now aligned with all the other microwaves.
@@ -4415,4 +4408,15 @@
   id: 2750
   time: '2026-12-08T19:06:07.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6815
+- author: Creb206
+  changes:
+  - message: Added in one new piece of lobby art!
+    type: Add
+  - message: Added credits for lobby art.
+    type: Add
+  - message: Fixed missing DV lobby art.
+    type: Fix
+  id: 2751
+  time: '2026-12-08T19:22:23.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6828
 Order: 1
