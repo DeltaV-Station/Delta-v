@@ -21,5 +21,5 @@ public sealed partial class PlayerAccuracyModifierComponent : Component
     /// from shooting behind themselves.
     /// </summary>
     [DataField]
-    public float MaxSpreadAngle = 180f;
+    public Angle MaxSpreadAngle = 180f;
 }
