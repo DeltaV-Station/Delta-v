@@ -90,6 +90,8 @@
         - MobMask
         layer:
         - MobLayer
+  - type: PlayerToolModifier
+    pryTimeMultiplier: 0.75
   - type: PlayerAccuracyModifier
     maxSpreadAngle: 120
   - type: BonusStaminaDamage
@@ -101,7 +103,7 @@
         Slash: 1.25
         Piercing: 1.25
   - type: ClothingSlowResistance
-    modifier: 2 # Slowdowns incurred by worn clothing are 25% less effective.
+    modifier: 0.25 # Slowdowns incurred by worn clothing are 25% less effective.
   - type: Damageable
     damageModifierSet: Oni
   - type: Stamina
