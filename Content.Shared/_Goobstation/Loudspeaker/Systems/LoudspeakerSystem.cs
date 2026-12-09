@@ -139,29 +139,31 @@ public sealed class LoudSpeakerSystem : EntitySystem
         args.Verbs.Add(toggleLoudspeakerVerb);
     }
 
-    // Original goob code was duplicated in chat and radio systems, moved here and slightly tweaked to avoid that.
+    // Delta V - Original goob code was duplicated in chat and radio systems, moved here and slightly tweaked to avoid that.
     public int? GetLoudspeakerFontSize(EntityUid messageSource, bool isRadio = false, bool isChat = false)
+    {
+        int? loudSpeakFont = null;
+
+        var getLoudspeakerEv = new GetLoudspeakerEvent();
+        RaiseLocalEvent(messageSource, ref getLoudspeakerEv);
+
+        if (getLoudspeakerEv.Loudspeakers != null)
         {
-            int? loudSpeakFont = null;
+            foreach (var loudspeaker in getLoudspeakerEv.Loudspeakers)
+            {
+                var loudSpeakerEv = new GetLoudspeakerDataEvent();
+                RaiseLocalEvent(loudspeaker, ref loudSpeakerEv);
 
-            var getLoudspeakerEv = new GetLoudspeakerEvent();
-            RaiseLocalEvent(messageSource, ref getLoudspeakerEv);
-
-            if (getLoudspeakerEv.Loudspeakers != null)
-                foreach (var loudspeaker in getLoudspeakerEv.Loudspeakers)
+                if (loudSpeakerEv.IsActive && (isRadio && loudSpeakerEv.AffectRadio || isChat && loudSpeakerEv.AffectChat))
                 {
-                    var loudSpeakerEv = new GetLoudspeakerDataEvent();
-                    RaiseLocalEvent(loudspeaker, ref loudSpeakerEv);
-
-                    if (loudSpeakerEv.IsActive && (isRadio && loudSpeakerEv.AffectRadio || isChat && loudSpeakerEv.AffectChat))
-                    {
-                        loudSpeakFont = loudSpeakerEv.FontSize;
-                        break;
-                    }
+                    loudSpeakFont = loudSpeakerEv.FontSize;
+                    break;
                 }
-
-            return loudSpeakFont;
+            }
         }
+
+        return loudSpeakFont;
+    }
 
     #region Helper methods
 
