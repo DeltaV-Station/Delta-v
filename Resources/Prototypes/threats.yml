@@ -3,10 +3,9 @@
   id: NinjaThreats
   weights:
     Dragon: 1
-    Revenant: 0.4 # DeltaV start - Was 1, too weak right now to be considered a major threat
+    Revenant: 0.5 # DeltaV start - Was 1, too weak right now to be considered a major threat
     Colossus: 1
     AsakimCall: 1
-    NinjaReinforcement: 0.25
     HonkShuttle: 0.05
     SleeperAgentsCall: 0.7
     MiniWarOps: 0.1 # DeltaV end
@@ -31,11 +30,6 @@
   id: AsakimCall
   announcement: terror-asakim
   rule: AsakimShuttle
-
-- type: ninjaHackingThreat
-  id: NinjaReinforcement
-  announcement: terror-ninja
-  rule: NinjaSpawn
 
 - type: ninjaHackingThreat
   id: HonkShuttle
