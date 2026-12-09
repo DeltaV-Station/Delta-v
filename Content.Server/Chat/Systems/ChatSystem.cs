@@ -38,6 +38,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
 using Content.Shared._DV.Chat; // DeltaV - chat enhancements
+using Content.Shared._Goobstation.Loudspeaker.Systems; // DeltaV - loudspeakers
 
 namespace Content.Server.Chat.Systems;
 
@@ -63,7 +64,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly ReplacementAccentSystem _wordreplacement = default!;
     [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!; // Delta V - loudspeakers
+    [Dependency] private readonly LoudSpeakerSystem _loudSpeakerSystem = default!; // Delta V
 
     //Nyano - Summary: pulls in the nyano chat system for psionics.
     [Dependency] private readonly NyanoChatSystem _nyanoChatSystem = default!;
@@ -451,7 +452,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             ("entityName", name),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("fontType", speech.FontId),
-            ("fontSize", LoudspeakerHelper.GetLoudspeakerFontSize(source, _entityManager, isChat: true) ?? speech.FontSize),
+            ("fontSize", _loudSpeakerSystem.GetLoudspeakerFontSize(source, isChat: true) ?? speech.FontSize), // Delta V - loudspeakers
             ("message", FormattedMessage.EscapeText(message)));
 
         SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range);

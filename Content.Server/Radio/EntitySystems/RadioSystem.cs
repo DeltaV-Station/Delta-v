@@ -1,10 +1,10 @@
-using Content.Server._DV.Chat;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Ghost;
 using Content.Server.Power.Components;
 using Content.Shared._DV.Chat;
+using Content.Shared._Goobstation.Loudspeaker.Systems; // Delta V - loudspeakers
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Radio;
@@ -33,7 +33,7 @@ public sealed class RadioSystem : EntitySystem
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
     [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!; // Delta V - loudspeakers
+    [Dependency] private readonly LoudSpeakerSystem _loudSpeakerSystem = default!; // Delta V
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -146,7 +146,7 @@ public sealed class RadioSystem : EntitySystem
             wrappedMessage = Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
                 ("color", channel.Color),
                 ("fontType", speech.FontId),
-                ("fontSize", LoudspeakerHelper.GetLoudspeakerFontSize(messageSource, _entityManager, isRadio: true) ?? speech.FontSize),
+                ("fontSize", _loudSpeakerSystem.GetLoudspeakerFontSize(messageSource, isRadio: true) ?? speech.FontSize), // Delta V - loudspeakers
                 ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
                 ("channel", $"\\[{channel.LocalizedName}\\]"),
                 ("name", name),

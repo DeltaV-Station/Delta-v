@@ -1,3 +1,4 @@
+using Content.Shared._Goobstation.Loudspeaker.Components;
 using Content.Shared._Goobstation.Loudspeaker.Events;
 using Content.Shared._Goobstation.Speech;
 using Content.Shared.Examine;
@@ -21,31 +22,31 @@ public sealed class LoudSpeakerSystem : EntitySystem
 
         base.Initialize();
 
-        SubscribeLocalEvent<Components.LoudspeakerComponent, GotEquippedEvent>(OnEquipped);
-        SubscribeLocalEvent<Components.LoudspeakerComponent, GotUnequippedEvent>(OnUnequipped);
-        SubscribeLocalEvent<Components.LoudspeakerComponent, GotEquippedHandEvent>(OnEquippedHands);
-        SubscribeLocalEvent<Components.LoudspeakerComponent, GotUnequippedHandEvent>(OnUnequippedHands);
+        SubscribeLocalEvent<LoudspeakerComponent, GotEquippedEvent>(OnEquipped);
+        SubscribeLocalEvent<LoudspeakerComponent, GotUnequippedEvent>(OnUnequipped);
+        SubscribeLocalEvent<LoudspeakerComponent, GotEquippedHandEvent>(OnEquippedHands);
+        SubscribeLocalEvent<LoudspeakerComponent, GotUnequippedHandEvent>(OnUnequippedHands);
 
-        SubscribeLocalEvent<Components.LoudspeakerHolderComponent, GetLoudspeakerEvent>(GetLoudSpeakers);
-        SubscribeLocalEvent<Components.LoudspeakerComponent, GetLoudspeakerDataEvent>(OnGetLoudspeakerData);
-        SubscribeLocalEvent<Components.LoudspeakerHolderComponent, GetSpeechSoundEvent>(OnGetSpeechSound);
+        SubscribeLocalEvent<LoudspeakerHolderComponent, GetLoudspeakerEvent>(GetLoudSpeakers);
+        SubscribeLocalEvent<LoudspeakerComponent, GetLoudspeakerDataEvent>(OnGetLoudspeakerData);
+        SubscribeLocalEvent<LoudspeakerHolderComponent, GetSpeechSoundEvent>(OnGetSpeechSound);
 
-        SubscribeLocalEvent<Components.LoudspeakerComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<Components.LoudspeakerComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<LoudspeakerComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<LoudspeakerComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
 
     }
 
-    private void OnEquipped(EntityUid uid, Components.LoudspeakerComponent comp, GotEquippedEvent args)
+    private void OnEquipped(EntityUid uid, LoudspeakerComponent comp, GotEquippedEvent args)
     {
         if (!args.SlotFlags.HasFlag(comp.RequiredSlot))
             return;
 
-        EnsureComp<Components.LoudspeakerHolderComponent>(args.EquipTarget).Loudspeakers.Add(uid); // Delta V - Equipee -> EquipTarget
+        EnsureComp<LoudspeakerHolderComponent>(args.EquipTarget).Loudspeakers.Add(uid); // Delta V - Equipee -> EquipTarget
     }
 
-    private void OnUnequipped(EntityUid uid, Components.LoudspeakerComponent comp, GotUnequippedEvent args)
+    private void OnUnequipped(EntityUid uid, LoudspeakerComponent comp, GotUnequippedEvent args)
     {
-        if (!TryComp<Components.LoudspeakerHolderComponent>(args.EquipTarget, out var holder)) // Delta V - Equipee -> EquipTarget
+        if (!TryComp<LoudspeakerHolderComponent>(args.EquipTarget, out var holder)) // Delta V - Equipee -> EquipTarget
             return;
 
         holder.Loudspeakers.Remove(uid);
@@ -53,17 +54,17 @@ public sealed class LoudSpeakerSystem : EntitySystem
         DoRemovalCheck(args.EquipTarget, holder); // Delta V - Equipee -> EquipTarget
     }
 
-    private void OnEquippedHands(EntityUid uid, Components.LoudspeakerComponent comp, GotEquippedHandEvent args)
+    private void OnEquippedHands(EntityUid uid, LoudspeakerComponent comp, GotEquippedHandEvent args)
     {
         if (!comp.WorksInHand)
             return;
 
-        EnsureComp<Components.LoudspeakerHolderComponent>(args.User).Loudspeakers.Add(uid);
+        EnsureComp<LoudspeakerHolderComponent>(args.User).Loudspeakers.Add(uid);
     }
 
-    private void OnUnequippedHands(EntityUid uid, Components.LoudspeakerComponent comp, GotUnequippedHandEvent args)
+    private void OnUnequippedHands(EntityUid uid, LoudspeakerComponent comp, GotUnequippedHandEvent args)
     {
-        if (!TryComp<Components.LoudspeakerHolderComponent>(args.User, out var holder))
+        if (!TryComp<LoudspeakerHolderComponent>(args.User, out var holder))
             return;
 
         holder.Loudspeakers.Remove(uid);
@@ -71,12 +72,12 @@ public sealed class LoudSpeakerSystem : EntitySystem
         DoRemovalCheck(args.User, holder);
     }
 
-    private void GetLoudSpeakers(Entity<Components.LoudspeakerHolderComponent> ent, ref GetLoudspeakerEvent args)
+    private void GetLoudSpeakers(Entity<LoudspeakerHolderComponent> ent, ref GetLoudspeakerEvent args)
     {
         args.Loudspeakers = ent.Comp.Loudspeakers;
     }
 
-    private void OnGetLoudspeakerData(Entity<Components.LoudspeakerComponent> ent, ref GetLoudspeakerDataEvent args)
+    private void OnGetLoudspeakerData(Entity<LoudspeakerComponent> ent, ref GetLoudspeakerDataEvent args)
     {
         args.IsActive = ent.Comp.IsActive;
 
@@ -86,7 +87,7 @@ public sealed class LoudSpeakerSystem : EntitySystem
         args.SpeechSounds = ent.Comp.SpeechSounds;
     }
 
-    private void OnGetSpeechSound(Entity<Components.LoudspeakerHolderComponent> ent, ref GetSpeechSoundEvent args)
+    private void OnGetSpeechSound(Entity<LoudspeakerHolderComponent> ent, ref GetSpeechSoundEvent args)
     {
 
         foreach (var loudspeaker in ent.Comp.Loudspeakers)
@@ -104,7 +105,7 @@ public sealed class LoudSpeakerSystem : EntitySystem
         }
     }
 
-    private void OnExamined(Entity<Components.LoudspeakerComponent> ent, ref ExaminedEvent args)
+    private void OnExamined(Entity<LoudspeakerComponent> ent, ref ExaminedEvent args)
     {
         var state = ent.Comp.IsActive ? "on" : "off";
 
@@ -115,7 +116,7 @@ public sealed class LoudSpeakerSystem : EntitySystem
         args.PushMarkup(message);
     }
 
-    private void OnGetVerbs(Entity<Components.LoudspeakerComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    private void OnGetVerbs(Entity<LoudspeakerComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract
             || !ent.Comp.CanToggle)
@@ -138,18 +139,41 @@ public sealed class LoudSpeakerSystem : EntitySystem
         args.Verbs.Add(toggleLoudspeakerVerb);
     }
 
+    // Original goob code was duplicated in chat and radio systems, moved here and slightly tweaked to avoid that.
+    public int? GetLoudspeakerFontSize(EntityUid messageSource, bool isRadio = false, bool isChat = false)
+        {
+            int? loudSpeakFont = null;
+
+            var getLoudspeakerEv = new GetLoudspeakerEvent();
+            RaiseLocalEvent(messageSource, ref getLoudspeakerEv);
+
+            if (getLoudspeakerEv.Loudspeakers != null)
+                foreach (var loudspeaker in getLoudspeakerEv.Loudspeakers)
+                {
+                    var loudSpeakerEv = new GetLoudspeakerDataEvent();
+                    RaiseLocalEvent(loudspeaker, ref loudSpeakerEv);
+
+                    if (loudSpeakerEv.IsActive && (isRadio && loudSpeakerEv.AffectRadio || isChat && loudSpeakerEv.AffectChat))
+                    {
+                        loudSpeakFont = loudSpeakerEv.FontSize;
+                        break;
+                    }
+                }
+
+            return loudSpeakFont;
+        }
+
     #region Helper methods
 
-    private void DoRemovalCheck(EntityUid equipee, Components.LoudspeakerHolderComponent comp)
+    private void DoRemovalCheck(EntityUid equipee, LoudspeakerHolderComponent comp)
     {
         if (comp.Loudspeakers.Count == 0) // only remove when theres no loudspeakers
         {
-            RemComp<Components.LoudspeakerHolderComponent>(equipee);
-            return;
+            RemComp<LoudspeakerHolderComponent>(equipee);
         }
     }
 
-    private void ToggleLoudspeakerEffect(EntityUid user, Entity<Components.LoudspeakerComponent> loudspeaker)
+    private void ToggleLoudspeakerEffect(EntityUid user, Entity<LoudspeakerComponent> loudspeaker)
     {
         var state = !loudspeaker.Comp.IsActive ? "on" : "off";
 
