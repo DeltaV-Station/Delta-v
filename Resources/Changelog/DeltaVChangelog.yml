@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: sheepism
-  changes:
-  - message: The advanced microwave is now aligned with all the other microwaves.
-    type: Tweak
-  id: 2252
-  time: '2026-04-26T13:28:59.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5731
 - author: BigMaxPorter
   changes:
   - message: Increased Rad Protection of Reinforced Walls and High Security Airlocks
@@ -4419,4 +4412,11 @@
   id: 2751
   time: '2026-12-08T19:22:23.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6828
+- author: MilonPL
+  changes:
+  - message: Fixed invalid Station Reports crashing the EOR window.
+    type: Fix
+  id: 2752
+  time: '2026-12-09T23:07:08.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6844
 Order: 1
