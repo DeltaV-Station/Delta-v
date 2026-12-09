@@ -147,18 +147,18 @@ public sealed class LoudSpeakerSystem : EntitySystem
         var getLoudspeakerEv = new GetLoudspeakerEvent();
         RaiseLocalEvent(messageSource, ref getLoudspeakerEv);
 
-        if (getLoudspeakerEv.Loudspeakers != null)
-        {
-            foreach (var loudspeaker in getLoudspeakerEv.Loudspeakers)
-            {
-                var loudSpeakerEv = new GetLoudspeakerDataEvent();
-                RaiseLocalEvent(loudspeaker, ref loudSpeakerEv);
+        if (getLoudspeakerEv.Loudspeakers is null)
+            return null;
 
-                if (loudSpeakerEv.IsActive && (isRadio && loudSpeakerEv.AffectRadio || isChat && loudSpeakerEv.AffectChat))
-                {
-                    loudSpeakFont = loudSpeakerEv.FontSize;
-                    break;
-                }
+        foreach (var loudspeaker in getLoudspeakerEv.Loudspeakers)
+        {
+            var loudSpeakerEv = new GetLoudspeakerDataEvent();
+            RaiseLocalEvent(loudspeaker, ref loudSpeakerEv);
+
+            if (loudSpeakerEv.IsActive && (isRadio && loudSpeakerEv.AffectRadio || isChat && loudSpeakerEv.AffectChat))
+            {
+                loudSpeakFont = loudSpeakerEv.FontSize;
+                break;
             }
         }
 
