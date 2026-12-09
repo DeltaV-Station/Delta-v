@@ -11,7 +11,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Loudspeaker.Systems;
 
-public sealed class LoudSpeakerSystem : EntitySystem
+public sealed class LoudspeakerSystem : EntitySystem // Delta V - renamed for consistency
 {
 
     [Dependency] private readonly SharedAudioSystem _audio = default!;
@@ -36,38 +36,38 @@ public sealed class LoudSpeakerSystem : EntitySystem
 
     }
 
-    private void OnEquipped(EntityUid uid, LoudspeakerComponent comp, GotEquippedEvent args)
+    private void OnEquipped(Entity<LoudspeakerComponent> ent, ref GotEquippedEvent args) // Delta V - EntityUid to Entity
     {
-        if (!args.SlotFlags.HasFlag(comp.RequiredSlot))
+        if (!args.SlotFlags.HasFlag(ent.Comp.RequiredSlot))
             return;
 
-        EnsureComp<LoudspeakerHolderComponent>(args.EquipTarget).Loudspeakers.Add(uid); // Delta V - Equipee -> EquipTarget
+        EnsureComp<LoudspeakerHolderComponent>(args.EquipTarget).Loudspeakers.Add(ent); // Delta V - Equipee -> EquipTarget
     }
 
-    private void OnUnequipped(EntityUid uid, LoudspeakerComponent comp, GotUnequippedEvent args)
+    private void OnUnequipped(Entity<LoudspeakerComponent> ent, ref GotUnequippedEvent args) // Delta V - EntityUid to Entity
     {
         if (!TryComp<LoudspeakerHolderComponent>(args.EquipTarget, out var holder)) // Delta V - Equipee -> EquipTarget
             return;
 
-        holder.Loudspeakers.Remove(uid);
+        holder.Loudspeakers.Remove(ent);
 
         DoRemovalCheck(args.EquipTarget, holder); // Delta V - Equipee -> EquipTarget
     }
 
-    private void OnEquippedHands(EntityUid uid, LoudspeakerComponent comp, GotEquippedHandEvent args)
+    private void OnEquippedHands(Entity<LoudspeakerComponent> ent, ref GotEquippedHandEvent args) // Delta V - EntityUid to Entity
     {
-        if (!comp.WorksInHand)
+        if (!ent.Comp.WorksInHand)
             return;
 
-        EnsureComp<LoudspeakerHolderComponent>(args.User).Loudspeakers.Add(uid);
+        EnsureComp<LoudspeakerHolderComponent>(args.User).Loudspeakers.Add(ent);
     }
 
-    private void OnUnequippedHands(EntityUid uid, LoudspeakerComponent comp, GotUnequippedHandEvent args)
+    private void OnUnequippedHands(Entity<LoudspeakerComponent> ent, ref GotUnequippedHandEvent args) // Delta V - EntityUid to Entity
     {
         if (!TryComp<LoudspeakerHolderComponent>(args.User, out var holder))
             return;
 
-        holder.Loudspeakers.Remove(uid);
+        holder.Loudspeakers.Remove(ent);
 
         DoRemovalCheck(args.User, holder);
     }
