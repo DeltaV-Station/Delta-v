@@ -166,18 +166,9 @@
       types:
         Slash: 15
         Structural: 24
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      melee:
-        reagents:
-        - ReagentId: GastroToxin
-          Quantity: 20
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: GastroToxin
-        Quantity: 20
+    - SolutionVenomAsakim
   #- type: NightVision # DeltaV - moved to eye organ
   #  isEquipment: false
   #  color: "#ae65bf"
@@ -217,6 +208,22 @@
     color: "#ae65bf"
     activateSound: null
     deactivateSound: null
+
+- type: entity
+  parent: [ SolutionWeapon, SolutionTiny ]
+  id: SolutionVenomAsakim
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 30
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 30
 
 - type: entity
   parent: OrganBase

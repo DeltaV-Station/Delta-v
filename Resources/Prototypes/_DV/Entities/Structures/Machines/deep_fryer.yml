@@ -91,10 +91,10 @@
       - bitter
       - rancid
       - awful
-  - type: SolutionContainerManager
-    solutions:
-      vat_oil:
-        maxVol: 100
+  - type: Solution
+    id: vat_oil
+    solution:
+      maxVol: 100
   - type: DrainableSolution
     solution: vat_oil
   - type: ExaminableSolution

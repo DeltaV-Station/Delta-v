@@ -1,17 +1,24 @@
 ﻿- type: entity
-  parent: DrinkBottleGlassBaseFull
-  id: DrinkJaegermisterBottleFull
   name: jaegermister bottle
-  description: A bittersweet alcohol that hasn't changed its recipe in nearly a thousand years.
+  parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
+  id: DrinkBottleJaegermister
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Jaegermister
-          Quantity: 100
   - type: Label
     currentLabel: reagent-name-jaegermister # DeltaV - Label localisation
   - type: Sprite
     sprite: _DEN/Objects/Consumable/Drinks/jaegermisterbottle.rsi
-  - type: Sealable
+
+- type: entity
+  parent: DrinkBottleJaegermister
+  id: DrinkJaegermisterBottleFull
+  name: jaegermister bottle
+  description: A bittersweet alcohol that hasn't changed its recipe in nearly a thousand years.
+  suffix: Full
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Jaegermister
+        Quantity: 120
+  - type: Sprite
+    sprite: _DEN/Objects/Consumable/Drinks/jaegermisterbottle.rsi

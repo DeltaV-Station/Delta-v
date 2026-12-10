@@ -8,13 +8,11 @@ namespace Content.Shared._DV.Xenoarcheology.XenoArtifacts.Triggers.Systems;
 
 public sealed class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsageComponent>
 {
-    private EntityQuery<XenoArtifactComponent> _xenoArtifactQuery;
+    [Dependency] private readonly EntityQuery<XenoArtifactComponent> _xenoArtifactQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _xenoArtifactQuery = GetEntityQuery<XenoArtifactComponent>();
 
         XATSubscribeDirectEvent<PsionicPowerDetectedEvent>(OnPowerDetected);
         SubscribeLocalEvent<GlimmerEventEndedEvent>(OnGlimmerEventEnded);
