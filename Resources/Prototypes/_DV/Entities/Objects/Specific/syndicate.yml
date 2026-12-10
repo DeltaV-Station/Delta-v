@@ -52,6 +52,10 @@
   description: A small plastic card used by nuclear operatives to purchase ships.
   components:
   - type: ShipToken
+    tokens: 1
   - type: Sprite
     sprite: _DV/Objects/Specific/Syndicate/syndicate_ship_token.rsi
     state: syndicate-ship-token
+  - type: Tag
+    tags:
+    - NukeOpsToken

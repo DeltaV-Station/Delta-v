@@ -260,6 +260,10 @@
   components:
   - type: ShipyardConsole
     useTokens: true
+    usedToken: 
+      whitelist:
+        tags:
+        - NukeOpsToken
     singleUse: true
     channel: Syndicate
     useStationFunds: false

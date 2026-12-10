@@ -7,6 +7,7 @@ shipyard-console-docking = {$vessel} is en route to the station. ETA approximate
 shipyard-console-purchase = Purchase
 shipyard-console-price-free = Free
 shipyard-console-tokens = Tokens
+shipyard-console-menu-tokens-amount = Tokens: {$amount}
 
 # Vessel Categories
 vessel-category-civilian = Civilian
@@ -23,5 +24,3 @@ vessel-category-transport = Transport
 vessel-category-centcomm = CentComm
 vessel-category-ert = ERT
 vessel-category-nuclear-operative = Nuclear Operative
-
-shipyard-console-menu-tokens-amount = Tokens: {$amount}

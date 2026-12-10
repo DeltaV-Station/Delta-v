@@ -115,10 +115,10 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
 
     public void UpdateState(ShipyardConsoleState state)
     {
-        if (state.TokenUse)
-            BankAccountLabel.Text = Loc.GetString("shipyard-console-menu-tokens-amount", ("amount", state.Tokens.ToString()));
+        if (Console.Comp.UseTokens)
+            BankAccountLabel.Text = Loc.GetString("shipyard-console-menu-tokens-amount", ("amount", Console.Comp.Tokens));
         else
-            BankAccountLabel.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", state.Balance.ToString()));
+            BankAccountLabel.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", state.Balance));
         PopulateProducts(Console);
     }
 }
