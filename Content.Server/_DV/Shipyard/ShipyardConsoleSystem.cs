@@ -121,7 +121,10 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
 
     private void OnOpened(Entity<ShipyardConsoleComponent> ent, ref BoundUIOpenedEvent args)
     {
-        UpdateUI(ent);
+        if (ent.Comp.UseTokens)
+            UpdateUI(ent.Owner);
+        else
+            UpdateUI(ent);
     }
 
     private void UpdateUI(Entity<ShipyardConsoleComponent> ent)
