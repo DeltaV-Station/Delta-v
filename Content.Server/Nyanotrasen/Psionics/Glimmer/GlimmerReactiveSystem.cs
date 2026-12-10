@@ -36,6 +36,7 @@ namespace Content.Server.Psionics.Glimmer
         [Dependency] private readonly SharedAmbientSoundSystem _sharedAmbientSoundSystem = default!;
         [Dependency] private readonly IRobustRandom _random = default!;
         [Dependency] private readonly LightningSystem _lightning = default!;
+        [Dependency] private readonly SharedMapSystem _map = default!;
         [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
         [Dependency] private readonly EntityLookupSystem _entityLookupSystem = default!;
         [Dependency] private readonly AnchorableSystem _anchorableSystem = default!;
@@ -241,7 +242,8 @@ namespace Content.Server.Psionics.Glimmer
 
         private void OnAnchorStateChanged(EntityUid uid, SharedGlimmerReactiveComponent component, AnchorStateChangedEvent args)
         {
-            if (!args.Anchored && component.Locked)
+            // Don't re-anchor if we're trying to delete it
+            if (!args.Anchored && component.Locked && !args.Detaching && !TerminatingOrDeleted(uid))
             {
                 AnchorOrExplode(uid);
             }
@@ -340,9 +342,9 @@ namespace Content.Server.Psionics.Glimmer
 
             if (TryComp<MapGridComponent>(gridUid, out var grid))
             {
-                var tileIndices = grid.TileIndicesFor(coordinates);
+                var tileIndices = _map.TileIndicesFor((gridUid.Value, grid), coordinates);
 
-                if (_anchorableSystem.TileFree(grid, tileIndices, physics.CollisionLayer, physics.CollisionMask) &&
+                if (_anchorableSystem.TileFree((gridUid.Value, grid), tileIndices, physics.CollisionLayer, physics.CollisionMask) &&
                     _transform.AnchorEntity(uid, xform))
                 {
                     return;
