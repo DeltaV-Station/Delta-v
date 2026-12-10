@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared.Chat;
 using Content.Shared.Database;
+using Content.Shared.Ghost; // DeltaV
 using Content.Shared.IdentityManagement;
 using Content.Shared.Radio;
 using Content.Shared._DV.Chat; // DeltaV - chat enhancements

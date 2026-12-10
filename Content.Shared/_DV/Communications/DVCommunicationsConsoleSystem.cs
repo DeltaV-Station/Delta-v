@@ -20,6 +20,7 @@ public abstract class SharedDVCommunicationsConsoleSystem : EntitySystem
     [Dependency] protected readonly AccessReaderSystem AccessReader = default!;
     [Dependency] protected readonly ISharedAdminLogManager AdminLog = default!;
     [Dependency] private readonly SharedDVStationKeycardAuthenticationDeviceSystem _stationKeycardAuthenticationDevice = default!;
+    [Dependency] private readonly IdentitySystem _identity = default!;
 
     public override void Initialize()
     {
@@ -76,14 +77,13 @@ public abstract class SharedDVCommunicationsConsoleSystem : EntitySystem
         if (!AccessReader.IsAllowed(args.Actor, ent))
             return;
 
-        var identity = new TryGetIdentityShortInfoEvent(ent, args.Actor);
-        RaiseLocalEvent(identity);
+        var identity = _identity.GetIdentityShortInfo(args.Actor, ent);
 
         Loc.TryGetString(ent.Comp.AnnouncementTitle, out var title);
         title ??= ent.Comp.AnnouncementTitle;
 
         var msg = args.Announcement;
-        msg += "\n" + Loc.GetString("comms-console-announcement-sent-by") + " " + identity.Title;
+        msg += "\n" + Loc.GetString("comms-console-announcement-sent-by") + " " + identity;
 
         if (ent.Comp.GlobalAnnouncements)
         {
