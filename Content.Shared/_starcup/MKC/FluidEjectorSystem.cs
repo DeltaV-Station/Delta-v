@@ -39,7 +39,7 @@ public sealed partial class FluidEjectorSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BodyComponent, SolutionContainerChangedEvent>(_body.RelayEvent); // DeltaV - no solution refactor yet
+        SubscribeLocalEvent<BodyComponent, SolutionChangedEvent>(_body.RelayEvent);
         SubscribeLocalEvent<FluidEjectorComponent, BodyRelayedEvent<SolutionContainerChangedEvent>>(OnSolutionChanged); // DeltaV - no solution refactor yet
     }
 
