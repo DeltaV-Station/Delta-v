@@ -15,7 +15,7 @@ public sealed class PlayerAccuracyModifierSystem : EntitySystem
         SubscribeLocalEvent<PlayerAccuracyModifierComponent, GunInaccuracyEvent>(OnGunInaccuracyEvent);
     }
 
-    public void OnGunInaccuracyEvent(Entity<PlayerAccuracyModifierComponent> ent, ref GunInaccuracyEvent args)
+    private void OnGunInaccuracyEvent(Entity<PlayerAccuracyModifierComponent> ent, ref GunInaccuracyEvent args)
     {
         var random = _random.NextFloat(-0.5f, 0.5f);
         args.Angle += ent.Comp.MaxSpreadAngle.Theta * random;
