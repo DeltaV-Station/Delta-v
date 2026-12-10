@@ -242,7 +242,8 @@ namespace Content.Server.Psionics.Glimmer
 
         private void OnAnchorStateChanged(EntityUid uid, SharedGlimmerReactiveComponent component, AnchorStateChangedEvent args)
         {
-            if (!args.Anchored && component.Locked)
+            // Don't re-anchor if we're trying to delete it
+            if (!args.Anchored && component.Locked && !args.Detaching && !TerminatingOrDeleted(uid))
             {
                 AnchorOrExplode(uid);
             }
