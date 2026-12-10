@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseStructure
+  parent: [Solution, BaseStructure]
   id: Oracle
   name: Oracle
   description: It asks for items in exchange for knowledge. No one knows how it works.
@@ -17,10 +17,10 @@
   - type: Speech
     speechSounds: Tenor
   - type: Psionic
-  - type: SolutionContainerManager
-    solutions:
-      fountain:
-        maxVol: 200
+  - type: Solution
+    id: fountain
+    solution:
+      maxVol: 200
   - type: Edible
     edible: Drink
     solution: fountain

@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseItem
+  parent: [Solution, BaseItem]
   id: BaseAmphora
   name: amphora
   description: It's an earthenware jar suitable for carrying liquids, an example of ancient technology.
@@ -12,10 +12,10 @@
     sprite: Nyanotrasen/Objects/Specific/Chapel/amphorae.rsi
   - type: StaticPrice
     price: 50
-  - type: SolutionContainerManager
-    solutions:
-      jar:
-        maxVol: 120
+  - type: Solution
+    id: jar
+    solution:
+      maxVol: 120
   - type: Edible
     edible: Drink
     solution: jar
