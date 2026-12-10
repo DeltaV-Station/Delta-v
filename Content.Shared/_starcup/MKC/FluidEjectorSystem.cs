@@ -74,7 +74,7 @@ public sealed partial class FluidEjectorSystem : EntitySystem
         if (_mobState.IsDead(args.Body.Owner))
             return;
 
-        if (args.Args.Solution.Comp.Solution.Name != ent.Comp.Solution) // DeltaV - Solution.Comp.Id -> Solution.Comp.Solution.Name
+        if (args.Args.Solution.Comp.Id == ent.Comp.Solution)
             return;
 
         var bloodReagentEvent = new MetabolismExclusionEvent();
