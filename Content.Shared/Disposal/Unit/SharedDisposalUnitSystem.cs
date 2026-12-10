@@ -188,6 +188,16 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
         return DisposalsPressureState.Ready;
     }
 
+    // Begin DeltaV - DumpableSystem still dumps straight into disposal units (no dumpable verb events)
+    public void DoInsertDisposalUnit(EntityUid uid, EntityUid toInsert, EntityUid user, DisposalUnitComponent? disposal = null)
+    {
+        if (!Resolve(uid, ref disposal))
+            return;
+
+        Insert((uid, disposal), toInsert, user);
+    }
+    // End DeltaV
+
     /// <summary>
     /// Handles the actual insertion of an entity into a disposal unit.
     /// </summary>
