@@ -16,7 +16,7 @@ public sealed class SolutionPurgeRegenerationTests : GameTest
 {
     private static readonly EntProtoId AdvancedMop = "AdvMopItem";
     private static readonly ProtoId<ReagentPrototype> Water = "Water";
-    private static readonly ProtoId<ReagentPrototype> NotWater = "DexalinPlus";
+    private static readonly ProtoId<ReagentPrototype> NotWater = "Dexalin"; // DeltaV - DexalinPlus is abstract
 
     [SidedDependency(Side.Server)] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
 
