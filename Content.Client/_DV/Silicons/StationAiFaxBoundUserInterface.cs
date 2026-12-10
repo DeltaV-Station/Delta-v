@@ -10,6 +10,7 @@ namespace Content.Client._DV.Silicons;
 [UsedImplicitly]
 public sealed class StationAiFaxBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
+    [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly IFileDialogManager _fileDialogManager = default!;
 
     private StationAiFaxWindow? _window;
@@ -29,7 +30,7 @@ public sealed class StationAiFaxBoundUserInterface(EntityUid owner, Enum uiKey) 
         _window.ShredPressed += OnShredPressed;
         _window.DuplicatePressed += OnDuplicatePressed;
 
-        UpdateFaxes(EntMan.System<SharedContainerSystem>().EnsureContainer<Container>(Owner, StationAiFaxComponent.Container, out _));
+        UpdateFaxes(_container.EnsureContainer<Container>(Owner, StationAiFaxComponent.Container, out _));
     }
 
     private async void OnFileButtonPressed()

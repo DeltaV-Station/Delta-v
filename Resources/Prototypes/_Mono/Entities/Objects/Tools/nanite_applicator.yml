@@ -23,11 +23,12 @@
     - Applicating
     useSound:
       collection: Welder
+  - type: SolutionManager # Required by the upstream fuel or regeneration update loop.
   - type: Welder
     fuelReagent: NaniteFuel
     onlyDisplayFuel: true
   - type: RefillableSolution
-    solution: Welder
+    solution: welder
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
@@ -66,7 +67,7 @@
     layers:
     - state: icon
   - type: SolutionRegeneration
-    solution: Welder
+    solution: welder
     generated:
       reagents:
       - ReagentId: NaniteFuel
@@ -96,7 +97,7 @@
     layers:
     - state: icon
   - type: SolutionRegeneration
-    solution: Welder
+    solution: welder
     generated:
       reagents:
       - ReagentId: NaniteFuel

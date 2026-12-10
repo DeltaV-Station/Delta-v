@@ -22,13 +22,11 @@ public abstract class SharedItemSwitchSystem : EntitySystem
     [Dependency] private readonly SharedItemSystem _item = default!;
     [Dependency] private readonly ClothingSystem _clothing = default!;
 
-    private EntityQuery<ItemSwitchComponent> _query;
+    [Dependency] private readonly EntityQuery<ItemSwitchComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<ItemSwitchComponent>();
 
         SubscribeLocalEvent<ItemSwitchComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ItemSwitchComponent, UseInHandEvent>(OnUseInHand);

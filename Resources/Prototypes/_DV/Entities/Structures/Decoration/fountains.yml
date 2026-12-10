@@ -65,6 +65,7 @@
   components:
   - type: Sprite
     sprite: _DV/Structures/Decoration/fountains.rsi
+  - type: SolutionManager
   - type: SolutionRegeneration
     solution: tank
     generated:

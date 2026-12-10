@@ -10,6 +10,7 @@
     - state: large-round-base
     - state: large-round-base-overlay
       shader: unshaded
+  - type: SolutionManager
   - type: SolutionRegeneration
     solution: tank
     generated:

@@ -17,20 +17,13 @@ public sealed partial class WeatherEffectsSystem : EntitySystem
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedWeatherSystem _weather = default!;
 
-    private EntityQuery<MapGridComponent> _gridQuery;
+    [Dependency] private readonly EntityQuery<MapGridComponent> _gridQuery = default!;
 
     /// <summary>
     /// How long to wait between updating weather effects.
     /// </summary>
     [DataField]
     public TimeSpan UpdateDelay = TimeSpan.FromSeconds(1);
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _gridQuery = GetEntityQuery<MapGridComponent>();
-    }
 
     public override void Update(float frameTime)
     {

@@ -1,7 +1,6 @@
 using System.Linq;
 using Content.Server._DV.Footprints.Components;
 using Content.Shared._EE.Flight;
-using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Fluids;
@@ -20,15 +19,13 @@ public sealed class PuddleFootPrintsSystem : EntitySystem
     [Dependency] private readonly SharedFlightSystem _flight = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
 
-    private EntityQuery<FlightComponent> _flightQuery;
+    [Dependency] private readonly EntityQuery<FlightComponent> _flightQuery = default!;
 
     private static readonly ProtoId<ReagentPrototype> WaterPrototype = "Water";
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _flightQuery = GetEntityQuery<FlightComponent>();
 
         SubscribeLocalEvent<PuddleFootPrintsComponent, EndCollideEvent>(OnEndCollide);
     }
@@ -52,12 +49,9 @@ public sealed class PuddleFootPrintsSystem : EntitySystem
         if (!TryComp<PuddleComponent>(puddle, out var puddleComp))
             return;
 
-        if (!TryComp<SolutionManagerComponent>(puddle, out var solutionManager))
-            return;
-
-        if (!_solutionContainer.ResolveSolution((puddle, solutionManager),
+        if (!_solutionContainer.ResolveSolution(puddle.Owner,
                 puddleComp.SolutionName,
-            ref puddleComp.Solution,
+                ref puddleComp.Solution,
                 out var solution))
             return;
 

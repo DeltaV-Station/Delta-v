@@ -121,11 +121,11 @@
       map: [ "enum.AmmoVisualLayers.Tip" ]
       color: "#950ea9"
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        reagents:
-        - ReagentId: Lernaea
-          Quantity: 5
+  - type: Solution
+    id: ammo
+    solution:
+      reagents:
+      - ReagentId: Lernaea
+        Quantity: 5
   - type: SolutionTransfer
     maxTransferAmount: 5

@@ -22,6 +22,7 @@
       shader: unshaded
   - type: Item
     sprite: _DV/Objects/Tools/syndielighter.rsi
+  - type: SolutionManager
   - type: Welder #removed lighting and upkeep to make it easier to judge how many shots you have
     fuelConsumption: 0
     fuelLitCost: 0
@@ -29,7 +30,7 @@
   - type: SolutionAmmoProvider
     proto: BulletLighterIncendiary
     fireCost: 3
-    solutionId: Welder
+    solutionId: welder
   - type: ComponentToggler
     components:
     - type: Gun
@@ -69,7 +70,7 @@
     radius: 2 #much stronger than the other lighters
     color: green
   - type: SolutionRegeneration
-    solution: Welder
+    solution: welder
     generated:
       reagents:
       - ReagentId: WeldingFuel
@@ -83,6 +84,7 @@
   id: BaseBrandedLighterNerfed
   suffix: Nerfed
   components:
+  - type: SolutionManager
   - type: Welder
     fuelConsumption: 0.01
     fuelLitCost: 0.1

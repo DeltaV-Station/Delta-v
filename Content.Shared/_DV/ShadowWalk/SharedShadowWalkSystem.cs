@@ -30,19 +30,15 @@ public sealed partial class SharedShadowWalkSystem : EntitySystem
     /// </summary>
     private const float MovableUnstickMargin = 1f;
 
-    private EntityQuery<LightLevelHealthComponent> _lightHealthQuery;
-    private EntityQuery<PhysicsComponent> _physicsQuery;
-    private EntityQuery<ProjectileComponent> _projectileQuery;
+    [Dependency] private readonly EntityQuery<LightLevelHealthComponent> _lightHealthQuery = default!;
+    [Dependency] private readonly EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    [Dependency] private readonly EntityQuery<ProjectileComponent> _projectileQuery = default!;
 
     private readonly List<EntityUid> _toRemove = [];
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _lightHealthQuery = GetEntityQuery<LightLevelHealthComponent>();
-        _physicsQuery = GetEntityQuery<PhysicsComponent>();
-        _projectileQuery = GetEntityQuery<ProjectileComponent>();
 
         SubscribeLocalEvent<ShadowWalkerComponent, PreventCollideEvent>(OnPreventCollide);
     }

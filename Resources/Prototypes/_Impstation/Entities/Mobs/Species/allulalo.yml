@@ -68,12 +68,9 @@
     damage:
       types:
         Piercing: 4
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      melee:
-        reagents:
-        - ReagentId: Ethanotoxin
-          Quantity: 4 #you can bite someone four times. upped from two based on feedback
+    - SolutionAllulaloBite
   - type: MeleeChemicalInjector
     solution: melee
   - type: SolutionRegeneration
@@ -383,3 +380,15 @@
       limit: 2
       required: false
 # End Delta V Additions
+
+- type: entity
+  parent: Solution
+  id: SolutionAllulaloBite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      reagents:
+      - ReagentId: Ethanotoxin
+        Quantity: 4 #you can bite someone four times. upped from two based on feedback

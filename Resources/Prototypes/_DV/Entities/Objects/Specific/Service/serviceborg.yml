@@ -142,6 +142,7 @@
       reagents:
       - ReagentId: Flour
         Quantity: 60
+  - type: SolutionManager
   - type: SolutionRegeneration
     solution: food
     duration: 20
@@ -174,11 +175,11 @@
     containers:
       storagebase: !type:Container
       beakerSlot: !type:ContainerSlot
-  - type: SolutionContainerManager
-    solutions:
-      dispenser:
-        maxVol: 5000
-        canReact: true
+  - type: Solution
+    id: dispenser
+    solution:
+      maxVol: 5000
+      canReact: true
   - type: ReagentDispenser
     beakerSlot:
       whitelist:
@@ -238,10 +239,10 @@
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
-  - type: SolutionContainerManager
-    solutions:
-      dispenser:
-        maxVol: 5000
+  - type: Solution
+    id: dispenser
+    solution:
+      maxVol: 5000
   - type: ReagentDispenser
     beakerSlot:
       whitelist:

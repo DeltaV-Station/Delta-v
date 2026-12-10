@@ -9,6 +9,7 @@
       reagents:
       - ReagentId: Amnestizine
         Quantity: 10
+  - type: SolutionManager
   - type: SolutionRegeneration
     solution: hypospray
     generated:
@@ -42,6 +43,7 @@
       reagents:
       - ReagentId: CombatNanites
         Quantity: 20
+  - type: SolutionManager
   - type: SolutionRegeneration
     solution: hypospray
     generated:

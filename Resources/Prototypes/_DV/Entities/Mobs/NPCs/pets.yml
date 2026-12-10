@@ -215,13 +215,9 @@
       damage:
         types:
           Piercing: 6 #take dmg to heal dmg
-    - type: SolutionContainerManager
+    - type: SolutionManager
       solutions:
-        melee:
-          maxVol: 30
-          reagents:
-          - ReagentId: Omnizine
-            Quantity: 30 #5 bites to heal 90hp/1 min
+      - SolutionSilviaBite
     - type: MeleeChemicalInjector
       solution: melee
       transferAmount: 6 #heals 24 burn/brute/air/toxin in 12seconds/minus 6 brute per bite
@@ -310,3 +306,16 @@
     - DoorBumpOpener
     - VimPilot
     - AnomalyHost
+
+- type: entity
+  parent: Solution
+  id: SolutionSilviaBite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 30 # 5 bites to heal 90hp/1 min

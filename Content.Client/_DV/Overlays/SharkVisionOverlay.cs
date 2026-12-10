@@ -1,9 +1,9 @@
 using System.Linq;
 using System.Numerics;
-using Content.Client.Body.Systems;
 using Content.Client.Stealth;
 using Content.Shared._DV.Overlays.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -89,42 +89,73 @@ public sealed class SharkVisionOverlay : Overlay
     private void GetVisionEntities(ProtoId<ReagentPrototype>[] bloodPrototypes, MapId mapId, Angle eyeRot)
     {
         _entries.Clear();
-        var entities = _entity.EntityQueryEnumerator<BloodstreamComponent, SpriteComponent, TransformComponent>();
-        while (entities.MoveNext(out var uid, out var bloodstream, out var sprite, out var xform))
+        var managers = _entity.EntityQueryEnumerator<SolutionManagerComponent, SpriteComponent, TransformComponent>();
+        while (managers.MoveNext(out var uid, out var manager, out var sprite, out var xform))
         {
-            if (!CanSee(uid, sprite))
+            if (xform.MapID != mapId || !CanSee(uid, sprite))
                 continue;
 
-            // Luckily, players are also SolutionContainerManagerComponent, so let's check for a bloodstream and check for bleeds
-            if (bloodstream.BleedAmount <= 0)
-                continue;
-
-            // Someone calculate the Big O notation of this lmao
-            var bloodFound = bloodstream.BloodReferenceSolution.Contents.Any(reagentKey => bloodPrototypes.Any(x => reagentKey.Reagent.Prototype == x));
-
-            if (!bloodFound)
-                continue;
-
-            var entity = uid;
-            // Parent container check
-            if (_container.TryGetOuterContainer(uid, xform, out var container))
+            if (_entity.TryGetComponent(uid, out BloodstreamComponent? bloodstream))
             {
-                var owner = container.Owner;
+                if (bloodstream.BleedAmount > 0 && ContainsBlood(bloodstream.BloodReferenceSolution, bloodPrototypes))
+                    AddEntry(uid, sprite, xform, mapId, eyeRot);
 
-                if (_entity.TryGetComponent<SpriteComponent>(owner, out var ownerSprite)
-                    && _entity.TryGetComponent<TransformComponent>(owner, out var ownerXform))
-                {
-                    entity = owner;
-                    sprite = ownerSprite;
-                    xform = ownerXform;
-                }
+                continue;
             }
 
-            if (_entries.Any(e => e.Ent.Owner == entity))
+            foreach (var (_, solution) in _solution.EnumerateSolutions((uid, manager)))
+            {
+                if (!ContainsBlood(solution.Comp.Solution, bloodPrototypes))
+                    continue;
+
+                AddEntry(uid, sprite, xform, mapId, eyeRot);
+                break;
+            }
+        }
+
+        var solutions = _entity.EntityQueryEnumerator<SolutionComponent, SpriteComponent, TransformComponent>();
+        while (solutions.MoveNext(out var uid, out var solution, out var sprite, out var xform))
+        {
+            if (xform.MapID != mapId || !CanSee(uid, sprite) || _entity.HasComponent<SolutionManagerComponent>(uid))
                 continue;
 
-            _entries.Add(new SharkVisionRenderEntry((entity, sprite, xform), mapId, eyeRot));
+            if (ContainsBlood(solution.Solution, bloodPrototypes))
+                AddEntry(uid, sprite, xform, mapId, eyeRot);
         }
+    }
+
+    private static bool ContainsBlood(Solution solution, ProtoId<ReagentPrototype>[] bloodPrototypes)
+    {
+        foreach (var blood in bloodPrototypes)
+        {
+            if (solution.ContainsPrototype(blood))
+                return true;
+        }
+
+        return false;
+    }
+
+    private void AddEntry(EntityUid uid, SpriteComponent sprite, TransformComponent xform, MapId mapId, Angle eyeRot)
+    {
+        var entity = uid;
+        // Parent container check
+        if (_container.TryGetOuterContainer(uid, xform, out var container))
+        {
+            var owner = container.Owner;
+
+            if (_entity.TryGetComponent<SpriteComponent>(owner, out var ownerSprite)
+                && _entity.TryGetComponent<TransformComponent>(owner, out var ownerXform))
+            {
+                entity = owner;
+                sprite = ownerSprite;
+                xform = ownerXform;
+            }
+        }
+
+        if (_entries.Any(e => e.Ent.Owner == entity))
+            return;
+
+        _entries.Add(new SharkVisionRenderEntry((entity, sprite, xform), mapId, eyeRot));
     }
 
     private void Render(Entity<SpriteComponent, TransformComponent> ent,
