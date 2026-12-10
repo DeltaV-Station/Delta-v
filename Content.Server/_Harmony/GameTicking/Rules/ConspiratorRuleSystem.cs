@@ -15,12 +15,12 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Server._Harmony.GameTicking.Rules;
 
-public sealed class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRuleComponent>
+public sealed partial class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRuleComponent>
 {
-    // [Dependency] private readonly AntagSelectionSystem _antag = default!; // Delta V - Never used
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    // [Dependency] private AntagSelectionSystem _antag = default!; // Delta V - Never used
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {

@@ -10,9 +10,9 @@ namespace Content.Server.StationEvents;
 /// This handles scheduling and launching meteors at a station at regular intervals.
 /// TODO: there is 100% a world in which this is genericized and can be used for lots of basic event scheduling
 /// </summary>
-public sealed class MeteorSchedulerSystem : GameRuleSystem<MeteorSchedulerComponent>
+public sealed partial class MeteorSchedulerSystem : GameRuleSystem<MeteorSchedulerComponent>
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     protected override void Started(EntityUid uid, MeteorSchedulerComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

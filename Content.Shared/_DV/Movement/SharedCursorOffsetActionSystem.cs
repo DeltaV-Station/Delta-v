@@ -2,9 +2,9 @@ using Content.Shared.Actions;
 
 namespace Content.Shared._DV.Movement;
 
-public abstract class SharedCursorOffsetActionSystem : EntitySystem
+public abstract partial class SharedCursorOffsetActionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     public override void Initialize()
     {

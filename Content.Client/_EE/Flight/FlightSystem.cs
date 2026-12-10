@@ -5,9 +5,9 @@ using Content.Client._EE.Flight.Components;
 
 namespace Content.Client._EE.Flight;
 
-public sealed class FlightSystem : SharedFlightSystem
+public sealed partial class FlightSystem : SharedFlightSystem
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
     public override void Initialize()
     {
         base.Initialize();

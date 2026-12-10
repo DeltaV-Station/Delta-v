@@ -5,9 +5,9 @@ using Content.Shared.Movement.Systems;
 
 namespace Content.Server._DV.Movement;
 
-public sealed class CursorOffsetActionSystem : SharedCursorOffsetActionSystem
+public sealed partial class CursorOffsetActionSystem : SharedCursorOffsetActionSystem
 {
-    [Dependency] private readonly SharedContentEyeSystem _eye = default!;
+    [Dependency] private SharedContentEyeSystem _eye = default!;
 
     public override void Initialize()
     {

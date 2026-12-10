@@ -16,14 +16,14 @@ namespace Content.Server._DV.Psionics.Systems.PsionicPowers;
 /// <summary>
 /// This system lets a psionic user foretell the next event with some inconsistency.
 /// </summary>
-public sealed class PrecognitionPowerSystem : SharedPrecognitionPowerSystem
+public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSystem
 {
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     /// <summary>
     /// A map between game rule prototypes and their results to give.

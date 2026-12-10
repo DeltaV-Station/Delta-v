@@ -4,12 +4,12 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._DV.Fishing.Systems;
 
-public sealed class FishingPointsSystem : EntitySystem
+public sealed partial class FishingPointsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
 
-    [Dependency] private readonly EntityQuery<FishingPointsComponent> _query = default!;
+    [Dependency] private EntityQuery<FishingPointsComponent> _query = default!;
 
     #region Public API
 

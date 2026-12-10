@@ -27,7 +27,7 @@ public abstract partial class SharedPuddleSystem
     private static readonly FixedPoint2 MeleeHitTransferProportion = 0.25;
     [Dependency] private InjectorSystem _injectorSystem = default!;
 
-    [Dependency] protected readonly SafeSolutionThrowerSystem _safeSolutionThrower = default!; // DeltaV - Beer Goggles Safe Throw
+    [Dependency] protected SafeSolutionThrowerSystem _safeSolutionThrower = default!; // DeltaV - Beer Goggles Safe Throw
 
     protected virtual void InitializeSpillable()
     {

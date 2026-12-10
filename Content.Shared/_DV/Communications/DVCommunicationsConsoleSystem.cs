@@ -12,15 +12,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Communications;
 
-public abstract class SharedDVCommunicationsConsoleSystem : EntitySystem
+public abstract partial class SharedDVCommunicationsConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly SharedChatSystem _chat = default!;
-    [Dependency] protected readonly AccessReaderSystem AccessReader = default!;
-    [Dependency] protected readonly ISharedAdminLogManager AdminLog = default!;
-    [Dependency] private readonly SharedDVStationKeycardAuthenticationDeviceSystem _stationKeycardAuthenticationDevice = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] private SharedDeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private SharedChatSystem _chat = default!;
+    [Dependency] protected AccessReaderSystem AccessReader = default!;
+    [Dependency] protected ISharedAdminLogManager AdminLog = default!;
+    [Dependency] private SharedDVStationKeycardAuthenticationDeviceSystem _stationKeycardAuthenticationDevice = default!;
+    [Dependency] private IdentitySystem _identity = default!;
 
     public override void Initialize()
     {

@@ -9,14 +9,14 @@ using System.Numerics;
 
 namespace Content.Shared._DV.Light;
 
-public abstract class SharedLightReactiveSystem : EntitySystem
+public abstract partial class SharedLightReactiveSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
-    [Dependency] private readonly EntityQuery<LightReactiveComponent> _lightReactive = default!;
+    [Dependency] private EntityQuery<LightReactiveComponent> _lightReactive = default!;
 
     public override void Update(float frameTime)
     {

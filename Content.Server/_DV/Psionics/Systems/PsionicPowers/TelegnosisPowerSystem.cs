@@ -16,11 +16,11 @@ using Content.Shared.Storage.Components;
 
 namespace Content.Server._DV.Psionics.Systems.PsionicPowers;
 
-public sealed class TelegnosisPowerSystem : SharedTelegnosisPowerSystem
+public sealed partial class TelegnosisPowerSystem : SharedTelegnosisPowerSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly SharedMindSwapPowerSystem _mindSwap = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private SharedMindSwapPowerSystem _mindSwap = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

@@ -9,11 +9,11 @@ namespace Content.Shared._DV.Tips;
 /// <summary>
 /// Shared tip system that provides the public API for showing tips to players.
 /// </summary>
-public abstract class SharedTipSystem : EntitySystem
+public abstract partial class SharedTipSystem : EntitySystem
 {
-    [Dependency] protected new readonly IPrototypeManager Prototype = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] protected readonly SharedMindSystem Mind = default!;
+    [Dependency] protected new IPrototypeManager Prototype = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] protected SharedMindSystem Mind = default!;
 
     /// <summary>
     /// Shows a tip to a player.
