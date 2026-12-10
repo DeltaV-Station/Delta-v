@@ -120,7 +120,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     if (!cartridge.Spent)
                     {
                         var uid = Spawn(cartridge.Prototype, fromEnt);
-                        CreateAndFireProjectiles(uid, cartridge, inaccuracy.Angle); // DeltaV - pass inaccuracy as an argument
+                        CreateAndFireProjectiles(uid, cartridge);
 
                         RaiseLocalEvent(ent!.Value, new AmmoShotEvent()
                         {
@@ -148,7 +148,7 @@ public sealed partial class GunSystem : SharedGunSystem
                 case AmmoComponent newAmmo:
                     if (ent == null)
                         break;
-                    CreateAndFireProjectiles(ent.Value, newAmmo, inaccuracy.Angle); // DeltaV - pass inaccuracy as an argument
+                    CreateAndFireProjectiles(ent.Value, newAmmo);
 
                     break;
                 case HitscanAmmoComponent:
@@ -180,15 +180,15 @@ public sealed partial class GunSystem : SharedGunSystem
             Shooter = user, //starlight
         });
 
-        void CreateAndFireProjectiles(EntityUid ammoEnt, AmmoComponent ammoComp, Angle inaccuracy) // DeltaV - pass inaccuracy as an argument
+        void CreateAndFireProjectiles(EntityUid ammoEnt, AmmoComponent ammoComp) 
         {
             if (TryComp<ProjectileSpreadComponent>(ammoEnt, out var ammoSpreadComp))
             {
                 var spreadEvent = new GunGetAmmoSpreadEvent(ammoSpreadComp.Spread);
                 RaiseLocalEvent(gun, ref spreadEvent);
 
-                var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2 + inaccuracy,
-                    mapAngle + spreadEvent.Spread / 2 + inaccuracy, ammoSpreadComp.Count); // DeltaV - use inaccuracy for spread projectiles
+                var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2 + inaccuracy.Angle,
+                    mapAngle + spreadEvent.Spread / 2 + inaccuracy.Angle, ammoSpreadComp.Count); // DeltaV - use inaccuracy for spread projectiles
 
                 ShootOrThrow(ammoEnt, angles[0].ToVec(), gunVelocity, gun, user);
                 shotProjectiles.Add(ammoEnt);
