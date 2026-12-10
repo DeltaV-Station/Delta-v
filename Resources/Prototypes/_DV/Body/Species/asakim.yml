@@ -169,12 +169,6 @@
   - type: SolutionManager
     solutions:
     - SolutionVenomAsakim
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: GastroToxin
-        Quantity: 30
   #- type: NightVision # DeltaV - moved to eye organ
   #  isEquipment: false
   #  color: "#ae65bf"
@@ -222,6 +216,11 @@
   components:
   - type: Solution
     solution:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 30
+  - type: SolutionRegeneration
+    generated:
       reagents:
       - ReagentId: GastroToxin
         Quantity: 30

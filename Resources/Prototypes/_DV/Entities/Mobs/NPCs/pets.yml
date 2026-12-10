@@ -221,13 +221,6 @@
     - type: MeleeChemicalInjector
       solution: melee
       transferAmount: 6 #heals 24 burn/brute/air/toxin in 12seconds/minus 6 brute per bite
-    - type: SolutionRegeneration
-      solution: melee
-      duration: 15 #regen 1u every 15 seconds. 7.5 mins to full
-      generated:
-        reagents:
-        - ReagentId: Omnizine
-          Quantity: 1
     - type: ReplacementAccent
       accent: xeno #Add cool snake accent later. wyci
     - type: PointLight
@@ -319,3 +312,9 @@
       reagents:
       - ReagentId: Omnizine
         Quantity: 30 # 5 bites to heal 90hp/1 min
+  - type: SolutionRegeneration
+    duration: 15 #regen 1u every 15 seconds. 7.5 mins to full
+    generated:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 1

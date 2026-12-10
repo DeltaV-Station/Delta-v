@@ -73,12 +73,6 @@
     - SolutionAllulaloBite
   - type: MeleeChemicalInjector
     solution: melee
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: Ethanotoxin
-        Quantity: 0.05 #20 second cooldown between bites working full power
   - type: StaminaResistance
     damageCoefficient: 1.25 #takes the disabler/batong hits needed to stun from 4 > 3
   - type: Butcherable
@@ -392,3 +386,8 @@
       reagents:
       - ReagentId: Ethanotoxin
         Quantity: 4 #you can bite someone four times. upped from two based on feedback
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Ethanotoxin
+        Quantity: 0.05 #20 second cooldown between bites working full power
