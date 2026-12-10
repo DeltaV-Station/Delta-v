@@ -78,5 +78,5 @@ public sealed partial class ShipyardConsoleComponent : Component
     /// Stores what tokens the console uses.
     /// </summary>
     [DataField]
-    public EntityWhitelist UsedToken;
+    public EntityWhitelist? UsedToken;
 }
