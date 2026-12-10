@@ -5,10 +5,10 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server._DV.Station.Systems;
 
-public sealed class StationPlanetSpawnerSystem : EntitySystem
+public sealed partial class StationPlanetSpawnerSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly PlanetSystem _planet = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private PlanetSystem _planet = default!;
 
     private bool _enabled;
 

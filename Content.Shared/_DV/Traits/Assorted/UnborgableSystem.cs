@@ -9,9 +9,9 @@ namespace Content.Shared._DV.Traits.Assorted;
 /// <summary>
 /// Adds a warning examine message to brains with <see cref="UnborgableComponent"/>.
 /// </summary>
-public sealed class UnborgableSystem : EntitySystem
+public sealed partial class UnborgableSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] private BodySystem _body = default!;
 
     public override void Initialize()
     {
