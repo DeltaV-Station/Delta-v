@@ -1,17 +1,18 @@
 - type: entity
   name: big baked rice
-  parent: FoodBakingBase
+  parent: [FoodBakingBase, BaseSlicingRefinableFood]
   id: FoodMothBakedRice
   description: A mothic favourite, baked rice can be filled with a variety of vegetable fillings to make a delicious meal to share.
   components:
   - type: FlavorProfile
     flavors:
-      - potato
+      - potatoes
       - cabbage
       - rice
-  - type: SliceableFood
-    count: 6
-    slice: FoodMothBakedRicePortion
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothBakedRicePortion
+      amount: 6
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: bakedrice
@@ -36,7 +37,7 @@
   components:
   - type: FlavorProfile
     flavors:
-      - potato
+      - potatoes
       - cabbage
       - rice
   - type: Sprite
@@ -57,7 +58,7 @@
 
 - type: entity
   name: green lasagne
-  parent: FoodMealBase
+  parent: [FoodMealBase, BaseSlicingRefinableFood]
   id: FoodMothGreenLasagne
   description: A fine lasagne made with pesto and a herby white sauce. Good for multiple servings.
   components:
@@ -65,9 +66,10 @@
     flavors:
       - cheesy
       - pasta
-  - type: SliceableFood
-    count: 6
-    slice: FoodMothGreenLasagneSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothGreenLasagneSlice
+      amount: 6
   - type: Edible
     trash:
     - FoodPlate
@@ -175,7 +177,7 @@
     flavors:
       - cheesy
       - bread
-      - oil
+      - oily
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: mozzarellasticks
