@@ -55,12 +55,16 @@ public abstract class SharedShipyardConsoleSystem : EntitySystem
 
     private void OnInteractUsing(Entity<ShipyardConsoleComponent> ent, ref InteractUsingEvent args)
     {
-        if (HasComp<ShipTokenComponent>(args.Used))
-        {
-            Audio.PlayPredicted(ent.Comp.ConfirmSound, ent, args.User);
-            ent.Comp.Tokens += 1;
-            PredictedQueueDel(args.Used);
-            args.Handled = true;
-        }
+        if (!TryComp<ShipTokenComponent>(args.Used, out var token))
+            return;
+
+        if (_whitelistSystem.IsWhitelistFail(ent.Comp.UsedToken, args.Used))
+            return;
+
+        Audio.PlayPredicted(ent.Comp.ConfirmSound, ent, args.User);
+        ent.Comp.Tokens += token.Tokens;
+        PredictedQueueDel(args.Used);
+        Dirty(ent);
+        args.Handled = true;
     }
 }

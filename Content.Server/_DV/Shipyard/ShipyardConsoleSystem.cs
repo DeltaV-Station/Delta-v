@@ -69,15 +69,12 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
             }
         }
 
-        if (ent.Comp.UseTokens)
+        if (ent.Comp.UseTokens && ent.Comp.Tokens < vessel.TokenPrice)
         {
-            if (ent.Comp.Tokens < vessel.TokenPrice)
-            {
-                var popup = Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.TokenPrice));
-                Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
-                Audio.PlayPvs(ent.Comp.DenySound, ent);
-                return;
-            }
+            var popup = Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.TokenPrice));
+            Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
+            Audio.PlayPvs(ent.Comp.DenySound, ent);
+            return;
         }
 
         if (purchasingGrid is not { } grid
@@ -89,11 +86,15 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
             return;
         }
 
-        if (bankAccount.HasValue)
+        if (bankAccount.HasValue && !ent.Comp.UseTokens)
             _cargo.UpdateBankAccount(bankAccount.Value.Owner, -vessel.Price, _cargo.CreateAccountDistribution(bankAccount.Value));
 
         if (ent.Comp.UseTokens)
+        {
             ent.Comp.Tokens -= vessel.TokenPrice;
+            UpdateUI(ent.Owner);
+            Dirty(ent);
+        }
 
         if (ent.Comp.SingleUse)
             ent.Comp.Used = true;
@@ -114,7 +115,7 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
                 return;
 
             if (GetBankAccount(uid) is { } bank)
-                UpdateUI(uid, args.Balance[bank.Comp.PrimaryAccount], comp.Tokens, comp.UseTokens);
+                UpdateUI(uid, args.Balance[bank.Comp.PrimaryAccount]);
         }
     }
 
@@ -126,15 +127,24 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
     private void UpdateUI(Entity<ShipyardConsoleComponent> ent)
     {
         if (GetBankAccount(ent) is { } bank)
-            UpdateUI(ent, bank.Comp.Accounts[bank.Comp.PrimaryAccount], ent.Comp.Tokens, ent.Comp.UseTokens);
+            UpdateUI(ent, bank.Comp.Accounts[bank.Comp.PrimaryAccount]);
     }
 
-    private void UpdateUI(EntityUid uid, int balance, int tokens, bool tokenUse)
+    private void UpdateUI(EntityUid uid, int balance)
     {
         if (!_shipyard.Enabled)
             return;
 
-        var state = new ShipyardConsoleState(balance, tokens, tokenUse);
+        var state = new ShipyardConsoleState(balance);
+        _ui.SetUiState(uid, ShipyardConsoleUiKey.Key, state);
+    }
+
+    private void UpdateUI(EntityUid uid)
+    {
+        if (!_shipyard.Enabled)
+            return;
+
+        var state = new ShipyardConsoleState();
         _ui.SetUiState(uid, ShipyardConsoleUiKey.Key, state);
     }
 
