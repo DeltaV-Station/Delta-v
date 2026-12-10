@@ -1,7 +1,7 @@
 # When adding new food also add to random spawner located in Resources\Prototypes\Entities\Markers\Spawners\Random\Food_Drinks\food_single.yml
 
 - type: entity
-  parent: [SolutionSmall, FoodMealBase]
+  parent: [SolutionSmall, FoodMealBase, BaseSlicingRefinableFood] # DeltaV - sliceable into nachos
   id: FoodTacoShell
   name: taco shell
   description: A taco shell, easy to hold, but falls on its side when put down.
@@ -33,9 +33,10 @@
     contentSeparator: ", "
   - type: Appearance
   # Begin DeltaV additions - slicing a taco shell with a knife yields 2 nachos
-  - type: SliceableFood
-    count: 2
-    slice: FoodMealNachos
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMealNachos
+      amount: 2
   # End DeltaV additions
 
 # Old tacos

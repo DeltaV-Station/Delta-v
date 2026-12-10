@@ -23,11 +23,11 @@ public sealed partial class MainMenuControl : Control
     [
         "Wizard",
         "TrainStation",
-        "PlasmaStation",
-        "AmberStation",
+        // "PlasmaStation", // DeltaV
+        // "AmberStation", // DeltaV
         "FastSpace",
         "AspidParallax",
-        "OriginStation",
+        // "OriginStation", // DeltaV
         "Default",
         "Sky",
         "KettleStation",

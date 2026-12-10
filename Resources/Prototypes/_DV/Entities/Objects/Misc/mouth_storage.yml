@@ -11,9 +11,10 @@
     maxItemSize: Small
     blacklist:
       components:
-      - Sharp
       - MindContainer
       - NukeDisk
+      tags:
+      - Knife # DeltaV - was the removed Sharp component
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
