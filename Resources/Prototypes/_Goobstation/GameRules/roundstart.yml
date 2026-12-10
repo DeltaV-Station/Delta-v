@@ -5,6 +5,7 @@
   - type: DevilRule
   - type: GameRule
     minPlayers: 15
+    cancelPresetOnTooFewPlayers: false # DeltaV - Devil only runs as a sub-gamemode
   - type: AntagObjectives
     objectives:
     - DevilContractObjective
