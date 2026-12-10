@@ -50,7 +50,7 @@ public abstract partial class SharedFabricatorSystem : EntitySystem
         SubscribeLocalEvent<FabricatorComponent, InteractUsingEvent>(OnInteractUsing,
             after: [typeof(AnchorableSystem), typeof(SharedWiresSystem)]);
 
-        SubscribeLocalEvent<FabricatorComponent, SolutionContainerChangedEvent>((ent, ref _) => UpdateUserInterfaceState(ent.Owner, ent.Comp));
+        SubscribeLocalEvent<FabricatorComponent, SolutionChangedEvent>((ent, ref _) => UpdateUserInterfaceState(ent.Owner, ent.Comp));
         SubscribeLocalEvent<FabricatorComponent, EntInsertedIntoContainerMessage>((ent, ref _) => UpdateUserInterfaceState(ent.Owner, ent.Comp));
         SubscribeLocalEvent<FabricatorComponent, EntRemovedFromContainerMessage>((ent, ref _) => UpdateUserInterfaceState(ent.Owner, ent.Comp));
 
