@@ -36,17 +36,15 @@ public sealed class RoboticArmSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
 
-    private EntityQuery<ItemComponent> _itemQuery;
-    private EntityQuery<ThrownItemComponent> _thrownQuery;
+    [Dependency] private readonly EntityQuery<ItemComponent> _itemQuery = default!;
+    [Dependency] private readonly EntityQuery<ThrownItemComponent> _thrownQuery = default!;
+
     private TimeSpan _nextUpdate = TimeSpan.Zero;
     private static readonly TimeSpan _updateDelay = TimeSpan.FromSeconds(0.5);
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _itemQuery = GetEntityQuery<ItemComponent>();
-        _thrownQuery = GetEntityQuery<ThrownItemComponent>();
 
         SubscribeLocalEvent<RoboticArmComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<RoboticArmComponent, ExaminedEvent>(OnExamined);

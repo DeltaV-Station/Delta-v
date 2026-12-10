@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Client.Stealth;
 using Content.Shared._DV.Overlays.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -22,7 +23,6 @@ public sealed class SharkVisionOverlay : Overlay
     [Dependency] private readonly IEntityManager _entity = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
 
     private readonly TransformSystem _transform;
     private readonly StealthSystem _stealth;
@@ -89,60 +89,73 @@ public sealed class SharkVisionOverlay : Overlay
     private void GetVisionEntities(ProtoId<ReagentPrototype>[] bloodPrototypes, MapId mapId, Angle eyeRot)
     {
         _entries.Clear();
-        var entities = _entity.EntityQueryEnumerator<SolutionContainerManagerComponent, SpriteComponent, TransformComponent>();
-        while (entities.MoveNext(out var uid, out var body, out var sprite, out var xform))
+        var managers = _entity.EntityQueryEnumerator<SolutionManagerComponent, SpriteComponent, TransformComponent>();
+        while (managers.MoveNext(out var uid, out var manager, out var sprite, out var xform))
         {
-            if (!CanSee(uid, sprite))
+            if (xform.MapID != mapId || !CanSee(uid, sprite))
                 continue;
 
-            // Luckily, players are also SolutionContainerManagerComponent, so let's check for a bloodstream and check for bleeds
-            if (_entity.TryGetComponent<BloodstreamComponent>(uid, out var bloodstream) && bloodstream.BleedAmount <= 0)
-                continue;
-
-            // Should always be true but I'm just simplifying a future if statement
-            if (!_entity.TryGetComponent<SolutionContainerManagerComponent>(uid, out var solutionContainer))
-                continue;
-
-            if (solutionContainer.Containers == null)
-                continue;
-
-            var bloodFound = false;
-            // Someone calculate the Big O notation of this lmao
-            foreach (var individualContainer in solutionContainer.Containers)
+            if (_entity.TryGetComponent(uid, out BloodstreamComponent? bloodstream))
             {
-                if (_solution.TryGetSolution((uid, solutionContainer), individualContainer, out var _, out var solution))
-                {
-                    var reagentsInContainer = solution.GetReagentPrototypes(_proto).ToDictionary();
-                    bloodFound = reagentsInContainer.Keys.Any(reagentKey => bloodPrototypes.Any(x => reagentKey == x));
-                }
+                if (bloodstream.BleedAmount > 0 && ContainsBlood(bloodstream.BloodReferenceSolution, bloodPrototypes))
+                    AddEntry(uid, sprite, xform, mapId, eyeRot);
 
-                if (bloodFound)
-                    break; // We don't need to keep searching if the entity has blood in at least one container
+                continue;
             }
 
-            if (!bloodFound)
-                continue;
-
-            var entity = uid;
-            // Parent container check
-            if (_container.TryGetOuterContainer(uid, xform, out var container))
+            foreach (var (_, solution) in _solution.EnumerateSolutions((uid, manager)))
             {
-                var owner = container.Owner;
+                if (!ContainsBlood(solution.Comp.Solution, bloodPrototypes))
+                    continue;
 
-                if (_entity.TryGetComponent<SpriteComponent>(owner, out var ownerSprite)
-                    && _entity.TryGetComponent<TransformComponent>(owner, out var ownerXform))
-                {
-                    entity = owner;
-                    sprite = ownerSprite;
-                    xform = ownerXform;
-                }
+                AddEntry(uid, sprite, xform, mapId, eyeRot);
+                break;
             }
-
-            if (_entries.Any(e => e.Ent.Owner == entity))
-                continue;
-
-            _entries.Add(new SharkVisionRenderEntry((entity, sprite, xform), mapId, eyeRot));
         }
+
+        var solutions = _entity.EntityQueryEnumerator<SolutionComponent, SpriteComponent, TransformComponent>();
+        while (solutions.MoveNext(out var uid, out var solution, out var sprite, out var xform))
+        {
+            if (xform.MapID != mapId || !CanSee(uid, sprite) || _entity.HasComponent<SolutionManagerComponent>(uid))
+                continue;
+
+            if (ContainsBlood(solution.Solution, bloodPrototypes))
+                AddEntry(uid, sprite, xform, mapId, eyeRot);
+        }
+    }
+
+    private static bool ContainsBlood(Solution solution, ProtoId<ReagentPrototype>[] bloodPrototypes)
+    {
+        foreach (var blood in bloodPrototypes)
+        {
+            if (solution.ContainsPrototype(blood))
+                return true;
+        }
+
+        return false;
+    }
+
+    private void AddEntry(EntityUid uid, SpriteComponent sprite, TransformComponent xform, MapId mapId, Angle eyeRot)
+    {
+        var entity = uid;
+        // Parent container check
+        if (_container.TryGetOuterContainer(uid, xform, out var container))
+        {
+            var owner = container.Owner;
+
+            if (_entity.TryGetComponent<SpriteComponent>(owner, out var ownerSprite)
+                && _entity.TryGetComponent<TransformComponent>(owner, out var ownerXform))
+            {
+                entity = owner;
+                sprite = ownerSprite;
+                xform = ownerXform;
+            }
+        }
+
+        if (_entries.Any(e => e.Ent.Owner == entity))
+            return;
+
+        _entries.Add(new SharkVisionRenderEntry((entity, sprite, xform), mapId, eyeRot));
     }
 
     private void Render(Entity<SpriteComponent, TransformComponent> ent,

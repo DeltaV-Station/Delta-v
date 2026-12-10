@@ -6,12 +6,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-salbutamol
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Salbutamol
-          Quantity: 200
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Salbutamol
+        Quantity: 240
 
 - type: entity
   parent: Jug
@@ -20,14 +19,13 @@
   components:
   - type: Label
     currentLabel: reagent-name-salbutamol-saline
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Salbutamol
-          Quantity: 100
-        - ReagentId: Saline
-          Quantity: 100
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Salbutamol
+        Quantity: 120
+      - ReagentId: Saline
+        Quantity: 120
 
 - type: entity
   parent: Jug
@@ -36,12 +34,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-lattice-nanites
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: LatticeNanites
-          Quantity: 200
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LatticeNanites
+        Quantity: 240
 
 - type: entity
   parent: Jug
@@ -50,12 +47,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-stabilizing-nanites
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: StabilizingNanites
-          Quantity: 200
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: StabilizingNanites
+        Quantity: 240
 
 - type: entity
   parent: Jug
@@ -64,9 +60,8 @@
   components:
   - type: Label
     currentLabel: reagent-name-charged-nanites
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: ChargedNanites
-          Quantity: 200
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ChargedNanites
+        Quantity: 240

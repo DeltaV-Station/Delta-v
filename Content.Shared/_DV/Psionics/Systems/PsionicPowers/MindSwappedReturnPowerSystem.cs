@@ -18,15 +18,13 @@ public sealed class MindSwappedReturnPowerSystem : BasePsionicPowerSystem<MindSw
     [Dependency] private readonly SharedMindSwapPowerSystem _mindSwap = default!;
     [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
 
-    private EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery;
+    [Dependency] private readonly EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<MindSwappedReturnPowerComponent, ComponentShutdown>(OnShutDown);
-
-        _mindSwappedQuery = GetEntityQuery<MindSwappedReturnPowerComponent>();
     }
 
     private void OnShutDown(Entity<MindSwappedReturnPowerComponent> psionic, ref ComponentShutdown args)

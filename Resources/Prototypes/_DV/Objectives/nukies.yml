@@ -19,14 +19,22 @@
   nukeCodePaperOverride: nukie-operations-kidnap-heads-nuke-codes-override
 
 - type: entity
-  parent: BaseObjective
+  abstract: true
+  parent: BaseCodeObjective
+  id: BaseNukeopsObjective
+  components:
+  - type: Objective
+    unique: false
+    difficulty: 4.0
+    issuer: objective-issuer-syndicate
+
+- type: entity
+  parent: BaseNukeopsObjective
   id: NukeStationObjective
   name: Nuke the station.
   description: Its your job. Get going!
   components:
   - type: Objective
-    difficulty: 4.0
-    issuer: objective-issuer-syndicate
     icon:
       sprite: Objects/Devices/nuke.rsi
       state: nuclearbomb_base
@@ -34,12 +42,10 @@
   - type: CodeCondition
 
 - type: entity
-  parent: BaseObjective
+  parent: BaseNukeopsObjective
   id: KidnapHeadsObjective
   components:
   - type: Objective
-    difficulty: 4.0
-    issuer: objective-issuer-syndicate
     icon:
       sprite: Objects/Misc/handcuffs.rsi
       state: handcuff
@@ -56,12 +62,10 @@
     - UplinkHostageImplanterNukieFree
 
 - type: entity
-  parent: BaseStealObjective
+  parent: [ BaseNukeopsObjective, BaseStealObjective ]
   id: NukieStealDiskObjective
   components:
   - type: Objective
-    difficulty: 4.0
-    issuer: objective-issuer-syndicate
     icon:
       sprite: Objects/Misc/nukedisk.rsi
       state: icon

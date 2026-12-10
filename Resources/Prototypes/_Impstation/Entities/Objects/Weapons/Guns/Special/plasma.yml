@@ -38,13 +38,13 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/adder.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 75
-        maxVol: 75 #12 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 75
+      maxVol: 75 #12 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletPlasmaAdder
@@ -102,13 +102,13 @@
     angleDecay: 18
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/akurra.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 150
-        maxVol: 150 #30 shots
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 150
+      maxVol: 150 #30 shots
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletPlasmaAkurra
