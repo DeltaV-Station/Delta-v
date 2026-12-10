@@ -973,7 +973,7 @@
   id: WardenPDA
   name: warden PDA
   description: The OS appears to have been jailbroken.
-  suffix: Security # DeltaV
+  categories: [HideSpawnMenu] # DeltaV
   components:
   - type: Pda
     id: WardenIDCard

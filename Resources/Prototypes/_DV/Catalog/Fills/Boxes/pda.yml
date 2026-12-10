@@ -9,8 +9,8 @@
       storagebase: !type:AllSelector
         children:
         - id: SecurityPDA
-        - id: DetectivePDA
-        - id: WardenPDA
+        - id: CorpsmanPDA
+        - id: ArmorerPDA
         - id: SeniorOfficerPDA
 
 - type: entity
@@ -95,7 +95,8 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: LawyerPDA
-          amount: 2
+        - id: AttorneyPDA
         - id: ProsecutorPDA
-        - id: ClerkPDA
+        - id: JusticeWardenPDA
+        - id: DetectivePDA
+        - id: MarshalPDA
