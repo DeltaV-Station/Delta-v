@@ -23,15 +23,12 @@ public abstract partial class SharedPsionicSystem : EntitySystem
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly SharedStutteringSystem  _stuttering = default!;
 
-    protected EntityQuery<PotentialPsionicComponent> PotentialQuery;
-    protected EntityQuery<PsionicComponent> PsionicQuery;
+    [Dependency] protected readonly EntityQuery<PotentialPsionicComponent> PotentialQuery = default!;
+    [Dependency] protected readonly EntityQuery<PsionicComponent> PsionicQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        PotentialQuery = GetEntityQuery<PotentialPsionicComponent>();
-        PsionicQuery = GetEntityQuery<PsionicComponent>();
 
         InitializeDetection();
         InitializeStatusEffects();

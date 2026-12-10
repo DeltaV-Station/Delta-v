@@ -12,16 +12,8 @@ public abstract class SharedMindSwapPowerSystem : BasePsionicPowerSystem<MindSwa
     [Dependency] private readonly SharedMindSystem _mindSystem = default!;
     [Dependency] private readonly MindSwappedReturnPowerSystem _mindSwapped = default!;
 
-    private EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery;
-    private EntityQuery<MindShieldComponent> _mindshieldQuery;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _mindSwappedQuery = GetEntityQuery<MindSwappedReturnPowerComponent>();
-        _mindshieldQuery = GetEntityQuery<MindShieldComponent>();
-    }
+    [Dependency] private readonly EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery = default!;
+    [Dependency] private readonly EntityQuery<MindShieldComponent> _mindshieldQuery = default!;
 
     protected override void OnPowerUsed(Entity<MindSwapPowerComponent> psionic, ref MindSwapPowerActionEvent args)
     {

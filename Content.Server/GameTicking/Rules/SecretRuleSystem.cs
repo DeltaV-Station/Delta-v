@@ -64,6 +64,9 @@ public sealed class SecretRuleSystem : GameRuleSystem<SecretRuleComponent>
 
         foreach (var rule in preset.Rules)
         {
+            if (GameTicker.IsIgnored(rule))
+                continue;
+
             EntityUid ruleEnt;
 
             // if we're pre-round (i.e. will only be added)
@@ -172,30 +175,19 @@ public sealed class SecretRuleSystem : GameRuleSystem<SecretRuleComponent>
         if (selected == null)
             return false;
 
-        foreach (var ruleId in selected.Rules)
-        {
-            if (!_prototypeManager.TryIndex(ruleId, out EntityPrototype? rule)
-                || !rule.TryGetComponent(_ruleCompName, out GameRuleComponent? ruleComp))
-            {
-                Log.Error($"Encountered invalid rule {ruleId} in preset {selected.ID}");
-                return false;
-            }
+        // DeltaV Start - Consider total players in lobby for game presets.
+        //return players >= GameTicker.GetMinimumPlayerCount(selected);
 
-            if (ruleComp.MinPlayers > players && ruleComp.CancelPresetOnTooFewPlayers)
-                return false;
+        if (players < GameTicker.GetMinimumPlayerCount(selected) || totalPlayers < selected.MinTotalPlayers)
+            return false;
 
-            if (ruleComp.MinTotalPlayers > totalPlayers) return false; // DeltaV
-        }
+        if (!_configurationManager.GetCVar(DCCVars.EnablePresetCooldowns)
+            || !_nextRoundAllowed.ContainsKey(selected.ID)
+            || _nextRoundAllowed[selected.ID] <= _ticker.RoundId)
+            return true;
 
-        if (_configurationManager.GetCVar(DCCVars.EnablePresetCooldowns)) // DeltaV
-        {
-            if (_nextRoundAllowed.ContainsKey(selected.ID) && _nextRoundAllowed[selected.ID] > _ticker.RoundId) // Begin Imp
-            {
-                Log.Info($"Skipping preset {selected.ID} (Not available until round {_nextRoundAllowed[selected.ID]}");
-                return false;
-            } // End Imp
-        } // DeltaV
-
-        return true;
+        Log.Info($"Skipping preset {selected.ID} (Not available until round {_nextRoundAllowed[selected.ID]}");
+        return false;
+        // DeltaV End.
     }
 }
