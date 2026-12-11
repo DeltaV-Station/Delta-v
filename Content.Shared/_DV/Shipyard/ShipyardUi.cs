@@ -11,7 +11,7 @@ public enum ShipyardConsoleUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class ShipyardConsoleState(int balance) : BoundUserInterfaceState
+public sealed class ShipyardConsoleState(int balance = 0) : BoundUserInterfaceState
 {
     public readonly int Balance = balance;
 }
