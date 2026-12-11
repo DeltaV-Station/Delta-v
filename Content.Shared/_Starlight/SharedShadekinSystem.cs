@@ -1,43 +1,38 @@
-using System.Collections.Frozen;
-using Content.Shared.Humanoid;
-using Content.Shared.Alert;
-using Robust.Server.GameObjects;
-using Content.Shared.Examine;
-using Robust.Server.Containers;
-using Content.Shared._Starlight;
-using Content.Shared.Damage.Components;
-using Content.Shared.Mobs;
-using Content.Shared.Movement.Systems;
-using Content.Shared.Movement.Components;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
-using Content.Shared._Goobstation.Overlays;
-using Robust.Shared.Timing;
-using Content.Server.Body.Components;
+﻿using System.Collections.Frozen;
 using System.Numerics;
-using Content.Shared._Goobstation.Flashbang;
-using Content.Shared._Starlight.Flash.Components;
-using Content.Shared.Body.Components;
-using Content.Shared.Flash; // Delta V - Flash Work
 using Content.Shared._DV.Body.Components;
+using Content.Shared._Goobstation.Flashbang;
+using Content.Shared._Goobstation.Overlays;
+using Content.Shared._Starlight.Flash.Components;
+using Content.Shared.Alert;
+using Content.Shared.Body.Components;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Flash;
+using Content.Shared.Mobs;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.Map;
-using Robust.Shared.Random; // Delta V - Remove various comps related to breathing
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
+namespace Content.Shared._Starlight;
 
-namespace Content.Server._Starlight;
-
-public sealed class ShadekinSystem : EntitySystem
+public abstract class SharedShadekinSystem : EntitySystem
 {
+    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
+
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
     [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
+    [Dependency] private readonly OccluderSystem _occluder = default!;
 
     /// <summary>
     /// How far around a shadekin we look for lights. A light can only matter if its own Radius reaches us,
@@ -45,7 +40,17 @@ public sealed class ShadekinSystem : EntitySystem
     /// expensive thing in this system (it scales with the number of ENTITIES in the circle, not lights),
     /// so don't leave it bigger than it needs to be.
     /// </summary>
-    private const float MaxLightRange = 20f;
+    protected const float MaxLightRange = 15f;
+
+    /// <summary>
+    ///     How close a shadekin can get to a lamp before we just add the full power of the light to it.
+    /// </summary>
+    protected const float MinLightAttenuationRange = 0.5f;
+
+    /// <summary>
+    ///     <see cref="MinLightAttenuationRange"/>, but squared.
+    /// </summary>
+    protected const float MinLightAttenuationRangeSquared = MinLightAttenuationRange * MinLightAttenuationRange;
 
     private readonly record struct LightCone(float Direction, float InnerWidth, float OuterWidth);
 
@@ -55,47 +60,35 @@ public sealed class ShadekinSystem : EntitySystem
         ["/Textures/Effects/LightMasks/double_cone.png"] = [new(0, 30, 60), new(180, 30, 60)],
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>
-    /// Reused between calls so we don't allocate a fresh HashSet per shadekin per update.
-    /// Update() is single threaded and GetLightExposure never re-enters itself, so sharing it is fine.
-    /// </summary>
-    private readonly HashSet<Entity<PointLightComponent>> _lightBuffer = new();
-
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<ShadekinComponent, ComponentStartup>(OnInit);
-        SubscribeLocalEvent<ShadekinComponent, EyeColorInitEvent>(OnEyeColorChange);
         SubscribeLocalEvent<ShadekinComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeedModifiers);
         SubscribeLocalEvent<ShadekinComponent, AfterFlashedEvent>(OnShadekinFlashed); // Delta V - Prevent Chain Flashing
         SubscribeLocalEvent<ShadekinComponent, FlashDurationMultiplierEvent>(GetFlashModifier); // Delta V - Flash Modifier to Shadekin
+
+        SubscribeLocalEvent<ShadekinComponent, ShadekinExposureChangedEvent>(OnShadekinExposureChanged);
     }
 
-    private void OnInit(EntityUid uid, ShadekinComponent component, ComponentStartup args)
+    protected virtual void OnInit(EntityUid uid, ShadekinComponent component, ComponentStartup args)
     {
         // Spread shadekin across the cooldown window instead of all of them hitting the same tick
         // they all spawn together at roundstart and would otherwise stay in lockstep forever
         component.NextUpdate = _timing.CurTime + _random.Next(component.UpdateCooldown);
+        Dirty(uid, component);
 
         UpdateAlert(uid, component, (short)component.CurrentState);
         RemComp<InternalsComponent>(uid);
-        RemComp<RespiratorComponent>(uid);
         RemComp<AffectedByCPRComponent>(uid); // No lungs = no CPR
-    }
-
-    private void OnEyeColorChange(EntityUid uid, ShadekinComponent component, EyeColorInitEvent args)
-    {
-        if (!TryComp<HumanoidProfileComponent>(uid, out var humanoid))
-            return;
-
-        // humanoid.EyeColor = Color.Black;
-        Dirty(uid, humanoid);
     }
 
     public void UpdateAlert(EntityUid uid, ShadekinComponent component, short state)
     {
         _alerts.ShowAlert(uid, component.ShadekinAlert, state);
     }
+
+    protected abstract IEnumerable<Entity<SharedPointLightComponent>> GetValidLightsAt(MapId map, Vector2 position);
 
     /// <summary>
     /// Return an illumination float value with is how many "energy" of light is hitting our ent.
@@ -118,29 +111,34 @@ public sealed class ShadekinSystem : EntitySystem
         var targetPos = _transform.GetWorldPosition(targetXform);
         var targetCoords = new MapCoordinates(targetPos, mapId);
 
-        _lightBuffer.Clear();
-        _lookup.GetEntitiesInRange(mapId, targetPos, MaxLightRange, _lightBuffer, LookupFlags.Uncontained);
-
         var illumination = 0f;
 
-        foreach (var light in _lightBuffer)
+        foreach (var light in GetValidLightsAt(mapId, targetPos))
         {
             var comp = light.Comp;
 
-            if (!comp.Enabled
-                || comp.Radius < 1
-                || comp.Energy <= 0)
-                continue;
-
             var (originPos, lightRot) = _transform.GetWorldPositionRotation(Transform(light));
 
-            var dist = Vector2.Distance(originPos, targetPos);
-            if (dist >= comp.Radius)
+            var distSq = Vector2.DistanceSquared(originPos, targetPos);
+            if (distSq < MinLightAttenuationRangeSquared)
+            {
+                illumination += comp.Energy;
+
+                if (illumination >= stopAt)
+                    break;
+
+                continue;
+            }
+
+            var radSq = comp.Radius * comp.Radius;
+            if (distSq >= radSq)
                 continue;
 
-            var ratio = dist / comp.Radius;
+            var ratio = distSq * (1f / radSq);
             var attenuation = 1f - ratio * ratio;
             var energy = comp.Energy * attenuation * attenuation;
+            if (energy <= 0.01f)
+                continue;
 
             if (comp.MaskPath is { } maskPath && LightMasks.TryGetValue(maskPath, out var cones))
             {
@@ -157,7 +155,7 @@ public sealed class ShadekinSystem : EntitySystem
             if (energy <= 0f)
                 continue;
 
-            if (!_examine.InRangeUnOccluded(new MapCoordinates(originPos, mapId), targetCoords, comp.Radius, null))
+            if (!_occluder.InRangeUnoccluded(new MapCoordinates(originPos, mapId), targetCoords, comp.Radius, ignoreTouching: true))
                 continue;
 
             illumination += energy;
@@ -166,7 +164,6 @@ public sealed class ShadekinSystem : EntitySystem
                 break;
         }
 
-        _lightBuffer.Clear(); // don't keep component refs alive between calls
         return illumination;
     }
 
@@ -230,6 +227,7 @@ public sealed class ShadekinSystem : EntitySystem
         {
             var nightVisionComponent = EnsureComp<NightVisionComponent>(uid);
             nightVisionComponent.Color =  Color.FromHex("#808080"); // Delta V - Change Night Vision Color
+            Dirty(uid, nightVisionComponent);
         }
         else
         {
@@ -320,23 +318,36 @@ public sealed class ShadekinSystem : EntitySystem
                 continue;
 
             component.NextUpdate = _timing.CurTime + component.UpdateCooldown;
+            Dirty(uid, component);
 
             var lightExposure = 0f;
 
             if (!_container.IsEntityInContainer(uid))
                 lightExposure = GetLightExposure(uid, GetTopThreshold(component));
 
-            component.CurrentState = GetStateByThreshold(component, lightExposure);
+            var newState = GetStateByThreshold(component, lightExposure);
 
-            UpdateAlert(uid, component, (short)component.CurrentState);
+            if (component.CurrentState != newState)
+            {
+                component.CurrentState = newState;
+                Dirty(uid, component);
 
-            SetPassiveBuff(uid, component.CurrentState);
-            ToggleNightVision(uid, component.CurrentState);
-
-            _speed.RefreshMovementSpeedModifiers(uid);
+                var ev = new ShadekinExposureChangedEvent();
+                RaiseLocalEvent(uid, ref ev);
+            }
 
             if (component.CurrentState == ShadekinState.Extreme)
                 ApplyLightDamage(uid, 5);
         }
+    }
+
+    private void OnShadekinExposureChanged(EntityUid uid, ShadekinComponent component, ref ShadekinExposureChangedEvent _)
+    {
+        UpdateAlert(uid, component, (short)component.CurrentState);
+
+        SetPassiveBuff(uid, component.CurrentState);
+        ToggleNightVision(uid, component.CurrentState);
+
+        _speed.RefreshMovementSpeedModifiers(uid);
     }
 }
