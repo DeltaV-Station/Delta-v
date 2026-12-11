@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: SirWarock
-  changes:
-  - message: If properly charged, psionic Regeneration now cures the zombie infection
-      and heals eye damage!
-    type: Tweak
-  id: 2255
-  time: '2026-04-30T16:24:42.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5690
 - author: rebe83
   changes:
   - message: Chief Engineers are now able to access the AI Upload Console to properly
@@ -4420,4 +4412,11 @@
   id: 2754
   time: '2026-12-11T02:39:58.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6835
+- author: Radezolid
+  changes:
+  - message: Fixed hitmen spawning as Urist McHands.
+    type: Fix
+  id: 2755
+  time: '2026-12-11T06:16:30.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6850
 Order: 1
