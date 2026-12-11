@@ -1,6 +1,5 @@
 using Content.Shared.Radio;
 using Content.Shared.Shipyard.Prototypes;
-using Content.Shared.Whistle;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -78,5 +77,5 @@ public sealed partial class ShipyardConsoleComponent : Component
     /// Stores what tokens the console uses.
     /// </summary>
     [DataField]
-    public EntityWhitelist? UsedToken;
+    public EntityWhitelist? TokenWhitelist;
 }
