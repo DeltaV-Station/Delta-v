@@ -93,22 +93,25 @@
   - type: PlayerToolModifier
     pryTimeMultiplier: 0.5
   - type: PlayerAccuracyModifier
-    spreadMultiplier: 15
-    maxSpreadAngle: 180
+    maxSpreadAngle: 120
   - type: BonusStaminaDamage
     multiplier: 1.25
   - type: BonusMeleeDamage
     damageModifierSet:
       coefficients:
-        Blunt: 1.30
-        Slash: 1.2
-        Piercing: 1.2
+        Blunt: 1.35
+        Slash: 1.25
+        Piercing: 1.25
   - type: ClothingSlowResistance
     modifier: 0.25 # Slowdowns incurred by worn clothing are 25% less effective.
   - type: Damageable
     damageModifierSet: Oni
   - type: Stamina
-    baseCritThreshold: 110
+    baseCritThreshold: 125
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      70: 0.8
+      80: 0.7
 
 - type: entity
   parent: OrganBase
