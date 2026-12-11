@@ -6,9 +6,8 @@
     Revenant: 0.5 # DeltaV start - Was 1, too weak right now to be considered a major threat
     Colossus: 1
     AsakimCall: 1
-    HonkShuttle: 0.05
     SleeperAgentsCall: 0.7
-    MiniWarOps: 0.1 # DeltaV end
+    MiniWarOps: 0.25 # DeltaV end
 
 
 - type: ninjaHackingThreat
@@ -30,11 +29,6 @@
   id: AsakimCall
   announcement: terror-asakim
   rule: AsakimShuttle
-
-- type: ninjaHackingThreat
-  id: HonkShuttle
-  announcement: terror-honk
-  rule: UnknownShuttleHonki
 
 - type: ninjaHackingThreat
   id: SleeperAgentsCall
