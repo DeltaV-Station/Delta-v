@@ -52,6 +52,12 @@
   - Syndicate # obviously nukies can have syndicate gear
 
 - type: mapCategories
+  id: NukieWorld
+  map: /Maps/_DV/Nonstations/nukieworld.yml
+  allowed:
+  - Syndicate # obviously nukies can have syndicate gear
+
+- type: mapCategories
   id: ListeningPost
   map: /Maps/_DV/Nonstations/listening_post.yml
   allowed:
