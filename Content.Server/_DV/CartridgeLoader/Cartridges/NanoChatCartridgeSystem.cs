@@ -31,8 +31,8 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
     [Dependency] private readonly RadioSystem _radio = default!;
 
-    private EntityQuery<PdaComponent> _pdaQuery;
-    private EntityQuery<NanoChatCardComponent> _cardQuery;
+    [Dependency] private readonly EntityQuery<PdaComponent> _pdaQuery = default!;
+    [Dependency] private readonly EntityQuery<NanoChatCardComponent> _cardQuery = default!;
 
     // Messages in notifications get cut off after this point
     // no point in storing it on the comp
@@ -47,9 +47,6 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _pdaQuery = GetEntityQuery<PdaComponent>();
-        _cardQuery = GetEntityQuery<NanoChatCardComponent>();
 
         SubscribeLocalEvent<CartridgeLoaderComponent, ActiveProgramChangedEvent>(OnActiveProgramChanged);
 
@@ -109,7 +106,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
                 continue;
 
             // Check if we need to update our card reference
-            if (!_pdaQuery.TryComp(cartridge.LoaderUid, out var pda))
+            if (!_pdaQuery.HasComp(cartridge.LoaderUid))
                 continue; // TODO Perf: this could be faster if we get rid of the trycomp in the update loop altogether
                           //  There was a reason I did this in the Update loop but I can't remember.
 
@@ -186,7 +183,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     {
         card = null;
 
-        if (TryComp<NanoChatCardComponent>(loaderUid, out var selfCard))
+        if (_cardQuery.TryComp(loaderUid, out var selfCard))
         {
             card = (loaderUid, selfCard);
             return true;
@@ -589,7 +586,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
                 HasComp<NanoChatCartridgeComponent>(loader.Value.Comp.ActiveProgram)))
             return;
 
-        var title = "";
+        string title;
         if (!string.IsNullOrEmpty(senderRecipient.JobTitle))
         {
             var titleRecipient = SharedNanoChatSystem.Truncate(Loc.GetString("nano-chat-new-message-title-recipient",
@@ -689,7 +686,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             contacts = [];
 
             var query = AllEntityQuery<NanoChatCardComponent, IdCardComponent>();
-            while (query.MoveNext(out var entityId, out var nanoChatCard, out var idCardComponent))
+            while (query.MoveNext(out _, out var nanoChatCard, out var idCardComponent))
             {
                 if (nanoChatCard.ListNumber && nanoChatCard.Number is uint nanoChatNumber && idCardComponent.FullName is string fullName)
                 {

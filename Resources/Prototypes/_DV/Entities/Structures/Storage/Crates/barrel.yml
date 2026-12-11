@@ -11,9 +11,9 @@
       map: ["enum.StorageVisualLayers.Base"]
     - state: closed
       map: ["enum.StorageVisualLayers.Door"]
-    - state: paper # Frontier
-      map: ["enum.PaperLabelVisuals.Layer"] # Frontier
-      visible: false # Frontier
+    - state: paper
+      map: ["enum.PaperLabelVisuals.Layer"]
+      visible: false
   - type: Icon
     sprite: _DV/Objects/Storage/barrel.rsi
     state: base
@@ -56,7 +56,6 @@
         layer:
         - MachineLayer
   - type: Climbable
-    # Frontier: visualizer
   - type: GenericVisualizer
     visuals:
       enum.PaperLabelVisuals.HasLabel:
@@ -69,7 +68,6 @@
           Bounty: { state: paper }
           CaptainsPaper: { state: paper }
           Invoice: { state: paper }
-  # End Frontier
 
 - type: entity
   parent: StorageTank
@@ -77,10 +75,6 @@
   name: wooden keg
   description: A musty old wooden keg, with a tap attached to the front.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 500
   - type: ExaminableSolution
     solution: tank
   - type: UserInterface
@@ -137,12 +131,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-root-beer
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: RootBeer
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RootBeer
+        Quantity: 960
 
 - type: entity
   parent: WoodenKeg
@@ -152,12 +145,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-beer
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: Beer
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Beer
+        Quantity: 960
 
 - type: entity
   parent: WoodenKeg
@@ -167,9 +159,8 @@
   components:
   - type: Label
     currentLabel: reagent-name-wine
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: Wine
-          Quantity: 500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Wine
+        Quantity: 960

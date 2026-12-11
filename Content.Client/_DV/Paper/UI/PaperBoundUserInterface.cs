@@ -7,17 +7,15 @@ public sealed partial class PaperBoundUserInterface
 {
     private static readonly ProtoId<TypingIndicatorPrototype> TypingIndicator = "paper";
 
-    private TypingIndicatorSystem? _typing;
+    [Dependency] private readonly TypingIndicatorSystem _typing = default!;
 
     private void OnTyping()
     {
-        _typing ??= EntMan.System<TypingIndicatorSystem>();
-        _typing?.ClientAlternateTyping(TypingIndicator);
+        _typing.ClientAlternateTyping(TypingIndicator);
     }
 
     private void OnSubmit()
     {
-        _typing ??= EntMan.System<TypingIndicatorSystem>();
-        _typing?.ClientSubmittedChatText();
+        _typing.ClientSubmittedChatText();
     }
 }

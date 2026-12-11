@@ -249,6 +249,13 @@
   suffix: motorkind
 
 - type: entity
+  id: OrganMotorkindMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Fuel ]
+
+- type: entity
   parent: OrganMotorkind
   id: OrganMotorkindInternal
   abstract: true
@@ -331,7 +338,7 @@
       state: eyes
 
 - type: entity
-  parent: [ OrganMotorkindInternal ]
+  parent: [ OrganBaseStomach, OrganMotorkindInternal, OrganMotorkindMetabolizer ]
   id: OrganMotorkindStomachFuelTank
   name: fuel tank
   description: "A fuel tank that stores various fuels to power the motorkind's engine."
@@ -339,28 +346,11 @@
   - type: Sprite
     layers:
     - state: fuel_tank
-  - type: SolutionContainerManager
-    solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 5
-  - type: GibbableOrgan
-  - type: Organ
-    category: Stomach
-  - type: Stomach
   - type: Metabolizer
     maxReagents: 6
-    metabolizerTypes: [ Fuel ]
-  - type: Item
-    size: Small
-    heldPrefix: stomach
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganMotorkindInternal ]
+  parent: [ OrganBaseLiver, OrganMotorkindInternal, OrganMotorkindMetabolizer ]
   id: OrganMotorkindLiverOilFilter
   name: oil filter
   description: "An oil filter that cleans the motorkind's oil to ensure smooth operation of its engine."
@@ -370,7 +360,7 @@
     - state: oil_filter
 
 - type: entity
-  parent: [ OrganBaseLungs, OrganMotorkindInternal ]
+  parent: [ OrganBaseLungs, OrganMotorkindInternal, OrganMotorkindMetabolizer ]
   id: OrganMotorkindLungsCatalyticConverter
   name: catalytic converter
   description: "Helps purify the output of a Motorkind's engine into something less toxic. Motorkind are often hunted for these valuable trophies."
@@ -378,14 +368,6 @@
   - type: Sprite
     layers:
     - state: catalytic_converter
-  - type: GibbableOrgan
-  - type: Organ
-    category: Lungs
-  - type: Lung
-  - type: Item
-    heldPrefix: lungs
-  - type: Metabolizer
-    metabolizerTypes: [ Fuel ]
 
 - type: entity
   abstract: true

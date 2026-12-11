@@ -35,13 +35,14 @@
     solution: tank
   - type: ReagentTank
     tankType: Fuel
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: Claridisol
-          Quantity: 150
-        maxVol: 150
+  - type: SolutionManager
+  - type: Solution
+    id: tank
+    solution:
+      reagents:
+      - ReagentId: Claridisol
+        Quantity: 150
+      maxVol: 150
   - type: DrainableSolution
     solution: tank
   - type: ItemToggle
@@ -75,7 +76,6 @@
   - type: ComponentToggler
     components:
     - type: SolutionRegeneration
-      solution: tank
       generated:
           reagents:
           - ReagentId: Claridisol

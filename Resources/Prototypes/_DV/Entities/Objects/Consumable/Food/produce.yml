@@ -7,15 +7,13 @@
   - type: FlavorProfile
     flavors:
     - sharp
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Quartzite
-          Quantity: 10
-        - ReagentId: Ethyloxyephedrine
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Quartzite
+        Quantity: 10
+      - ReagentId: Ethyloxyephedrine
+        Quantity: 15
   - type: Sprite
     sprite: _DV/Objects/Specific/Hydroponics/Crystal_Thistle.rsi
   - type: Produce
@@ -45,19 +43,17 @@
     flavors:
     - spicy
     - sweet
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 39
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: CapsaicinOil
-          Quantity: 15
-        - ReagentId: Vitamin
-          Quantity: 6
-        - ReagentId: Thermite
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: CapsaicinOil
+        Quantity: 15
+      - ReagentId: Vitamin
+        Quantity: 6
+      - ReagentId: Thermite
+        Quantity: 10
   - type: TileFrictionModifier
     modifier: 0.05
   - type: Sprite
@@ -92,19 +88,17 @@
     flavors:
     - spicy
     - spooky
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 41
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 8
-        - ReagentId: CapsaicinOil
-          Quantity: 20
-        - ReagentId: Vitamin
-          Quantity: 8
-        - ReagentId: Ectoplasm
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 8
+      - ReagentId: CapsaicinOil
+        Quantity: 20
+      - ReagentId: Vitamin
+        Quantity: 8
+      - ReagentId: Ectoplasm
+        Quantity: 5
   - type: TileFrictionModifier
     modifier: 0.0001
   - type: Sprite
@@ -139,17 +133,15 @@
     flavors:
       - leafy
       - medicine
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Tricordrazine
-          Quantity: 3
-        - ReagentId: SpaceDrugs
-          Quantity: 5
-        - ReagentId: Nutriment
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tricordrazine
+        Quantity: 3
+      - ReagentId: SpaceDrugs
+        Quantity: 5
+      - ReagentId: Nutriment
+        Quantity: 2
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/ambrosia_deus.rsi
   - type: Item

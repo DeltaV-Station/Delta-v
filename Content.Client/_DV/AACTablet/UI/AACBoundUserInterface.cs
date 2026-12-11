@@ -14,7 +14,7 @@ public sealed class AACBoundUserInterface : BoundUserInterface
 
     private static readonly ProtoId<TypingIndicatorPrototype> AACTypingIndicator = "aac";
 
-    private TypingIndicatorSystem? _typing;
+    [Dependency] private readonly TypingIndicatorSystem _typing = default!;
 
     public AACBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -41,14 +41,12 @@ public sealed class AACBoundUserInterface : BoundUserInterface
 
     private void OnTyping()
     {
-        _typing ??= EntMan.System<TypingIndicatorSystem>();
-        _typing?.ClientAlternateTyping(AACTypingIndicator);
+        _typing.ClientAlternateTyping(AACTypingIndicator);
     }
 
     private void OnSubmit()
     {
-        _typing ??= EntMan.System<TypingIndicatorSystem>();
-        _typing?.ClientSubmittedChatText();
+        _typing.ClientSubmittedChatText();
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

@@ -41,7 +41,7 @@ public abstract class SharedTurbineSystem : EntitySystem
     private void OnExamined(Entity<TurbineComponent> ent, ref ExaminedEvent args)
     {
         var comp = ent.Comp;
-        if (!Comp<TransformComponent>(ent).Anchored || !args.IsInDetailsRange) // Not anchored? Out of range? No status.
+        if (!Transform(ent).Anchored || !args.IsInDetailsRange) // Not anchored? Out of range? No status.
             return;
 
         using (args.PushGroup(nameof(TurbineComponent)))
