@@ -10,15 +10,7 @@ namespace Content.Shared._DV.Weapons.Ranged.Components;
 public sealed partial class PlayerAccuracyModifierComponent : Component
 {
     /// <summary>
-    /// Multiplies the Min/Max angles of a gun by this amount.
-    /// </summary>
-    [DataField]
-    public float SpreadMultiplier = 15f;
-
-    /// <summary>
-    /// Maximum angle, in degrees, an entity can shoot between.
-    /// After the SpreadMultiplier is applied, this clamp can stop the entity
-    /// from shooting behind themselves.
+    ///  Angle, in degrees, an entity's aim can be offset by.
     /// </summary>
     [DataField]
     public Angle MaxSpreadAngle = Angle.FromDegrees(180f);
