@@ -99,3 +99,22 @@
   components:
   - type: Implanter
     implant: MicroBombImplantSyndicateDAGD
+
+# Syndicate High Command
+
+- type: entity
+  parent: BluespaceLifelineImplanter
+  id: SyndicateBluespaceScramImplant
+  name: syndicate bluespace scram implanter
+  description: Originally Central Command's inovation, this handy technology has fallen under Syndicate hands. Only used by the highest Syndicate officals. Saves your life in a pinch.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/syndi_implanter.rsi
+    state: implanter0
+    layers:
+    - state: implanter0
+      map: [ "implantOnly" ]
+      visible: true
+    - state: implanter1
+      map: [ "implantFull" ]
+      visible: false
