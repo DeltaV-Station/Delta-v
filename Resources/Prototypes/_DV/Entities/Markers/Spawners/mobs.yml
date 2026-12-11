@@ -98,3 +98,18 @@
   - type: ConditionalSpawner
     prototypes:
     - MobPossumPoppy
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobChristmasKobold
+  name: Christmas kobold spawner
+  suffix: Ghost Role Possible
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - state: kobold #could do a proper icon maybe
+        sprite: Mobs/Animals/kobold.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobChristmasKobold
