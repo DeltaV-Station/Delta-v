@@ -132,16 +132,16 @@ public sealed class OracleSystem : EntitySystem
 
     private void OnInteractUsing(EntityUid uid, OracleComponent component, InteractUsingEvent args)
     {
-        DoOnInteractUsing((uid, component), args.User, args.Used);
+        args.Handled = DoOnInteractUsing((uid, component), args.User, args.Used);
     }
 
-    private void DoOnInteractUsing(Entity<OracleComponent> oracle, EntityUid user, EntityUid used)
+    private bool DoOnInteractUsing(Entity<OracleComponent> oracle, EntityUid user, EntityUid used)
     {
         if (HasComp<MobStateComponent>(used)
             || !TryComp(used, out MetaDataComponent? meta)
             || HasComp<BorgChassisComponent>(user)
             || meta.EntityPrototype == null)
-            return;
+            return false;
 
         var validItem = CheckValidity(meta.EntityPrototype, oracle.Comp.DesiredPrototype);
 
@@ -163,7 +163,7 @@ public sealed class OracleSystem : EntitySystem
                 oracle.Comp.RejectAccumulator = 0;
                 _chat.TrySendInGameICMessage(oracle.Owner, _random.Pick(oracle.Comp.RejectMessages), InGameICChatType.Speak, true);
             }
-            return;
+            return false;
         }
 
         QueueDel(used);
@@ -187,6 +187,8 @@ public sealed class OracleSystem : EntitySystem
 
         if (nextItem)
             NextItem(oracle.Comp);
+
+        return true;
     }
 
     private bool CheckValidity(EntityPrototype given, EntityPrototype target)
@@ -202,12 +204,13 @@ public sealed class OracleSystem : EntitySystem
 
     private void DispenseLiquidReward(EntityUid uid, OracleComponent component)
     {
-        if (!_solutionSystem.TryGetSolution(uid, OracleComponent.SolutionName, out var fountainSol))
+        if (!_solutionSystem.TryGetSolution(uid, component.Solution, out var fountainSol))
             return;
 
         var allReagents = _prototypeManager.EnumeratePrototypes<ReagentPrototype>()
             .Where(x => !x.Abstract)
-            .Select(x => x.ID).ToList();
+            .Select(x => x.ID)
+            .ToList();
 
         var amount = 20 + _random.Next(1, 30) + _glimmerSystem.Glimmer / 10f;
         amount = (float) Math.Round(amount);

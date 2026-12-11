@@ -7,29 +7,28 @@ namespace Content.Server.Research.Oracle;
 [RegisterComponent]
 public sealed partial class OracleComponent : Component
 {
-    public const string SolutionName = "fountain";
+    [DataField]
+    public string Solution = "tank";
 
-    [ViewVariables]
-    [DataField("accumulator")]
+    [DataField]
     public float Accumulator;
 
-    [ViewVariables]
-    [DataField("resetTime")]
+    [DataField]
     public TimeSpan ResetTime = TimeSpan.FromMinutes(10);
 
-    [DataField("barkAccumulator")]
+    [DataField]
     public float BarkAccumulator;
 
-    [DataField("barkTime")]
+    [DataField]
     public TimeSpan BarkTime = TimeSpan.FromMinutes(1);
 
     [DataField]
     public OracleBarkType BarkType = OracleBarkType.Never;
 
-    [DataField("rejectAccumulator")]
+    [DataField]
     public float RejectAccumulator;
 
-    [DataField("rejectTime")]
+    [DataField]
     public TimeSpan RejectTime = TimeSpan.FromSeconds(5);
 
     [ViewVariables(VVAccess.ReadWrite)]
@@ -38,13 +37,13 @@ public sealed partial class OracleComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public EntityPrototype? LastDesiredPrototype = default!;
 
-    [DataField("rewardReagents", customTypeSerializer: typeof(PrototypeIdListSerializer<ReagentPrototype>))]
+    [DataField(customTypeSerializer: typeof(PrototypeIdListSerializer<ReagentPrototype>))]
     public IReadOnlyList<string> RewardReagents = new[]
     {
         "LotophagoiOil", "LotophagoiOil", "LotophagoiOil", "Ambrosia", "Nectar", "Wine", "Blood", "Ichor",
     };
 
-    [DataField("demandMessages")]
+    [DataField]
     public IReadOnlyList<string> DemandMessages = new[]
     {
         "oracle-demand-1",
@@ -61,7 +60,7 @@ public sealed partial class OracleComponent : Component
         "oracle-demand-12"
     };
 
-    [DataField("rejectMessages")]
+    [DataField]
     public IReadOnlyList<string> RejectMessages = new[]
     {
         "ἄγνοια",
@@ -71,8 +70,7 @@ public sealed partial class OracleComponent : Component
         "σάκλας"
     };
 
-    [DataField("blacklistedPrototypes")]
-    [ViewVariables(VVAccess.ReadOnly)]
+    [DataField]
     public IReadOnlyList<string> BlacklistedPrototypes = new[]
     {
         "Drone",
@@ -89,7 +87,8 @@ public sealed partial class OracleComponent : Component
     };
 }
 
-public enum OracleBarkType: byte {
+public enum OracleBarkType: byte
+{
     Timed,
     NewDemand,
     Never
