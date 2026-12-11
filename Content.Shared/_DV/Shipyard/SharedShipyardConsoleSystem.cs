@@ -58,7 +58,7 @@ public abstract class SharedShipyardConsoleSystem : EntitySystem
         if (!TryComp<ShipTokenComponent>(args.Used, out var token))
             return;
 
-        if (_whitelistSystem.IsWhitelistFail(ent.Comp.UsedToken, args.Used))
+        if (_whitelistSystem.IsWhitelistFail(ent.Comp.TokenWhitelist, args.Used))
             return;
 
         Audio.PlayPredicted(ent.Comp.ConfirmSound, ent, args.User);

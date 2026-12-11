@@ -86,14 +86,16 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
             return;
         }
 
-        if (bankAccount.HasValue && !ent.Comp.UseTokens)
-            _cargo.UpdateBankAccount(bankAccount.Value.Owner, -vessel.Price, _cargo.CreateAccountDistribution(bankAccount.Value));
-
         if (ent.Comp.UseTokens)
         {
             ent.Comp.Tokens -= vessel.TokenPrice;
             UpdateUI(ent.Owner);
             Dirty(ent);
+        }
+
+        else if (bankAccount.HasValue)
+        {
+            _cargo.UpdateBankAccount(bankAccount.Value.Owner, -vessel.Price, _cargo.CreateAccountDistribution(bankAccount.Value));
         }
 
         if (ent.Comp.SingleUse)
@@ -121,33 +123,23 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
 
     private void OnOpened(Entity<ShipyardConsoleComponent> ent, ref BoundUIOpenedEvent args)
     {
-        if (ent.Comp.UseTokens)
-            UpdateUI(ent.Owner);
-        else
-            UpdateUI(ent);
+        UpdateUI(ent);
     }
 
     private void UpdateUI(Entity<ShipyardConsoleComponent> ent)
     {
         if (GetBankAccount(ent) is { } bank)
             UpdateUI(ent, bank.Comp.Accounts[bank.Comp.PrimaryAccount]);
+        else
+            UpdateUI(ent.Owner);
     }
 
-    private void UpdateUI(EntityUid uid, int balance)
+    private void UpdateUI(EntityUid uid, int balance = 0)
     {
         if (!_shipyard.Enabled)
             return;
 
         var state = new ShipyardConsoleState(balance);
-        _ui.SetUiState(uid, ShipyardConsoleUiKey.Key, state);
-    }
-
-    private void UpdateUI(EntityUid uid)
-    {
-        if (!_shipyard.Enabled)
-            return;
-
-        var state = new ShipyardConsoleState();
         _ui.SetUiState(uid, ShipyardConsoleUiKey.Key, state);
     }
 
