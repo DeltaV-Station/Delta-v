@@ -3,8 +3,12 @@
   id: NinjaThreats
   weights:
     Dragon: 1
-    Revenant: 1
-    Colossus: 1 # DeltaV
+    Revenant: 0.5 # DeltaV start - Was 1, too weak right now to be considered a major threat
+    Colossus: 1
+    AsakimCall: 1
+    SleeperAgentsCall: 0.7
+    MiniWarOps: 0.25 # DeltaV end
+
 
 - type: ninjaHackingThreat
   id: Dragon
@@ -19,4 +23,19 @@
 - type: ninjaHackingThreat # DeltaV start
   id: Colossus
   announcement: terror-colossus
-  rule: ColossusSpawn # DeltaV end
+  rule: ColossusSpawn
+
+- type: ninjaHackingThreat
+  id: AsakimCall
+  announcement: terror-asakim
+  rule: AsakimShuttle
+
+- type: ninjaHackingThreat
+  id: SleeperAgentsCall
+  announcement: terror-sleepers
+  rule: SleeperAgents
+
+- type: ninjaHackingThreat
+  id: MiniWarOps
+  announcement: terror-warops
+  rule: UnknownShuttleInstigator # DeltaV end
