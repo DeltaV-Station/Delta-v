@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseStructure
+  parent: [ SolutionTank, SolutionHuge, BaseStructure ] # Should be SolutionTile, but it didn't fit. The oracle holds a small bowl, not an ocean.
   id: Oracle
   name: Oracle
   description: It asks for items in exchange for knowledge. No one knows how it works.
@@ -14,25 +14,22 @@
       - map: ["enum.SolutionContainerLayers.Fill"]
         state: oracle-0
   - type: Oracle
+    solution: tank
   - type: Speech
     speechSounds: Tenor
   - type: Psionic
-  - type: SolutionContainerManager
-    solutions:
-      fountain:
-        maxVol: 200
   - type: Edible
     edible: Drink
-    solution: fountain
+    solution: tank
     destroyOnEmpty: false
     utensil: None
   - type: DnaSubstanceTrace
   - type: DrawableSolution
-    solution: fountain
+    solution: tank
   - type: DrainableSolution
-    solution: fountain
+    solution: tank
   - type: ExaminableSolution
-    solution: fountain
+    solution: tank
   - type: Appearance
   - type: SolutionContainerVisuals
     maxFillLevels: 10
