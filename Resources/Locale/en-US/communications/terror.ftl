@@ -3,6 +3,5 @@ terror-revenant = Attention crew, it appears that someone on your station has ma
 # DeltaV start
 terror-asakim = Attention crew, it appears that someone on your station has disrupted a stasis-pod in a nearby alien combat vessel.
 terror-sleepers = Attention crew, it appears that someone on your station h-#$%@! WHISKEY. ECHO. WHISKEY. LIMA. ALPHA. DELTA. -#%#@! in nearby space.
-terror-honk = Attention crew, it appears that someone on your station has made an unexpected communication with a very rare and very forgotten Honkmother circus in nearby space.
 terror-warops = Attention crew, it appears that someone on your station has made an unexpected communication with a syndicate war vessel in nearby space.
 # DeltaV end
