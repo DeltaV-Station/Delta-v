@@ -17,19 +17,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicRiftSystem : EntitySystem
+public sealed partial class CosmicRiftSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
 
-    [Dependency] private readonly EntityQuery<CosmicCultComponent> _cultistsQuery = default!;
-    [Dependency] private readonly EntityQuery<BibleUserComponent> _chaplainsQuery = default!;
-    [Dependency] private readonly EntityQuery<CosmicColossusComponent> _colossiQuery = default!;
+    [Dependency] private EntityQuery<CosmicCultComponent> _cultistsQuery = default!;
+    [Dependency] private EntityQuery<BibleUserComponent> _chaplainsQuery = default!;
+    [Dependency] private EntityQuery<CosmicColossusComponent> _colossiQuery = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _mobs = [];
 

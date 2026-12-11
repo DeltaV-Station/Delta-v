@@ -10,14 +10,14 @@ using Robust.Shared.Random;
 
 namespace Content.Server._DV.StationEvents.GameRules;
 
-public sealed class RandomAnimationRule : StationEventSystem<RandomAnimationRuleComponent>
+public sealed partial class RandomAnimationRule : StationEventSystem<RandomAnimationRuleComponent>
 {
 
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly RevenantAnimatedSystem _revenantAnimated = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private RevenantAnimatedSystem _revenantAnimated = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
-    [Dependency] private readonly EntityQuery<ItemComponent> _itemQuery = default!;
+    [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
 
     protected override void Started(EntityUid uid, RandomAnimationRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

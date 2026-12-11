@@ -13,13 +13,13 @@ namespace Content.Server._DV.Footprints.Systems;
 /// <summary>
 /// Handles transferring puddle colors and reagents to entities with footprints when they step in puddles.
 /// </summary>
-public sealed class PuddleFootPrintsSystem : EntitySystem
+public sealed partial class PuddleFootPrintsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedFlightSystem _flight = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedFlightSystem _flight = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
 
-    [Dependency] private readonly EntityQuery<FlightComponent> _flightQuery = default!;
+    [Dependency] private EntityQuery<FlightComponent> _flightQuery = default!;
 
     private static readonly ProtoId<ReagentPrototype> WaterPrototype = "Water";
 

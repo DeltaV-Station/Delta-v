@@ -9,9 +9,9 @@ namespace Content.Shared._DV.Access.Systems;
 /// <summary>
 /// Shared handling for subdermal ID Cards.
 /// </summary>
-public abstract class SharedSubdermalIdCardSystem : EntitySystem
+public abstract partial class SharedSubdermalIdCardSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     /// <summary>
     /// Name for the container, inside the subdermal implant, where the ID card will be spawned.

@@ -28,7 +28,7 @@
 
 - type: entity
   name: mothmallow tray
-  parent: FoodBakedBase
+  parent: [FoodBakedBase, BaseSlicingRefinableFood]
   id: FoodMothMothmallow
   description: A light and fluffy vegan marshmallow flavoured with vanilla and rum. These are known to the moths as cloud squares.
   components:
@@ -37,9 +37,10 @@
       - vanilla
       - sweet
       - sublime
-  - type: SliceableFood
-    count: 5
-    slice: FoodMothMothmallowSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothMothmallowSlice
+      amount: 5
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/Baked/misc.rsi
     state: mothmallow

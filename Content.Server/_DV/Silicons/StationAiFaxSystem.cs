@@ -5,9 +5,9 @@ using Content.Shared.Fax.Components;
 
 namespace Content.Server._DV.Silicons;
 
-public sealed class StationAiFaxSystem : SharedStationAiFaxSystem
+public sealed partial class StationAiFaxSystem : SharedStationAiFaxSystem
 {
-    [Dependency] private readonly FaxSystem _fax = default!;
+    [Dependency] private FaxSystem _fax = default!;
 
     public override void Initialize()
     {

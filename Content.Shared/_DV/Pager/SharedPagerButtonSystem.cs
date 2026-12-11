@@ -4,10 +4,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._DV.Pager;
 
-public abstract class SharedPagerButtonSystem : EntitySystem
+public abstract partial class SharedPagerButtonSystem : EntitySystem
 {
-    [Dependency] private readonly PageSenderSystem _pageSender = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private PageSenderSystem _pageSender = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

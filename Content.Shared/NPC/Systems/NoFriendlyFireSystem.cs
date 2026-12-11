@@ -3,9 +3,9 @@ using Content.Shared.Weapons.Melee.Events;
 
 namespace Content.Shared.NPC.Systems;
 
-public sealed class NoFriendlyFireSystem : EntitySystem
+public sealed partial class NoFriendlyFireSystem : EntitySystem
 {
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
 
     public override void Initialize()
     {

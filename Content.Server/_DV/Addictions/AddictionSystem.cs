@@ -7,12 +7,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.Addictions;
 
-public sealed class AddictionSystem : SharedAddictionSystem
+public sealed partial class AddictionSystem : SharedAddictionSystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     // Define the numbers, we're not making another DeepFryerSystem.cs
     // Minimum time between popups
@@ -24,7 +24,7 @@ public sealed class AddictionSystem : SharedAddictionSystem
     // The time to add after the last metabolism cycle
     private const int SuppressionDuration = 10;
 
-    [Dependency] private readonly EntityQuery<AddictedComponent> _addicted = default!;
+    [Dependency] private EntityQuery<AddictedComponent> _addicted = default!;
 
     private readonly ProtoId<LocalizedDatasetPrototype> _datasetId = "AddictionEffects";
 
