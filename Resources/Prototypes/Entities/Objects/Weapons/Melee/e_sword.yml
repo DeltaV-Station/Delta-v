@@ -393,7 +393,7 @@
     walkModifier: 0.7 # DeltaV - .6 to .7
     sprintModifier: 0.7 # DeltaV - .6 to .7
   - type: UseDelay
-    delay: 1.5
+    delay: 3 # DeltaV- was 1.5
   - type: Sprite
     sprite: Objects/Weapons/Melee/hypereutactic_blade.rsi
     offset: 0, 0.5 #DeltaV fix offset when placing item so hilt is centered
