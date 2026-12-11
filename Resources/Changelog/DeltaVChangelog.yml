@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: rebe83
-  changes:
-  - message: Chief Engineers are now able to access the AI Upload Console to properly
-      assist in debugging.
-    type: Tweak
-  id: 2256
-  time: '2026-04-30T17:00:33.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5693
 - author: Sugarcane
   changes:
   - message: Fixed the chronic pain trait popups being visible to every player nearby.
@@ -4419,4 +4411,12 @@
   id: 2755
   time: '2026-12-11T06:16:30.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6850
+- author: Radezolid
+  changes:
+  - message: Removed liquid oxygen, liquid nitrogen and liquid CO2 from the cargo
+      catalog. Atmos technicians can still make them though.
+    type: Remove
+  id: 2756
+  time: '2026-12-11T13:43:19.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6755
 Order: 1
