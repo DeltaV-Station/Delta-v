@@ -34,13 +34,13 @@
     - FullAuto
     soundGunshot:
       path: /Audio/_Impstation/Weapons/Guns/Gunshots/flamethrower.ogg
-  - type: SolutionContainerManager
-    solutions:
-      chamber:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 600
-        maxVol: 600
+  - type: Solution
+    id: chamber
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 600
+      maxVol: 600
   - type: SolutionAmmoProvider
     solutionId: chamber
     proto: BulletFlamethrower

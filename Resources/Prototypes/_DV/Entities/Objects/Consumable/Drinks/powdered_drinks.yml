@@ -1,47 +1,16 @@
 - type: entity
   abstract: true
-  parent: ReagentContainerBase
+  parent: [ ReagentPacketSmall, ItemHeftyBase ]
   id: ReagentTinBase
   components:
   - type: Openable
     openableByHand: false
+    closeable: false
     sound:
       path: /Audio/Items/can_open3.ogg
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.OpenableVisuals.Opened:
-        enum.OpenableVisuals.Layer:
-          True: {state: "icon-open"}
-          False: {state: "icon"}
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 6
-      behaviors:
-      - !type:OpenBehavior
   - type: Item
-    sprite: Objects/Consumable/Food/snacks.rsi
     heldPrefix: packet
     size: Normal
-  - type: DamageOnLand
-    damage:
-      types:
-        Blunt: 3
-  - type: DamageOtherOnHit
-    damage:
-      types:
-        Blunt: 3
-  - type: Damageable
-  - type: Injurable
-    damageContainer: Inorganic
   - type: StaticPrice
     price: 50
 
@@ -58,13 +27,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFC420"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceOrange
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceOrange
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -79,13 +46,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FAFAFA"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedMilk
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedMilk
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -100,13 +65,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFFCE3"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedMilkSoy
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedMilkSoy
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -121,13 +84,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#B4FF64"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceLime
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceLime
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -142,13 +103,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFFC69"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceLemon
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceLemon
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -163,13 +122,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFD644"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuicePineapple
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuicePineapple
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -184,13 +141,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFFEBF"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceBanana
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceBanana
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -205,13 +160,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#D366FF"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceBerry
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceBerry
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -226,13 +179,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFBCDB"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceWatermelon
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceWatermelon
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -247,13 +198,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#E57DFF"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceGrape
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceGrape
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -268,13 +217,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFC67E"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceApple
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceApple
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -289,13 +236,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#A9536C"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceCherry
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceCherry
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -310,13 +255,11 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#FFA06B"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceCarrot
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceCarrot
+        Quantity: 50
 
 - type: entity
   parent: ReagentTinBase
@@ -331,10 +274,8 @@
       map: ["enum.OpenableVisuals.Layer"]
     - state: overlay-container
       color: "#D85553"
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: PowderedJuiceTomato
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PowderedJuiceTomato
+        Quantity: 50

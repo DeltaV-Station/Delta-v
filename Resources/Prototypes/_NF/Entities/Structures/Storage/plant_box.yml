@@ -70,6 +70,7 @@
         ents: [ ]
   - type: Dumpable
   - type: MagnetPickup
+    slotFlags: null
     range: 1.5  # plant bag has a range of 1.0
   - type: ItemToggle # Delta-V: Add Toggle for the Plantbox Magnetism
     soundActivate: &soundActivate

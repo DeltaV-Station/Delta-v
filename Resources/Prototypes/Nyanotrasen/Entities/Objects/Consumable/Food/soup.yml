@@ -9,27 +9,25 @@
   components:
   - type: FlavorProfile
     flavors:
-      - cotton
+    - cotton
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: cottonsoup
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 6
-        - ReagentId: Water
-          Quantity: 3
-        - ReagentId: Fiber
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Vitamin
+        Quantity: 6
+      - ReagentId: Water
+        Quantity: 3
+      - ReagentId: Fiber
+        Quantity: 5
   - type: Tag
     tags:
-      - ClothMade
-      - Soup
+    - ClothMade
+    - Soup
 #Tastes like cotton and broth
 
 - type: entity
@@ -40,29 +38,27 @@
   components:
   - type: FlavorProfile
     flavors:
-      - cheesy
-      - creamy
-      - potatoes
+    - cheesy
+    - creamy
+    - potatoes
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: cheesesoup
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Vitamin
-          Quantity: 5
-        - ReagentId: Protein
-          Quantity: 1
-        - ReagentId: Milk
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 5
+      - ReagentId: Protein
+        Quantity: 1
+      - ReagentId: Milk
+        Quantity: 3
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
-      - Soup
+    - ClothMade # Mothic Food
+    - Soup
 
 - type: entity
   name: seed soup
@@ -72,27 +68,25 @@
   components:
   - type: FlavorProfile
     flavors:
-      - bitter
-      - sour
-      - seeds
+    - bitter
+    - sour
+    - seeds
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: seedsoup
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 7
-        - ReagentId: Vitamin
-          Quantity: 3
-        - ReagentId: Water
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 7
+      - ReagentId: Vitamin
+        Quantity: 3
+      - ReagentId: Water
+        Quantity: 5
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
-      - Soup
+    - ClothMade # Mothic Food
+    - Soup
 
 - type: entity
   name: moth eyeball soup
@@ -102,24 +96,22 @@
   components:
   - type: FlavorProfile
     flavors:
-      - tomato
-      - metallic
+    - tomato
+    - metallic
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: eyesoup
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 12
-        reagents:
-          - ReagentId: Nutriment
-            Quantity: 5
-          - ReagentId: Vitamin
-            Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 3
   - type: Tag
     tags:
-      - Soup
-      - Meat
+    - Soup
+    - Meat
 # Tastes like tomato, squirming.
 
 - type: entity
@@ -130,28 +122,26 @@
   components:
   - type: FlavorProfile
     flavors:
-      - salty
-      - cabbage
-      - spicy
+    - salty
+    - cabbage
+    - spicy
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: beanstew
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 12
-        - ReagentId: Vitamin
-          Quantity: 8
-        - ReagentId: Protein
-          Quantity: 3
-        - ReagentId: Water
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
+      - ReagentId: Vitamin
+        Quantity: 8
+      - ReagentId: Protein
+        Quantity: 3
+      - ReagentId: Water
+        Quantity: 2
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
+    - ClothMade # Mothic Food
 #Tastes like beans, cabbage and spicy sauce
 
 - type: entity
@@ -162,26 +152,24 @@
   components:
   - type: FlavorProfile
     flavors:
-      - oats
-      - potatoes
-      - carrot
+    - oats
+    - potatoes
+    - carrot
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: oatstew
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 10
-        - ReagentId: Water
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 10
+      - ReagentId: Water
+        Quantity: 5
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
+    - ClothMade # Mothic Food
 #Tastes like oats, sweet potato, carrot and parsnip
 
 - type: entity
@@ -192,28 +180,26 @@
   components:
   - type: FlavorProfile
     flavors:
-      - spicy
-      - pink
+    - spicy
+    - pink
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: heartburnsoup
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 4
-        - ReagentId: CapsaicinOil
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Vitamin
+        Quantity: 4
+      - ReagentId: Protein
+        Quantity: 4
+      - ReagentId: CapsaicinOil
+        Quantity: 1
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
-      - Soup
+    - ClothMade # Mothic Food
+    - Soup
 #Tastes like oats, sweet potato, carrot and parsnip
 
 - type: entity
@@ -224,24 +210,22 @@
   components:
   - type: FlavorProfile
     flavors:
-      - eggs
-      - bacon
-      - rice
+    - eggs
+    - bacon
+    - rice
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: huamulancongee
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 22
-        - ReagentId: Protein
-          Quantity: 8
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 22
+      - ReagentId: Protein
+        Quantity: 8
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
+    - ClothMade # Mothic Food
 
 - type: entity
   name: cornmeal porridge
@@ -251,22 +235,20 @@
   components:
   - type: FlavorProfile
     flavors:
-      - corn
+    - corn
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: cornmealporridge
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 11
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 9
-        - ReagentId: Vitamin
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 9
+      - ReagentId: Vitamin
+        Quantity: 2
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
+    - ClothMade # Mothic Food
 #Tastes like cornmeal.
 
 - type: entity
@@ -277,25 +259,23 @@
   components:
   - type: FlavorProfile
     flavors:
-      - cheesy
-      - corn
+    - cheesy
+    - corn
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: cheesyporridge
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 12
-        - ReagentId: Vitamin
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 4
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
+      - ReagentId: Vitamin
+        Quantity: 4
+      - ReagentId: Protein
+        Quantity: 4
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
+    - ClothMade # Mothic Food
 #Tastes like cornmeal, cheese, more cheese, lots of cheese.
 
 - type: entity
@@ -306,27 +286,25 @@
   components:
   - type: FlavorProfile
     flavors:
-      - corn
-      - cheesy
-      - eggplant
-      - tomato
+    - corn
+    - cheesy
+    - eggplant
+    - tomato
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/soup.rsi
     state: eggplantpolenta
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Vitamin
-          Quantity: 6
-        - ReagentId: Protein
-          Quantity: 12
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 6
+      - ReagentId: Protein
+        Quantity: 12
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
+    - ClothMade # Mothic Food
 #Tastes like cornmeal, cheese, eggplant and tomato sauce
 
 - type: entity
@@ -337,28 +315,26 @@
   components:
   - type: FlavorProfile
     flavors:
-      - bitter
-      - sour
-      - tomato
+    - bitter
+    - sour
+    - tomato
   - type: Sprite
     sprite: Objects/Consumable/Food/bowl.rsi
     layers:
     - state: bowl
     - state: chili-hot
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: CapsaicinOil
-          Quantity: 3
-        - ReagentId: Vitamin
-          Quantity: 3
-        - ReagentId: JuiceTomato
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: CapsaicinOil
+        Quantity: 3
+      - ReagentId: Vitamin
+        Quantity: 3
+      - ReagentId: JuiceTomato
+        Quantity: 3
   - type: Tag
     tags:
-      - ClothMade # Mothic Food
-      - ChiliBowl
+    - ClothMade # Mothic Food
+    - ChiliBowl

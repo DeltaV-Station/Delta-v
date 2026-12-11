@@ -1,44 +1,21 @@
 - type: entity
-  parent: BaseStructure
+  parent: BaseFountainLargeRound
   id: LavaFountainLargeRound
   name: large round lava fountain
   description: A fountain full of yummy lavas.
   components:
   - type: Sprite
-    noRot: true
-    drawdepth: FloorObjects
-    offset: "0.0,0.1"
     sprite: _DV/Structures/Decoration/lavafountains.rsi
-    layers:
-      - state: large-round-base
-      - state: large-round-base-lava
-        shader: unshaded
-  - type: SolutionContainerManager
-    solutions:
-      fountain:
-        maxVol: 100
+    layers: # Unshaded
+    - state: large-round-base
+    - state: large-round-base-overlay
+      shader: unshaded
+  - type: SolutionManager
   - type: SolutionRegeneration
-    solution: fountain
     generated:
       reagents:
       - ReagentId: Phlogiston
         Quantity: 100
-  - type: Edible
-    edible: Drink
-    solution: fountain
-  - type: ExaminableSolution
-    solution: fountain
-  - type: InteractionOutline
-  - type: Prayable
-    sentMessage: prayer-popup-notify-fountainwish-sent
-    notificationPrefix: prayer-chat-notify-fountainwish
-    verb: prayer-verbs-fountainwish
-    verbImage: null
-  - type: PointLight
-    radius: 10
-    energy: 2.5
-    softness: 0.9
-    color: "#FF4500"
   - type: StepTrigger
     requiredTriggeredSpeed: 0
     intersectRatio: 0.1
@@ -69,20 +46,16 @@
         hard: false
 
 - type: entity
-  parent: BaseStructure
+  parent: BaseFountainLargeRoundTop
   id: LavaFountainLargeRoundTop
   name: large round lava fountain top
   description: Sparkling lava!
   components:
-  - type: SpriteFade
   - type: Sprite
-    noRot: true
-    drawdepth: Overdoors
-    offset: "0.0,0.1"
     sprite: _DV/Structures/Decoration/lavafountains.rsi
-    layers:
-      - state: large-round-top
-      - state: large-round-top-lava
-        shader: unshaded
-      - state: large-round-flows
-        shader: unshaded
+    layers: # Unshaded
+    - state: large-round-top
+    - state: large-round-top-overlay
+      shader: unshaded
+    - state: large-round-flows
+      shader: unshaded

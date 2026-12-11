@@ -17,8 +17,8 @@ public sealed class AutomationSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
 
-    private EntityQuery<AutomationSlotsComponent> _slotsQuery;
-    private EntityQuery<AutomatedComponent> _automatedQuery;
+    [Dependency] private readonly EntityQuery<AutomationSlotsComponent> _slotsQuery = default!;
+    [Dependency] private readonly EntityQuery<AutomatedComponent> _automatedQuery = default!;
 
     private List<EntProtoId> _automatable = new();
     /// <summary>
@@ -29,9 +29,6 @@ public sealed class AutomationSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _slotsQuery = GetEntityQuery<AutomationSlotsComponent>();
-        _automatedQuery = GetEntityQuery<AutomatedComponent>();
 
         SubscribeLocalEvent<AutomationSlotsComponent, ComponentInit>(OnInit);
 
@@ -55,7 +52,7 @@ public sealed class AutomationSystem : EntitySystem
 
     private void OnMapInit(Entity<AutomatedComponent> ent, ref MapInitEvent args)
     {
-        if (!TryComp<AutomationSlotsComponent>(ent, out var comp))
+        if (!_slotsQuery.TryComp(ent, out var comp))
             return;
 
         foreach (var slot in comp.Slots)
@@ -66,7 +63,7 @@ public sealed class AutomationSystem : EntitySystem
 
     private void OnShutdown(Entity<AutomatedComponent> ent, ref ComponentShutdown args)
     {
-        if (!TryComp<AutomationSlotsComponent>(ent, out var comp))
+        if (!_slotsQuery.TryComp(ent, out var comp))
             return;
 
         foreach (var slot in comp.Slots)

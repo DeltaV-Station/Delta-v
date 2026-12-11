@@ -165,7 +165,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
     private string GetEntityName(EntityUid uid)
     {
-        return HasComp<MetaDataComponent>(uid)
+        return Exists(uid)
             ? Identity.Name(uid, EntityManager)
             : Loc.GetString("health-analyzer-window-entity-unknown-text");
     }

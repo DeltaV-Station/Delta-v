@@ -6,16 +6,6 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Drinks/oil_jar.rsi
     state: icon
-    layers:
-      - state: icon
-        map: ["drinkCanIcon"]
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.OpenableVisuals.Opened:
-        drinkCanIcon:
-          True: {state: "icon_open"}
-          False: {state: "icon"}
 
 - type: entity
   parent: BaseOilJar
@@ -28,13 +18,11 @@
       - state: icon
         map: ["drinkCanIcon"]
       - state: butter
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 100
-        reagents:
-        - ReagentId: OilGhee
-          Quantity: 100
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: OilGhee
+        Quantity: 120
 
 - type: entity
   parent: BaseOilJar
@@ -47,13 +35,11 @@
       - state: icon
         map: ["drinkCanIcon"]
       - state: corn
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 100
-        reagents:
-        - ReagentId: Cornoil
-          Quantity: 100
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cornoil
+        Quantity: 120
 
 - type: entity
   parent: BaseOilJar
@@ -66,10 +52,8 @@
       - state: icon
         map: ["drinkCanIcon"]
       - state: olives
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 100
-        reagents:
-        - ReagentId: OilOlive
-          Quantity: 100
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: OilOlive
+        Quantity: 120
