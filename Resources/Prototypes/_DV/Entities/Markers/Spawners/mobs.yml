@@ -108,7 +108,7 @@
   - type: Sprite
     layers:
       - state: green
-      - state: kobold #could do a proper icon maybe
+      - state: kobold
         sprite: Mobs/Animals/kobold.rsi
   - type: ConditionalSpawner
     prototypes:
