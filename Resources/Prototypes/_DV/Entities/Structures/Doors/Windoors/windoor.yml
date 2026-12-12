@@ -316,6 +316,15 @@
     containers:
       board: [ DoorElectronicsHydroponics ]
 
+- type: entity
+  parent: WindoorSecureScienceLocked
+  id: WindoorSecureEpiBrigLocked
+  suffix: Brig, Epistemics, Mantis, Marshal, Science, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsEpistemicsBrig ]
+
 #ERT Roles
 - type: entity
   parent: WindoorSecure
