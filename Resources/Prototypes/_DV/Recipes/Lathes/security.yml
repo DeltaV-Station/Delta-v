@@ -37,6 +37,64 @@
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
+  id: MagazinePistolSpecialEmpty
+  result: MagazinePistolSpecialEmpty
+  materials:
+    Steel: 50
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSpecialRubber
+  result: MagazinePistolSpecialRubber
+  materials:
+    Steel: 50
+    Plastic: 50
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSpecialPractice
+  result: MagazinePistolSpecialPractice
+  materials:
+    Steel: 50
+    Plastic: 50
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSpecialIncendiary
+  result: MagazinePistolSpecialIncendiary
+  materials:
+    Steel: 50
+    Plastic: 120
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSpecialUranium
+  result: MagazinePistolSpecialUranium
+  materials: #I have no idea how balanced or not these prices are, so if rewievers think they are wrong I'll change them :sobs: (that goes for every .38 mag)
+    Steel: 50
+    Plastic: 110
+    Uranium: 10
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSpecialHoly
+  result: MagazinePistolSpecialHoly
+  materials:
+    Steel: 60
+    Plastic: 110
+    Silver: 10
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: MagazinePistolSpecialLernaea
+  result: MagazinePistolSpecialLernaea
+  materials:
+    Steel: 60
+    Plastic: 110
+
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
   id: MagazineBoxSpecial
   result: MagazineBoxSpecial
   materials:

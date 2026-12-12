@@ -217,3 +217,64 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  parent: BaseMagazinePistolSpecial
+  id: MagazinePistolSpecialUranium
+  name: pistol magazine (.38 special uranium)
+  description: 5-round single-stack magazine for the psi-breaker pistol. Intended to hold exotic uranium-core ammunition. #Delta V
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeSpecialUranium
+  - type: Sprite
+    layers:
+    - state: uranium
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  parent: BaseMagazinePistolSpecial
+  id: MagazinePistolSpecialHoly
+  name: pistol magazine (.38 special holy)
+  description: 5-round single-stack magazine for the psi-breaker pistol. Silver-tipped rounds lean into superstition for the takedown of paranormal threats. #Delta V
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeSpecialHoly
+  - type: Sprite
+    layers:
+    - state: holy
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  parent: BaseMagazinePistolSpecial
+  id: MagazinePistolSpecialIncendiary
+  name: pistol magazine (.38 special incendiary)
+  description: 5-round single-stack magazine for the psi-breaker pistol. Intended to hold self-igniting incendiary ammunition. #Delta V
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeSpecialIncendiary
+  - type: Sprite
+    layers:
+    - state: incendiary
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  parent: BaseMagazinePistolSpecial
+  id: MagazinePistolSpecialEmpty
+  description: 5-round single-stack magazine for the psi-breaker pistol. Accepts any .38 Special cartridge. #Delta V
+  name: pistol magazine (.38 special any)
+  components:
+  - type: BallisticAmmoProvider
+    proto: null
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
