@@ -12,13 +12,11 @@ namespace Content.Server._Goobstation.Factory;
 
 public sealed class InteractorSystem : SharedInteractorSystem
 {
-    private EntityQuery<ConstructionComponent> _constructionQuery;
+    [Dependency] private readonly EntityQuery<ConstructionComponent> _constructionQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _constructionQuery = GetEntityQuery<ConstructionComponent>();
 
         SubscribeLocalEvent<InteractorComponent, MachineStartedEvent>(OnStarted);
     }

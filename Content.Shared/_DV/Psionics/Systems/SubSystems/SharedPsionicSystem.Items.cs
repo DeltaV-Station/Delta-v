@@ -86,7 +86,7 @@ public abstract partial class SharedPsionicSystem
     {
         foreach (var target in args.HitEntities)
         {
-            if (HasComp<PsionicComponent>(target))
+            if (PsionicQuery.HasComp(target))
             {
                 Audio.PlayPredicted(weapon.Comp.HitSound, target, args.User);
                 args.ModifiersList.Add(weapon.Comp.Modifiers);
@@ -102,8 +102,8 @@ public abstract partial class SharedPsionicSystem
             }
 
             if (!weapon.Comp.Punish
-                || !HasComp<PotentialPsionicComponent>(target)
-                || HasComp<PsionicComponent>(target)
+                || !PotentialQuery.HasComp(target)
+                || PsionicQuery.HasComp(target)
                 || !Random.Prob(weapon.Comp.PunishChance))
                 continue;
 
@@ -115,7 +115,7 @@ public abstract partial class SharedPsionicSystem
 
     private void OnAntiPsionicStamHit(Entity<AntiPsionicWeaponComponent> weapon, ref StaminaMeleeHitEvent args)
     {
-        if (args.HitList.Any(targetStamina => HasComp<PsionicComponent>(targetStamina.Entity)))
+        if (args.HitList.Any(targetStamina => PsionicQuery.HasComp(targetStamina.Entity)))
         {
             args.Multiplier *= weapon.Comp.StaminaDamageMultiplier;
         }

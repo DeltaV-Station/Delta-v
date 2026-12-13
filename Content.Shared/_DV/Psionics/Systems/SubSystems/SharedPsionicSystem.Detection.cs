@@ -18,7 +18,7 @@ public abstract partial class SharedPsionicSystem
 
     private void OnGrantingClothingEquipped(Entity<PsionicPowerDetectorComponent> detector, ref ClothingGotEquippedEvent args)
     {
-        if (!HasComp<PotentialPsionicComponent>(args.Wearer)) // IPCs and non-player organics shouldn't be able to use abilities.
+        if (!PotentialQuery.HasComp(args.Wearer)) // IPCs and non-player organics shouldn't be able to use abilities.
             return;
 
         detector.Comp.Wearer = args.Wearer;

@@ -41,13 +41,14 @@
     fuelBlacklist:
       tags:
         - WeldingTool
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 150
-        maxVol: 150
+  - type: SolutionManager # Required by the upstream fuel or regeneration update loop.
+  - type: Solution
+    id: tank
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 150
+      maxVol: 150
   - type: DrainableSolution
     solution: tank
   - type: ItemToggle
@@ -81,7 +82,6 @@
   - type: ComponentToggler
     components:
     - type: SolutionRegeneration
-      solution: tank
       generated:
           reagents:
           - ReagentId: Echion

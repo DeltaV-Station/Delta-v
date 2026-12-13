@@ -1,7 +1,7 @@
 - type: entity
-  name: glimmer mite
   parent: MobCockroach
   id: MobGlimmerMite
+  name: glimmer mite
   description: A strange pest from a world beyond the noosphere.
   components:
   - type: Sprite
@@ -15,12 +15,11 @@
         Base: mite
       Dead:
         Base: mite_dead
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Ectoplasm
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ectoplasm
+        Quantity: 15
   - type: Psionic
   - type: GlimmerSource
   - type: AmbientSound

@@ -465,10 +465,10 @@
   - type: InnerBodyAnomaly
     injectionProto: AnomalyInjectionLiquid
     skipStun: true
-  - type: SolutionContainerManager
-    solutions:
-      anomaly:
-        maxVol: 1500
+  - type: Solution
+    id: anomaly
+    solution:
+      maxVol: 1550
   - type: MeleeChemicalInjector
     solution: anomaly
     transferAmount: 6

@@ -19,13 +19,11 @@ public sealed class ItemCougherSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
 
-    private EntityQuery<ItemCougherComponent> _query;
+    [Dependency] private readonly EntityQuery<ItemCougherComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<ItemCougherComponent>();
 
         SubscribeLocalEvent<ItemCougherComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ItemCougherComponent, CoughItemActionEvent>(OnCoughItemAction);

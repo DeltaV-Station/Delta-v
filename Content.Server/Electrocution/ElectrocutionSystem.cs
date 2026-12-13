@@ -385,6 +385,10 @@ public sealed class ElectrocutionSystem : SharedElectrocutionSystem
         if (!sourceUid.HasValue)
             return false;
 
+        // DeltaV - Don't spark when an entity shocks itself
+        if (sourceUid.Value == uid)
+            return false;
+
         if (!TryComp<StatusEffectsComponent>(uid, out var statusEffects) ||
             !_statusEffects.CanApplyEffect(uid, StatusKeyIn, statusEffects))
         {

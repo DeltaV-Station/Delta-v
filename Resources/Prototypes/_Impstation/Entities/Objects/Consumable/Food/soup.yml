@@ -12,12 +12,10 @@
     layers:
     - state: bowl
     - state: camelsouplit #initial design was to let this be lit up like an actual cigarette but i decided i did not want to deal with that. if someone else wants to make it work please do, there are assets for this in bowl.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 57
-        reagents:
-        - ReagentId: TearGas
-          Quantity: 40
-        - ReagentId: ChloralHydrate
-          Quantity: 17
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TearGas
+        Quantity: 40
+      - ReagentId: ChloralHydrate
+        Quantity: 17

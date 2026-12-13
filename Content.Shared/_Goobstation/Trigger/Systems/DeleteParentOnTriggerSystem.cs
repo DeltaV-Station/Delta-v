@@ -26,7 +26,7 @@ public sealed class DeleteParentOnTriggerSystem : EntitySystem
 
         var target = ent.Comp.TargetUser ? args.User : ent.Owner;
 
-        if (!TryComp<TransformComponent>(target, out var userXform)) // Delta V - was ent.Owner before. Changed to unused target
+        if (!TryComp(target, out TransformComponent? userXform)) // Delta V - was ent.Owner before. Changed to unused target
             return;
 
         if (userXform.ParentUid == userXform.GridUid || userXform.ParentUid == userXform.MapUid)

@@ -2,19 +2,17 @@
 # Base
 
 - type: entity
-  parent: FoodInjectableBase
+  parent: [SolutionVeryTiny, FoodInjectableBase]
   id: FoodBakedBase
   abstract: true
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/Baked/misc.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 6
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
   - type: Item
     size: Tiny
 
@@ -32,18 +30,9 @@
   - type: Sprite
     sprite: Objects/Consumable/Food/Baked/misc.rsi
     state: muffin
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 2
   - type: FlavorProfile
     flavors:
-    - sweet
+      - sweet
   - type: Item
     size: Tiny
 
@@ -55,17 +44,15 @@
   components:
   - type: Sprite
     state: muffin-berry
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 12
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 2
-        - ReagentId: JuiceBerry
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 1
+      - ReagentId: JuiceBerry
+        Quantity: 1
   - type: Tag
     tags:
     - Fruit
@@ -78,17 +65,15 @@
   components:
   - type: Sprite
     state: muffin-cherry
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 12
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 2
-        - ReagentId: JuiceCherry
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 1
+      - ReagentId: JuiceCherry
+        Quantity: 1
   - type: Tag
     tags:
     - Fruit
@@ -113,17 +98,15 @@
   components:
   - type: Sprite
     state: muffin-chocolate
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 12
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 2
-        - ReagentId: CocoaPowder
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 1
+      - ReagentId: CocoaPowder
+        Quantity: 1
 
 - type: entity
   name: banana muffin
@@ -133,17 +116,15 @@
   components:
   - type: Sprite
     state: muffin-banana
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 12
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 2
-        - ReagentId: JuiceBanana
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 1
+      - ReagentId: JuiceBanana
+        Quantity: 1
   - type: Tag
     tags:
     - Fruit
@@ -176,15 +157,6 @@
   components:
   - type: Sprite
     state: bun-meat
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 2
 
 # Cookies
 
@@ -205,15 +177,6 @@
   components:
   - type: Sprite
     state: cookie-oatmeal
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 8
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 1
 
 - type: entity
   name: raisin cookie
@@ -223,15 +186,6 @@
   components:
   - type: Sprite
     state: cookie-raisin
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 8
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 1
   - type: Tag
     tags:
     - Fruit
@@ -255,31 +209,20 @@
   components:
   - type: Tag
     tags:
-    - Nugget
-    - Meat
+      - Nugget
+      - Meat
   - type: Sprite
     sprite: Objects/Consumable/Food/Baked/nuggets.rsi
     layers:
-    - state: tendie
-      map: [ "enum.DamageStateVisualLayers.Base" ]
+      - state: tendie
+        map: [ "enum.DamageStateVisualLayers.Base" ]
   - type: RandomSprite
     available:
-    - enum.DamageStateVisualLayers.Base:
-        tendie: ""
-        lizard: ""
-        star: ""
-        corgi: ""
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 8
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 2
-        - ReagentId: Vitamin
-          Quantity: 1
+      - enum.DamageStateVisualLayers.Base:
+          tendie: ""
+          lizard: ""
+          star: ""
+          corgi: ""
 
 # Waffles/Pancakes
 
@@ -441,15 +384,13 @@
     - state: pancakescc9
       map: ["pancakescc9"]
       visible: false
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 6
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Theobromine
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Theobromine
+        Quantity: 1
 
 - type: entity
   name: waffles
@@ -459,17 +400,8 @@
   components:
   - type: Sprite
     layers:
-    - state: tray
-    - state: waffles
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 8
-        - ReagentId: Vitamin
-          Quantity: 1
+      - state: tray
+      - state: waffles
 
 - type: entity
   name: soy waffles
@@ -479,17 +411,8 @@
   components:
   - type: Sprite
     layers:
-    - state: tray
-    - state: waffles-soy
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Vitamin
-          Quantity: 1
+      - state: tray
+      - state: waffles-soy
 
 - type: entity
   name: soylent waffles
@@ -499,17 +422,8 @@
   components:
   - type: Sprite
     layers:
-    - state: tray
-    - state: waffles-soylent
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Vitamin
-          Quantity: 1
+      - state: tray
+      - state: waffles-soylent
 
 - type: entity
   name: roffle waffles
@@ -519,17 +433,8 @@
   components:
   - type: Sprite
     layers:
-    - state: tray
-    - state: waffles-roffle
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 8
-        - ReagentId: Vitamin
-          Quantity: 2
+      - state: tray
+      - state: waffles-roffle
 
 # Misc
 
@@ -550,15 +455,6 @@
   components:
   - type: Sprite
     state: cannoli
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 1
 
 - type: entity
   name: dumplings
@@ -568,19 +464,17 @@
   components:
   - type: Sprite
     state: dumplings
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 8
-        - ReagentId: Protein
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Protein
+        Quantity: 2
   - type: FlavorProfile
     flavors:
-    - meaty
-    - bread
+      - meaty
+      - bread
   - type: Tag
     tags:
     - Meat
@@ -593,21 +487,23 @@
   components:
   - type: FlavorProfile
     flavors:
-    - bread
-    - nutty
-    - creamy
-    - smokey
+      - bread
+      - nutty
+      - creamy
+      - smokey
   - type: Sprite
     state: chevrechaud
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Vitamin
-          Quantity: 0.5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10.5
+      - ReagentId: Vitamin
+        Quantity: 1.05
+      - ReagentId: TableSalt
+        Quantity: 0.05
+      - ReagentId: Blackpepper
+        Quantity: 0.05
 
 - type: entity
   name: cotton chèvre chaud
@@ -629,20 +525,22 @@
   - type: Tag
     tags:
     - ClothMade
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 1
-        - ReagentId: Fiber
-          Quantity: 1
-        - ReagentId: Vitamin
-          Quantity: 0.5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 7.25
+      - ReagentId: Fiber
+        Quantity: 3.25
+      - ReagentId: Vitamin
+        Quantity: 1.05
+      - ReagentId: TableSalt
+        Quantity: 0.05
+      - ReagentId: Blackpepper
+        Quantity: 0.05
 
 - type: entity
-  parent: FoodBakedBase
+  parent: [SolutionNormal, FoodBakedBase]
   id: FoodBakedBrownieBatch
   name: brownies
   description: A pan of brownies.
@@ -652,22 +550,22 @@
     storedOffset: 0,-3
   - type: FlavorProfile
     flavors:
-    - sweet
-    - chocolate
+      - sweet
+      - chocolate
   - type: Sprite
     sprite: Objects/Consumable/Food/Baked/brownie.rsi
     state: brownie-batch
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 78
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 30
-        - ReagentId: Theobromine
-          Quantity: 18
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 48
+      - ReagentId: Sugar
+        Quantity: 32
+      - ReagentId: Theobromine
+        Quantity: 8
   - type: SliceableFood
-    count: 6
+    count: 8
     slice: FoodBakedBrownie
 
 - type: entity
@@ -679,26 +577,26 @@
   components:
   - type: FlavorProfile
     flavors:
-    - sweet
-    - chocolate
+      - sweet
+      - chocolate
   - type: Sprite
     sprite: Objects/Consumable/Food/snacks.rsi
     state: mre-brownie-open
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 13
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Theobromine
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Sugar
+        Quantity: 4
+      - ReagentId: Theobromine
+        Quantity: 2
   - type: Tag
     tags:
     - Slice
 
 - type: entity
-  parent: FoodBakedBase
+  parent: [SolutionNormal, FoodBakedBase]
   id: FoodBakedCannabisBrownieBatch
   name: special brownies
   description: A pan of "special" brownies.
@@ -708,25 +606,25 @@
     storedOffset: 0,-3
   - type: FlavorProfile
     flavors:
-    - sweet
-    - magical
-    - chocolate
+      - sweet
+      - magical
+      - chocolate
   - type: Sprite
     sprite: Objects/Consumable/Food/Baked/brownie.rsi
     state: brownie-batch
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 228
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 30
-        - ReagentId: Theobromine
-          Quantity: 18
-        - ReagentId: THC
-          Quantity: 150
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 48
+      - ReagentId: Sugar
+        Quantity: 32
+      - ReagentId: Theobromine
+        Quantity: 8
+      - ReagentId: THC
+        Quantity: 16
   - type: SliceableFood
-    count: 6
+    count: 8
     slice: FoodBakedCannabisBrownie
 
 - type: entity
@@ -737,23 +635,23 @@
   components:
   - type: FlavorProfile
     flavors:
-    - sweet
-    - magical
-    - chocolate
+      - sweet
+      - magical
+      - chocolate
   - type: Sprite
     sprite: Objects/Consumable/Food/snacks.rsi
     state: mre-brownie-open
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 38
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Theobromine
-          Quantity: 3
-        - ReagentId: THC
-          Quantity: 25
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Sugar
+        Quantity: 4
+      - ReagentId: Theobromine
+        Quantity: 1
+      - ReagentId: THC
+        Quantity: 2
   - type: Tag
     tags:
     - Slice
@@ -764,26 +662,24 @@
   id: FoodOnionRings
   description: You can eat it or propose to your loved ones.
   components:
-  - type: FlavorProfile
-    flavors:
-    - onion
-    - oily
-  - type: Sprite
-    state: onionrings
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 4
+    - type: FlavorProfile
+      flavors:
+        - onion
+        - oily
+    - type: Sprite
+      state: onionrings
+    - type: Solution
+      solution:
         reagents:
         - ReagentId: Nutriment
-          Quantity: 1
+          Quantity: 2
         - ReagentId: Allicin
           Quantity: 1
         - ReagentId: Vitamin
           Quantity: 1
 
 - type: entity
-  parent: FoodBakedBase
+  parent: [SolutionSmall, FoodBakedBase]
   id: FoodBakedCroissant
   name: croissant
   description: Buttery, flaky goodness.
@@ -796,21 +692,17 @@
     storedOffset: -2,-4
   - type: FlavorProfile
     flavors:
-    - bread
-    - butter
+      - bread
+      - butter
   - type: Sprite
     state: croissant
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 7
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3
-        - ReagentId: Butter
-          Quantity: 2
-        - ReagentId: Vitamin
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 20
+      - ReagentId: Butter
+        Quantity: 2.5
 
 - type: entity
   parent: FoodBakedCroissant
@@ -835,22 +727,18 @@
   - type: Tag
     tags:
     - ClothMade
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 7
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 1.5
-        - ReagentId: Fiber
-          Quantity: 1.5
-        - ReagentId: Butter
-          Quantity: 2
-        - ReagentId: Vitamin
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Fiber
+        Quantity: 10
+      - ReagentId: Butter
+        Quantity: 2.5
 
 - type: entity
-  parent: FoodBakedBase
+  parent: [SolutionSmall, FoodBakedBase]
   id: FoodBakedGrilledCheeseSandwich
   name: grilled cheese sandwich
   description: Bread and cheese toasted with butter, perfect for a chilly day in space.
@@ -861,22 +749,18 @@
     - 0,0,1,0
   - type: FlavorProfile
     flavors:
-    - cheesy
-    - bread
+      - cheesy
+      - bread
   - type: Sprite
     sprite: Objects/Consumable/Food/Baked/misc.rsi
     state: grilled-cheese
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 21
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 11
-        - ReagentId: Butter
-          Quantity: 2
-        - ReagentId: Vitamin
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 37.5
+      - ReagentId: Butter
+        Quantity: 2.5
   - type: FoodSequenceElement # DeltaV - unlimited power
     entries:
       Burger: GrilledCheese
@@ -900,19 +784,15 @@
   - type: Tag
     tags:
     - ClothMade
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 21
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: Butter
-          Quantity: 2
-        - ReagentId: Vitamin
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 25
+      - ReagentId: Fiber
+        Quantity: 12.5
+      - ReagentId: Butter
+        Quantity: 2.5
 
 # Entity Tables
 
