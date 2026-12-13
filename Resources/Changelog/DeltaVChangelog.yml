@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: rebe83
-  changes:
-  - message: Chitinids now must use hands to pull things like everyone else (except
-      lizards).
-    type: Tweak
-  id: 2258
-  time: '2026-05-01T16:39:47.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5606
 - author: sheepism
   changes:
   - message: Some improvised gun parts now have slightly more accurate descriptions.
@@ -4419,4 +4411,11 @@
   id: 2757
   time: '2026-12-13T18:17:54.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6841
+- author: SirWarock
+  changes:
+  - message: Fixed Corpsmen and Prisoners being able to become antags!
+    type: Fix
+  id: 2758
+  time: '2026-12-13T18:41:12.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6860
 Order: 1
