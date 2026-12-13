@@ -1,27 +1,4 @@
 ﻿Entries:
-- author: Toby222
-  changes:
-  - message: Synths no longer run on a single drop of blood
-    type: Fix
-  id: 2254
-  time: '2026-04-30T08:30:33.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5685
-- author: SirWarock
-  changes:
-  - message: If properly charged, psionic Regeneration now cures the zombie infection
-      and heals eye damage!
-    type: Tweak
-  id: 2255
-  time: '2026-04-30T16:24:42.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5690
-- author: rebe83
-  changes:
-  - message: Chief Engineers are now able to access the AI Upload Console to properly
-      assist in debugging.
-    type: Tweak
-  id: 2256
-  time: '2026-04-30T17:00:33.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5693
 - author: Sugarcane
   changes:
   - message: Fixed the chronic pain trait popups being visible to every player nearby.
@@ -4420,4 +4397,26 @@
   id: 2753
   time: '2026-12-10T20:20:26.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6809
+- author: turtlemutt
+  changes:
+  - message: Winter has come to Lighthouse.
+    type: Tweak
+  id: 2754
+  time: '2026-12-11T02:39:58.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6835
+- author: Radezolid
+  changes:
+  - message: Fixed hitmen spawning as Urist McHands.
+    type: Fix
+  id: 2755
+  time: '2026-12-11T06:16:30.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6850
+- author: Radezolid
+  changes:
+  - message: Removed liquid oxygen, liquid nitrogen and liquid CO2 from the cargo
+      catalog. Atmos technicians can still make them though.
+    type: Remove
+  id: 2756
+  time: '2026-12-11T13:43:19.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6755
 Order: 1
