@@ -1,4 +1,5 @@
 cosmicability-generic-fail = Your influence fails to take hold..
+cosmicability-glpyh-no-monument = The momument must be summoned before we can use its power.
 
 cosmicability-glare-confirm = Press again to activate Null Glare.
 cosmicability-hibernate-confirm = Press again to activate Slumber Shell.

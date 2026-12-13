@@ -65,6 +65,13 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
             !TryComp<CosmicGlyphDrawComponent>(args.Action, out var drawComp))
             return;
 
+        // Can't use glyphs if the monument isn't down yet, so let them know.
+        if (!cult.Comp.MonumentPlaced)
+        {
+            _popup.PopupEntity(Loc.GetString("cosmicability-glpyh-no-monument"), ent, Shared.Popups.PopupType.SmallCaution);
+            return;
+        }
+
         args.Handled = true;
 
         var glyphs = GetAvailableGlyphs(cult.Comp.CurrentTier);
