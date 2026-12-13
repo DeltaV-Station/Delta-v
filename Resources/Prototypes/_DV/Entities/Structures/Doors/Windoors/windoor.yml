@@ -318,12 +318,12 @@
 
 - type: entity
   parent: WindoorSecureScienceLocked
-  id: WindoorSecureEpiBrigLocked
-  suffix: Brig, Epistemics, Mantis, Marshal, Science, Security, Locked
+  id: WindoorSecurePsionicIsolationLocked
+  suffix: Psionic, Mantis, Marshal, Security, Locked
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsEpistemicsBrig ]
+      board: [ DoorElectronicsPsionicIsolation ]
 
 #ERT Roles
 - type: entity

@@ -192,8 +192,8 @@
 
 - type: entity
   parent: DoorElectronics
-  id: DoorElectronicsEpistemicsBrig
-  suffix: Epistemics/Brig, Locked
+  id: DoorElectronicsPsionicIsolation
+  suffix: Psionic Isolation, Locked
   components:
   - type: AccessReader
     access: [["Mantis"], ["Marshal"], ["Security"]]

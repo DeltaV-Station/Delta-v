@@ -525,14 +525,14 @@
     containers:
       board: [ DoorElectronicsService ]
 
-- type: entity #EpiBrig Airlock
+- type: entity #PsionicIsolation Airlock
   parent: AirlockScience
-  id: AirlockEpiBrigLocked
-  suffix: Brig, Epistemics, Mantis, Marshal, Science, Security, Locked
+  id: AirlockPsionicIsolationLocked
+  suffix: Psionic, Mantis, Marshal, Security, Locked
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsEpistemicsBrig ]
+      board: [ DoorElectronicsPsionicIsolation ]
 
 # Glass Airlocks
 - type: entity
@@ -656,14 +656,14 @@
     containers:
       board: [ DoorElectronicsRobotics ]
 
-- type: entity #EpiBrig Glass Airlock
+- type: entity #PsionicIsolation Glass Airlock
   parent: AirlockScienceGlass
-  id: AirlockEpiBrigGlassLocked
-  suffix: Brig, Epistemics, Glass, Mantis, Marshal, Science, Security, Locked
+  id: AirlockPsionicIsolationGlassLocked
+  suffix: Psionic, Glass, Mantis, Marshal, Security, Locked
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsEpistemicsBrig ]
+      board: [ DoorElectronicsPsionicIsolation ]
 
 # Maintenance Hatches
 - type: entity
@@ -783,14 +783,14 @@
     containers:
       board: [ DoorElectronicsRobotics ]
 
-- type: entity #EpiBrig Airlock Maintenance
+- type: entity #PsionicIsolation Airlock Maintenance
   parent: AirlockMaintRnDLocked
-  id: AirlockMaintEpiBrigLocked
-  suffix: Brig, Epistemics, Mantis, Maintenance, Marshal, Science, Security, Locked
+  id: AirlockMaintPsionicIsolationLocked
+  suffix: Psionic, Mantis, Maintenance, Marshal, Security, Locked
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsEpistemicsBrig ]
+      board: [ DoorElectronicsPsionicIsolation ]
 
 # Security-locked External airlocks. These don't exist upstream for some reason.
 - type: entity
