@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Sugarcane
-  changes:
-  - message: Fixed the chronic pain trait popups being visible to every player nearby.
-    type: Fix
-  id: 2257
-  time: '2026-04-30T17:14:03.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5746
 - author: rebe83
   changes:
   - message: Chitinids now must use hands to pull things like everyone else (except
@@ -4419,4 +4412,11 @@
   id: 2756
   time: '2026-12-11T13:43:19.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6755
+- author: Creb206
+  changes:
+  - message: Nuclear Operative Agents now have identity masks
+    type: Fix
+  id: 2757
+  time: '2026-12-13T18:17:54.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6841
 Order: 1
