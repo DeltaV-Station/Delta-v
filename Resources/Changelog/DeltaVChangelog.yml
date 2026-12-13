@@ -1,41 +1,4 @@
 ﻿Entries:
-- author: Sugarcane
-  changes:
-  - message: Fixed the chronic pain trait popups being visible to every player nearby.
-    type: Fix
-  id: 2257
-  time: '2026-04-30T17:14:03.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5746
-- author: rebe83
-  changes:
-  - message: Chitinids now must use hands to pull things like everyone else (except
-      lizards).
-    type: Tweak
-  id: 2258
-  time: '2026-05-01T16:39:47.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5606
-- author: sheepism
-  changes:
-  - message: Some improvised gun parts now have slightly more accurate descriptions.
-    type: Tweak
-  id: 2259
-  time: '2026-05-01T18:00:31.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5730
-- author: SalDragonsNOA
-  changes:
-  - message: Added sprites for four new outfits for the Boxer, inspired by the ancient
-      Terran art known as "rasslin"!
-    type: Add
-  - message: Added sprites for three masks for Boxers, inspired by the fearless masked
-      wrestlers of antiquity!
-    type: Add
-  - message: Added new uniforms and masks to the Boxing Drobe!
-    type: Add
-  - message: Added new uniforms and masks to Loadout options for Boxer!
-    type: Add
-  id: 2260
-  time: '2026-05-02T19:46:39.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5687
 - author: rebe83
   changes:
   - message: Advanced engineering goggles with integrated t-ray scanner and robotic
@@ -4419,4 +4382,32 @@
   id: 2756
   time: '2026-12-11T13:43:19.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6755
+- author: Creb206
+  changes:
+  - message: Nuclear Operative Agents now have identity masks
+    type: Fix
+  id: 2757
+  time: '2026-12-13T18:17:54.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6841
+- author: SirWarock
+  changes:
+  - message: Fixed Corpsmen and Prisoners being able to become antags!
+    type: Fix
+  id: 2758
+  time: '2026-12-13T18:41:12.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6860
+- author: IamVelcroboy
+  changes:
+  - message: 'The Hive: Eggnog!'
+    type: Add
+  id: 2759
+  time: '2026-12-13T19:15:32.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6855
+- author: Velcroboy
+  changes:
+  - message: 'Tortuga: Yule!'
+    type: Tweak
+  id: 2760
+  time: '2026-12-13T19:16:11.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6854
 Order: 1

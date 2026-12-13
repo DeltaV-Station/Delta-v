@@ -32,7 +32,7 @@ jobs:
         rm Robust.Shared.Tests/Networking/NetEncryptionDoSTest.cs # DeltaV - work around bug in the backport
 
     - name: Install dependencies
-      run: dotnet restore
+      run: dotnet restore Content.Packaging/Content.Packaging.csproj
 
     - name: Build Packaging
       run: dotnet build Content.Packaging --configuration Release --no-restore /m
