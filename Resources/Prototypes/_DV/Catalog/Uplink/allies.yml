@@ -53,3 +53,17 @@
     Telecrystal: 12
   categories:
   - UplinkAllies
+
+- type: listing
+  id: UplinkReinforcementRadioSyndicateCyborgMedical
+  name: uplink-reinforcement-radio-cyborg-medical-name
+  description: uplink-reinforcement-radio-cyborg-medical-desc
+  productEntity: ReinforcementRadioSyndicateCyborgMedical
+  icon: { sprite: _DV/Objects/Devices/communication.rsi, state: radio-borg-medical }
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 7
+  cost:
+    Telecrystal: 12
+  categories:
+  - UplinkAllies
