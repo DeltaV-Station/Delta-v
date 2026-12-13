@@ -176,12 +176,10 @@ public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponen
             component.StewardVoteTimer = null;
             StewardVote();
         }
-
         // Progress check. Is the cult trying to progress at all? Have they gotten to T3?
-        if (component.MonumentPlaced && component.CurrentTier < 3 && _timing.CurTime > component.NextProgressCheck)
+        if (component.MonumentPlaced && component.MonumentInGame.Owner.IsValid() && component.CurrentTier < 3 && _timing.CurTime > component.NextProgressCheck)
         {
-            // We're going to assume one monument.
-            var monument = EntityQuery<MonumentComponent>().First();
+            var monument = component.MonumentInGame.Comp;
             if (component.LastProgress == monument.CurrentProgress)
                 component.ConsecutiveProgressFails++;
             else

@@ -52,7 +52,6 @@ public sealed class CosmicMonumentSystem : EntitySystem
         if (!VerifyPlacement(uid, out var pos))
             return;
 
-        cult.Comp.MonumentPlaced = true;
         var leadQuery = EntityQueryEnumerator<CosmicCultLeadComponent>(); // If there are ever multiple leaders for some reason, they all use the action once it's used.
         while (leadQuery.MoveNext(out var lead, out var leadComp))
         {
@@ -61,6 +60,7 @@ public sealed class CosmicMonumentSystem : EntitySystem
 
         Spawn(MonumentCollider, pos);
         var monument = Spawn(uid.Comp.MonumentPrototype, pos);
+        cult.Comp.MonumentPlaced = true;
 
         _cultRule.TransferCultAssociation(uid, monument);
     }
