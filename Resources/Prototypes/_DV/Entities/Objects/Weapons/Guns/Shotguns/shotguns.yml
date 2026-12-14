@@ -123,3 +123,33 @@
     slots:
     - Back
     - suitStorage
+
+- type: entity
+  parent: [ BaseWeaponShotgun, BaseGunWieldable ]
+  id: WeaponShotgunDeadeye 
+  name: deadeye 
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Guns/Shotguns/enforcer.rsi
+  - type: Gun
+    fireRate: 1.5
+  - type: BallisticAmmoProvider
+    capacity: 8
+  - type: GunSpreadModifier
+    spread: 0.4
+  - type: GunRequiresWield
+
+- type: entity
+  parent: [ BaseWeaponShotgun, BaseGunWieldable ]
+  id: WeaponShotgunBulldozer
+  name: bulldozer 
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Guns/Shotguns/Antelope.rsi
+  - type: Gun
+    fireRate: 3
+  - type: BallisticAmmoProvider
+    capacity: 6
+  - type: GunSpreadModifier
+    spread: 1.1
+  - type: GunRequiresWield

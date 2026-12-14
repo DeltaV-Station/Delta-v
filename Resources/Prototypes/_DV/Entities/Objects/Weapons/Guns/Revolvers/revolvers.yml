@@ -125,3 +125,21 @@
     ammoSlots: [ null, null, null, null ]
   - type: StaticPrice
     price: 1500
+
+- type: entity
+  parent: BaseWeaponRevolver
+  id: WeaponRevolverJudge 
+  name: judge 
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Guns/Revolvers/faith.rsi
+  - type: Gun
+    fireRate: 1
+  - type: RevolverAmmoProvider
+    whitelist:
+      tags:
+        - ShellShotgun
+    proto: ShellShotgun
+    capacity: 3
+    chambers: [ True, True, True ]
+    ammoSlots: [ null, null, null ]
