@@ -26,31 +26,20 @@ public sealed class TileMovementSystem : EntitySystem
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-    private EntityQuery<TileMovementComponent> _query;
-    private EntityQuery<FixturesComponent> _fixturesQuery;
-    private EntityQuery<InputMoverComponent> _moverQuery;
-    private EntityQuery<MobMoverComponent> _mobMoverQuery;
-    private EntityQuery<MovementSpeedModifierComponent> _modifierQuery;
-    private EntityQuery<NoRotateOnMoveComponent> _noRotQuery;
-    private EntityQuery<PhysicsComponent> _physicsQuery;
-    private EntityQuery<PullerComponent> _pullerQuery;
-    private EntityQuery<RelayInputMoverComponent> _relayQuery;
+    [Dependency] private readonly EntityQuery<TileMovementComponent> _query = default!;
+    [Dependency] private readonly EntityQuery<InputMoverComponent> _moverQuery = default!;
+    [Dependency] private readonly EntityQuery<MobMoverComponent> _mobMoverQuery = default!;
+    [Dependency] private readonly EntityQuery<MovementSpeedModifierComponent> _modifierQuery = default!;
+    [Dependency] private readonly EntityQuery<NoRotateOnMoveComponent> _noRotQuery = default!;
+    [Dependency] private readonly EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    [Dependency] private readonly EntityQuery<PullerComponent> _pullerQuery = default!;
+    [Dependency] private readonly EntityQuery<RelayInputMoverComponent> _relayQuery = default!;
 
     private HashSet<EntityUid> _ticked = new();
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<TileMovementComponent>();
-        _fixturesQuery = GetEntityQuery<FixturesComponent>();
-        _moverQuery = GetEntityQuery<InputMoverComponent>();
-        _mobMoverQuery = GetEntityQuery<MobMoverComponent>();
-        _modifierQuery = GetEntityQuery<MovementSpeedModifierComponent>();
-        _noRotQuery = GetEntityQuery<NoRotateOnMoveComponent>();
-        _physicsQuery = GetEntityQuery<PhysicsComponent>();
-        _pullerQuery = GetEntityQuery<PullerComponent>();
-        _relayQuery = GetEntityQuery<RelayInputMoverComponent>();
 
         SubscribeLocalEvent<TileMovementComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<TileMovementComponent, PullStartedMessage>(OnPullStarted);

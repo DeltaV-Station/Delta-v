@@ -108,7 +108,7 @@ public sealed class DVSpawnableGhostRoleSystem : EntitySystem
         if(_mind.TryGetMind(session.UserId, out _, out var mind) && !mind.IsVisitingEntity)
             _mind.WipeMind(session);
 
-        var newMind = _mind.CreateMind(session.UserId, Comp<MetaDataComponent>(mob).EntityName);
+        var newMind = _mind.CreateMind(session.UserId, MetaData(mob).EntityName);
 
         _mind.SetUserId(newMind, session.UserId);
         _mind.TransferTo(newMind, mob);

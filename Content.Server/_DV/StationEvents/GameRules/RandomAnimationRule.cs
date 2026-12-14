@@ -17,14 +17,7 @@ public sealed class RandomAnimationRule : StationEventSystem<RandomAnimationRule
     [Dependency] private readonly RevenantAnimatedSystem _revenantAnimated = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
 
-    private EntityQuery<ItemComponent> _itemQuery;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _itemQuery = GetEntityQuery<ItemComponent>();
-    }
+    [Dependency] private readonly EntityQuery<ItemComponent> _itemQuery = default!;
 
     protected override void Started(EntityUid uid, RandomAnimationRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

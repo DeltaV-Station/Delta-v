@@ -5,7 +5,6 @@ using Content.Shared._DV.Roles;
 using Content.Shared.Hands;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mind;
-using Content.Shared.Mindshield.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
@@ -27,13 +26,9 @@ public abstract class SharedRecruiterPenSystem : EntitySystem
     [Dependency] private readonly SharedRoleSystem _role = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
 
-    private EntityQuery<MindShieldComponent> _shieldQuery;
-
     public override void Initialize()
     {
         base.Initialize();
-
-        _shieldQuery = GetEntityQuery<MindShieldComponent>();
 
         SubscribeLocalEvent<RecruiterPenComponent, HandSelectedEvent>(OnHandSelected);
         SubscribeLocalEvent<RecruiterPenComponent, UseInHandEvent>(OnPrick);

@@ -29,17 +29,13 @@ public abstract class SharedInteractorSystem : EntitySystem
     [Dependency] protected readonly StartableMachineSystem Machine = default!;
     [Dependency] protected readonly SharedHandsSystem Hands = default!;
 
-    private EntityQuery<ActiveDoAfterComponent> _doAfterQuery;
-    private EntityQuery<HandsComponent> _handsQuery;
-    private EntityQuery<ThrownItemComponent> _thrownQuery;
+    [Dependency] private readonly EntityQuery<ActiveDoAfterComponent> _doAfterQuery = default!;
+    [Dependency] private readonly EntityQuery<HandsComponent> _handsQuery = default!;
+    [Dependency] private readonly EntityQuery<ThrownItemComponent> _thrownQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _doAfterQuery = GetEntityQuery<ActiveDoAfterComponent>();
-        _handsQuery = GetEntityQuery<HandsComponent>();
-        _thrownQuery = GetEntityQuery<ThrownItemComponent>();
 
         SubscribeLocalEvent<InteractorComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<InteractorComponent, ExaminedEvent>(OnExamined);

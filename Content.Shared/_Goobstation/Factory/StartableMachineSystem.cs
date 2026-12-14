@@ -16,13 +16,11 @@ public sealed class StartableMachineSystem : EntitySystem
     [Dependency] private readonly SharedDeviceLinkSystem _device = default!;
     [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
 
-    private EntityQuery<StartableMachineComponent> _query;
+    [Dependency] private readonly EntityQuery<StartableMachineComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<StartableMachineComponent>();
 
         SubscribeLocalEvent<StartableMachineComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<StartableMachineComponent, SignalReceivedEvent>(OnSignalReceived);
