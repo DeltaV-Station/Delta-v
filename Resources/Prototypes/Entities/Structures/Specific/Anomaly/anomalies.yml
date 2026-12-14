@@ -1156,7 +1156,7 @@
         maxAmount: 5
         maxRange: 5
       spawns:
-      - PresentRandomUnsafe
+      #- PresentRandomUnsafe # DeltaV - No more gib sticks yaaaay
       - PresentRandom
       - PresentRandomCoal
       - PresentRandomCash
