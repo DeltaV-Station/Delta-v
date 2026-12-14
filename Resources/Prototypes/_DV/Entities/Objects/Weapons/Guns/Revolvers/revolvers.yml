@@ -128,11 +128,11 @@
 
 - type: entity
   parent: BaseWeaponRevolver
-  id: WeaponRevolverJudge 
-  name: judge 
+  id: WeaponRevolverExecutioner
+  name: executioner 
   components:
   - type: Sprite
-    sprite: _DV/Objects/Weapons/Guns/Revolvers/faith.rsi
+    sprite: _DV/Objects/Weapons/Guns/Revolvers/executioner.rsi
   - type: Gun
     fireRate: 1
   - type: RevolverAmmoProvider
