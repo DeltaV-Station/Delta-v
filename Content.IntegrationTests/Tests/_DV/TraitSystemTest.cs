@@ -23,9 +23,11 @@ namespace Content.IntegrationTests.Tests._DV;
 /// Tests all conditions, effects, and validation logic.
 /// </summary>
 [TestFixture]
-[TestOf(typeof(TraitSystemTest))]
+[TestOf(typeof(TraitSystem))]
 public sealed partial class TraitSystemTest : GameTest
 {
+    public override PoolSettings PoolSettings => PsDisconnected;
+
     [TestPrototypes]
     private const string Prototypes = @"
 # Test Trait Categories
@@ -151,11 +153,22 @@ public sealed partial class TraitSystemTest : GameTest
     - type: Test
 
 - type: trait
-  id: TestTraitLimited3
+  id: TestTraitFree
   name: trait-dysgraphia-name
   description: trait-dysgraphia-name
   category: TestCategoryLimited
-  cost: 5
+  cost: 0
+  effects:
+  - !type:AddCompsEffect
+    components:
+    - type: Test
+
+- type: trait
+  id: TestTraitExpensive
+  name: trait-dysgraphia-name
+  description: trait-dysgraphia-name
+  category: TestCategoryLimited
+  cost: 6
   effects:
   - !type:AddCompsEffect
     components:
@@ -168,222 +181,66 @@ public sealed partial class TraitSystemTest : GameTest
     private sealed partial class TestComponent : Component;
 
     [Test]
-    public async Task HasCompCondition_WithComponent_ReturnsTrue()
+    public async Task HasCompConditionChecksPresenceAndInversion()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            entMan.AddComponent<HungerComponent>(player);
-
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var ctx = CreateContext(player);
             var condition = new HasCompCondition { Component = "Hunger" };
-            var ctx = CreateContext(entMan, protoMan, factory, player);
 
-            Assert.That(condition.Evaluate(ctx), Is.True, "HasCompCondition should return true when component exists");
+            Assert.Multiple(() =>
+            {
+                Assert.That(condition.Evaluate(ctx), Is.False, "Missing component should not match");
+                SEntMan.AddComponent<HungerComponent>(player);
+                Assert.That(condition.Evaluate(ctx), Is.True, "Present component should match");
+                condition.Invert = true;
+                Assert.That(condition.Evaluate(ctx), Is.False, "Inverted condition should reject a present component");
+            });
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     [Test]
-    public async Task HasCompCondition_WithoutComponent_ReturnsFalse()
+    public async Task JobAndDepartmentConditions()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var doctor = CreateContext(player, jobId: "MedicalDoctor");
+            var officer = CreateContext(player, jobId: "SecurityOfficer");
+            var job = new HasJobCondition { Job = "MedicalDoctor" };
+            var department = new InDepartmentCondition { Department = "Medical" };
 
-            var condition = new HasCompCondition { Component = "Hunger" };
-            var ctx = CreateContext(entMan, protoMan, factory, player);
+            Assert.Multiple(() =>
+            {
+                Assert.That(job.Evaluate(doctor), Is.True, "MedicalDoctor should match the required job");
+                Assert.That(job.Evaluate(officer), Is.False, "SecurityOfficer should not match the required job");
+                Assert.That(department.Evaluate(doctor), Is.True, "MedicalDoctor should belong to Medical");
+                Assert.That(department.Evaluate(officer), Is.False, "SecurityOfficer should not belong to Medical");
+            });
 
-            Assert.That(condition.Evaluate(ctx),
-                Is.False,
-                "HasCompCondition should return false when component doesn't exist");
-
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     [Test]
-    public async Task HasCompCondition_Inverted_ReturnsOpposite()
+    public async Task SpeciesCondition()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            entMan.AddComponent<HungerComponent>(player);
-
-            var condition = new HasCompCondition { Component = "Hunger", Invert = true };
-            var ctx = CreateContext(entMan, protoMan, factory, player);
-
-            Assert.That(condition.Evaluate(ctx),
-                Is.False,
-                "Inverted HasCompCondition should return false when component exists");
-
-            entMan.DeleteEntity(player);
-        });
-
-    }
-
-    [Test]
-    public async Task HasJobCondition_MatchingJob_ReturnsTrue()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-
-            var condition = new HasJobCondition { Job = "MedicalDoctor" };
-            var ctx = CreateContext(entMan, protoMan, factory, player, "MedicalDoctor");
-
-            Assert.That(condition.Evaluate(ctx), Is.True, "HasJobCondition should return true for matching job");
-
-            entMan.DeleteEntity(player);
-        });
-
-    }
-
-    [Test]
-    public async Task HasJobCondition_DifferentJob_ReturnsFalse()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-
-            var condition = new HasJobCondition { Job = "MedicalDoctor" };
-            var ctx = CreateContext(entMan, protoMan, factory, player, "SecurityOfficer");
-
-            Assert.That(condition.Evaluate(ctx), Is.False, "HasJobCondition should return false for different job");
-
-            entMan.DeleteEntity(player);
-        });
-
-    }
-
-    [Test]
-    public async Task InDepartmentCondition_JobInDepartment_ReturnsTrue()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-
-            var condition = new InDepartmentCondition { Department = "Medical" };
-            var ctx = CreateContext(entMan, protoMan, factory, player, "MedicalDoctor");
-
-            Assert.That(condition.Evaluate(ctx),
-                Is.True,
-                "InDepartmentCondition should return true when job is in department");
-
-            entMan.DeleteEntity(player);
-        });
-
-    }
-
-    [Test]
-    public async Task InDepartmentCondition_JobNotInDepartment_ReturnsFalse()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-
-            var condition = new InDepartmentCondition { Department = "Medical" };
-            var ctx = CreateContext(entMan, protoMan, factory, player, "SecurityOfficer");
-
-            Assert.That(condition.Evaluate(ctx),
-                Is.False,
-                "InDepartmentCondition should return false when job is not in department");
-
-            entMan.DeleteEntity(player);
-        });
-
-    }
-
-    [Test]
-    public async Task IsSpeciesCondition_MatchingSpecies_ReturnsTrue()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
             var condition = new IsSpeciesCondition { Species = "Human" };
-            var ctx = CreateContext(entMan, protoMan, factory, player, speciesId: "Human");
 
-            Assert.That(condition.Evaluate(ctx), Is.True, "IsSpeciesCondition should return true for matching species");
+            Assert.Multiple(() =>
+            {
+                Assert.That(condition.Evaluate(CreateContext(player, speciesId: "Human")), Is.True, "Human should match");
+                Assert.That(condition.Evaluate(CreateContext(player, speciesId: "Vox")), Is.False, "Vox should not match");
+            });
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
-    }
-
-    [Test]
-    public async Task IsSpeciesCondition_DifferentSpecies_ReturnsFalse()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-
-            var condition = new IsSpeciesCondition { Species = "Human" };
-            var ctx = CreateContext(entMan, protoMan, factory, player, speciesId: "Vox");
-
-            Assert.That(condition.Evaluate(ctx),
-                Is.False,
-                "IsSpeciesCondition should return false for different species");
-
-            entMan.DeleteEntity(player);
-        });
-
     }
 
     #endregion
@@ -393,160 +250,127 @@ public sealed partial class TraitSystemTest : GameTest
     [Test]
     public async Task AddCompsEffect_AddsComponents()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            Assert.That(entMan.HasComponent<HungerComponent>(player),
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            Assert.That(SEntMan.HasComponent<HungerComponent>(player),
                 Is.False,
                 "Player should not start with HungerComponent");
 
-            var trait = protoMan.Index(new ProtoId<TraitPrototype>("TestTraitAddComps"));
-            var ctx = CreateEffectContext(entMan, protoMan, factory, player);
+            var trait = SProtoMan.Index(new ProtoId<TraitPrototype>("TestTraitAddComps"));
+            var ctx = CreateEffectContext(player);
 
             foreach (var effect in trait.Effects)
             {
                 effect.Apply(ctx);
             }
 
-            Assert.That(entMan.HasComponent<HungerComponent>(player),
+            Assert.That(SEntMan.HasComponent<HungerComponent>(player),
                 Is.True,
                 "AddCompsEffect should add HungerComponent");
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     [Test]
     public async Task AddCompsEffect_DoesNotOverwrite()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            var hungerBefore = entMan.AddComponent<HungerComponent>(player);
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var hungerBefore = SEntMan.AddComponent<HungerComponent>(player);
 
-            var trait = protoMan.Index(new ProtoId<TraitPrototype>("TestTraitAddComps"));
-            var ctx = CreateEffectContext(entMan, protoMan, factory, player);
+            var trait = SProtoMan.Index(new ProtoId<TraitPrototype>("TestTraitAddComps"));
+            var ctx = CreateEffectContext(player);
 
             foreach (var effect in trait.Effects)
             {
                 effect.Apply(ctx);
             }
 
-            var hungerAfter = entMan.GetComponent<HungerComponent>(player);
+            var hungerAfter = SEntMan.GetComponent<HungerComponent>(player);
             Assert.That(hungerAfter,
                 Is.SameAs(hungerBefore),
                 "AddCompsEffect should not replace existing component instance");
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     [Test]
     public async Task OverrideCompsEffect_OverwritesComponent()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            var hungerBefore = entMan.AddComponent<HungerComponent>(player);
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var hungerBefore = SEntMan.AddComponent<HungerComponent>(player);
 
-            var trait = protoMan.Index(new ProtoId<TraitPrototype>("TestTraitOverrideComps"));
-            var ctx = CreateEffectContext(entMan, protoMan, factory, player);
+            var trait = SProtoMan.Index(new ProtoId<TraitPrototype>("TestTraitOverrideComps"));
+            var ctx = CreateEffectContext(player);
 
             foreach (var effect in trait.Effects)
             {
                 effect.Apply(ctx);
             }
 
-            var hungerAfter = entMan.GetComponent<HungerComponent>(player);
+            var hungerAfter = SEntMan.GetComponent<HungerComponent>(player);
             Assert.That(hungerAfter,
                 Is.Not.SameAs(hungerBefore),
                 "OverrideCompsEffect should replace existing component instance");
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     [Test]
     public async Task RemCompsEffect_RemovesComponents()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            entMan.AddComponent<HungerComponent>(player);
-            entMan.AddComponent<ThirstComponent>(player);
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            SEntMan.AddComponent<HungerComponent>(player);
+            SEntMan.AddComponent<ThirstComponent>(player);
 
-            Assert.That(entMan.HasComponent<HungerComponent>(player),
+            Assert.That(SEntMan.HasComponent<HungerComponent>(player),
                 Is.True,
                 "Player should start with HungerComponent");
-            Assert.That(entMan.HasComponent<ThirstComponent>(player),
+            Assert.That(SEntMan.HasComponent<ThirstComponent>(player),
                 Is.True,
                 "Player should start with ThirstComponent");
 
-            var trait = protoMan.Index(new ProtoId<TraitPrototype>("TestTraitRemComps"));
-            var ctx = CreateEffectContext(entMan, protoMan, factory, player);
+            var trait = SProtoMan.Index(new ProtoId<TraitPrototype>("TestTraitRemComps"));
+            var ctx = CreateEffectContext(player);
 
             foreach (var effect in trait.Effects)
             {
                 effect.Apply(ctx);
             }
 
-            Assert.That(entMan.HasComponent<HungerComponent>(player),
+            Assert.That(SEntMan.HasComponent<HungerComponent>(player),
                 Is.False,
                 "RemCompsEffect should remove HungerComponent");
-            Assert.That(entMan.HasComponent<ThirstComponent>(player),
+            Assert.That(SEntMan.HasComponent<ThirstComponent>(player),
                 Is.False,
                 "RemCompsEffect should remove ThirstComponent");
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     [Test]
     public async Task SpawnItemInHandEffect_SpawnsItem()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity("MobHuman", MapCoordinates.Nullspace);
-            var handsSys = entMan.System<SharedHandsSystem>();
-            var hands = entMan.GetComponent<HandsComponent>(player);
+            var player = SEntMan.SpawnEntity("MobHuman", MapCoordinates.Nullspace);
+            var handsSys = SEntMan.System<SharedHandsSystem>();
+            var hands = SEntMan.GetComponent<HandsComponent>(player);
 
             Assert.That(handsSys.GetActiveItem((player, hands)), Is.Null, "Player should start with empty hands");
 
-            var traitSys = entMan.System<TraitSystem>();
-            var trait = protoMan.Index(new ProtoId<TraitPrototype>("TestTraitSpawnItem"));
+            var traitSys = SEntMan.System<TraitSystem>();
+            var trait = SProtoMan.Index(new ProtoId<TraitPrototype>("TestTraitSpawnItem"));
 
             // We need to use reflection to call the private ApplyTrait method
             var method = typeof(TraitSystem).GetMethod("ApplyTrait",
@@ -556,9 +380,8 @@ public sealed partial class TraitSystemTest : GameTest
             var item = handsSys.GetActiveItem((player, hands));
             Assert.That(item, Is.Not.Null, "SpawnItemInHandEffect should spawn item in hand");
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     #endregion
@@ -568,182 +391,83 @@ public sealed partial class TraitSystemTest : GameTest
     [Test]
     public async Task RespectsConflicts()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
 
-            var selectedTraits = new HashSet<ProtoId<TraitPrototype>>
-            {
-                "TestTraitConflictA",
-                "TestTraitConflictB",
-            };
-
-            var traitSys = entMan.System<TraitSystem>();
-            var method = typeof(TraitSystem).GetMethod("ValidateTraits",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-
-            var validTraits = (HashSet<ProtoId<TraitPrototype>>)(method?.Invoke(traitSys,
-                [player, selectedTraits, null, null, null, null, new Dictionary<ProtoId<TraitPrototype>, List<string>>()]) ?? new HashSet<ProtoId<TraitPrototype>>());
-            Assert.That(validTraits, Is.Not.Null, "Should not be null");
+            var validTraits = ValidateTraits(player, ["TestTraitConflictA", "TestTraitConflictB"]);
 
             Assert.Multiple(() =>
             {
-                Assert.That(validTraits?.Count, Is.EqualTo(1), "Only one conflicting trait should be valid");
+                Assert.That(validTraits.Count, Is.EqualTo(1), "Only one conflicting trait should be valid");
                 Assert.That(validTraits.Contains("TestTraitConflictA"), Is.True, "First trait should be kept");
                 Assert.That(validTraits.Contains("TestTraitConflictB"),
                     Is.False,
                     "Conflicting trait should be rejected");
             });
 
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
     }
 
     [Test]
     public async Task RespectsCategoryLimits()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            // The free third trait exceeds only the count limit. The expensive second
+            // trait exceeds only the point limit. Both checks use the same category.
+            var byCount = ValidateTraits(player, ["TestTraitLimited1", "TestTraitLimited2", "TestTraitFree"]);
+            var byPoints = ValidateTraits(player, ["TestTraitLimited1", "TestTraitExpensive"]);
 
-            // TestCategoryLimited has maxTraits: 2
-            var selectedTraits = new HashSet<ProtoId<TraitPrototype>>
+            Assert.Multiple(() =>
             {
-                "TestTraitLimited1",
-                "TestTraitLimited2",
-                "TestTraitLimited3",
-            };
+                Assert.That(byCount, Has.Count.EqualTo(2), "Category should allow two traits at exactly 10 points");
+                Assert.That(byCount.Contains("TestTraitFree"), Is.False, "Category should reject a third trait even if free");
+                Assert.That(byPoints, Has.Count.EqualTo(1), "Category should reject a second trait exceeding 10 points");
+            });
 
-            var traitSys = entMan.System<TraitSystem>();
-            var method = typeof(TraitSystem).GetMethod("ValidateTraits",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-
-            var validTraits = (HashSet<ProtoId<TraitPrototype>>)(method?.Invoke(traitSys,
-                [player, selectedTraits, null, null, null, null, new Dictionary<ProtoId<TraitPrototype>, List<string>>()])??new HashSet<ProtoId<TraitPrototype>>());
-
-            Assert.That(validTraits?.Count, Is.EqualTo(2), "Should respect category maxTraits limit");
-
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
-    }
-
-    [Test]
-    public async Task RespectsCategoryPointLimits()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-
-            // TestCategoryLimited has maxPoints: 10, each trait costs 5
-            var selectedTraits = new HashSet<ProtoId<TraitPrototype>>
-            {
-                "TestTraitLimited1",
-                "TestTraitLimited2",
-                "TestTraitLimited3", // This would exceed the 10 point limit
-            };
-
-            var traitSys = entMan.System<TraitSystem>();
-            var method = typeof(TraitSystem).GetMethod("ValidateTraits",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-
-            var validTraits = (HashSet<ProtoId<TraitPrototype>>)(method?.Invoke(traitSys,
-                [player, selectedTraits, null, null, null, null, new Dictionary<ProtoId<TraitPrototype>, List<string>>()])??new HashSet<ProtoId<TraitPrototype>>());
-
-            Assert.That(validTraits?.Count, Is.EqualTo(2), "Should respect category maxPoints limit");
-
-            entMan.DeleteEntity(player);
-        });
-
     }
 
     [Test]
     public async Task ChecksConditionsOnSpawn()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            entMan.AddComponent<HungerComponent>(player);
+            var player = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            var withoutHunger = ValidateTraits(player, ["TestTraitHasComp"]);
+            SEntMan.AddComponent<HungerComponent>(player);
+            var withHunger = ValidateTraits(player, ["TestTraitHasComp"]);
 
-            // Trait requires HungerComponent
-            var selectedTraits = new HashSet<ProtoId<TraitPrototype>>
+            Assert.Multiple(() =>
             {
-                "TestTraitHasComp",
-            };
+                Assert.That(withoutHunger.Contains("TestTraitHasComp"), Is.False, "Trait with unmet condition should be rejected");
+                Assert.That(withHunger.Contains("TestTraitHasComp"), Is.True, "Trait with met condition should be valid");
+            });
 
-            var traitSys = entMan.System<TraitSystem>();
-            var method = typeof(TraitSystem).GetMethod("ValidateTraits",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-
-            var validTraits = (HashSet<ProtoId<TraitPrototype>>)(method?.Invoke(traitSys,
-                [player, selectedTraits, null, null, null, null, new Dictionary<ProtoId<TraitPrototype>, List<string>>()])??new HashSet<ProtoId<TraitPrototype>>());
-
-            Assert.That(validTraits?.Contains("TestTraitHasComp"), Is.True, "Trait with met condition should be valid");
-
-            entMan.DeleteEntity(player);
+            SEntMan.DeleteEntity(player);
         });
-
-    }
-
-    [Test]
-    public async Task RejectsTraitsWithUnmetConditions()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-
-        await server.WaitAssertion(() =>
-        {
-            var player = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            // Player does NOT have HungerComponent
-
-            // Trait requires HungerComponent
-            var selectedTraits = new HashSet<ProtoId<TraitPrototype>>
-            {
-                "TestTraitHasComp",
-            };
-
-            var traitSys = entMan.System<TraitSystem>();
-            var method = typeof(TraitSystem).GetMethod("ValidateTraits",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-
-            var validTraits = (HashSet<ProtoId<TraitPrototype>>)(method?.Invoke(traitSys,
-                [player, selectedTraits, null, null, null, null, new Dictionary<ProtoId<TraitPrototype>, List<string>>()])??new HashSet<ProtoId<TraitPrototype>>());
-
-            Assert.That(validTraits?.Contains("TestTraitHasComp"),
-                Is.False,
-                "Trait with unmet condition should be rejected");
-
-            entMan.DeleteEntity(player);
-        });
-
     }
 
     #endregion
 
     #region Helper Methods
 
-    private static TraitConditionContext CreateContext(
-        IEntityManager entMan,
-        IPrototypeManager protoMan,
-        IComponentFactory factory,
+    private static readonly MethodInfo ValidateTraitsMethod = typeof(TraitSystem)
+        .GetMethod("ValidateTraits", BindingFlags.NonPublic | BindingFlags.Instance)
+        ?? throw new MissingMethodException(nameof(TraitSystem), "ValidateTraits");
+
+    private HashSet<ProtoId<TraitPrototype>> ValidateTraits(EntityUid player, HashSet<ProtoId<TraitPrototype>> selected)
+    {
+        var disabled = new Dictionary<ProtoId<TraitPrototype>, List<string>>();
+        return (HashSet<ProtoId<TraitPrototype>>)ValidateTraitsMethod.Invoke(SEntMan.System<TraitSystem>(),
+            [player, selected, null, null, null, null, disabled])!;
+    }
+
+    private TraitConditionContext CreateContext(
         EntityUid player,
         string? jobId = null,
         string? speciesId = null)
@@ -752,31 +476,27 @@ public sealed partial class TraitSystemTest : GameTest
         {
             Player = player,
             Session = null,
-            EntMan = entMan,
-            Proto = protoMan,
-            CompFactory = factory,
+            EntMan = SEntMan,
+            Proto = SProtoMan,
+            CompFactory = SEntMan.ComponentFactory,
             LogMan = IoCManager.Resolve<ILogManager>(),
             JobId = jobId,
             SpeciesId = speciesId,
-            StatusEffects = entMan.System<StatusEffectsSystem>(),
+            StatusEffects = SEntMan.System<StatusEffectsSystem>(),
         };
     }
 
-    private static TraitEffectContext CreateEffectContext(
-        IEntityManager entMan,
-        IPrototypeManager protoMan,
-        IComponentFactory factory,
-        EntityUid player)
+    private TraitEffectContext CreateEffectContext(EntityUid player)
     {
         return new TraitEffectContext
         {
             Player = player,
-            EntMan = entMan,
-            Proto = protoMan,
-            CompFactory = factory,
+            EntMan = SEntMan,
+            Proto = SProtoMan,
+            CompFactory = SEntMan.ComponentFactory,
             LogMan = IoCManager.Resolve<ILogManager>(),
-            Transform = entMan.GetComponent<TransformComponent>(player),
-            StatusEffects = entMan.System<StatusEffectsSystem>(),
+            Transform = SEntMan.GetComponent<TransformComponent>(player),
+            StatusEffects = SEntMan.System<StatusEffectsSystem>(),
         };
     }
 
