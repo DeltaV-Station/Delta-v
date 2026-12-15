@@ -298,7 +298,7 @@
     - ParadoxAnomalyKillObjective # DeltaV - was ParadoxCloneKillObjective
     - ParadoxAnomalyFriendObjective # DeltaV
     - ParadoxCloneLivingObjective
-  - type: AntagRandomSpawn # TODO: improve spawning so they only start in maints
+  - type: MidRoundAntagRule # DeltaV - was AntagRandomSpawn which can sometimes fail to place the spawner during CI
   - type: AntagSelection
     agentName: paradox-clone-round-end-agent-name
     antags:
