@@ -8,12 +8,7 @@ namespace Content.Server._DV.Objectives.Systems;
 /// </summary>
 public sealed class StoreUnlockerSystem : EntitySystem
 {
-    private EntityQuery<StoreUnlockerComponent> _query;
-
-    public override void Initialize()
-    {
-        _query = GetEntityQuery<StoreUnlockerComponent>();
-    }
+    [Dependency] private readonly EntityQuery<StoreUnlockerComponent> _query = default!;
 
     /// <summary>
     /// Returns true if a listing id is unlocked by any objectives on a mind.

@@ -19,10 +19,10 @@
     damage:
       types:
         Piercing: 5
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        maxVol: 3.5
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 3.5
   - type: RefillableSolution
     solution: ammo
   - type: DrainableSolution
@@ -45,10 +45,10 @@
     damage:
       types:
         Piercing: 10
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        maxVol: 2.5
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 2.5
   - type: RefillableSolution
     solution: ammo
   - type: DrainableSolution

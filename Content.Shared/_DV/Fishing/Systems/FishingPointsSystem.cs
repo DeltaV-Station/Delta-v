@@ -9,14 +9,7 @@ public sealed class FishingPointsSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedIdCardSystem _idCard = default!;
 
-    private EntityQuery<FishingPointsComponent> _query;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _query = GetEntityQuery<FishingPointsComponent>();
-    }
+    [Dependency] private readonly EntityQuery<FishingPointsComponent> _query = default!;
 
     #region Public API
 

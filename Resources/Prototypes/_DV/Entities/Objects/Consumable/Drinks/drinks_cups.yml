@@ -5,12 +5,11 @@
   suffix: Full
   description: Coffee made from a mixture of barley, ground chicory, and figs. Contains no caffeine.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: CoffeeNocaf
-          Quantity: 20
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CoffeeNocaf
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/mug.rsi
     state: icon-vend-brown

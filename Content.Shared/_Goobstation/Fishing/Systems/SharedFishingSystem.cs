@@ -36,21 +36,15 @@ public abstract class SharedFishingSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
 
-    protected EntityQuery<ActiveFisherComponent> FisherQuery;
-    protected EntityQuery<ActiveFishingSpotComponent> ActiveFishSpotQuery;
-    protected EntityQuery<FishingSpotComponent> FishSpotQuery;
-    protected EntityQuery<FishingRodComponent> FishRodQuery;
-    protected EntityQuery<FishingLureComponent> FishLureQuery;
+    [Dependency] protected readonly EntityQuery<ActiveFisherComponent> FisherQuery = default!;
+    [Dependency] protected readonly EntityQuery<ActiveFishingSpotComponent> ActiveFishSpotQuery = default!;
+    [Dependency] protected readonly EntityQuery<FishingSpotComponent> FishSpotQuery = default!;
+    [Dependency] protected readonly EntityQuery<FishingRodComponent> FishRodQuery = default!;
+    [Dependency] protected readonly EntityQuery<FishingLureComponent> FishLureQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        FisherQuery = GetEntityQuery<ActiveFisherComponent>();
-        ActiveFishSpotQuery = GetEntityQuery<ActiveFishingSpotComponent>();
-        FishSpotQuery = GetEntityQuery<FishingSpotComponent>();
-        FishRodQuery = GetEntityQuery<FishingRodComponent>();
-        FishLureQuery = GetEntityQuery<FishingLureComponent>();
 
         SubscribeLocalEvent<FishingRodComponent, MapInitEvent>(OnFishingRodInit);
         SubscribeLocalEvent<FishingRodComponent, GetItemActionsEvent>(OnGetActions);

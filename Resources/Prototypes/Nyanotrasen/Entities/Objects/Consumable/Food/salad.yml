@@ -14,15 +14,13 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/salad.rsi
     state: capresesalad
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 7
-        - ReagentId: Protein
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 7
+      - ReagentId: Protein
+        Quantity: 3
   - type: Tag
     tags:
     - Fruit
@@ -42,17 +40,15 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/salad.rsi
     state: fleetsalad
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 12
-        - ReagentId: Vitamin
-          Quantity: 5
-        - ReagentId: Protein
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
+      - ReagentId: Vitamin
+        Quantity: 5
+      - ReagentId: Protein
+        Quantity: 3
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -72,17 +68,15 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/salad.rsi
     state: cottonsalad
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 7
-        - ReagentId: Fiber
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 7
+      - ReagentId: Fiber
+        Quantity: 5
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -102,17 +96,15 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/salad.rsi
     state: kachumbarisalad
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 12
-        - ReagentId: Vitamin
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 6
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
+      - ReagentId: Vitamin
+        Quantity: 2
+      - ReagentId: Protein
+        Quantity: 6
   - type: Tag
     tags:
       - ClothMade # Mothic Food

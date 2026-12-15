@@ -48,8 +48,9 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
             return;
 
         var nearest = beacon?.Comp?.Text!;
-        Comp<StationEventComponent>(uid).StartAnnouncement = Loc.GetString("station-event-vent-creatures-start-announcement-deltav", ("location", nearest));
-
+        if (TryComp<StationEventComponent>(uid, out var stationEventComp) && stationEventComp.StartAnnouncement != null){
+            stationEventComp.StartAnnouncement = Loc.GetString(stationEventComp.StartAnnouncement, ("location", nearest));
+        }
         base.Added(uid, comp, gameRule, args);
     }
 
@@ -60,7 +61,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
         if (comp.Location is not {} coords)
             return;
 
-        var players = _antag.GetTotalPlayerCount(_player.Sessions);
+        var players = _antag.GetActivePlayerCount(_player.Sessions);
         var min = Math.Max(comp.Min, comp.Min * players / comp.PlayerRatio);
         var max = Math.Max(comp.Max, comp.Max * players / comp.PlayerRatio);
         var count = Math.Max(RobustRandom.Next(min, max), 1);
