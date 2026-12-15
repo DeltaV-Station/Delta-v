@@ -1,5 +1,4 @@
 #nullable enable
-using Content.Shared._DV.CCVars; // DeltaV
 using Content.Shared.CCVar;
 
 namespace Content.IntegrationTests;
@@ -35,6 +34,5 @@ public static partial class PoolManager
         (CCVars.InteractionRateLimitCount.Name, "9999999"),
         (CCVars.InteractionRateLimitPeriod.Name, "0.1"),
         (CCVars.MovementMobPushing.Name, "false"),
-        (DCCVars.StationPlanetsEnabled.Name, "false"), // DeltaV - don't load a planet for every test station
     };
 }
