@@ -304,3 +304,53 @@
         whitelist:
           tags:
           - CartridgeMagnum
+
+- type: entity
+  name: viper-r
+  parent: [BaseWeaponPistol, BaseSyndicateContraband]
+  id: WeaponPistolViperR
+  description: A common handgun illegally modified by the Syndicate. The Viper sports a selector switch between semi-auto and ‘rock and roll’. The standard sidearm for any soldier who fights under the three serpents. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Guns/Pistols/viper-r.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-20
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 21
+    zeroVisible: true
+  - type: Gun
+    shotsPerBurst: 10
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    minAngle: 1
+    maxAngle: 30
+    angleIncrease: 12
+    angleDecay: 60
+    fireRate: 10
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistolHighCapacity
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistolHighCapacity
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgePistol
+  - type: StaticPrice
+    price: 1000
+  - type: ChamberMagazineAmmoProvider
+    autoEject: true
