@@ -26,3 +26,42 @@
         Quantity: 120
       - ReagentId: Saline
         Quantity: 120
+
+- type: entity
+  parent: Jug
+  id: JugLatticeNanites
+  suffix: lattice nanites
+  components:
+  - type: Label
+    currentLabel: reagent-name-lattice-nanites
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: LatticeNanites
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugStabilizingNanites
+  suffix: stabilizing nanites
+  components:
+  - type: Label
+    currentLabel: reagent-name-stabilizing-nanites
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: StabilizingNanites
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugChargedNanites
+  suffix: charged nanites
+  components:
+  - type: Label
+    currentLabel: reagent-name-charged-nanites
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ChargedNanites
+        Quantity: 240
