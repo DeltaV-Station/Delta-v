@@ -78,6 +78,9 @@
     - type: GuideHelp
       guides:
       - MixingAndFiltering
+    - type: ExtensionCableReceiver #DeltaV require power
+    - type: ApcPowerReceiver #DeltaV require power
+      powerLoad: 50
 
 - type: entity
   parent: GasFilter
@@ -177,6 +180,9 @@
     - type: GuideHelp
       guides:
       - MixingAndFiltering
+    - type: ExtensionCableReceiver #DeltaV require power
+    - type: ApcPowerReceiver #DeltaV require power
+      powerLoad: 50
 
 - type: entity
   parent: GasMixer
