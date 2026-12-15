@@ -43,10 +43,12 @@ public sealed class ContentPlayerData
     [ViewVariables]
     public bool Whitelisted { get; set; }
 
-    // DeltaV - OOC muting START
+    // DeltaV - Begin DeltaV Player Data
     [ViewVariables]
     public bool OocMuted { get; set; }
-    // DeltaV END
+
+    public bool JoinedAsObserver { get; set; } = false;
+    // DeltaV - End
 
     public ContentPlayerData(NetUserId userId, string name)
     {

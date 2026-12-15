@@ -433,6 +433,11 @@ namespace Content.Server.GameTicking
 
             PlayerJoinGame(player);
             SpawnObserver(player);
+
+            // DeltaV - Begin Set Player as Initial Observer
+            if (player.ContentData() is {} contentPlayerData)
+                contentPlayerData.JoinedAsObserver = true;
+            // DeltaV - End
         }
 
         /// <summary>
