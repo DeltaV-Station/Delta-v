@@ -16,7 +16,7 @@ public static partial class PoolManager
     /// <summary>
     /// Designated load bearing station. Sometimes you need a station for a test.
     /// </summary>
-    public const string TestStation = "Edge"; // DeltaV - Was Saltern, we don't have that map
+    public const string TestStation = "DVTestMap"; // DeltaV - Use the bare-bones map, Edge for anything that requires Saltern upstream
 
     /// <summary>
     /// Runs a server, or a client until a condition is true
