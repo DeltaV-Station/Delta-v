@@ -50,7 +50,7 @@ public sealed class MailSystem : SharedMailSystem
     [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
 
-    private EntityQuery<ApcPowerReceiverComponent> _powerQuery;
+    [Dependency] private readonly EntityQuery<ApcPowerReceiverComponent> _powerQuery = default!;
 
     private static readonly ProtoId<TagPrototype> MailTag = "Mail";
 
@@ -61,7 +61,6 @@ public sealed class MailSystem : SharedMailSystem
 
         SubscribeLocalEvent<PlayerSpawningEvent>(OnPlayerSpawning, after: new[] { typeof(SpawnPointSystem) });
 
-        _powerQuery = GetEntityQuery<ApcPowerReceiverComponent>();
     }
 
     /// <inheritdoc/>
@@ -152,7 +151,6 @@ public sealed class MailSystem : SharedMailSystem
 
         Dirty(ent);
     }
-
 
     /// <summary>
     /// Returns true if the given entity is considered fragile for delivery.

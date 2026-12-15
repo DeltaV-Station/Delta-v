@@ -67,8 +67,8 @@
       Lungs: OrganHumanLungs
       Heart: OrganAnimalHeart
       Stomach: OrganAnimalStomach
-      Liver: OrganAnimalLiver
-      Kidneys: OrganHumanKidneys
+      Liver: OrganHumanLiver
+      Kidneys: OrganAnimalKidneys
   - type: HumanoidProfile
     species: Kitsune
 
@@ -92,8 +92,9 @@
         layer:
         - MobLayer
   - type: Damageable
-    damageContainer: BiologicalMetaphysical
     damageModifierSet: Kitsune
+  - type: Injurable
+    damageContainer: BiologicalMetaphysical
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

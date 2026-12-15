@@ -4,13 +4,33 @@
   objective: roles-antag-conspirator-objective
   antagonist: true
   setPreference: true
-  guides: [ Conspirators ]
+  objective: roles-antag-conspirator-objective
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 24h # DeltaV - 24h
+    time: 86400
+  guides: [ Conspirators ]
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Conspirator
+  prefRoles:
+  - Conspirator
+  - GenericTeamAntagonist # For antag ban purposes
+  components:
+  - type: Conspirator
+  - type: AutoImplant
+    implants:
+    - RadioImplantConspiracy
+  mindRoles:
+  - MindRoleConspirator
+  briefing:
+    text: conspirator-role-greeting
+    color: "#724F29"
+    sound: /Audio/_Harmony/Misc/conspirator_greeting.ogg
 
 - type: startingGear
   id: ConspiratorGear
   storage:
     back:
     - ConspiratorsPackage
+    

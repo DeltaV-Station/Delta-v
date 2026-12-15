@@ -22,10 +22,9 @@ public sealed partial class FootPrintsSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
 
-    private EntityQuery<FlightComponent> _flightQuery;
-    private EntityQuery<TransformComponent> _transformQuery;
-    private EntityQuery<StandingStateComponent> _standingQuery;
-    private EntityQuery<MobThresholdsComponent> _mobThresholdQuery;
+    [Dependency] private readonly EntityQuery<FlightComponent> _flightQuery = default!;
+    [Dependency] private readonly EntityQuery<StandingStateComponent> _standingQuery = default!;
+    [Dependency] private readonly EntityQuery<MobThresholdsComponent> _mobThresholdQuery = default!;
 
     // CrayonSystem uses a hardcoded offset of [-0.5, -0.5] for clicks
     private static readonly Vector2 BaseDecalOffset = new(-0.5f, -0.5f);
@@ -33,11 +32,6 @@ public sealed partial class FootPrintsSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _flightQuery = GetEntityQuery<FlightComponent>();
-        _transformQuery = GetEntityQuery<TransformComponent>();
-        _standingQuery = GetEntityQuery<StandingStateComponent>();
-        _mobThresholdQuery = GetEntityQuery<MobThresholdsComponent>();
 
         SubscribeLocalEvent<FootPrintsComponent, MoveEvent>(OnMove);
     }
@@ -53,7 +47,7 @@ public sealed partial class FootPrintsSystem : EntitySystem
         if (_flightQuery.TryComp(ent, out var flight) && _flight.IsFlying((ent, flight)))
             return;
 
-        if (!_transformQuery.TryComp(ent, out var transform))
+        if (!TryComp(ent, out TransformComponent? transform))
             return;
 
         if (!_mobThresholdQuery.TryComp(ent, out var mobThresholds))

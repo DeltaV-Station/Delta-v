@@ -26,7 +26,7 @@
 # Fuel Rods
 - type: entity
   id: BaseReactorFuelRod
-  parent: [ BaseReactorPart, BaseEngineeringContraband ]
+  parent: [ BaseReactorPart, BaseEngineeringContraband, SolutionFood, SolutionHuge ]
   categories: [ HideSpawnMenu ]
   name: fuel rod
   description: A fuel rod for a nuclear reactor.
@@ -48,15 +48,14 @@
       - metal
       - electrons
   - type: BadFood
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Uranium
-          Quantity: 800
-        - ReagentId: Radium
-          Quantity: 200
-        canReact: false
+  - type: Solution
+    solution:
+      canReact: false
+      reagents:
+      - ReagentId: Uranium
+        Quantity: 384 # 80% Uranium
+      - ReagentId: Radium
+        Quantity: 96 # 20% Radium
   - type: StealTarget
     stealGroup: ReactorFuelRodSteal
   - type: SentienceTarget

@@ -192,6 +192,7 @@
   - SpaceTrafficControlEventScheduler
   - BasicRoundstartVariation
   - GlimmerEventScheduler # DeltaV
+  minTotalPlayers: 40 # DeltaV - Total Player count is considered.
 
 - type: gamePreset
   id: Revolutionary
@@ -245,7 +246,6 @@
   - MeteorSwarmScheduler
   - SpaceTrafficControlEventScheduler
   - BasicRoundstartVariation
-  - RampingStationEventScheduler # DeltaV
   - GlimmerEventScheduler # DeltaV
 
 - type: gamePreset
@@ -267,6 +267,7 @@
   - SpaceTrafficControlEventScheduler
   - BasicRoundstartVariation
   - GlimmerEventScheduler # DeltaV
+  minTotalPlayers: 30 # DeltaV - Total Player count is considered.
 
 - type: gamePreset
   id: Zombieteors

@@ -1,5 +1,5 @@
 - type: entityTable
-  id: UnknownShuttlesFreelanceTableDeltaV
+  id: UnknownShuttlesTableDeltaV
   table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
     children:
     - id: SyndicateRecruiter
@@ -7,13 +7,15 @@
     - id: SyndicateArmsdealer
     - id: AsakimShuttle
     - id: HitmanShuttle
+    - id: RoboNeuroticist
+    - id: UnknownShuttleSyndieEvacPod
 
 - type: entity
   parent: BaseUnknownShuttleRule
   id: SyndicateRecruiter
   components:
   - type: StationEvent
-    weight: 4
+    weight: 6
     minimumPlayers: 20
     maxOccurrences: 1
     duration: null
@@ -31,34 +33,17 @@
     - RecruiterKeepPenObjective
   - type: AntagSelection
     agentName: recruiter-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostRecruiter
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: SyndicateRecruiterGear
-      roleLoadout:
-      - RoleSurvivalStandard
-      components:
-      - type: RandomMetadata
-        nameSegments:
-        - NamesFakeHumanFirst
-        - NamesFakeHumanLast
-        nameFormat: name-format-standard
-      - type: RandomHumanoidAppearance
-        randomizeName: false
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleRecruiter
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: SyndicateRecruiter
 
 - type: entity
   parent: BaseUnknownShuttleRule
   id: SynthesisSpecialist
   components:
   - type: StationEvent
-    weight: 4
+    weight: 6
     minimumPlayers: 20
     maxOccurrences: 1
     duration: null
@@ -75,34 +60,18 @@
     - SynthesisPrescribeObjective
   - type: AntagSelection
     agentName: synthesis-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostSynthesis
-      min: 2
-      max: 2
-      pickPlayer: false
-      startingGear: SyndicateSynthesisGear
-      roleLoadout:
-      - RoleSurvivalStandard
-      components:
-      - type: RandomMetadata
-        nameSegments:
-        - NamesFakeHumanFirst
-        - NamesFakeHumanLast
-        nameFormat: name-format-standard
-      - type: RandomHumanoidAppearance
-        randomizeName: false
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleSynthesis
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: SynthesisSpecialist
+      count: 2
 
 - type: entity
   parent: BaseUnknownShuttleRule
   id: SyndicateArmsdealer
   components:
   - type: StationEvent
-    weight: 2
+    weight: 6
     minimumPlayers: 25
     maxOccurrences: 1
     duration: null
@@ -119,27 +88,12 @@
     - ArmsdealerSaleObjective
   - type: AntagSelection
     agentName: armsdealer-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostArmsdealer
-      min: 2
-      max: 2
-      pickPlayer: false
-      startingGear: SyndicateArmsdealerGear
-      roleLoadout:
-      - RoleSurvivalStandard
-      components:
-      - type: RandomMetadata
-        nameSegments:
-        - NamesFakeHumanFirst
-        - NamesFakeHumanLast
-        nameFormat: name-format-standard
-      - type: RandomHumanoidAppearance
-        randomizeName: false
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleArmsdealer
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: SyndicateArmsdealer
+      count: 2
+
 
 # Hitman (for the admeme spawn)
 - type: entity
@@ -147,7 +101,7 @@
   id: HitmanShuttle
   components:
   - type: StationEvent
-    weight: 2
+    weight: 6
     minimumPlayers: 25
     maxOccurrences: 1
     duration: null
@@ -168,21 +122,7 @@
     maxDifficulty: 300
   - type: AntagSelection
     agentName: hitman-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostHitman
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: HitmanGhostGear
-      roleLoadout:
-      - RoleSurvivalStandard
-      components:
-      - type: RandomMetadata
-        nameSegments:
-        - NamesFakeHumanFirst
-        - NamesFakeHumanLast
-        nameFormat: name-format-standard
-      - type: RandomHumanoidAppearance
-        randomizeName: false
-      mindRoles:
-      - MindRoleHitman
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: HitmanGhost

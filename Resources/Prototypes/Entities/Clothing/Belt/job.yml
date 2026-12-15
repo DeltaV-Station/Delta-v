@@ -136,11 +136,11 @@
       - WetFloorSign
       - HolosignProjector
       - Plunger
+      - TrashBagBlue
       - GoldenPlunger
       - WireBrush
-      components:
       - LightReplacer
-      - SmokeOnTrigger
+      - CleanerGrenade
   - type: ItemMapper
     sprite: *BeltOverlay
     mapLayers:
@@ -152,10 +152,46 @@
         whitelist:
           tags:
           - Spray
-      wrench:
+      light_replacer:
         whitelist:
           tags:
-          - Wrench
+          - LightReplacer
+      trashbag:
+        whitelist:
+          tags:
+          - TrashBag
+      trashbag_blue:
+        whitelist:
+          tags:
+          - TrashBagBlue
+      wetfloorsign:
+        whitelist:
+          tags:
+          - WetFloorSign
+      soap:
+        whitelist:
+          tags:
+          - Soap
+      wire_brush:
+        whitelist:
+          tags:
+          - WireBrush
+      holosign:
+        whitelist:
+          tags:
+          - HolosignProjector
+      plunger:
+        whitelist:
+          tags:
+          - Plunger
+      golden_plunger:
+        whitelist:
+          tags:
+          - GoldenPlunger
+      cleaner_grenade:
+        whitelist:
+          tags:
+          - CleanerGrenade
   - type: Appearance
 
 - type: entity
@@ -433,24 +469,27 @@
         whitelist:
           tags:
           - Sidearm
-  - type: ContainerContainer # DeltaV
+  - type: ContainerContainer
     containers:
       storagebase: !type:Container
         ents: []
+  # DeltaV Start - Adding ItemSlots to the Belt.
       holster: !type:ContainerSlot {}
       radio: !type:ContainerSlot {}
-  - type: ItemSlots # DeltaV - add sidearm and radio slot
+  - type: ItemSlots
     slots:
-      holster:
+      holster: # Adding side-arm slot.
         name: clothing-belt-sidearm
+        priority: 1 # Prioritize ejecting the side-arm over the radio.
         whitelist:
           tags:
           - Sidearm
         insertOnInteract: false
-      radio:
+      radio: # Adding radio slot.
         name: clothing-belt-radio
         whitelist:
           tags:
           - Radio
         insertOnInteract: false
+  # DeltaV End - Adding ItemSlots to the Belt.
   - type: Appearance
