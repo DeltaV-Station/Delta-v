@@ -97,6 +97,8 @@
   name: paperwork hater rubber stamp
   description: An incandescent stamp, its so hot that any paper you stamp with it is sure to catch on fire.
   components:
+  - type: MappingCategories # a novelty stamp that RandomItemTable can spawn loose on any map
+    categories: []
   - type: Stamp
     stampedName: stamp-component-stamped-name-hate-paperwork
     stampedColor: "#ff0000"
