@@ -16,7 +16,7 @@
     - UplinkWearables
     - UplinkJob
     - UplinkPointless
-    - UplinkObjectives # DeltaV
+    - UplinkObjective
     currencyWhitelist:
     - Telecrystal
     balance:
@@ -48,6 +48,15 @@
   - type: Store
     name: store-preset-name-changeling
     categories:
-    - ChangelingAbilities
+    - ChangelingStoreCombat
+    - ChangelingStoreStealth
+    - ChangelingStoreUtility
     currencyWhitelist:
     - ChangelingDNA
+
+- type: entity
+  parent: StorePresetUplink
+  id: StorePresetRemoteUplink
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RingerAccessUplink

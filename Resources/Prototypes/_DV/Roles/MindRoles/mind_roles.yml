@@ -141,3 +141,14 @@
   - type: HitmanRole
   - type: RoleBriefing
     briefing: hitman-briefing
+
+- type: entity
+  parent: MindRoleGhostRoleTeamAntagonist
+  id: MindRoleRatKing
+  name: Rat King Role
+  components:
+  - type: MindRole
+    antagPrototype: RatKing
+    subtype: role-subtype-ratking
+    exclusiveAntag: true
+  - type: RatKingRole

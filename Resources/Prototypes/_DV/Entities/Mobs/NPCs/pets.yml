@@ -215,23 +215,12 @@
       damage:
         types:
           Piercing: 6 #take dmg to heal dmg
-    - type: SolutionContainerManager
+    - type: SolutionManager
       solutions:
-        melee:
-          maxVol: 30
-          reagents:
-          - ReagentId: Omnizine
-            Quantity: 30 #5 bites to heal 90hp/1 min
+      - SolutionSilviaBite
     - type: MeleeChemicalInjector
       solution: melee
       transferAmount: 6 #heals 24 burn/brute/air/toxin in 12seconds/minus 6 brute per bite
-    - type: SolutionRegeneration
-      solution: melee
-      duration: 15 #regen 1u every 15 seconds. 7.5 mins to full
-      generated:
-        reagents:
-        - ReagentId: Omnizine
-          Quantity: 1
     - type: ReplacementAccent
       accent: xeno #Add cool snake accent later. wyci
     - type: PointLight
@@ -310,3 +299,22 @@
     - DoorBumpOpener
     - VimPilot
     - AnomalyHost
+
+- type: entity
+  parent: Solution
+  id: SolutionSilviaBite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 30 # 5 bites to heal 90hp/1 min
+  - type: SolutionRegeneration
+    duration: 15 #regen 1u every 15 seconds. 7.5 mins to full
+    generated:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 1

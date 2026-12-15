@@ -40,13 +40,13 @@ public abstract partial class SharedPsionicSystem
 
         if (!gear.Comp.AllowsPsionicUsage)
         {
-            var ev = new PsionicSuppressedEvent(args.Equipee);
-            RaiseLocalEvent(args.Equipee, ref ev);
+            var ev = new PsionicSuppressedEvent(args.EquipTarget);
+            RaiseLocalEvent(args.EquipTarget, ref ev);
         }
         if (gear.Comp.ShieldsFromPsionics)
         {
-            var ev = new PsionicShieldedEvent(args.Equipee);
-            RaiseLocalEvent(args.Equipee, ref ev);
+            var ev = new PsionicShieldedEvent(args.EquipTarget);
+            RaiseLocalEvent(args.EquipTarget, ref ev);
         }
     }
 
@@ -55,15 +55,15 @@ public abstract partial class SharedPsionicSystem
         if (_timing.ApplyingState)
             return;
 
-        if (!gear.Comp.AllowsPsionicUsage && CanUsePsionicAbility(args.Equipee))
+        if (!gear.Comp.AllowsPsionicUsage && CanUsePsionicAbility(args.EquipTarget))
         {
-            var ev = new PsionicStoppedSuppressedEvent(args.Equipee);
-            RaiseLocalEvent(args.Equipee, ref ev);
+            var ev = new PsionicStoppedSuppressedEvent(args.EquipTarget);
+            RaiseLocalEvent(args.EquipTarget, ref ev);
         }
-        if (gear.Comp.ShieldsFromPsionics && CanBeTargeted(args.Equipee, showPopup: false))
+        if (gear.Comp.ShieldsFromPsionics && CanBeTargeted(args.EquipTarget, showPopup: false))
         {
-            var ev = new PsionicStoppedShieldedEvent(args.Equipee);
-            RaiseLocalEvent(args.Equipee, ref ev);
+            var ev = new PsionicStoppedShieldedEvent(args.EquipTarget);
+            RaiseLocalEvent(args.EquipTarget, ref ev);
         }
     }
 
@@ -86,7 +86,7 @@ public abstract partial class SharedPsionicSystem
     {
         foreach (var target in args.HitEntities)
         {
-            if (HasComp<PsionicComponent>(target))
+            if (PsionicQuery.HasComp(target))
             {
                 Audio.PlayPredicted(weapon.Comp.HitSound, target, args.User);
                 args.ModifiersList.Add(weapon.Comp.Modifiers);
@@ -102,8 +102,8 @@ public abstract partial class SharedPsionicSystem
             }
 
             if (!weapon.Comp.Punish
-                || !HasComp<PotentialPsionicComponent>(target)
-                || HasComp<PsionicComponent>(target)
+                || !PotentialQuery.HasComp(target)
+                || PsionicQuery.HasComp(target)
                 || !Random.Prob(weapon.Comp.PunishChance))
                 continue;
 
@@ -115,7 +115,7 @@ public abstract partial class SharedPsionicSystem
 
     private void OnAntiPsionicStamHit(Entity<AntiPsionicWeaponComponent> weapon, ref StaminaMeleeHitEvent args)
     {
-        if (args.HitList.Any(targetStamina => HasComp<PsionicComponent>(targetStamina.Entity)))
+        if (args.HitList.Any(targetStamina => PsionicQuery.HasComp(targetStamina.Entity)))
         {
             args.Multiplier *= weapon.Comp.StaminaDamageMultiplier;
         }
