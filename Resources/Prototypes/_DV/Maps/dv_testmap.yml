@@ -1,0 +1,16 @@
+# Bare-bones station for integration tests that need a station but not a full one.
+- type: gameMap
+  id: DVTestMap
+  mapName: Test Station
+  mapPath: /Maps/_DV/dv_testmap.yml
+  minPlayers: 0
+  stations:
+    DVTestMap:
+      stationProto: TestStation
+      components:
+        - type: StationEventEligible
+        - type: StationNameSetup
+          mapNameTemplate: DV Test Station
+        - type: StationJobs
+          availableJobs:
+            Passenger: [ -1, -1 ]
