@@ -1,9 +1,9 @@
 - type: antag
   id: Conspirator
   name: roles-antag-conspirator-name
+  objective: roles-antag-conspirator-objective
   antagonist: true
   setPreference: true
-  objective: roles-antag-conspirator-objective
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 86400
@@ -15,6 +15,7 @@
   prefRoles:
   - Conspirator
   - GenericTeamAntagonist # For antag ban purposes
+  startingGear: ConspiratorGear
   components:
   - type: Conspirator
   - type: AutoImplant
@@ -26,3 +27,10 @@
     text: conspirator-role-greeting
     color: "#724F29"
     sound: /Audio/_Harmony/Misc/conspirator_greeting.ogg
+
+- type: startingGear
+  id: ConspiratorGear
+  storage:
+    back:
+    - ConspiratorsPackage
+    

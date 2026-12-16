@@ -13,6 +13,27 @@
       range:
         min: 1
         max: 2
-
   - type: DynamicRuleCost
     cost: 100 # bit more than thief
+
+- type: entity
+  id: Conspirators
+  components:
+  - type: GameRule
+    minPlayers: 30
+  - type: AntagObjectives
+    objectives:
+    - ConspiratorPrepareObjective
+  - type: ConspiratorRule
+  - type: AntagSelection
+    selectionTime: JobsAssigned
+    agentName: conspirator-round-end-agent-name # DeltaV - previously unset
+    antags:
+    - !type:LinearAntagCount
+      proto: Conspirator
+      range:
+        min: 3
+        max: 6
+      playerRatio: 15
+  - type: DynamicRuleCost
+    cost: 150 # more than hitman by a lot

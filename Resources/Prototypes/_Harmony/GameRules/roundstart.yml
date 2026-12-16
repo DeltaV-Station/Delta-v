@@ -7,22 +7,3 @@
     - id: Thief
       prob: 0.5
 
-- type: entity
-  parent: BaseRoundstartAntagRule
-  id: Conspirators
-  components:
-  - type: GameRule
-    minPlayers: 15 # DeltaV - changed from 28 to 15
-    delay: # DeltaV - add delay to make sure as many people as possible join the round
-      min: 600
-      max: 900
-  - type: ConspiratorRule
-  - type: AntagSelection
-    agentName: conspirator-round-end-agent-name # DeltaV - previously unset
-    antags:
-    - !type:LinearAntagCount
-      proto: Conspirator
-      range:
-        min: 4
-        max: 7
-      playerRatio: 7
