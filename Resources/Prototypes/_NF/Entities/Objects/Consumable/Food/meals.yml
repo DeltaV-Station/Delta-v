@@ -14,17 +14,15 @@
     layers:
     - state: bowl
     - state: poachedpear
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 12
-        - ReagentId: Vitamin
-          Quantity: 5
-        - ReagentId: Wine # DeltaV we dont have Flavorol, changed to wine
-          Quantity: 8
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
+      - ReagentId: Vitamin
+        Quantity: 5
+      - ReagentId: Wine # DeltaV we dont have Flavorol, changed to wine
+        Quantity: 8
   - type: Tag
     tags:
     - Fruit
@@ -45,17 +43,15 @@
     layers:
     - state: bowl
     - state: bellepear
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 35
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 16 # DeltaV increase for lack of flavorol
-        - ReagentId: Vitamin
-          Quantity: 12 # DeltaV increase for lack of flavorol
-        - ReagentId: Theobromine
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 16 # DeltaV increase for lack of flavorol
+      - ReagentId: Vitamin
+        Quantity: 12 # DeltaV increase for lack of flavorol
+      - ReagentId: Theobromine
+        Quantity: 3
   - type: Tag
     tags:
     - Fruit
@@ -75,17 +71,15 @@
     sprite: _NF/Objects/Consumable/Food/Baked/bread.rsi
     state: pearmuffin
     scale: .75, .75
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 7 # DeltaV increase for lack of flavorol
-        - ReagentId: Vitamin
-          Quantity: 5 # DeltaV increase for lack of flavorol
-        - ReagentId: Theobromine
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 7 # DeltaV increase for lack of flavorol
+      - ReagentId: Vitamin
+        Quantity: 5 # DeltaV increase for lack of flavorol
+      - ReagentId: Theobromine
+        Quantity: 1
   - type: Tag
     tags:
     - Fruit
@@ -117,28 +111,26 @@
   id: FoodCoffee
   description: Red berries encasing coffee beans.
   components:
-    - type: FlavorProfile
-      flavors:
-        - bitter
-    - type: Edible
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          maxVol: 12
-          reagents:
-            - ReagentId: Nutriment
-              Quantity: 2
-            - ReagentId: Theobromine
-              Quantity: 1
-    - type: Sprite
-      sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
-    - type: Produce
-      seedId: coffee
-    - type: Tag
-      tags:
-        - Fruit
-    - type: SpawnItemsOnUse
-      items:
-        - id: FoodCoffeeBeansRaw
-      sound:
-        path: /Audio/Effects/packetrip.ogg
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: Edible
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+      - ReagentId: Theobromine
+        Quantity: 1
+  - type: Sprite
+    sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
+  - type: Produce
+    seedId: coffee
+  - type: Tag
+    tags:
+    - Fruit
+  - type: SpawnItemsOnUse
+    items:
+    - id: FoodCoffeeBeansRaw
+    sound:
+      path: /Audio/Effects/packetrip.ogg

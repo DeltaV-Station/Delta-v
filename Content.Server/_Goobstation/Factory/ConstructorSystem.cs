@@ -7,7 +7,6 @@ using Content.Shared._Goobstation.Factory;
 using Content.Server.Construction;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.DoAfter;
-using Robust.Shared.Maths;
 
 namespace Content.Server._Goobstation.Factory;
 
@@ -16,13 +15,11 @@ public sealed class ConstructorSystem : SharedConstructorSystem
     [Dependency] private readonly ConstructionSystem _construction = default!;
     [Dependency] private readonly StartableMachineSystem _machine = default!;
 
-    private EntityQuery<ActiveDoAfterComponent> _activeQuery;
+    [Dependency] private readonly EntityQuery<ActiveDoAfterComponent> _activeQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _activeQuery = GetEntityQuery<ActiveDoAfterComponent>();
 
         SubscribeLocalEvent<ConstructorComponent, MachineStartedEvent>(OnStarted);
     }

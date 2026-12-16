@@ -16,14 +16,7 @@ public abstract class SharedLightReactiveSystem : EntitySystem
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-
-    private EntityQuery<LightReactiveComponent> _lightReactive;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _lightReactive = GetEntityQuery<LightReactiveComponent>();
-    }
+    [Dependency] private readonly EntityQuery<LightReactiveComponent> _lightReactive = default!;
 
     public override void Update(float frameTime)
     {
@@ -144,7 +137,6 @@ public abstract class SharedLightReactiveSystem : EntitySystem
             // If we reach here, the light is unobstructed and within range, calculate a light value to add.
             val += energy * (1.0f - sqrDistance / (radius * radius));
         }
-
 
         return val;
     }

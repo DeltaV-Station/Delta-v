@@ -10,13 +10,11 @@ public sealed class MiningPointsSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedIdCardSystem _idCard = default!;
 
-    private EntityQuery<MiningPointsComponent> _query;
+    [Dependency] private readonly EntityQuery<MiningPointsComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<MiningPointsComponent>();
 
         SubscribeLocalEvent<MiningPointsLatheComponent, LatheStartPrintingEvent>(OnStartPrinting);
         Subs.BuiEvents<MiningPointsLatheComponent>(LatheUiKey.Key, subs =>

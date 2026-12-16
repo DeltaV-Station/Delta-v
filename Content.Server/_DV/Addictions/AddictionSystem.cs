@@ -24,7 +24,8 @@ public sealed class AddictionSystem : SharedAddictionSystem
     // The time to add after the last metabolism cycle
     private const int SuppressionDuration = 10;
 
-    private EntityQuery<AddictedComponent> _addicted;
+    [Dependency] private readonly EntityQuery<AddictedComponent> _addicted = default!;
+
     private readonly ProtoId<LocalizedDatasetPrototype> _datasetId = "AddictionEffects";
 
     public override void Initialize()
@@ -32,8 +33,6 @@ public sealed class AddictionSystem : SharedAddictionSystem
         base.Initialize();
 
         SubscribeLocalEvent<AddictedComponent, ComponentStartup>(OnInit);
-
-        _addicted = GetEntityQuery<AddictedComponent>();
     }
 
     protected override void UpdateAddictionSuppression(Entity<AddictedComponent> ent, float duration)
@@ -87,7 +86,7 @@ public sealed class AddictionSystem : SharedAddictionSystem
 
     private string GetRandomPopup()
     {
-        return Loc.GetString(_random.Pick(_prototypeManager.Index<LocalizedDatasetPrototype>(_datasetId).Values));
+        return Loc.GetString(_random.Pick(_prototypeManager.Index(_datasetId).Values));
     }
 
     private void DoAddictionEffect(EntityUid uid)

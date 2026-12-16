@@ -27,11 +27,11 @@ public sealed class CosmicRiftSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
 
-    private readonly HashSet<Entity<MobStateComponent>> _mobs = [];
+    [Dependency] private readonly EntityQuery<CosmicCultComponent> _cultistsQuery = default!;
+    [Dependency] private readonly EntityQuery<BibleUserComponent> _chaplainsQuery = default!;
+    [Dependency] private readonly EntityQuery<CosmicColossusComponent> _colossiQuery = default!;
 
-    private EntityQuery<CosmicCultComponent> _cultistsQuery;
-    private EntityQuery<BibleUserComponent> _chaplainsQuery;
-    private EntityQuery<CosmicColossusComponent> _colossiQuery;
+    private readonly HashSet<Entity<MobStateComponent>> _mobs = [];
 
     public override void Initialize()
     {
@@ -39,10 +39,6 @@ public sealed class CosmicRiftSystem : EntitySystem
         SubscribeLocalEvent<CosmicMalignRiftComponent, InteractHandEvent>(OnInteract);
         SubscribeLocalEvent<CosmicCultComponent, EventAbsorbRiftDoAfter>(OnAbsorbDoAfter);
         SubscribeLocalEvent<CosmicMalignRiftComponent, ComponentInit>(OnRiftStarted);
-
-        _cultistsQuery = GetEntityQuery<CosmicCultComponent>();
-        _chaplainsQuery = GetEntityQuery<BibleUserComponent>();
-        _colossiQuery = GetEntityQuery<CosmicColossusComponent>();
     }
 
     private void OnRiftStarted(Entity<CosmicMalignRiftComponent> ent, ref ComponentInit args)
@@ -89,9 +85,9 @@ public sealed class CosmicRiftSystem : EntitySystem
             return;
         }
 
-        if (!TryComp<CosmicCultComponent>(args.User, out var cultist))
+        if (!_cultistsQuery.TryComp(args.User, out var cultist))
         {
-            _popup.PopupEntity(Loc.GetString(HasComp<BibleUserComponent>(args.User) ? "cosmiccult-rift-chaplainoops" : "cosmiccult-rift-invaliduser"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString(_chaplainsQuery.HasComp(args.User) ? "cosmiccult-rift-chaplainoops" : "cosmiccult-rift-invaliduser"), args.User, args.User);
             return;
         }
 

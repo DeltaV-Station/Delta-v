@@ -79,10 +79,10 @@
     damage:
       types:
         Blunt: 1
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        maxVol: 5
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 5
   - type: RefillableSolution
     solution: ammo
   - type: DrainableSolution
