@@ -52,7 +52,7 @@ public sealed partial class HideLayerClothingSystem : EntitySystem
             return;
 
         // DeltaV - let layer hiding be cancelled
-        if (hideLayers && !ShouldHideLayers(clothing))
+        if (hideLayers && !ShouldHideLayers(clothing.Owner))
             return;
 
         hideLayers &= IsEnabled(clothing!);

@@ -52,11 +52,11 @@ public sealed partial class HideLayerClothingSystem
         });
     }
 
-    private bool ShouldHideLayers(EntityUid uid)
+    private bool ShouldHideLayers(Entity<HideLayerClothingToggleComponent?> ent)
     {
-        if (!TryComp<HideLayerClothingToggleComponent>(uid, out var toggle))
+        if (!Resolve(ent, ref ent.Comp))
             return true;
 
-        return toggle.Active;
+        return ent.Comp.Active;
     }
 }
