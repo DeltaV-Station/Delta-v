@@ -11,7 +11,7 @@ public sealed partial class HideLayerClothingSystem
         SubscribeLocalEvent<HideLayerClothingToggleComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerb);
     }
 
-    private void TrySetHideOverride(Entity<HideLayerClothingComponent, HideLayerClothingToggleComponent> ent, bool state)
+    private void SetHideOverride(Entity<HideLayerClothingComponent, HideLayerClothingToggleComponent> ent, bool state)
     {
         ent.Comp2.Active = state;
 
@@ -41,7 +41,7 @@ public sealed partial class HideLayerClothingSystem
             Text = ent.Comp.Active
                 ? Loc.GetString("hidelayerclothing-component-toggle-on")
                 : Loc.GetString("hidelayerclothing-component-toggle-off"),
-            Act = () => TrySetHideOverride((ent.Owner, clothing, ent.Comp), !ent.Comp.Active),
+            Act = () => SetHideOverride((ent.Owner, clothing, ent.Comp), !ent.Comp.Active),
             Priority = -1, // so that alt click works as before (mostly the justice helmet's power cell eject)
         });
     }
