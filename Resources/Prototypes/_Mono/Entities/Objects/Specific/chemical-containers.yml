@@ -5,9 +5,9 @@
   components:
   - type: Label
     currentLabel: reagent-name-nanite-fuel
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: NaniteFuel
-          Quantity: 200
+  - type: Solution
+    id: tank
+    solution:
+      reagents:
+      - ReagentId: NaniteFuel
+        Quantity: 200

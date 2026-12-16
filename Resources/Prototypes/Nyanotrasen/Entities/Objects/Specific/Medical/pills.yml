@@ -4,10 +4,8 @@
   id: PillMindbreakerToxin
   description: Removes psionics when ingested. Mildly poisonous.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: MindbreakerToxin
-          Quantity: 20
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MindbreakerToxin
+        Quantity: 20

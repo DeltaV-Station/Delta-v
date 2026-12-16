@@ -6,21 +6,18 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._DV.Shipyard.UI;
 
-public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-
-    private readonly AccessReaderSystem _access;
-    private readonly EntityWhitelistSystem _whitelist;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
     [ViewVariables]
     private ShipyardConsoleMenu? _menu;
 
     public ShipyardConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
-        _access = EntMan.System<AccessReaderSystem>();
-        _whitelist = EntMan.System<EntityWhitelistSystem>();
     }
 
     protected override void Open()

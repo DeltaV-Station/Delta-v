@@ -9,9 +9,9 @@ namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 /// <summary>
 /// This system allows a psionic user to spot other psionic entities via a pulse.
 /// </summary>
-public sealed class MetapsionicPulsePowerSystem : BasePsionicPowerSystem<MetapsionicPulsePowerComponent,  MetapsionicPulsePowerActionEvent>
+public sealed partial class MetapsionicPulsePowerSystem : BasePsionicPowerSystem<MetapsionicPulsePowerComponent,  MetapsionicPulsePowerActionEvent>
 {
-    [Dependency] private readonly EntityLookupSystem _lookupSystem = default!;
+    [Dependency] private EntityLookupSystem _lookupSystem = default!;
 
     protected override void OnPowerInit(Entity<MetapsionicPulsePowerComponent> power, ref MapInitEvent args)
     {

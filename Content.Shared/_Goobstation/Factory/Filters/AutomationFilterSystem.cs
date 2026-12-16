@@ -15,25 +15,21 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Goobstation.Factory.Filters;
 
-public sealed class AutomationFilterSystem : EntitySystem
+public sealed partial class AutomationFilterSystem : EntitySystem
 {
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
 
-    private EntityQuery<FilterSlotComponent> _slotQuery;
-    private EntityQuery<LabelComponent> _labelQuery;
-    private EntityQuery<StackComponent> _stackQuery;
+    [Dependency] private EntityQuery<FilterSlotComponent> _slotQuery = default!;
+    [Dependency] private EntityQuery<LabelComponent> _labelQuery = default!;
+    [Dependency] private EntityQuery<StackComponent> _stackQuery = default!;
 
     public static readonly int GateCount = Enum.GetValues(typeof(LogicGate)).Length;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _slotQuery = GetEntityQuery<FilterSlotComponent>();
-        _labelQuery = GetEntityQuery<LabelComponent>();
-        _stackQuery = GetEntityQuery<StackComponent>();
 
         Subs.BuiEvents<LabelFilterComponent>(LabelFilterUiKey.Key, subs =>
         {
@@ -370,7 +366,7 @@ public sealed class AutomationFilterSystem : EntitySystem
             return item;
 
         // don't need to split if it's already a multiple of the split size
-        var stack = Comp<StackComponent>(item);
+        var stack = _stackQuery.Comp(item);
         var excess = stack.Count % split;
         if (excess == 0)
             return item;

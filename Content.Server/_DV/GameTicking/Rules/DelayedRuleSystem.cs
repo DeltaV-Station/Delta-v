@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server._DV.GameTicking.Rules.Components;
@@ -7,9 +8,9 @@ using Content.Shared.Popups;
 
 namespace Content.Server._DV.GameTicking.Rules;
 
-public sealed class DelayedRuleSystem : GameRuleSystem<DelayedRuleComponent>
+public sealed partial class DelayedRuleSystem : GameRuleSystem<DelayedRuleComponent>
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     protected override void Started(EntityUid uid, DelayedRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -42,10 +43,10 @@ public sealed class DelayedRuleSystem : GameRuleSystem<DelayedRuleComponent>
             return;
 
         var comps = ent.Comp.DelayedComponents;
-        foreach (var (mindId, _) in selection.AssignedMinds)
+        foreach (var mindId in selection.AssignedMinds.Values)
         {
             // using OriginalOwnedEntity as the player might have ghosted to try become an evil ghost antag
-            if (!TryComp<MindComponent>(mindId, out var mind) || !TryGetEntity(mind.OriginalOwnedEntity, out var mob))
+            if (!TryComp<MindComponent>(mindId.First().uid, out var mind) || !TryGetEntity(mind.OriginalOwnedEntity, out var mob))
                 continue;
 
             var uid = mob.Value;

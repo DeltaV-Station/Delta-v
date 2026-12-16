@@ -19,27 +19,23 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._Goobstation.Factory;
 
-public abstract class SharedInteractorSystem : EntitySystem
+public abstract partial class SharedInteractorSystem : EntitySystem
 {
-    // [Dependency] private readonly AutomationSystem _automation = default!; // Delta V - Never used
-    [Dependency] private readonly AutomationFilterSystem _filter = default!;
-    [Dependency] private readonly CollisionWakeSystem _wake = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] protected readonly StartableMachineSystem Machine = default!;
-    [Dependency] protected readonly SharedHandsSystem Hands = default!;
+    // [Dependency] private AutomationSystem _automation = default!; // Delta V - Never used
+    [Dependency] private AutomationFilterSystem _filter = default!;
+    [Dependency] private CollisionWakeSystem _wake = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] protected StartableMachineSystem Machine = default!;
+    [Dependency] protected SharedHandsSystem Hands = default!;
 
-    private EntityQuery<ActiveDoAfterComponent> _doAfterQuery;
-    private EntityQuery<HandsComponent> _handsQuery;
-    private EntityQuery<ThrownItemComponent> _thrownQuery;
+    [Dependency] private EntityQuery<ActiveDoAfterComponent> _doAfterQuery = default!;
+    [Dependency] private EntityQuery<HandsComponent> _handsQuery = default!;
+    [Dependency] private EntityQuery<ThrownItemComponent> _thrownQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _doAfterQuery = GetEntityQuery<ActiveDoAfterComponent>();
-        _handsQuery = GetEntityQuery<HandsComponent>();
-        _thrownQuery = GetEntityQuery<ThrownItemComponent>();
 
         SubscribeLocalEvent<InteractorComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<InteractorComponent, ExaminedEvent>(OnExamined);

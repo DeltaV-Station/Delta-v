@@ -47,8 +47,8 @@
     isCollidableWhenOpen: true
     whitelist: # Use a tag whitelist rather than filtering for PerishableComponent to avoid chefs using body bags for food preservation
       tags:
-      - VimPilot # Pets
-      - CanPilot # People
+        - VimPilot # Pets
+        - CanPilot # People
     closeSound:
       path: /Audio/Misc/zip.ogg
     openSound:
@@ -104,7 +104,7 @@
 #   snap: Center
 
 - type: entity
-  parent: BaseItem
+  parent: [SolutionFood, SolutionTiny, BaseItem]
   id: Ash
   name: ash
   description: This used to be something, but now it's not.
@@ -118,13 +118,11 @@
     tags:
     - Burnt
     - Trash
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: Ash
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ash
+        Quantity: 15
   - type: SolutionSpiker
     sourceSolution: food
     ignoreEmpty: true
@@ -144,19 +142,15 @@
     state: ectoplasm
   - type: Tag
     tags:
-    - Trash
-    - Ectoplasm
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-          - ReagentId: Ash
-            Quantity: 5
-          - ReagentId: Necrosol
-            Quantity: 5
-          - ReagentId: Ectoplasm  # DeltaV - for normality crystals
-            Quantity: 5          # DeltaV
+      - Trash
+      - Ectoplasm
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fresium
+        Quantity: 15
+      - ReagentId: Ectoplasm  # DeltaV - For making normality crystals.
+        Quantity: 5
   - type: GuideHelp
     guides:
     - MinorAntagonists

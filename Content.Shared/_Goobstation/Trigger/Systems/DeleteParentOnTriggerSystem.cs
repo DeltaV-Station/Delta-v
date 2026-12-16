@@ -9,8 +9,8 @@ namespace Content.Shared._Goobstation.Trigger.Systems;
 
 public sealed class DeleteParentOnTriggerSystem : EntitySystem
 {
-    // [Dependency] private readonly BodySystem _body = default!; // Delta V - Not used
-    // [Dependency] private readonly InventorySystem _inventory = default!; // Delta V - Not used
+    // [Dependency] private BodySystem _body = default!; // Delta V - Not used
+    // [Dependency] private InventorySystem _inventory = default!; // Delta V - Not used
 
     public override void Initialize()
     {
@@ -26,7 +26,7 @@ public sealed class DeleteParentOnTriggerSystem : EntitySystem
 
         var target = ent.Comp.TargetUser ? args.User : ent.Owner;
 
-        if (!TryComp<TransformComponent>(target, out var userXform)) // Delta V - was ent.Owner before. Changed to unused target
+        if (!TryComp(target, out TransformComponent? userXform)) // Delta V - was ent.Owner before. Changed to unused target
             return;
 
         if (userXform.ParentUid == userXform.GridUid || userXform.ParentUid == userXform.MapUid)
