@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ ReagentPacketSmall, ItemHeftyBase ]
+  parent: [ SolutionNormal, ReagentPacketSmall, ItemHeftyBase ]
   id: ReagentTinBase
   components:
   - type: Openable
@@ -31,7 +31,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceOrange
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -50,7 +50,7 @@
     solution:
       reagents:
       - ReagentId: PowderedMilk
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -69,7 +69,7 @@
     solution:
       reagents:
       - ReagentId: PowderedMilkSoy
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -88,7 +88,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceLime
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -107,7 +107,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceLemon
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -126,7 +126,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuicePineapple
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -145,7 +145,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceBanana
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -164,7 +164,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceBerry
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -183,7 +183,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceWatermelon
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -202,7 +202,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceGrape
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -221,7 +221,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceApple
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -240,7 +240,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceCherry
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -259,7 +259,7 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceCarrot
-        Quantity: 50
+        Quantity: 120
 
 - type: entity
   parent: ReagentTinBase
@@ -278,4 +278,4 @@
     solution:
       reagents:
       - ReagentId: PowderedJuiceTomato
-        Quantity: 50
+        Quantity: 120
