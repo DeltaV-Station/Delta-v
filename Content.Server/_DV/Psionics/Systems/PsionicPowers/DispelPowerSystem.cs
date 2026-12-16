@@ -5,9 +5,9 @@ using Content.Shared._DV.Psionics.Systems.PsionicPowers;
 
 namespace Content.Server._DV.Psionics.Systems.PsionicPowers;
 
-public sealed class DispelPowerSystem : SharedDispelPowerSystem
+public sealed partial class DispelPowerSystem : SharedDispelPowerSystem
 {
-    [Dependency] private readonly GuardianSystem _guardian = default!;
+    [Dependency] private GuardianSystem _guardian = default!;
 
     public override void Initialize()
     {

@@ -1,6 +1,6 @@
 - type: entity
   name: nuclear operative mouse
-  parent: [ SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionSmall ]
+  parent: [SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionSmall, BaseSlicingRefinable]
   id: MobNukieMouse
   description: A Nuclear Operative... MOUSE?!
   suffix: syndicate
@@ -92,8 +92,8 @@
         Quantity: 45
       - ReagentId: Fat
         Quantity: 5
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 1
   - type: ReplacementAccent

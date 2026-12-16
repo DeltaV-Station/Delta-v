@@ -14,11 +14,11 @@ namespace Content.Server.Nyanotrasen.Research.SophicScribe;
 
 public sealed partial class SophicScribeSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly GlimmerSystem _glimmerSystem = default!;
-    [Dependency] private readonly RadioSystem _radioSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private GlimmerSystem _glimmerSystem = default!;
+    [Dependency] private RadioSystem _radioSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private static readonly ProtoId<RadioChannelPrototype> ScienceEncryptName = "Science";
     private static readonly ProtoId<RadioChannelPrototype> CommonEncryptName = "Common";

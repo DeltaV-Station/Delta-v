@@ -1,6 +1,6 @@
 - type: entity
   name: Kitsune
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable]
   id: MobKitsuneFox
   description: A Kitsune's fox form.
   components:
@@ -50,8 +50,8 @@
         Base: fox_dead
       Dead:
         Base: fox_dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 3
   - type: Bloodstream
