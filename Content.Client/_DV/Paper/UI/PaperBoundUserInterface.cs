@@ -7,7 +7,7 @@ public sealed partial class PaperBoundUserInterface
 {
     private static readonly ProtoId<TypingIndicatorPrototype> TypingIndicator = "paper";
 
-    [Dependency] private readonly TypingIndicatorSystem _typing = default!;
+    [Dependency] private TypingIndicatorSystem _typing = default!;
 
     private void OnTyping()
     {

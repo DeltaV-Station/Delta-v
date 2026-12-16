@@ -1,100 +1,4 @@
 ﻿Entries:
-- author: Toby222
-  changes:
-  - message: Synths no longer run on a single drop of blood
-    type: Fix
-  id: 2254
-  time: '2026-04-30T08:30:33.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5685
-- author: SirWarock
-  changes:
-  - message: If properly charged, psionic Regeneration now cures the zombie infection
-      and heals eye damage!
-    type: Tweak
-  id: 2255
-  time: '2026-04-30T16:24:42.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5690
-- author: rebe83
-  changes:
-  - message: Chief Engineers are now able to access the AI Upload Console to properly
-      assist in debugging.
-    type: Tweak
-  id: 2256
-  time: '2026-04-30T17:00:33.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5693
-- author: Sugarcane
-  changes:
-  - message: Fixed the chronic pain trait popups being visible to every player nearby.
-    type: Fix
-  id: 2257
-  time: '2026-04-30T17:14:03.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5746
-- author: rebe83
-  changes:
-  - message: Chitinids now must use hands to pull things like everyone else (except
-      lizards).
-    type: Tweak
-  id: 2258
-  time: '2026-05-01T16:39:47.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5606
-- author: sheepism
-  changes:
-  - message: Some improvised gun parts now have slightly more accurate descriptions.
-    type: Tweak
-  id: 2259
-  time: '2026-05-01T18:00:31.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5730
-- author: SalDragonsNOA
-  changes:
-  - message: Added sprites for four new outfits for the Boxer, inspired by the ancient
-      Terran art known as "rasslin"!
-    type: Add
-  - message: Added sprites for three masks for Boxers, inspired by the fearless masked
-      wrestlers of antiquity!
-    type: Add
-  - message: Added new uniforms and masks to the Boxing Drobe!
-    type: Add
-  - message: Added new uniforms and masks to Loadout options for Boxer!
-    type: Add
-  id: 2260
-  time: '2026-05-02T19:46:39.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5687
-- author: rebe83
-  changes:
-  - message: Advanced engineering goggles with integrated t-ray scanner and robotic
-      diagnostic HUD and flash protection are now available with advanced tools research!
-    type: Add
-  id: 2261
-  time: '2026-05-03T08:48:21.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5688
-- author: rebe83
-  changes:
-  - message: NT armory has added radio holsters to sec webbings and belts!
-    type: Tweak
-  id: 2262
-  time: '2026-05-03T09:00:41.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5587
-- author: DuskyJay
-  changes:
-  - message: Fixed Plasma and Uranium fuel rods not registering properly.
-    type: Fix
-  id: 2263
-  time: '2026-05-03T12:04:58.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5771
-- author: Sugarcane
-  changes:
-  - message: Fixed Techfabs not following the camera's rotation.
-    type: Fix
-  id: 2264
-  time: '2026-05-03T12:56:20.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5736
-- author: Stxcking
-  changes:
-  - message: Station can buy shuttles using the shipyard console again!
-    type: Fix
-  id: 2265
-  time: '2026-05-03T13:08:08.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5524
 - author: BarryNorfolk
   changes:
   - message: Kitsunes can no longer polymorph as Zombies
@@ -4420,4 +4324,89 @@
   id: 2753
   time: '2026-12-10T20:20:26.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6809
+- author: turtlemutt
+  changes:
+  - message: Winter has come to Lighthouse.
+    type: Tweak
+  id: 2754
+  time: '2026-12-11T02:39:58.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6835
+- author: Radezolid
+  changes:
+  - message: Fixed hitmen spawning as Urist McHands.
+    type: Fix
+  id: 2755
+  time: '2026-12-11T06:16:30.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6850
+- author: Radezolid
+  changes:
+  - message: Removed liquid oxygen, liquid nitrogen and liquid CO2 from the cargo
+      catalog. Atmos technicians can still make them though.
+    type: Remove
+  id: 2756
+  time: '2026-12-11T13:43:19.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6755
+- author: Creb206
+  changes:
+  - message: Nuclear Operative Agents now have identity masks
+    type: Fix
+  id: 2757
+  time: '2026-12-13T18:17:54.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6841
+- author: SirWarock
+  changes:
+  - message: Fixed Corpsmen and Prisoners being able to become antags!
+    type: Fix
+  id: 2758
+  time: '2026-12-13T18:41:12.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6860
+- author: IamVelcroboy
+  changes:
+  - message: 'The Hive: Eggnog!'
+    type: Add
+  id: 2759
+  time: '2026-12-13T19:15:32.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6855
+- author: Velcroboy
+  changes:
+  - message: 'Tortuga: Yule!'
+    type: Tweak
+  id: 2760
+  time: '2026-12-13T19:16:11.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6854
+- author: MilonPL
+  changes:
+  - message: Fixed Oracle not having any solutions.
+    type: Fix
+  id: 2761
+  time: '2026-12-13T23:16:24.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6847
+- author: Creb206
+  changes:
+  - message: Moved the paramedic voidsuit into the medical research category.
+    type: Tweak
+  id: 2762
+  time: '2026-12-14T15:44:57.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6832
+- author: keekee38
+  changes:
+  - message: prison guards (and gladiators) can't roll antag any more
+    type: Fix
+  id: 2763
+  time: '2026-12-15T20:26:10.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6880
+- author: Skunkybutt
+  changes:
+  - message: Added leap ability for vulps! Go pounce on people.
+    type: Add
+  id: 2764
+  time: '2026-12-15T23:29:39.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6846
+- author: Radezolid
+  changes:
+  - message: Removed unsafe (Any item) gifts from the santa anomalies pool.
+    type: Remove
+  id: 2765
+  time: '2026-12-16T00:55:49.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6878
 Order: 1

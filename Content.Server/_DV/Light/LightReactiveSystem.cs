@@ -5,8 +5,8 @@ namespace Content.Server._DV.Light;
 
 public sealed partial class LightReactiveSystem : SharedLightReactiveSystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly EntityQuery<PointLightComponent> _lightQuery = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private EntityQuery<PointLightComponent> _lightQuery = default!;
 
     private readonly HashSet<Entity<SharedPointLightComponent>> _validLightsInRange = [];
     public override HashSet<Entity<SharedPointLightComponent>> GetLights(EntityUid targetEntity)
