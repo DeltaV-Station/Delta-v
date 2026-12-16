@@ -488,9 +488,6 @@
         - id: MaterialGunpowder
           amount: !type:RangeNumberSelector
             range: 1, 5
-        - id: MaterialChitinSharkminnow
-          amount: !type:RangeNumberSelector
-            range: 1, 5
         - id: IngotPlutonium
           amount: !type:RangeNumberSelector
             range: 1, 3
