@@ -337,10 +337,10 @@
   name: ert-Immolatorkit-name
   description: ert-Immolatorkit-desc
   sprite:
-    sprite: _DV/Objects/Weapons/Guns/Battery/multi_lens_immolator.rsi
+    sprite: _DV/Objects/Weapons/Guns/Battery/immolator.rsi
     state: icon
   content:
-  - WeaponImmolatorMulti
+  - WeaponImmolator
   - WeaponEnergyGun
   - PortableRecharger
 
