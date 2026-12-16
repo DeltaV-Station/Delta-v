@@ -4,22 +4,22 @@
   graph:
   - node: start
     edges:
-    - to: preserved sharkminnow hide
+    - to: sharkminnow hide
       completed:
       - !type:PlaySound
         sound: /Audio/Effects/sizzle.ogg
       steps:
-      - maxTemperature: 253
+      - maxTemperature: 240
 
-  - node: preserved sharkminnow hide
-    entity: MaterialHideSharkminnowFrozen
+  - node: sharkminnow hide
+    entity: MaterialLeatherSharkminnow
 
 - type: microwaveMealRecipe
   id: RecipeSharkminnowLeather
   name: Sharkminnow leather recipe
-  result: MaterialLeatherSharkminnow
+  result: MaterialHideSharkminnowPreserved
   time: 30
   solids:
-    MaterialHideSharkminnowFrozen: 1
+    MaterialHideSharkminnowTrimmed: 1
   reagents:
-    SpaceCleaner: 30
+    SpaceCleaner: 60

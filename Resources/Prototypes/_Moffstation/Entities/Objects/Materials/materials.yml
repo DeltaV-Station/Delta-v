@@ -18,33 +18,17 @@
 
 - type: entity
   parent: MaterialBase
-  id: MaterialHideSharkminnowFrozen
+  id: MaterialHideSharkminnowPreserved
   name: Preserved Sharkminnow Hide
-  description: Preserved hide from the belly of a Sharkminnow. Heat up with space cleaner to finish the process.
+  description: Preserved hide from the belly of a Sharkminnow. Needs to be cooled down in order to be used.
   components:
   - type: Sprite
     sprite: _Moffstation/Objects/Materials/hide.rsi
     state: frozen
   - type: Construction
     graph: SharkminnowFrozen
-    node: preserved sharkminnow hide
-  - type: Item
-    heldPrefix: sharkminnowhide
-    sprite: _Moffstation/Objects/Materials/hide.rsi
-
-- type: entity
-  parent: MaterialBase
-  id: MaterialHideSharkminnowTrimmed
-  name: Trimmed Sharkminnow Hide 
-  description: Trimmed hide from the belly of a Sharkminnow. Needs to be frozen in order to preserve it.
-  components:
-  - type: Sprite
-    sprite: _Moffstation/Objects/Materials/hide.rsi
-    state: trimmed
-  - type: Construction
-    graph: SharkminnowFrozen
     node: start
-    defaultTarget: preserved sharkminnow hide
+    defaultTarget: sharkminnow hide
   - type: Fixtures
     fixtures:
       fix1:
@@ -76,6 +60,19 @@
 
 - type: entity
   parent: MaterialBase
+  id: MaterialHideSharkminnowTrimmed
+  name: Trimmed Sharkminnow Hide
+  description: Trimmed hide from the belly of a Sharkminnow, it needs to thoroughly heated up with a beaker of space cleaner. 
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Objects/Materials/hide.rsi
+    state: trimmed
+  - type: Item
+    heldPrefix: sharkminnowhide
+    sprite: _Moffstation/Objects/Materials/hide.rsi
+
+- type: entity
+  parent: MaterialBase
   id: MaterialLeatherSharkminnow
   name: Sharkminnow Leather
   description: Ready to be used leather from the belly of a Sharkminnow. Drastically reduces any friction.
@@ -83,6 +80,9 @@
   - type: Sprite
     sprite: _Moffstation/Objects/Materials/hide.rsi
     state: leather
+  - type: Construction
+    graph: SharkminnowFrozen
+    node: sharkminnow hide
   - type: Item
     heldPrefix: sharkminnowhide
     sprite: _Moffstation/Objects/Materials/hide.rsi
