@@ -129,8 +129,11 @@
   id: WeaponShotgunDeadeye 
   name: deadeye 
   components:
+  - type: Item
+    shape:
+    - 0,0,3,1
   - type: Sprite
-    sprite: _DV/Objects/Weapons/Guns/Shotguns/enforcer.rsi
+    sprite: _DV/Objects/Weapons/Guns/Shotguns/deadeye.rsi
   - type: Gun
     fireRate: 1.5
   - type: BallisticAmmoProvider
@@ -144,8 +147,11 @@
   id: WeaponShotgunBulldozer
   name: bulldozer 
   components:
+  - type: Item
+    shape:
+    - 0,0,2,1
   - type: Sprite
-    sprite: _DV/Objects/Weapons/Guns/Shotguns/Antelope.rsi
+    sprite: _DV/Objects/Weapons/Guns/Shotguns/bulldozer.rsi
   - type: Gun
     fireRate: 3
   - type: BallisticAmmoProvider
