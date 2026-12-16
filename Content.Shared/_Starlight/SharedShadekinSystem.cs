@@ -10,6 +10,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Flash;
+using Content.Shared.Light.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -34,6 +35,8 @@ public abstract partial class SharedShadekinSystem : EntitySystem
     [Dependency] private SharedFlashSystem _flashSystem = default!;
     [Dependency] private OccluderSystem _occluder = default!;
 
+    [Dependency] private EntityQuery<RotatingLightComponent> _rotatingLights = default!;
+
     /// <summary>
     /// How far around a shadekin we look for lights. A light can only matter if its own Radius reaches us,
     /// so this should be the biggest Radius of any light that can exist in-game. This query is by far the most
@@ -52,12 +55,26 @@ public abstract partial class SharedShadekinSystem : EntitySystem
     /// </summary>
     protected const float MinLightAttenuationRangeSquared = MinLightAttenuationRange * MinLightAttenuationRange;
 
-    private readonly record struct LightCone(float Direction, float InnerWidth, float OuterWidth);
+    /// <summary>
+    ///     Simple struct for defining a masked light cone.
+    /// </summary>
+    /// <param name="Direction">The angle which the cone is facing</param>
+    /// <param name="InnerWidth">The arc angle which emits full energy</param>
+    /// <param name="OuterWidth">the arc angle which emits zero energy</param>
+    private readonly record struct LightCone(Angle Direction, Angle InnerWidth, Angle OuterWidth);
 
     private static readonly FrozenDictionary<string, LightCone[]> LightMasks = new Dictionary<string, LightCone[]>
     {
-        ["/Textures/Effects/LightMasks/cone.png"] = [new(0, 30, 60)],
-        ["/Textures/Effects/LightMasks/double_cone.png"] = [new(0, 30, 60), new(180, 30, 60)],
+        ["/Textures/Effects/LightMasks/cone.png"] =
+        [
+            new(Angle.Zero, Math.PI / 6.0, Math.PI / 3.0),
+        ],
+
+        ["/Textures/Effects/LightMasks/double_cone.png"] =
+        [
+            new(Angle.Zero, Math.PI / 6.0,  Math.PI / 3.0),
+            new(Math.PI, Math.PI / 6.0,  Math.PI / 3.0),
+        ],
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
     public override void Initialize()
@@ -140,8 +157,14 @@ public abstract partial class SharedShadekinSystem : EntitySystem
             if (energy <= 0.01f)
                 continue;
 
-            if (comp.MaskPath is { } maskPath && LightMasks.TryGetValue(maskPath, out var cones))
+            if (   comp.MaskPath is { } maskPath
+                && LightMasks.TryGetValue(maskPath, out var cones) // no approximation of the cone, so treat it as point
+                && !_rotatingLights.HasComp(light)) // rotating lights only rotate on the client, so treat it as point
             {
+                // everything above didn't need to know the exact rotation of the light comp
+                // but the mask gets rotated, so we do need to know.
+                lightRot = (lightRot + light.Comp.Rotation).Reduced();
+
                 var maskPos = originPos + lightRot.RotateVec(comp.Offset);
                 var angleToTarget = (-lightRot).RotateVec(targetPos - maskPos).ToWorldAngle();
 
@@ -170,19 +193,19 @@ public abstract partial class SharedShadekinSystem : EntitySystem
     private static float GetMaskedEnergy(LightCone[] cones, Angle angleToTarget, float energy)
     {
         var best = 0f;
-        var degrees = angleToTarget.Degrees;
-
         foreach (var cone in cones)
         {
-            var diff = degrees - cone.Direction;
+            // Angle.ShortestDistance handles negative angles better than just comparing signed angles
+            var diff = Math.Abs(Angle.ShortestDistance(angleToTarget, cone.Direction).Theta);
 
-            if (diff > cone.OuterWidth)
+            if (diff >= cone.OuterWidth)
                 continue;
 
             float coneLight;
             if (diff > cone.InnerWidth && diff < cone.OuterWidth)
             {
-                var angleAttenuation = (float)Math.Min(Math.Max(cone.OuterWidth - angleToTarget.Theta, 0f), cone.InnerWidth) / cone.OuterWidth;
+                var falloffRange = cone.OuterWidth - cone.InnerWidth;
+                var angleAttenuation = (float)((cone.OuterWidth.Theta - diff) / falloffRange);
                 coneLight = energy * angleAttenuation;
             }
             else
@@ -312,12 +335,14 @@ public abstract partial class SharedShadekinSystem : EntitySystem
         base.Update(frameTime);
 
         var query = EntityQueryEnumerator<ShadekinComponent>();
+        var now = _timing.CurTime;
+
         while (query.MoveNext(out var uid, out var component))
         {
-            if (_timing.CurTime < component.NextUpdate)
+            if (now < component.NextUpdate)
                 continue;
 
-            component.NextUpdate = _timing.CurTime + component.UpdateCooldown;
+            component.NextUpdate = now + component.UpdateCooldown;
             Dirty(uid, component);
 
             var lightExposure = 0f;
