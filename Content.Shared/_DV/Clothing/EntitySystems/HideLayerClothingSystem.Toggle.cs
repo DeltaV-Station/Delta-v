@@ -8,7 +8,7 @@ public sealed partial class HideLayerClothingSystem
 {
     private void InitializeToggle()
     {
-        SubscribeLocalEvent<HideLayerClothingComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerb);
+        SubscribeLocalEvent<HideLayerClothingToggleComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerb);
     }
 
     private void TrySetHideOverride(Entity<HideLayerClothingComponent, HideLayerClothingToggleComponent> ent, bool state)
@@ -28,21 +28,20 @@ public sealed partial class HideLayerClothingSystem
         Dirty(ent, ent.Comp2);
     }
 
-    private void OnGetAlternativeVerb(Entity<HideLayerClothingComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    private void OnGetAlternativeVerb(Entity<HideLayerClothingToggleComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
             return;
 
-        // don't add the verb if we can't override
-        if (!TryComp<HideLayerClothingToggleComponent>(ent, out var toggle))
+        if (!TryComp<HideLayerClothingComponent>(ent, out var clothing))
             return;
 
         args.Verbs.Add(new AlternativeVerb
         {
-            Text = toggle.Active
+            Text = ent.Comp.Active
                 ? Loc.GetString("hidelayerclothing-component-toggle-on")
                 : Loc.GetString("hidelayerclothing-component-toggle-off"),
-            Act = () => TrySetHideOverride((ent.Owner, ent.Comp, toggle), !toggle.Active),
+            Act = () => TrySetHideOverride((ent.Owner, clothing, ent.Comp), !ent.Comp.Active),
             Priority = -1, // so that alt click works as before (mostly the justice helmet's power cell eject)
         });
     }
