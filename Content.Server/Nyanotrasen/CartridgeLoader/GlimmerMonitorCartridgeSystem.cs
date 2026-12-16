@@ -6,10 +6,10 @@ using Content.Server.Nyanotrasen.Psionics.Glimmer;
 
 namespace Content.Server.Nyanotrasen.CartridgeLoader;
 
-public sealed class GlimmerMonitorCartridgeSystem : EntitySystem
+public sealed partial class GlimmerMonitorCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem? _cartridgeLoaderSystem = default!;
-    [Dependency] private readonly PassiveGlimmerReductionSystem _glimmerReductionSystem = default!;
+    [Dependency] private CartridgeLoaderSystem _cartridgeLoaderSystem = default!;
+    [Dependency] private PassiveGlimmerReductionSystem _glimmerReductionSystem = default!;
 
     public override void Initialize()
     {
@@ -40,6 +40,6 @@ public sealed class GlimmerMonitorCartridgeSystem : EntitySystem
             return;
 
         var state = new GlimmerMonitorUiState(_glimmerReductionSystem.GlimmerValues);
-        _cartridgeLoaderSystem?.UpdateCartridgeUiState(loaderUid, state);
+        _cartridgeLoaderSystem.UpdateCartridgeUiState(loaderUid, state);
     }
 }

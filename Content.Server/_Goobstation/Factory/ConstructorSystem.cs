@@ -10,12 +10,12 @@ using Content.Shared.DoAfter;
 
 namespace Content.Server._Goobstation.Factory;
 
-public sealed class ConstructorSystem : SharedConstructorSystem
+public sealed partial class ConstructorSystem : SharedConstructorSystem
 {
-    [Dependency] private readonly ConstructionSystem _construction = default!;
-    [Dependency] private readonly StartableMachineSystem _machine = default!;
+    [Dependency] private ConstructionSystem _construction = default!;
+    [Dependency] private StartableMachineSystem _machine = default!;
 
-    [Dependency] private readonly EntityQuery<ActiveDoAfterComponent> _activeQuery = default!;
+    [Dependency] private EntityQuery<ActiveDoAfterComponent> _activeQuery = default!;
 
     public override void Initialize()
     {
