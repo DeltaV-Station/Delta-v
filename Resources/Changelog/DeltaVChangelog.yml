@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Stxcking
-  changes:
-  - message: Station can buy shuttles using the shipyard console again!
-    type: Fix
-  id: 2265
-  time: '2026-05-03T13:08:08.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5524
 - author: BarryNorfolk
   changes:
   - message: Kitsunes can no longer polymorph as Zombies
@@ -4409,4 +4402,11 @@
   id: 2764
   time: '2026-12-15T23:29:39.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6846
+- author: Radezolid
+  changes:
+  - message: Removed unsafe (Any item) gifts from the santa anomalies pool.
+    type: Remove
+  id: 2765
+  time: '2026-12-16T00:55:49.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6878
 Order: 1
