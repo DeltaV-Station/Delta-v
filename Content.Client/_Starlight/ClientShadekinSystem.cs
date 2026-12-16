@@ -5,7 +5,7 @@ using Robust.Shared.Map;
 
 namespace Content.Client._Starlight;
 
-public sealed class ClientShadekinSystem : SharedShadekinSystem
+public sealed partial class ClientShadekinSystem : SharedShadekinSystem
 {
     /// <summary>
     /// Reused between calls so we don't allocate a fresh HashSet per shadekin per update.

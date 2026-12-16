@@ -20,19 +20,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Starlight;
 
-public abstract class SharedShadekinSystem : EntitySystem
+public abstract partial class SharedShadekinSystem : EntitySystem
 {
-    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
+    [Dependency] protected EntityLookupSystem Lookup = default!;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
-    [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
-    [Dependency] private readonly OccluderSystem _occluder = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private SharedFlashSystem _flashSystem = default!;
+    [Dependency] private OccluderSystem _occluder = default!;
 
     /// <summary>
     /// How far around a shadekin we look for lights. A light can only matter if its own Radius reaches us,
