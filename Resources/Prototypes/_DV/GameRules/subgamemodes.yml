@@ -31,10 +31,12 @@
     maxDifficulty: 6 # Less objectives for subgamemode
   - type: AntagSelection
     agentName: traitor-round-end-agent-name
-    selectionTime: IntraPlayerSpawn
-    definitions:
-    - prefRoles: [ Traitor ]
-      max: 2
-      playerRatio: 30 #a bit more impactful than thief which DV has at 25 so
-      lateJoinAdditional: true
-      allowNonHumans: true
+    selectionTime: JobsAssigned
+    lateJoinAdditional: true
+    antags:
+    - !type:LinearAntagCount
+      proto: Traitor
+      playerRatio: 30
+      range:
+        min: 1
+        max: 2
