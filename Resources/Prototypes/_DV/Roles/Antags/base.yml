@@ -1,0 +1,13 @@
+# Justice
+- type: antagSpecifier
+  abstract: true
+  parent: BaseAntagSpecifier
+  id: JusticeBlacklistedAntag
+  jobBlacklist:
+  - ChiefJustice
+  - JusticeWarden
+  - Marshal
+  - Clerk
+  - Prosecutor
+  - Prisoner
+  - Gladiator

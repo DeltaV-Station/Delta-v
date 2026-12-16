@@ -8,7 +8,6 @@
   startingGear: ERTLeaderGearEVA
   icon: "JobIconERTLeader"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   requirements: # DeltaV - Playtime requirement
   - !type:DepartmentTimeRequirement
     department: Security
@@ -115,7 +114,6 @@
   startingGear: ERTChaplainGear
   icon: "JobIconERTChaplain"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   requirements: # DeltaV - Playtime requirement
   - !type:DepartmentTimeRequirement
     department: Security
@@ -200,7 +198,6 @@
   startingGear: ERTEngineerGearEVA
   icon: "JobIconERTEngineer"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   requirements: # DeltaV - Playtime requirements
   - !type:DepartmentTimeRequirement
     department: Security
@@ -302,7 +299,6 @@
   startingGear: ERTSecurityGearEVA
   icon: "JobIconERTSecurity"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   requirements: # DeltaV - Playtime requirements
   - !type:DepartmentTimeRequirement
     department: Security
@@ -494,7 +490,6 @@
   startingGear: ERTMedicalGearEVA
   icon: "JobIconERTMedic"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   requirements: # DeltaV - Playtime requirements
   - !type:DepartmentTimeRequirement
     department: Security
@@ -602,7 +597,6 @@
   startingGear: ERTJanitorGearEVA
   icon: "JobIconERTJanitor"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   requirements: # DeltaV - Playtime requirements
   - !type:DepartmentTimeRequirement
     department: Security
