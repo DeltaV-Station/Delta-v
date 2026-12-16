@@ -1,11 +1,11 @@
 # Mail-only items. If/when these get used for anything else, please move them to another folder.
 # Pranks: admin items or effects put into an envelope, released when opened or damaged.
 - type: entity
-  id: DelayedSmoke
   parent: BaseItem
-  categories: [ HideSpawnMenu ]
+  id: DelayedSmoke
   name: delayed smoke
   suffix: "(10s)"
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite # DeltaV: Apparently these want sprites, probably because they're baseitems
     sprite: /Textures/Objects/Fun/goldbikehorn.rsi
@@ -15,20 +15,20 @@
     item: AdminInstantEffectSmoke10
 
 - type: entity
-  id: AdminInstantEffectEMP7
-  categories: [ HideSpawnMenu ]
-  suffix: EMP, 7 meters
   parent: AdminInstantEffectBase
+  id: AdminInstantEffectEMP7
+  suffix: EMP, 7 meters
+  categories: [ HideSpawnMenu ]
   components:
   - type: EmpOnTrigger
     range: 7
     energyConsumption: 50000
 
 - type: entity
-  id: DelayedEMP
   parent: BaseItem
-  categories: [ HideSpawnMenu ]
+  id: DelayedEMP
   name: delayed EMP (7 meters)
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite # DeltaV: Apparently these want sprites, probably because they're baseitems
     sprite: /Textures/Objects/Fun/goldbikehorn.rsi
@@ -40,65 +40,61 @@
 # Miscellaneous Items
 
 - type: entity
-  id: SyringeCognizine
   parent: Syringe
+  id: SyringeCognizine
   name: cognizine syringe
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 15
-        reagents:
-        - ReagentId: Cognizine
-          Quantity: 15 # Surely three friends is enough.
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Cognizine
+        Quantity: 15 # Surely three friends is enough.
 
 - type: entity
-  id: SyringeOpporozidone
   parent: Syringe
+  id: SyringeOpporozidone
   name: opporozidone syringe
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 15
-        reagents:
-        - ReagentId: Opporozidone
-          Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Opporozidone
+        Quantity: 15
 
 # Premium Alcohol: wait, it's just marketing?
 # TODO: different sprites would be nice.
 - type: entity
-  id: DrinkPremiumVodkaBottleFull
   parent: DrinkVodkaBottleFull
+  id: DrinkPremiumVodkaBottleFull
   name: Moment of Clarity vodka bottle
   description: When things get a bit hectic, all you need is a Moment of Clarity.
 
 - type: entity
-  id: DrinkPremiumGinBottleFull
   parent: DrinkGinBottleFull
+  id: DrinkPremiumGinBottleFull
   name: Harry's gin bottle
   description: An interesting set of botanicals, for sure. Is that pumpkin?
 
 - type: entity
-  id: DrinkPremiumTequilaBottleFull
   parent: DrinkTequilaBottleFull
+  id: DrinkPremiumTequilaBottleFull
   name: Casa del Eorg tequila bottle
   description: Save the best for last. Casa del Eorg, 100% agave.
 
 - type: entity
-  id: DrinkPremiumWhiskeyBottleFull
   parent: DrinkWhiskeyBottleFull
+  id: DrinkPremiumWhiskeyBottleFull
   name: Ol' Prowler 18 whiskey bottle
   description: Surprisingly smooth, it has a nasty habit of sneaking up on you.
 
 - type: entity
-  id: DrinkPremiumRumBottleFull
   parent: DrinkRumBottleFull
+  id: DrinkPremiumRumBottleFull
   name: Redeemer's Bounty rum bottle
   description: Well, you asked for it. Navy strength.
 
 - type: entity
-  id: DrinkPremiumAbsintheBottleFull
   parent: DrinkAbsintheBottleFull
+  id: DrinkPremiumAbsintheBottleFull
   name: Bureaucracy's Kiss absinthe bottle
   description: A refined taste that tends to linger.

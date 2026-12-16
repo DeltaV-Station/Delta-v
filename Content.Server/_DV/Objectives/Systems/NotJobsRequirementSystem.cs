@@ -9,13 +9,11 @@ namespace Content.Server._DV.Objectives.Systems;
 /// </summary>
 public sealed class NotJobsRequirementSystem : EntitySystem
 {
-    private EntityQuery<MindRoleComponent> _query;
+    [Dependency] private readonly EntityQuery<MindRoleComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<MindRoleComponent>();
 
         SubscribeLocalEvent<NotJobsRequirementComponent, RequirementCheckEvent>(OnCheck);
     }

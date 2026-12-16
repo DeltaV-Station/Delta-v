@@ -9,13 +9,11 @@
     state: pill15
   - type: Label
     currentLabel: pill-soretizone-10u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Soretizone
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Soretizone
+        Quantity: 10
 
 - type: entity
   parent: PillCanister
@@ -41,13 +39,11 @@
     pillType: 9
   - type: Label
     currentLabel: pill-serenitol-10u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Serenitol
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Serenitol
+        Quantity: 10
 
 - type: entity
   parent: PillCanister
@@ -73,13 +69,11 @@
     pillType: 7
   - type: Label
     currentLabel: pill-neurozenium-10u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Neurozenium
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Neurozenium
+        Quantity: 10
 
 - type: entity
   parent: PillCanister
@@ -105,13 +99,11 @@
     pillType: 1
   - type: Label
     currentLabel: equilibrazine 5u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Equilibrazine
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Equilibrazine
+        Quantity: 5
 
 - type: entity
   parent: PillCanister
@@ -137,13 +129,11 @@
     pillType: 6
   - type: Label
     currentLabel: pill-blissifylovene-5u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Blissifylovene
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Blissifylovene
+        Quantity: 5
 
 - type: entity
   parent: PillCanister
@@ -169,13 +159,11 @@
     pillType: 14
   - type: Label
     currentLabel: pill-calmafluxine-10u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Calmafluxine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Calmafluxine
+        Quantity: 10
 
 - type: entity
   parent: PillCanister
@@ -201,13 +189,11 @@
     pillType: 15
   - type: Label
     currentLabel: pill-stubantazine-10
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Tranquinase
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tranquinase
+        Quantity: 10
 
 - type: entity
   parent: PillCanister
@@ -233,13 +219,11 @@
     pillType: 2
   - type: Label
     currentLabel: pill-stubantazine-10
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Stubantazine
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Stubantazine
+        Quantity: 10
 
 - type: entity
   parent: PillCanister
@@ -265,13 +249,11 @@
     pillType: 19
   - type: Label
     currentLabel: pill-agonolexyne-5u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Agonolexyne
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Agonolexyne
+        Quantity: 5
 
 - type: entity
   parent: PillCanister

@@ -37,7 +37,7 @@ public abstract class SharedTapeRecorderSystem : EntitySystem
 
     protected const string SlotName = "cassette_tape";
 
-    private EntityQuery<TapeCassetteComponent> _casette;
+    [Dependency] private readonly EntityQuery<TapeCassetteComponent> _casette = default!;
 
     public override void Initialize()
     {
@@ -55,8 +55,6 @@ public abstract class SharedTapeRecorderSystem : EntitySystem
         SubscribeLocalEvent<TapeCassetteComponent, DamageChangedEvent>(OnDamagedChanged);
         SubscribeLocalEvent<TapeCassetteComponent, InteractUsingEvent>(OnInteractingWithCassette);
         SubscribeLocalEvent<TapeCassetteComponent, TapeCassetteRepairDoAfterEvent>(OnTapeCassetteRepair);
-
-        _casette = GetEntityQuery<TapeCassetteComponent>();
     }
 
     /// <summary>
