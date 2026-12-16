@@ -14,8 +14,8 @@ namespace Content.Server.Doors.Systems;
 
 public sealed partial class DoorSystem : SharedDoorSystem
 {
-    [Dependency] private readonly SharedStationAiSystem _ai = default!; // DeltaV
-    [Dependency] private readonly WiresSystem _wires = default!; // DeltaV
+    [Dependency] private SharedStationAiSystem _ai = default!; // DeltaV
+    [Dependency] private WiresSystem _wires = default!; // DeltaV
     [Dependency] private AirtightSystem _airtightSystem = default!;
 
     public override void Initialize()
