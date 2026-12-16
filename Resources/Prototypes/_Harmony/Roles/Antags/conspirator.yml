@@ -4,7 +4,6 @@
   objective: roles-antag-conspirator-objective
   antagonist: true
   setPreference: true
-  objective: roles-antag-conspirator-objective
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 86400
@@ -16,6 +15,8 @@
   prefRoles:
   - Conspirator
   - GenericTeamAntagonist # For antag ban purposes
+  startingGear: ConspiratorGear
+  departmentDistribution: true 
   components:
   - type: Conspirator
   - type: AutoImplant
