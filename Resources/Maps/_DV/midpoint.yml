@@ -4,8 +4,8 @@ meta:
   engineVersion: 277.2.7
   forkId: ""
   forkVersion: ""
-  time: 12/16/2026 22:37:10
-  entityCount: 12984
+  time: 12/16/2026 22:52:21
+  entityCount: 12983
 maps: []
 grids:
 - 1
@@ -61089,12 +61089,6 @@ entities:
       parent: 1
 - proto: GhostWarpPoint
   entities:
-  - uid: 2734
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 33.5,0.5
-      parent: 1
   - uid: 9180
     components:
     - type: Transform
