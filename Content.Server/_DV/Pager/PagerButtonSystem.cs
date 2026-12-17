@@ -3,9 +3,9 @@ using Content.Shared._DV.Pager;
 
 namespace Content.Server._DV.Pager;
 
-public sealed class PagerButtonSystem : SharedPagerButtonSystem
+public sealed partial class PagerButtonSystem : SharedPagerButtonSystem
 {
-    [Dependency] private readonly NavMapSystem _navMap = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
 
     protected override string Location(Entity<PagerButtonComponent> ent)
     {

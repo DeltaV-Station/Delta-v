@@ -3,9 +3,9 @@ using Robust.Shared.Map;
 
 namespace Content.Client.Revenant;
 
-public sealed class RevenantAnimatedSystem : EntitySystem
+public sealed partial class RevenantAnimatedSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
+    [Dependency] private SharedPointLightSystem _lights = default!;
 
     public override void Initialize()
     {

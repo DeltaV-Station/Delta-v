@@ -9,9 +9,9 @@ namespace Content.Shared._DV.Paper.Systems;
 /// <summary>
 /// This discourages entities from writing by delaying their attempts with discouraging popups.
 /// </summary>
-public sealed class DiscouragedWriterSystem : EntitySystem
+public sealed partial class DiscouragedWriterSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
