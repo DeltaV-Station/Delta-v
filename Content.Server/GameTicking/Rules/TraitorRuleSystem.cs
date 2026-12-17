@@ -18,6 +18,7 @@ using System.Text;
 using Content.Server.Codewords;
 using Content.Shared._DV.Tips; // DeltaV - Tips
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes; // DeltaV - ProtoId
 
 namespace Content.Server.GameTicking.Rules;
 
