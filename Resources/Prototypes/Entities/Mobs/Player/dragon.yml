@@ -169,9 +169,7 @@
     speedModifier: 2.5 # fast because dragon strong
     useSound:
       path: /Audio/Items/crowbar.ogg
-    # Begin DeltaV additions - Give Dragons blood and night vision.
-  - type: NightVision
-    color: "#808080"
+    # Begin DeltaV additions - Give Dragons blood and shark vision (night vision now from upstream MobNightVision).
   - type: SharkVision
     pulseTime: 5
     activateSound: null

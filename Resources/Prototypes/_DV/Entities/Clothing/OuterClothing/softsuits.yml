@@ -11,6 +11,8 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetRoboNeuroticist
     slot: head
+    verbText: toggle-clothing-verb-helmet # DeltaV - action no longer default upstream
+    action: ActionToggleSuitPiece
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot { }
@@ -98,6 +100,8 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetVoidsuitEngineering
+    verbText: toggle-clothing-verb-helmet # DeltaV - action no longer default upstream
+    action: ActionToggleSuitPiece
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
