@@ -7,7 +7,7 @@
   - type: Sprite
     sprite: _Moffstation/Objects/Materials/hide.rsi
     state: raw
-  - type: Butcherable
+  - type: ToolRefinable
     butcheringType: Knife
     spawned:
     - id: MaterialHideSharkminnowTrimmed
