@@ -11,7 +11,6 @@ namespace Content.Shared._DV.Tips;
 /// </summary>
 public abstract partial class SharedTipSystem : EntitySystem
 {
-    [Dependency] protected new IPrototypeManager Prototype = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] protected SharedMindSystem Mind = default!;
 
@@ -25,7 +24,7 @@ public abstract partial class SharedTipSystem : EntitySystem
     [PublicAPI]
     public void ShowTip(EntityUid uid, ProtoId<TipPrototype> tipId, bool ignoreCvar = false, SoundSpecifier? sound = null)
     {
-        if (!Prototype.TryIndex(tipId, out var tipProto))
+        if (!ProtoMan.TryIndex(tipId, out var tipProto))
         {
             Log.Warning($"Attempted to show non-existent tip: {tipId}");
             return;
@@ -47,7 +46,7 @@ public abstract partial class SharedTipSystem : EntitySystem
     [PublicAPI]
     public void ShowTip(ICommonSession session, ProtoId<TipPrototype> tipId, bool ignoreCvar = false, SoundSpecifier? sound = null)
     {
-        if (!Prototype.TryIndex(tipId, out var tipProto))
+        if (!ProtoMan.TryIndex(tipId, out var tipProto))
         {
             Log.Warning($"Attempted to show non-existent tip: {tipId}");
             return;

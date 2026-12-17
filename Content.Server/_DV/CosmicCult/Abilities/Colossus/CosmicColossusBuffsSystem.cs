@@ -4,14 +4,12 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Weapons.Melee;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.CosmicCult.Abilities.Colossus;
 
 public sealed partial class CosmicColossusBuffsSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damage = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
 
     public override void Initialize()
     {
@@ -39,7 +37,7 @@ public sealed partial class CosmicColossusBuffsSystem : EntitySystem
             return;
 
         colossusComp.BonusDamage +=
-            new DamageSpecifier(_proto.Index(ent.Comp.BonusDamageType), ent.Comp.BonusDamage);
+            new DamageSpecifier(ProtoMan.Index(ent.Comp.BonusDamageType), ent.Comp.BonusDamage);
     }
 
     private void HandleCorruptingSpeed(Entity<MultiplyCorruptingSpeedOnSupercriticalComponent> ent,

@@ -9,7 +9,6 @@ using Content.Shared._DV.KeycardAuthenticationDevice;
 using Content.Shared.Audio.Jukebox;
 using Content.Shared.Light.Components;
 using Robust.Server.GameObjects;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.KeycardAuthenticationDevice;
 
@@ -18,7 +17,6 @@ public sealed partial class DVStationKeycardAuthenticationDeviceSystem : SharedD
     [Dependency] private NukeCodePaperSystem _nukeCodePaper = default!;
     [Dependency] private AlertLevelSystem _alertLevel = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private PoweredLightSystem _poweredLight = default!;
     [Dependency] private PointLightSystem _pointLight = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
@@ -31,7 +29,7 @@ public sealed partial class DVStationKeycardAuthenticationDeviceSystem : SharedD
 
         _alertLevel.SetLevel(station, "zeta", true, true, true, true);
         var alertLevel = Comp<AlertLevelComponent>(station);
-        var level = _prototype.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype).Levels[alertLevel.CurrentLevel];
+        var level = ProtoMan.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype).Levels[alertLevel.CurrentLevel];
         _roundEnd.RequestRoundEnd(level.ShuttleTime, null, null, false, cantRecall: true);
 
         var tubeQuery = EntityQueryEnumerator<PoweredLightComponent>();

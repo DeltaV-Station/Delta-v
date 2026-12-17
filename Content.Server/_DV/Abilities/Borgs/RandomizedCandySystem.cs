@@ -16,7 +16,6 @@ namespace Content.Server._DV.Abilities.Borgs;
 public sealed partial class RandomizedCandySystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
@@ -34,7 +33,7 @@ public sealed partial class RandomizedCandySystem : EntitySystem
     private void OnInit(EntityUid uid, RandomizedCandyComponent candyComp, MapInitEvent args)
     {
         // pick a random flavor
-        var flavors = _prototypeManager.EnumeratePrototypes<CandyFlavorPrototype>();
+        var flavors = ProtoMan.EnumeratePrototypes<CandyFlavorPrototype>();
         var candyFlavor = _random.Pick(flavors.ToList());
 
         // color the candy :3
@@ -65,7 +64,7 @@ public sealed partial class RandomizedCandySystem : EntitySystem
         var flavors = new List<string>();
         foreach (var flavorId in flavorIds)
         {
-            if (_prototypeManager.TryIndex(flavorId, out var flavor) &&
+            if (ProtoMan.TryIndex(flavorId, out var flavor) &&
                 Loc.TryGetString(flavor.FlavorDescription, out var flavorText))
             {
                 flavors.Add(flavorText);
