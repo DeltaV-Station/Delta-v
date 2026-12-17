@@ -3729,13 +3729,6 @@
   id: 9686
   time: '2026-05-07T21:00:47.0000000+00:00'
   url: https://github.com/space-wizards/space-station-14/pull/42145
-- author: Cabin-keeper
-  changes:
-  - message: Added vulpkanin typing indicator
-    type: Add
-  id: 9687
-  time: '2026-05-09T16:50:28.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43910
 - author: YoungThugSS14
   changes:
   - message: Gorlex Hypospray has a 0.5 delay again
@@ -3819,21 +3812,6 @@
   id: 9698
   time: '2026-05-19T11:59:10.0000000+00:00'
   url: https://github.com/space-wizards/space-station-14/pull/40929
-- author: SlamBamActionman
-  changes:
-  - message: Exo now has a Psychologist's office and job slot.
-    type: Add
-  - message: Exo now features 5 Security Officer job slots (was 4) and 3 Cadet job
-      slots (was 4).
-    type: Tweak
-  - message: Exo Botany has an additional scrubber to prevent gas leakage.
-    type: Tweak
-  - message: Exo Security's mini-armory is now Sec access, and there has been a temporary
-      holding cell added.
-    type: Tweak
-  id: 9699
-  time: '2026-05-20T07:22:18.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/43533
 - author: mqole
   changes:
   - message: A toggle in the Accessibility menu will now allow you to turn off the
@@ -3960,14 +3938,6 @@
   id: 9715
   time: '2026-05-25T23:33:59.0000000+00:00'
   url: https://github.com/space-wizards/space-station-14/pull/43517
-- author: RemFexxel
-  changes:
-  - message: Edited spelling errors and out-of-place text in the Space Law's crime
-      list.
-    type: Fix
-  id: 9716
-  time: '2026-05-25T23:53:02.0000000+00:00'
-  url: https://github.com/space-wizards/space-station-14/pull/44084
 - author: Hitlinemoss
   changes:
   - message: Several existing borg lawsets now use more unique terms than "members
@@ -4097,3 +4067,67 @@
   id: 9732
   time: '2026-05-31T20:12:56.0000000+00:00'
   url: https://github.com/space-wizards/space-station-14/pull/44188
+- author: whatston3
+  changes:
+  - message: Banana cream pies now stun targets that already have pie on their face.
+    type: Fix
+  id: 9733
+  time: '2026-06-01T21:29:51.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44209
+- author: Ewanderer
+  changes:
+  - message: You can no longer generate infinite items from constructing toilets.
+    type: Fix
+  id: 9734
+  time: '2026-06-02T01:31:37.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44210
+- author: Princess-Cheeseballs
+  changes:
+  - message: Explosive resistance now stacks with other damage resistances.
+    type: Tweak
+  id: 9735
+  time: '2026-06-02T03:02:54.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/40090
+- author: YoungThugSS14
+  changes:
+  - message: Organs are edible again
+    type: Fix
+  id: 9736
+  time: '2026-06-02T04:23:18.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44197
+- author: ScarKy0
+  changes:
+  - message: The "Crit Anomalies" objective will now correctly randomize the number
+      of anomalies to crit.
+    type: Fix
+  id: 9737
+  time: '2026-06-03T19:22:13.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44228
+- author: matriotic
+  changes:
+  - message: Added drum kit. It can be ordered in cargo for 1500 spesos.
+    type: Add
+  id: 9738
+  time: '2026-06-04T17:50:48.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/42987
+- author: portfiend
+  changes:
+  - message: A couple of broken messages related to meatspiking have been fixed.
+    type: Fix
+  - message: Cotton buns, web winter coats, and web winter boots are now sliceable
+      again.
+    type: Fix
+  - message: A bunch of mobs that erroneously required a meat spike no longer need
+      to do so. The only mobs that should need meatspiking to butcher are humanoid
+      species, monkeys, kobolds, scurrets, and xenos.
+    type: Fix
+  id: 9739
+  time: '2026-06-04T21:18:52.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44225
+- author: maland1
+  changes:
+  - message: Updated Traitor guidebook to properly describe uplinks.
+    type: Tweak
+  id: 9740
+  time: '2026-06-04T22:38:24.0000000+00:00'
+  url: https://github.com/space-wizards/space-station-14/pull/44240
