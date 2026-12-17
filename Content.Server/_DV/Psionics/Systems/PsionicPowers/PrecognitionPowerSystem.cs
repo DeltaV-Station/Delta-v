@@ -21,7 +21,6 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -182,7 +181,7 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     private void CachePrecognitionResults()
     {
         Results.Clear();
-        foreach (var prototype in _prototype.EnumeratePrototypes<EntityPrototype>())
+        foreach (var prototype in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (prototype.Abstract
                 || !prototype.TryGetComponent<PrecognitionResultComponent>(out var precognitionResult, _factory))

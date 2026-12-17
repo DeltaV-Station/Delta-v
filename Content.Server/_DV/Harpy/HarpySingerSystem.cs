@@ -16,7 +16,6 @@ using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
 using Content.Shared.Zombies;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.Harpy
 {
@@ -26,7 +25,6 @@ namespace Content.Server._DV.Harpy
         [Dependency] private SharedPopupSystem _popupSystem = default!;
         [Dependency] private InventorySystem _inventorySystem = default!;
         [Dependency] private ActionBlockerSystem _blocker = default!;
-        [Dependency] private IPrototypeManager _prototype = default!;
 
         public override void Initialize()
         {
@@ -108,7 +106,7 @@ namespace Content.Server._DV.Harpy
                 return;
 
             var totalApplicableDamage = FixedPoint2.Zero;
-            foreach (var (group, value) in args.DamageDelta.GetDamagePerGroup(_prototype))
+            foreach (var (group, value) in args.DamageDelta.GetDamagePerGroup(ProtoMan))
             {
                 if (!component.ValidDamageGroups.Contains(group))
                     continue;

@@ -466,7 +466,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
                     $"Antag prototype {antag.Definition.ID} was set to not pre-select, but it also had no ghost spawner to spawn.");
                 continue;
             }
-            
+
             if (!PrefsContain(prefs, antag.Definition.PrefRoles))
                 continue;
 
@@ -778,7 +778,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         var missing = new List<AntagCount>();
         foreach (var selector in gameRule.Comp.Antags)
         {
-            if (!Proto.Resolve(selector.Proto, out var def))
+            if (!ProtoMan.Resolve(selector.Proto, out var def))
                 continue;
 
             // Every selector is counted, even skipped ones, so the running count stays right for the next ones.
