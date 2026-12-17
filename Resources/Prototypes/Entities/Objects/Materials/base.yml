@@ -1,7 +1,7 @@
 ﻿- type: entity
   abstract: true
-  parent: [SolutionCryo, SolutionCompositeNormalStackable, BaseItem]
-  id: [MaterialBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
+  parent: [SolutionCryo, SolutionCompositeNormalStackable, BaseItem, BaseQuickConstructionMaterial] # DEN add quick construction parent
+  id: MaterialBase
   description: A raw material.
   components:
   - type: Appearance
