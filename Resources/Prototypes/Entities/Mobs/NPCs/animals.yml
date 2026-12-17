@@ -658,8 +658,6 @@
           32:
             sprite: Mobs/Animals/mothroach/displacement.rsi
             state: neck
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 # Note that the mallard duck is actually a male drake mallard, with the brown duck being the female variant of the same species, however ss14 lacks sex specific textures
 # The white duck is more akin to a pekin or call duck.
@@ -2147,8 +2145,6 @@
       behaviors:
       - !type:GibBehavior
         recursive: false
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   abstract: true
@@ -2838,8 +2834,6 @@
         Heat: -0.03
         Cold: -0.03
         Shock: -0.03
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   parent: [SolutionWeapon, SolutionTiny]
@@ -3359,7 +3353,7 @@
 
 - type: entity
   name: cat
-  parent: [SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable]
+  parent: [SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable, MobNightVision] # DeltaV - Added nightvision to animals
   id: MobCat
   description: Feline pet, very funny.
   components:
@@ -3439,8 +3433,6 @@
   - type: NpcFactionMember # DeltaV - give cats faction so they fight mice
     factions:
     - Cat
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   name: calico cat

@@ -109,7 +109,9 @@
       sprite: _DV/CosmicCult/Icons/objectives.rsi
       state: effigy
   - type: CosmicEffigyCondition
+    whitelist: # Use the same whitelist/blacklist as ninja
+      tags:
+      - NinjaBombingTarget
     blacklist:
       tags:
-      - GhostOnlyWarp
-      - NinjaBombingTargetBlocker # Use the same blacklist as ninja
+      - NinjaBombingTargetBlacklist
