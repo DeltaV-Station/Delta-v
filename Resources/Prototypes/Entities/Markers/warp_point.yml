@@ -2,6 +2,7 @@
   id: WarpPoint
   parent: MarkerBase
   name: warp point
+  categories: [ HideSpawnMenu ] # DeltaV - map the _DV warp points instead, see _DV/Entities/Markers/warp_point.yml
   components:
   - type: WarpPoint
   - type: Sprite
@@ -11,6 +12,7 @@
   id: WarpPointBeacon
   parent: WarpPoint
   name: warp point (beacon)
+  suffix: Ghost Only # DeltaV - no scroll/ninja tags, see _DV/Entities/Markers/warp_point.yml
   components:
   - type: NavMapBeacon
   - type: WarpPoint
@@ -20,6 +22,7 @@
   id: TeleportScrollWarpPoint # You can teleport to this warp point using a teleport scroll.
   parent: MarkerBase
   name: teleport scroll warp point
+  categories: [ HideSpawnMenu ] # DeltaV - has no WarpPoint component so nothing can warp to it, map _DV WarpPointStation instead
   components:
   - type: Tag
     tags:

@@ -263,4 +263,4 @@ BookSecretDocuments: BookMedicalDocuments
 ClothingHeadHatBeretHop: null
 
 # 2026-12-17
-GhostWarpPoint: WarpPoint # Upstream merged ghost-only warp points into WarpPoint (#40758)
+GhostWarpPoint: WarpPointGhost # Upstream removed ghost-only warp points (#40758), ours live on as WarpPointGhost
