@@ -52,8 +52,8 @@
   - type: MeleeWeapon
     damage:
       types:
-        Slash: 15
-        Holy: 15
+        Slash: 22.5
+        Holy: 22.5
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
   - type: Item
@@ -86,7 +86,7 @@
     swingLeft: true
     damage:
       types:
-        Slash: 2
+        Slash: 3
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
   - type: Reflect
@@ -97,7 +97,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Slash: 4.5
+        Slash: 6.5
   - type: Item
     sprite: _DV/Objects/Weapons/Melee/dualswords.rsi
   - type: JumpAbility
@@ -128,8 +128,8 @@
      wideAnimationRotation: -60
      damage:
        types:
-         Slash: 19
-         Heat: 6
+         Slash: 28.5
+         Heat: 9
          Structural: 25
    - type: Item
      sprite: _DV/Objects/Weapons/Melee/mfkatana.rsi

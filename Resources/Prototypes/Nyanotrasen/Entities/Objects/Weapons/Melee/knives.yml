@@ -7,13 +7,13 @@
   - type: MeleeWeapon
     damage:
       types:
-        Slash: 8
-        Soul: 8
+        Slash: 12
+        Soul: 12
   - type: AntiPsionicWeapon
     modifiers:
       coefficients:
-        Slash: 1.5
-        Soul: 1.5
+        Slash: 3
+        Soul: 3
   - type: Sprite
     sprite: Nyanotrasen/Objects/Weapons/Melee/anti_psychic_knife.rsi
     state: icon

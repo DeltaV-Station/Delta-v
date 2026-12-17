@@ -41,9 +41,9 @@
       params:
         variation: 0.125
     activatedDamage:
-      types:
-        Slash: 15
-        Heat: 15
+      types: # DeltaV - increase all weapon damage by around 50%
+        Slash: 22.5
+        Heat: 22.5
         Structural: 20
   - type: MeleeWeapon
     wideAnimationRotation: -135
@@ -119,9 +119,9 @@
         volume: -3
         variation: 0.250
     activatedDamage:
-        types:
-            Slash: 10
-            Heat: 10
+        types: # DeltaV - increase all weapon damage by around 50%
+            Slash: 15
+            Heat: 15
     deactivatedSecret: true
   - type: ItemToggleActiveSound
     activeSound:
@@ -191,9 +191,9 @@
         volume: -3
         variation: 0.250
     activatedDamage:
-      types:
-        Slash: 10
-        Heat: 10
+      types: # DeltaV - increase all weapon damage by around 50%
+        Slash: 15
+        Heat: 15
     deactivatedSecret: true
   - type: ComponentToggler
     components:
@@ -326,8 +326,8 @@
         variation: 0.250
     activatedDamage:
         types: # DeltaV - was 12 slash, 12 heat, 15 structural
-            Slash: 9
-            Heat: 9
+            Slash: 13.5
+            Heat: 13.5
             Structural: 8
   - type: ItemToggleActiveSound
     activeSound:

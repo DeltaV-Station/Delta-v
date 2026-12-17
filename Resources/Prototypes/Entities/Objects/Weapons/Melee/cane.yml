@@ -39,8 +39,8 @@
     wideAnimationRotation: 65
     attackRate: 1.5
     damage:
-      types:
-        Slash: 17
+      types: # DeltaV - increase all weapon damage by around 50%
+        Slash: 25.5
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
   - type: Item

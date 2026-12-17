@@ -40,16 +40,16 @@
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
-      types:
-        Piercing: 12
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 18
     angle: 0
     animation: WeaponArcThrust
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
   - type: DamageOtherOnHit
     damage:
-      types:
-        Piercing: 15
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 22.5
   - type: Item
     size: Ginormous
   - type: Clothing
@@ -125,12 +125,12 @@
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
-      types:
-        Piercing: 15
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 22.5
   - type: DamageOtherOnHit
     damage:
-      types:
-        Piercing: 18
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 27
   - type: Construction
     graph: SpearReinforced
 
@@ -145,12 +145,12 @@
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
-      types:
-        Piercing: 18
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 27
   - type: DamageOtherOnHit
     damage:
-      types:
-        Piercing: 21
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 31.5
   - type: Construction
     graph: SpearPlasma
 
@@ -165,14 +165,14 @@
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
-      types:
-        Piercing: 10
-        Radiation: 8
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 15
+        Radiation: 12
   - type: DamageOtherOnHit
     damage:
-      types:
-        Piercing: 12
-        Radiation: 9
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 18
+        Radiation: 13.5
   - type: Construction
     graph: SpearUranium
 

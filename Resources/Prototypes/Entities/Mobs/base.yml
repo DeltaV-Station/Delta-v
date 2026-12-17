@@ -80,7 +80,7 @@
         damage: 400
       behaviors:
       - !type:GibBehavior { }
-    - trigger: 
+    - trigger:
         !type:DamageTypeTrigger
         damageType: Heat
         damage: 2000 # DeltaV - Damage threshold was 1500 before ashing was removed, tweaked to 2000 to account for current state of the game (john tider, please, do not run into the plasma fire)
@@ -115,10 +115,10 @@
   - type: StunVisuals
   - type: MobState
   - type: MobThresholds
-    thresholds:
+    thresholds: # DeltaV - Lower player health and death thresholds
       0: Alive
-      100: Critical
-      200: Dead
+      85: Critical
+      170: Dead
   - type: MobStateActions
     actions:
       Critical:

@@ -22,8 +22,8 @@
     size: Ginormous
   - type: MeleeWeapon
     damage:
-      types:
-        Blunt: 12
+      types: # DeltaV - increase all weapon damage by around 50%
+        Blunt: 18
     soundHit:
       path: "/Audio/Weapons/smash.ogg"
   - type: Tag
@@ -131,8 +131,8 @@
     - 0,0,7,3
   - type: MeleeWeapon
     damage:
-      types:
-        Blunt: 20
+      types: # DeltaV - increase all weapon damage by around 50%
+        Blunt: 30
 
 - type: entity
   name: golden toolbox
