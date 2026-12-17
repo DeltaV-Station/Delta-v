@@ -1,19 +1,4 @@
 ﻿Entries:
-- author: BarryNorfolk
-  changes:
-  - message: Kitsunes can no longer polymorph as Zombies
-    type: Fix
-  id: 2266
-  time: '2026-05-03T13:20:07.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5376
-- author: Eternally-Confused
-  changes:
-  - message: The CMO's long lab coat now protects as well as the CMO's normal lab
-      coat.
-    type: Tweak
-  id: 2267
-  time: '2026-05-03T17:59:41.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5744
 - author: Eternally-Confused
   changes:
   - message: The new medical clothing is now available in the uniform printer!
@@ -4409,4 +4394,20 @@
   id: 2765
   time: '2026-12-16T00:55:49.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6878
+- author: MilonPL
+  changes:
+  - message: Merged upstream content up to the end of May! Check the in-game changelog
+      for more details.
+    type: Tweak
+  id: 2766
+  time: '2026-12-16T18:49:01.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6848
+- author: ShepardToTheStars
+  changes:
+  - message: Trying to place a cosmic glyph without a monument will say that it needs
+      a monument to be summoned.
+    type: Tweak
+  id: 2767
+  time: '2026-12-17T01:15:11.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6866
 Order: 1
