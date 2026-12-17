@@ -8,15 +8,13 @@
     flavors:
     - bitter
   - type: Edible
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 6
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 1
-        - ReagentId: Theobromine # Caffeine
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 1
+      - ReagentId: Theobromine # Caffeine
+        Quantity: 1
   - type: Sprite
     sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
     state: produce-beans
@@ -44,13 +42,11 @@
     flavors:
     - bitter
   - type: Edible
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 6
-        reagents:
-        - ReagentId: CoffeeGrounds
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CoffeeGrounds
+        Quantity: 5
   - type: Sprite
     sprite: _NF/Objects/Specific/Hydroponics/coffee.rsi
     state: produce-beans-light

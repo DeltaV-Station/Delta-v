@@ -209,12 +209,14 @@
   - type: MeleeRequiresWield
   - type: AltFireMelee
     attackType: Heavy
-  - type: Sharp
-    butcherDelayModifier: 2
-  - type: SolutionContainerManager
-    solutions:
-      melee:
-        maxVol: 2
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 2
   - type: MeleeChemicalInjector
     solution: melee
   - type: RefillableSolution

@@ -23,13 +23,13 @@ namespace Content.Server.StationEvents
     ///     game presets use.
     /// </summary>
     [UsedImplicitly]
-    public sealed class BasicStationEventSchedulerSystem : GameRuleSystem<BasicStationEventSchedulerComponent>
+    public sealed partial class BasicStationEventSchedulerSystem : GameRuleSystem<BasicStationEventSchedulerComponent>
     {
-        [Dependency] private readonly IChatManager _chatManager = default!; // DeltaV
-        // [Dependency] private readonly IGameTiming _timing = default!; // DeltaV - Never used
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly EventManagerSystem _event = default!;
-        [Dependency] private readonly NextEventSystem _next = default!; // DeltaV
+        [Dependency] private IChatManager _chatManager = default!; // DeltaV
+        // [Dependency] private IGameTiming _timing = default!; // DeltaV - Never used
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private EventManagerSystem _event = default!;
+        [Dependency] private NextEventSystem _next = default!; // DeltaV
 
         protected override void Started(EntityUid uid, BasicStationEventSchedulerComponent component, GameRuleComponent gameRule,
             GameRuleStartedEvent args)

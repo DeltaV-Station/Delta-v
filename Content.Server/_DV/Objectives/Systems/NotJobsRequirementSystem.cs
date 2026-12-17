@@ -7,15 +7,13 @@ namespace Content.Server._DV.Objectives.Systems;
 /// <summary>
 /// Handles checking the job blacklist for this objective.
 /// </summary>
-public sealed class NotJobsRequirementSystem : EntitySystem
+public sealed partial class NotJobsRequirementSystem : EntitySystem
 {
-    private EntityQuery<MindRoleComponent> _query;
+    [Dependency] private EntityQuery<MindRoleComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<MindRoleComponent>();
 
         SubscribeLocalEvent<NotJobsRequirementComponent, RequirementCheckEvent>(OnCheck);
     }
