@@ -303,8 +303,6 @@
         - id: Stimpack
         - id: CombatMedipen
         - id: WehMedipen
-        - id: Hypospray
-        - id: Hypospray6
     # weapons
     - !type:GroupSelector
       children:
@@ -339,6 +337,6 @@
       - id: DebugItemShapeWeird
       - id: BottomlessLube
       - id: BedsheetInvisibilityCloak
-      - id: ClothingHandsColorYellowUnsulated
-      - id: ClothingEyesTelegnosisSpectaclesClothingHandsColorYellowUnsulated
+      - id: ClothingHandsGlovesColorYellowUnsulated
+      - id: ClothingEyesTelegnosisSpectacles
       - id: ClothingOuterHardsuitSyndieReverseEngineered
