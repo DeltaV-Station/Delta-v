@@ -1,16 +1,18 @@
 using System.Linq;
+using Content.Server.Antag;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server._DV.GameTicking.Rules.Components;
 using Content.Shared.GameTicking.Components;
-using Content.Shared.Mind;
 using Content.Shared.Popups;
 
 namespace Content.Server._DV.GameTicking.Rules;
 
 public sealed partial class DelayedRuleSystem : GameRuleSystem<DelayedRuleComponent>
 {
+    [Dependency] private AntagSelectionSystem _antag = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private EntityQuery<AntagSelectionComponent> _selectionQuery = default!;
 
     protected override void Started(EntityUid uid, DelayedRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -31,22 +33,22 @@ public sealed partial class DelayedRuleSystem : GameRuleSystem<DelayedRuleCompon
     /// </summary>
     private void CheckDelay(Entity<DelayedRuleComponent> ent)
     {
-        if (!TryComp<AntagSelectionComponent>(ent, out var selection))
+        if (!_selectionQuery.TryComp(ent, out var selection))
             return;
 
         // skip the delay if it's just 1 player, theres no plan to ruin if you are the only one
         var ends = ent.Comp.DelayEnds;
-        if (ent.Comp.IgnoreSolo && selection.AssignedMinds.Count < 2)
+        if (ent.Comp.IgnoreSolo && _antag.GetAntagMinds((ent, selection)).Take(2).Count() < 2)
             ends = Timing.CurTime;
 
         if (Timing.CurTime < ends)
             return;
 
         var comps = ent.Comp.DelayedComponents;
-        foreach (var mindId in selection.AssignedMinds.Values)
+        foreach (var mind in _antag.GetAntagMinds((ent, selection)))
         {
             // using OriginalOwnedEntity as the player might have ghosted to try become an evil ghost antag
-            if (!TryComp<MindComponent>(mindId.First().uid, out var mind) || !TryGetEntity(mind.OriginalOwnedEntity, out var mob))
+            if (!TryGetEntity(mind.Comp.OriginalOwnedEntity, out var mob))
                 continue;
 
             var uid = mob.Value;
