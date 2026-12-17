@@ -50,7 +50,7 @@ public abstract partial class SharedPsionicSystem
         if (!_prototypeManager.Resolve(psionic.Comp.PsionicPowerTableId, out var powerTable))
             return;
 
-        var random = Random.GetRandom(); // This is called in GetSpawns(). We simply call it once to avoid calling it multiple times.
+        var random = Random; // DeltaV - GetSpawns now takes IRobustRandom (upstream System.Random removal)
         var attempts = 0;
         while (attempts < 20) // 20 attempts to get a unique psionic power.
         {
