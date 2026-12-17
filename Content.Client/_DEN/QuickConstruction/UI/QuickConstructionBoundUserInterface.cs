@@ -19,8 +19,8 @@ namespace Content.Client._DEN.QuickConstruction.UI;
 [UsedImplicitly]
 public sealed partial class QuickConstructionBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!; // Delta V - Readonly due to older engine version
-    [Dependency] private readonly IPlacementManager _placementMan = default!; // Delta V - Readonly due to older engine version
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPlacementManager _placementMan = default!;
 
     private readonly ConstructionSystem _constructionSystem; // Delta V - Inject construction system
     private readonly EntityWhitelistSystem _whitelistSystem;
