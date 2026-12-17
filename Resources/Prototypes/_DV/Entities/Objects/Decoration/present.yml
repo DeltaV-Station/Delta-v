@@ -267,6 +267,7 @@
       - id: JetpackBlackFilled
       - id: JetpackMiniFilled
       - id: JetpackVoidFilled
+      - id: HandheldHealthAnalyzer
       - id: JetpackXenoborg
         weight: 0.001
     # chems
@@ -323,14 +324,13 @@
       - id: ClothingShoesBootsMagBlinding
       - id: ClothingShoesBootsMag
       - id: ClothingShoesBootsMagSyndie
+      - id: ClothingBackpackSatchelSmugglerUnanchored
+      - id: ClothingHeadHatCatEars
     # Misc
     - !type:GroupSelector
       weight: 0.01
       children:
-      - id: ClothingBackpackSatchelSmugglerUnanchored
       - id: ComplexXenoArtifactItem
-      - id: HandheldHealthAnalyzer
-      - id: ClothingHeadHatCatEars
       - id: ToolDebug
       - id: ClothingBackpackDebug2
       - id: ClothingBackpackDebug3
