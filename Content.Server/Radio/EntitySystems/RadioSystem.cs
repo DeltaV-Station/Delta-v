@@ -34,7 +34,7 @@ public sealed partial class RadioSystem : EntitySystem
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
-    [Dependency] private readonly LoudspeakerSystem _loudspeaker = default!; // Delta V
+    [Dependency] private LoudspeakerSystem _loudspeaker = default!; // Delta V
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
