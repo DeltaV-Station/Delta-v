@@ -11,7 +11,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Loudspeaker.Systems;
 
-public sealed class LoudspeakerSystem : EntitySystem // Delta V - renamed for consistency
+public sealed partial class LoudspeakerSystem : EntitySystem // Delta V - renamed for consistency
 {
 
     [Dependency] private SharedAudioSystem _audio = default!; // Delta V - removed readonly due to upstream update.
