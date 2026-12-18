@@ -58,8 +58,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      100: Critical
-      200: Dead
+      85: Critical
+      170: Dead
   - type: MeleeWeapon #bites you
     soundHit:
       collection: AlienClaw

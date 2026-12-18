@@ -17,10 +17,10 @@
     swingLeft: true
     attackRate: 0.75
     damage:
-      types:
+      types: # DeltaV - increase all weapon damage by around 50%
         # axes are kinda like sharp hammers, you know?
-        Blunt: 5
-        Slash: 10
+        Blunt: 7.5
+        Slash: 15
         Structural: 10
     soundHit:
       collection: MetalThud
@@ -28,7 +28,7 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Slash: 10
+        Slash: 15 # DeltaV - increase all weapon damage by around 50%
         Structural: 40
   - type: Item
     size: Ginormous

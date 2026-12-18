@@ -6,8 +6,8 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Piercing: 19
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 28.5
 
 - type: entity
   parent: BulletHeavyRifle
