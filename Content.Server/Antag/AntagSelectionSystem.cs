@@ -466,7 +466,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
                     $"Antag prototype {antag.Definition.ID} was set to not pre-select, but it also had no ghost spawner to spawn.");
                 continue;
             }
-
+            
             if (!PrefsContain(prefs, antag.Definition.PrefRoles))
                 continue;
 
