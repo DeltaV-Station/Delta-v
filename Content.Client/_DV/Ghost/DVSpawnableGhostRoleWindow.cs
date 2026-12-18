@@ -12,14 +12,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._DV.Ghost;
 
-public sealed class DVSpawnableGhostRoleWindow : FancyWindow
+public sealed partial class DVSpawnableGhostRoleWindow : FancyWindow
 {
     public event Action<ProtoId<DVSpawnableGhostRolePrototype>>? RoleSelected;
 
     private GhostRoleRulesWindow? _windowRules;
     private readonly BoxContainer _entries;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IGameTiming _timing = default!;
     private readonly List<Button> _spawnButtons = new();
     private TimeSpan? _cooldownEnd;
 

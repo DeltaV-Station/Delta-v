@@ -7,10 +7,10 @@ using Robust.Shared.Console;
 namespace Content.Server._DV.Administration.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class ListLawsCommand : LocalizedEntityCommands
+public sealed partial class ListLawsCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
 
     public override string Command => "lslaws";

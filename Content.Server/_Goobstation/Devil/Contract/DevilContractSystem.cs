@@ -39,17 +39,17 @@ namespace Content.Server._Goobstation.Devil.Contract;
 
 public sealed partial class DevilContractSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popupSystem = null!;
-    [Dependency] private readonly DamageableSystem _damageable = null!;
-    [Dependency] private readonly HandsSystem _hands = null!;
-    [Dependency] private readonly SharedAudioSystem _audio = null!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = null!;
-    [Dependency] private readonly IRobustRandom _random = null!;
-    [Dependency] private readonly SubdermalImplantSystem _implant = null!;
-    [Dependency] private readonly PolymorphSystem _polymorph = null!;
-    [Dependency] private readonly ExplosionSystem _explosion = null!;
-    [Dependency] private readonly MindSystem _mind = null!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = null!; // DeltaV - Clause status effects
+    [Dependency] private SharedPopupSystem _popupSystem = null!;
+    [Dependency] private DamageableSystem _damageable = null!;
+    [Dependency] private HandsSystem _hands = null!;
+    [Dependency] private SharedAudioSystem _audio = null!;
+    [Dependency] private IPrototypeManager _prototypeManager = null!;
+    [Dependency] private IRobustRandom _random = null!;
+    [Dependency] private SubdermalImplantSystem _implant = null!;
+    [Dependency] private PolymorphSystem _polymorph = null!;
+    [Dependency] private ExplosionSystem _explosion = null!;
+    [Dependency] private MindSystem _mind = null!;
+    [Dependency] private StatusEffectsSystem _statusEffects = null!; // DeltaV - Clause status effects
 
     public override void Initialize()
     {

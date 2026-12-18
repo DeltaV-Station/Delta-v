@@ -1,6 +1,6 @@
 - type: entity
   name: space shrimp
-  parent: [ SimpleMobBase, FlyingMobBase, MobCombat ]
+  parent: [SimpleMobBase, FlyingMobBase, MobCombat, BaseSlicingRefinable]
   id: MobSpaceShrimp
   description: Shrimply cursed...
   suffix: METEM MACHINE ONLY #for now, only to be used as a very rare result for the metempsychosis machine. If fishing ever gets added, this suffix can be removed.
@@ -34,8 +34,8 @@
         Base: shrimp
       Dead:
         Base: dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatCrab
       amount: 3
   - type: Bloodstream

@@ -8,10 +8,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Harmony.Conspirators.EntitySystems;
 
-public sealed class ConspiratorSystem : SharedConspiratorSystem
+public sealed partial class ConspiratorSystem : SharedConspiratorSystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public override void Initialize()
     {

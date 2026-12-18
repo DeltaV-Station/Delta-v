@@ -4,8 +4,9 @@
   id: BaseCosmicCultObjective
   components:
   - type: Objective
+    unique: false
     difficulty: 1.5
-    issuer: objective-issuer-cosmiccult
+    issuer: CosmicCult
   - type: RoleRequirement
     roles:
     - CosmicCultRole
@@ -17,7 +18,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-cosmiccult
+    issuer: CosmicCult
   - type: RoleRequirement
     roles:
     - CosmicColossusRole

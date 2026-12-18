@@ -194,23 +194,22 @@
   - type: TemperatureProtection
     heatingCoefficient: 1.2
     coolingCoefficient: 0.3
-    # DV - No jumps for Vulpy
-#  - type: JumpAbility
-#    action: ActionVulpkaninGravityJump
-#    canCollide: true
-#    jumpDistance: 3
-#    jumpSound:
-#      path: /Audio/Weapons/punchmiss.ogg
-#      params:
-#        pitch: 1.33
-#        volume: -5
-#        variation: 0.05
+  - type: JumpAbility
+    action: ActionVulpkaninGravityJump
+    canCollide: true
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
 # DeltaV start - no vulp sulfur blood
 #  - type: Bloodstream
 #    bloodReferenceSolution:
 #      reagents:
 #      - ReagentId: SulfurBlood
-#        Quantity: 300
+#        Quantity: 600
 # DeltaV end - no vulp sulfur blood
   - type: CreamPied
     sprite:
