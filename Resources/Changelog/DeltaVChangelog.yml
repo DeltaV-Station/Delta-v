@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Stxcking
-  changes:
-  - message: Added an Avali Plushie !
-    type: Add
-  id: 2270
-  time: '2026-05-04T07:49:19.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5761
 - author: Sugarcane
   changes:
   - message: Paper can no longer be attached to nuclear reactor flatpacks
@@ -4411,4 +4404,12 @@
   id: 2769
   time: '2026-12-18T08:16:58.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6896
+- author: MilonPL
+  changes:
+  - message: Fixed rounds starting with fewer traitors, initial infected or cosmic
+      cultists than they should have.
+    type: Fix
+  id: 2770
+  time: '2026-12-18T21:26:10.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6903
 Order: 1

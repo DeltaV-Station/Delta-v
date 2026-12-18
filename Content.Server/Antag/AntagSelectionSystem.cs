@@ -128,6 +128,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (component.PreSelectionsComplete)
         {
             AssignPreSelectedSessions((uid, component));
+            RefillAntags((uid, component)); // DeltaV - Replace pre-selected antags that dropped out before the rule started
             return;
         }
 
@@ -264,9 +265,11 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
             foreach (var antag in comp.Antags)
             {
-                if (!comp.PreSelectedSessions.TryGetValue(antag, out var session))
-                    break;
-                session.Remove(args.Player);
+                // BEGIN DeltaV - Log the removal
+                if (!comp.PreSelectedSessions.TryGetValue(antag, out var session) || !session.Contains(args.Player))
+                    continue;
+                DeSelectSession((uid, comp), antag, args.Player, session);
+                // END DeltaV
             }
         }
     }
@@ -759,6 +762,41 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
         gameRule.Comp.AssignmentHandled = true;
     }
+
+    // BEGIN DeltaV - Replace pre-selected antags that dropped out before the rule started
+    /// <summary>
+    /// Fills the antag slots of a delayed rule that its pre-selected players couldn't take.
+    /// Players can drop out between roundstart pre-selection and the rule starting, by getting no job and going back
+    /// to the lobby, or by failing the checks in <see cref="AssignPreSelectedSessions"/>.
+    /// The old antag selection system topped these up when the rule started, this brings that back.
+    /// Antags with a ghost role spawner are skipped, since their open slots already got spawners.
+    /// </summary>
+    private void RefillAntags(Entity<AntagSelectionComponent> gameRule)
+    {
+        var players = GetActivePlayers().ToArray();
+        var runningCount = 0;
+        var missing = new List<AntagCount>();
+        foreach (var selector in gameRule.Comp.Antags)
+        {
+            if (!Proto.Resolve(selector.Proto, out var def))
+                continue;
+
+            // Every selector is counted, even skipped ones, so the running count stays right for the next ones.
+            var count = GetTargetAntagCount(selector, players.Length, ref runningCount) - GetAssignedAntagCount(gameRule, def.ID);
+            if (count <= 0 || !def.PickPlayer || def.SpawnerPrototype != null)
+                continue;
+
+            Log.Debug($"Refilling {count} {def.ID} slots for {ToPrettyString(gameRule)}");
+            missing.Add((def, count));
+        }
+
+        var pool = GetWeightedPlayerPool(players);
+        while (missing.Count > 0 && RobustRandom.TryPickAndTake(pool, out var session))
+        {
+            AssignAntag(gameRule, session, ref missing);
+        }
+    }
+    // END DeltaV
 
     /// <summary>
     /// Raises an event to the gamerule to check all valid possible spawning points for this rule.
