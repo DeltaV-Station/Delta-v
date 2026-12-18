@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Eternally-Confused
-  changes:
-  - message: The new medical clothing is now available in the uniform printer!
-    type: Add
-  id: 2268
-  time: '2026-05-03T19:45:41.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5741
 - author: Velcroboy
   changes:
   - message: Added Poppy the engineer possum.
@@ -4410,4 +4403,11 @@
   id: 2767
   time: '2026-12-17T01:15:11.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6866
+- author: MilonPL
+  changes:
+  - message: Fixed only one of the Initial Infected being able to turn.
+    type: Fix
+  id: 2768
+  time: '2026-12-18T03:00:06.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6901
 Order: 1
