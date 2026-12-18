@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseSimpleMob, FlyingMobBase ]
+  parent: [BaseSimpleMob, FlyingMobBase, BaseSlicingRefinable]
   abstract: true
   id: MobCosmicColossusBase
   name: entropic colossus
@@ -125,8 +125,9 @@
     - GhostOnlyWarp # Prevents it from being warped to or being a warp location bombing target
     - TaserImmune
   - type: Damageable
-    damageContainer: InorganicMetaphysical
     damageModifierSet: EntropicColossus
+  - type: Injurable
+    damageContainer: InorganicMetaphysical
   - type: Bloodstream
     maxBleedAmount: 0.1
     bleedReductionAmount: 0.1
@@ -146,9 +147,8 @@
     allowedStates:
     - Alive
     - Dead
-  - type: Butcherable
-    butcherDelay: 16
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: CosmicCultMindSink
       amount: 1
   - type: PointLight

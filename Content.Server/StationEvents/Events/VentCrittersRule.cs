@@ -19,18 +19,18 @@ namespace Content.Server.StationEvents.Events;
 /// <remarks>
 /// This entire file is rewritten, ignore upstream changes.
 /// </remarks>
-public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleComponent>
+public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRuleComponent>
 {
     /*
      * DO NOT COPY PASTE THIS TO MAKE YOUR MOB EVENT.
      * USE THE PROTOTYPE.
      */
 
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private EntityTableSystem _entityTable = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private List<EntityCoordinates> _locations = new();
 
@@ -61,7 +61,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
         if (comp.Location is not {} coords)
             return;
 
-        var players = _antag.GetTotalPlayerCount(_player.Sessions);
+        var players = _antag.GetActivePlayerCount(_player.Sessions);
         var min = Math.Max(comp.Min, comp.Min * players / comp.PlayerRatio);
         var max = Math.Max(comp.Max, comp.Max * players / comp.PlayerRatio);
         var count = Math.Max(RobustRandom.Next(min, max), 1);

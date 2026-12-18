@@ -1,7 +1,7 @@
 - type: entity
   name: rat king
   id: MobRatKing
-  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler ] # DeltaV - node Crawling
+  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, BaseSlicingRefinable ] # DeltaV - node Crawling
   description: He's da rat. He make da roolz.
   components:
   - type: CombatMode
@@ -31,6 +31,8 @@
       shader: unshaded
   - type: Physics
     bodyType: KinematicController
+  - type: Puller
+    needsHands: false
   - type: Fixtures
     fixtures:
       fix1:
@@ -88,7 +90,7 @@
     description: ghost-role-information-rat-king-description
     rules: ghost-role-information-antagonist-rules
     mindRoles:
-    - MindRoleGhostRoleSoloAntagonist
+    - MindRoleRatKing # DeltaV
     raffle:
       settings: default
   - type: GhostTakeoverAvailable
@@ -108,8 +110,8 @@
   - type: Speech
     speechVerb: SmallMob
     speechSounds: Squeak # DeltaV addition
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: ClothingHeadHatFancyCrown #how did that get there?
       amount: 1
   - type: MobPrice
@@ -125,7 +127,8 @@
   - type: Grammar
     attributes:
       gender: male
-  - type: Sharp
+  - type: Tool
+    qualities: Slicing
   - type: NightVision #Delta-v - Added nightvision
     color: "#808080"
 
@@ -169,7 +172,7 @@
 - type: entity
   name: rat servant
   id: MobRatServant
-  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler ] # DeltaV - node crawling
+  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionTiny, BaseSlicingRefinable ] # DeltaV - node crawling & food
   description: He's da mini rat. He don't make da roolz.
   categories: [ HideSpawnMenu ] #Must be configured to a King or the AI breaks.
   components:
@@ -278,8 +281,8 @@
         Base: dead
       Dead:
         Base: splat
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatRat
       amount: 1
   - type: Vocal
@@ -307,12 +310,11 @@
   - type: FelinidFood # Nyanotrasen - Felinid, ability to eat rat, see Content.Server/Nyanotrasen/Abilities/Felinid/FelinidSystem.cs
   - type: Edible
   # Begin DeltaV - Make them edible and grabbable
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 3
   - type: FlavorProfile
     flavors:
     - meaty

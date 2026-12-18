@@ -67,8 +67,9 @@
   - type: Familiar
   - type: Dispellable
   - type: Damageable
-    damageContainer: ManifestedSpirit
     damageModifierSet: Ifrit
+  - type: Injurable
+    damageContainer: ManifestedSpirit
   - type: Speech
     speechSounds: Bass
   - type: Puller
@@ -119,13 +120,14 @@
     sprite: Nyanotrasen/Objects/Tools/ifrit_hand.rsi
   - type: Item
     sprite: Nyanotrasen/Objects/Tools/ifrit_hand.rsi
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: Phlogiston
-          Quantity: 1000
-        maxVol: 1000
+  - type: Solution
+    id: welder
+    solution:
+      reagents:
+      - ReagentId: Phlogiston
+        Quantity: 1000
+      maxVol: 1000
+  - type: SolutionManager
   - type: Welder
     fuelReagent: Phlogiston
     tankSafe: true
@@ -148,7 +150,6 @@
       types:
         Blunt: 12
   - type: SolutionRegeneration
-    solution: Welder
     generated:
       reagents:
         - ReagentId: Phlogiston

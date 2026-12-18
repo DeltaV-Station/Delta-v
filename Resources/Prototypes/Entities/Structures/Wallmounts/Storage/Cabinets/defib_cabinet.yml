@@ -28,8 +28,9 @@
     graph: DefibrillatorCabinet
     node: done
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   # Begin DeltaV additions
   - type: Charger
     slotId: ItemCabinet
@@ -41,11 +42,6 @@
   # End DeltaV additions
   - type: Destructible
     thresholds:
-    - trigger: !type:DamageTrigger
-        damage: 80
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger: !type:DamageTrigger
         damage: 40
       behaviors:

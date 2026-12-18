@@ -5,9 +5,9 @@ using Robust.Client.Timing;
 
 namespace Content.Client._DV.Movement;
 
-public sealed class CursorOffsetActionSystem : SharedCursorOffsetActionSystem
+public sealed partial class CursorOffsetActionSystem : SharedCursorOffsetActionSystem
 {
-    [Dependency] private readonly IClientGameTiming _gameTiming = default!;
+    [Dependency] private IClientGameTiming _gameTiming = default!;
 
     protected override void OnInit(Entity<CursorOffsetActionComponent> ent, ref ComponentInit args)
     {

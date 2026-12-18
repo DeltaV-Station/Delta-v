@@ -8,9 +8,10 @@ using Robust.Shared.Containers;
 namespace Content.Client._DV.Silicons;
 
 [UsedImplicitly]
-public sealed class StationAiFaxBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class StationAiFaxBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IFileDialogManager _fileDialogManager = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private IFileDialogManager _fileDialogManager = default!;
 
     private StationAiFaxWindow? _window;
     private List<StationAiFaxPageWindow> _windows = new();
@@ -29,7 +30,7 @@ public sealed class StationAiFaxBoundUserInterface(EntityUid owner, Enum uiKey) 
         _window.ShredPressed += OnShredPressed;
         _window.DuplicatePressed += OnDuplicatePressed;
 
-        UpdateFaxes(EntMan.System<SharedContainerSystem>().EnsureContainer<Container>(Owner, StationAiFaxComponent.Container, out _));
+        UpdateFaxes(_container.EnsureContainer<Container>(Owner, StationAiFaxComponent.Container, out _));
     }
 
     private async void OnFileButtonPressed()

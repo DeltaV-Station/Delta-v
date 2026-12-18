@@ -36,13 +36,13 @@
     fuelBlacklist:
       tags:
         - WeldingTool
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: Echion
-          Quantity: 75
-        maxVol: 75
+  - type: Solution
+    id: tank
+    solution:
+      reagents:
+      - ReagentId: Echion
+        Quantity: 75
+      maxVol: 75
   - type: DrainableSolution
     solution: tank
   - type: PhysicalComposition
