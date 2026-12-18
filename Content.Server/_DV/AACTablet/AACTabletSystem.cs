@@ -21,7 +21,6 @@ public sealed partial class AACTabletSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UserInterfaceSystem _userInterface = default!;
@@ -77,7 +76,7 @@ public sealed partial class AACTabletSystem : EntitySystem
         _localisedPhrases.Clear();
         foreach (var phraseProto in message.PhraseIds)
         {
-            if (_prototype.Resolve(phraseProto, out var phrase))
+            if (ProtoMan.Resolve(phraseProto, out var phrase))
             {
                 // Ensures each phrase is capitalised to maintain common AAC styling
                 _localisedPhrases.Add(_chat.SanitizeMessageCapital(Loc.GetString(phrase.Text)));

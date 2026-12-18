@@ -41,7 +41,6 @@ public sealed partial class MailSystem : SharedMailSystem
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private OpenableSystem _openable = default!;
@@ -50,7 +49,7 @@ public sealed partial class MailSystem : SharedMailSystem
     [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
-    [Dependency] private EntityQuery<ApcPowerReceiverComponent> _powerQuery = default!;
+    [Dependency] private EntityQuery<ApcPowerReceiverComponent> _powerQuery;
 
     private static readonly ProtoId<TagPrototype> MailTag = "Mail";
 
@@ -200,13 +199,13 @@ public sealed partial class MailSystem : SharedMailSystem
     {
         jobDepartment = null;
 
-        var departments = _prototype.EnumeratePrototypes<DepartmentPrototype>();
+        var departments = ProtoMan.EnumeratePrototypes<DepartmentPrototype>();
 
         foreach (var department in departments)
         {
             var foundJob = department.Roles
                 .Any(role =>
-                    _prototype.TryIndex(role, out var jobPrototype)
+                    ProtoMan.TryIndex(role, out var jobPrototype)
                     && jobPrototype.LocalizedName == jobTitle);
 
             if (!foundJob)
@@ -221,7 +220,7 @@ public sealed partial class MailSystem : SharedMailSystem
 
     private bool TryMatchJobTitleToPrototype(string jobTitle, [NotNullWhen(true)] out JobPrototype? jobPrototype)
     {
-        jobPrototype = _prototype
+        jobPrototype = ProtoMan
             .EnumeratePrototypes<JobPrototype>()
             .FirstOrDefault(job => job.LocalizedName == jobTitle);
 
@@ -390,7 +389,7 @@ public sealed partial class MailSystem : SharedMailSystem
             return;
         }
 
-        if (!_prototype.TryIndex(ent.Comp.MailPool, out var pool))
+        if (!ProtoMan.TryIndex(ent.Comp.MailPool, out var pool))
         {
             Log.Error($"Can't index {ToPrettyString(ent)}'s MailPool {ent.Comp.MailPool}!");
             return;

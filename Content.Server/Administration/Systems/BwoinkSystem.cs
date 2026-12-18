@@ -114,6 +114,7 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, CCVars.DiscordAHelpAvatar, OnAvatarChanged, true);
             Subs.CVar(_config, CVars.GameHostName, OnServerNameChanged, true);
             Subs.CVar(_config, CCVars.AdminAhelpOverrideClientName, OnOverrideChanged, true);
+            Subs.CVar(_config, CCVars.AhelpQuickInfoStartWordSize, v => _startWordMinSize = v, true);
 
             Subs.CVar(_config, DCCVars.UseAdminOOCColorInBwoinks, OnUseAdminOOCColorInBwoinksChanged, true);
             Subs.CVar(_config, DCCVars.UseDiscordRoleColor, OnUseDiscordRoleColorChanged, true);
@@ -751,6 +752,8 @@ namespace Content.Server.Administration.Systems
 
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
+                
+            _afkManager.PlayerDidAction(senderSession);
 
             var bwoinkParams = new BwoinkParams(message,
                 eventArgs.SenderSession.UserId,
@@ -767,7 +770,7 @@ namespace Content.Server.Administration.Systems
         /// Sends a bwoink. Common to both internal messages (sent via the ahelp or admin interface) and webhook messages (sent through the webhook, e.g. via Discord)
         /// </summary>
         /// <param name="bwoinkParams">The parameters of the message being sent.</param>
-        private void OnBwoinkInternal(BwoinkParams bwoinkParams)
+        private async void OnBwoinkInternal(BwoinkParams bwoinkParams) // Upstream - async for quick info name links
         {
             var fromWebhook = bwoinkParams.FromWebhook;
             var message = bwoinkParams.Message;
@@ -824,13 +827,16 @@ namespace Content.Server.Administration.Systems
             if (fromWebhook) // DeltaV
                 bwoinkText = $"{_discordReplyPrefix}{bwoinkText}";
 
-            bwoinkText = $"{(message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: {escapedText}";
+            var statusPrefix = message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !message.PlaySound ? Loc.GetString("bwoink-message-silent") : "";
+            var nameText = bwoinkText;
+            bwoinkText = $"{statusPrefix} {nameText}: {escapedText}";
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.
             var playSound = (senderAdmin == null || message.PlaySound) && !message.AdminOnly;
             var msg = new BwoinkTextMessage(message.UserId, senderId, bwoinkText, playSound: playSound, adminOnly: message.AdminOnly);
 
-            LogBwoink(msg);
+            // Upstream - Bwoink quick info: admins get the message with name links
+            var adminMsg = new BwoinkTextMessage(message.UserId, senderId, $"{statusPrefix} {nameText}: {await GenerateNameLinks(message.Text)}", playSound: playSound, adminOnly: message.AdminOnly);
 
             var admins = GetTargetAdmins();
 
@@ -839,7 +845,7 @@ namespace Content.Server.Administration.Systems
             {
                 foreach (var channel in admins)
                 {
-                    RaiseNetworkEvent(msg, channel);
+                    RaiseNetworkEvent(adminMsg, channel);
                 }
             }
 
@@ -888,8 +894,8 @@ namespace Content.Server.Administration.Systems
             var sendsWebhook = _webhookUrl != string.Empty;
             if (sendsWebhook && sendWebhook)
             {
-                if (!_messageQueues.ContainsKey(msg.UserId))
-                    _messageQueues[msg.UserId] = new Queue<DiscordRelayedData>();
+                if (!_messageQueues.ContainsKey(message.UserId))
+                    _messageQueues[message.UserId] = new Queue<DiscordRelayedData>();
 
                 var str = message.Text;
                 var unameLength = senderName.Length;

@@ -1,6 +1,6 @@
 - type: entity
   name: bat
-  parent: [ SimpleMobBase, FlyingMobBase, MobCombat, BaseSlicingRefinable ]
+  parent: [ SimpleMobBase, FlyingMobBase, MobCombat, BaseSlicingRefinable, MobNightVision ]
   id: MobBat
   description: Some cultures find them terrifying, others crunchy on the teeth.
   components:
@@ -352,7 +352,7 @@
 
 - type: entity
   name: cockroach
-  parent: [SolutionFood, SolutionTiny, SimpleMobBase, BaseSlicingRefinable]
+  parent: [SolutionFood, SolutionTiny, SimpleMobBase, BaseSlicingRefinable, MobNightVision]
   id: MobCockroach
   description: This station is just crawling with bugs.
   components:
@@ -658,8 +658,6 @@
           32:
             sprite: Mobs/Animals/mothroach/displacement.rsi
             state: neck
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 # Note that the mallard duck is actually a male drake mallard, with the brown duck being the female variant of the same species, however ss14 lacks sex specific textures
 # The white duck is more akin to a pekin or call duck.
@@ -1153,7 +1151,7 @@
 
 - type: entity
   abstract: true
-  parent: BaseMobRuminant
+  parent: [BaseMobRuminant, BaseSlicingRefinable]
   id: MobSheepBase
   name: sheepBase
   description: A sheep.
@@ -1236,8 +1234,8 @@
     solution: wool
     requiresSpecialDigestion: true
     requireDead: false
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 4
   - type: Grammar
@@ -1968,7 +1966,7 @@
 
 - type: entity
   name: mouse
-  parent: [ SimpleMobBase, BaseMobAnimal, SolutionVermin, DVNodeCrawler, BaseSlicingRefinable ] # DeltaV - Nodecrawler
+  parent: [SimpleMobBase, BaseMobAnimal, SolutionVermin, DVNodeCrawler, BaseSlicingRefinable, MobNightVision] # DeltaV - Nodecrawler
   id: MobMouse
   description: Squeak!
   components:
@@ -2147,8 +2145,6 @@
       behaviors:
       - !type:GibBehavior
         recursive: false
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   abstract: true
@@ -2754,7 +2750,7 @@
 # Code unique spider prototypes or combine them all into one spider and get a
 # random sprite state when you spawn it.
 - type: entity
-  parent: [ SimpleMobBase, BaseMobHemocyanin, MobCombat, BaseSlicingRefinable ]
+  parent: [ SimpleMobBase, BaseMobHemocyanin, MobCombat, BaseSlicingRefinable, MobNightVision ]
   id: MobSpiderBase
   abstract: true
   components:
@@ -2783,11 +2779,6 @@
   - type: SolutionManager
     solutions:
     - SolutionVenomSpider
-  - type: SolutionRegeneration
-    generated:
-      reagents:
-      - ReagentId: Mechanotoxin
-        Quantity: 1
   - type: MeleeChemicalInjector
     transferAmount: 0.75
     solution: melee
@@ -2843,13 +2834,17 @@
         Heat: -0.03
         Cold: -0.03
         Shock: -0.03
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   parent: [SolutionWeapon, SolutionTiny]
   id: SolutionVenomSpider
   categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Mechanotoxin
+        Quantity: 1
 
 - type: entity
   parent: [MobSpiderBase, DVNodeCrawler] # DeltaV - Node Crawling
@@ -3358,7 +3353,7 @@
 
 - type: entity
   name: cat
-  parent: [SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable]
+  parent: [SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable, MobNightVision] # DeltaV - Added nightvision to animals
   id: MobCat
   description: Feline pet, very funny.
   components:
@@ -3438,8 +3433,6 @@
   - type: NpcFactionMember # DeltaV - give cats faction so they fight mice
     factions:
     - Cat
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   name: calico cat
@@ -3726,7 +3719,7 @@
 
 - type: entity
   name: hamster
-  parent: [ SimpleMobBase, MobCombat, StripableInventoryBase, DVNodeCrawler, BaseSlicingRefinable ] # DeltaV - node crawling
+  parent: [ SimpleMobBase, MobCombat, StripableInventoryBase, DVNodeCrawler, BaseSlicingRefinable, MobNightVision] # DeltaV - node crawling
   id: MobHamster
   description: A cute, fluffy, robust hamster.
   components:
