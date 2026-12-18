@@ -14,8 +14,8 @@ namespace Content.Shared._Goobstation.Loudspeaker.Systems;
 public sealed class LoudspeakerSystem : EntitySystem // Delta V - renamed for consistency
 {
 
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!; // Delta V - removed readonly due to upstream update.
+    [Dependency] private SharedPopupSystem _popup = default!; // Delta V - same
 
     public override void Initialize()
     {
