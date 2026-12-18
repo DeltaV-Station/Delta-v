@@ -1,11 +1,4 @@
 - type: stack
-  id: SharkminnowChitin
-  name: stack-sharkminnow-chitin
-  icon: { sprite: _DV/Objects/Materials/Mob/sharkchitin.rsi, state: chitin}
-  spawn: MaterialChitinSharkminnow1
-  maxCount: 30
-
-- type: stack
   id: Bluespace
   name: stack-bluespace
   icon: { sprite: Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
