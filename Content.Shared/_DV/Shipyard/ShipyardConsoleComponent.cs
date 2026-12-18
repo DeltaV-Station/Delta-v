@@ -1,5 +1,6 @@
 using Content.Shared.Radio;
 using Content.Shared.Shipyard.Prototypes;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -9,7 +10,7 @@ namespace Content.Shared.Shipyard;
 /// <summary>
 /// Component for the shipyard console.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ShipyardConsoleComponent : Component
 {
     /// <summary>
@@ -47,4 +48,34 @@ public sealed partial class ShipyardConsoleComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<VesselCategoryPrototype>? DefaultCategory = null;
+
+    /// <summary>
+    /// If true, shuttles won't use money and will use tokens instead.
+    /// </summary>
+    [DataField]
+    public bool UseTokens = false;
+
+    /// <summary>
+    /// The number of tokens in the console.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int Tokens = 0;
+
+    /// <summary>
+    /// If true, you can only use it to buy one shuttle.
+    /// </summary>
+    [DataField]
+    public bool SingleUse = false;
+
+    /// <summary>
+    /// Stores if the console has been used or not.
+    /// </summary>
+    [DataField]
+    public bool Used = false;
+
+    /// <summary>
+    /// Stores what tokens the console uses.
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? TokenWhitelist;
 }
