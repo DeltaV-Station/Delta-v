@@ -525,6 +525,15 @@
     containers:
       board: [ DoorElectronicsService ]
 
+- type: entity #PsionicIsolation Airlock
+  parent: AirlockScience
+  id: AirlockPsionicIsolationLocked
+  suffix: Psionic, Mantis, Marshal, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsPsionicIsolation ]
+
 # Glass Airlocks
 - type: entity
   parent: AirlockScienceGlass
@@ -647,6 +656,15 @@
     containers:
       board: [ DoorElectronicsRobotics ]
 
+- type: entity #PsionicIsolation Glass Airlock
+  parent: AirlockScienceGlass
+  id: AirlockPsionicIsolationGlassLocked
+  suffix: Psionic, Glass, Mantis, Marshal, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsPsionicIsolation ]
+
 # Maintenance Hatches
 - type: entity
   parent: AirlockMaintRnDLocked
@@ -764,6 +782,15 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsRobotics ]
+
+- type: entity #PsionicIsolation Airlock Maintenance
+  parent: AirlockMaintRnDLocked
+  id: AirlockMaintPsionicIsolationLocked
+  suffix: Psionic, Mantis, Maintenance, Marshal, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsPsionicIsolation ]
 
 # Security-locked External airlocks. These don't exist upstream for some reason.
 - type: entity
