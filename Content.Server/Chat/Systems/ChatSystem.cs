@@ -25,6 +25,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
+using Content.Shared._Goobstation.Loudspeaker.Systems; // DeltaV - loudspeakers
 
 namespace Content.Server.Chat.Systems;
 
@@ -52,6 +53,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private ExamineSystemShared _examineSystem = default!;
     [Dependency] private EntityQuery<GhostHearingComponent> _ghostHearingQuery = default!;
     [Dependency] private EntityQuery<BlockListeningComponent> _blockListeningQuery = default!; // DeltaV - block listening
+    [Dependency] private LoudspeakerSystem _loudspeaker = default!; // Delta V
 
     //Nyano - Summary: pulls in the nyano chat system for psionics.
     [Dependency] private NyanoChatSystem _nyanoChatSystem = default!;

@@ -55,7 +55,7 @@ public sealed partial class ChatSystem
             ("entityName", name),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("fontType", speech.FontId),
-            ("fontSize", speech.FontSize),
+            ("fontSize", _loudspeaker.GetLoudspeakerFontSize(source, isChat: true) ?? speech.FontSize), // Delta V - loudspeakers
             ("message", FormattedMessage.EscapeText(message)));
 
         SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range);
