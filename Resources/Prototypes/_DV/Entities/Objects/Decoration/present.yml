@@ -18,3 +18,325 @@
         orGroup: GiftPool
     sound:
       path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: PresentRandomExpanded
+  parent: [PresentBase, BaseItem]
+  suffix: Filled, Mostly Safe
+  components:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: PresentTrash
+      - !type:NestedSelector
+        tableId: PresentsExpandedTable
+
+- type: entityTable
+  id: PresentsExpandedTable
+  table: !type:GroupSelector
+    children:
+    # lottery items
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: LotteryCanistersEntityTable
+      - !type:NestedSelector
+        tableId: LotteryWeaponsEntityTable
+      - !type:NestedSelector
+        tableId: LotterySwagEntityTable
+      - !type:NestedSelector
+        tableId: LotteryPlushiesEntityTable
+      - !type:NestedSelector
+        tableId: LotteryUsefulEntityTable
+      - !type:NestedSelector
+        tableId: LotteryNotUsefulEntityTable
+    # mundane items
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: RandomClothingTable
+      - !type:NestedSelector
+        tableId: TravelCameraPhotographs
+      - !type:NestedSelector
+        tableId: RandomBookTable
+      - !type:NestedSelector
+        tableId: RandomBoxTable
+      - !type:NestedSelector
+        tableId: RandomSwimRingTable
+      - !type:NestedSelector
+        tableId: AllPottedPlantsTable
+      - !type:NestedSelector
+        tableId: RandomSatchelGenericTableSmall
+      - !type:NestedSelector
+        tableId: RandomSatchelGenericTableSmallx2
+    # medical items
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: AllMedicineReagentBottlesTable
+      - !type:NestedSelector
+        tableId: RandomSafePillTable
+      - !type:NestedSelector
+        tableId: RandomSafeSyringeTable
+      - !type:NestedSelector
+        tableId: RandomChemicalBarrelRadioactive
+      - !type:NestedSelector
+        tableId: RandomSatchelChemsTable
+      - !type:NestedSelector
+        tableId: RandomSatchelMedsTable
+    # job items
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: RandomTechBoardTable
+      - !type:NestedSelector
+        tableId: RandomMaterialCrateTable
+      - !type:NestedSelector
+        tableId: FillEmergencyInflatables
+      - !type:NestedSelector
+        tableId: ScienceMajorTable
+      - !type:NestedSelector
+        tableId: SalvageEquipmentCommon
+      - !type:NestedSelector
+        tableId: SalvageEquipmentUncommon
+      - !type:NestedSelector
+        weight: 0.25
+        tableId: SalvageEquipmentRare
+      - !type:NestedSelector
+        weight: 0.1
+        tableId: SalvageEquipmentLegendary
+      - !type:NestedSelector
+        tableId: ElectronicsTable
+      - !type:NestedSelector
+        tableId: RandomSatchelGizmosTable
+      - !type:NestedSelector
+        tableId: RandomSatchelMaterialsTable
+      - !type:NestedSelector
+        tableId: RandomSatchelCellsTable
+      - !type:NestedSelector
+        tableId: RandomSatchelGearTable
+      - !type:NestedSelector
+        tableId: RandomSatchelGadgetsTable
+      - !type:NestedSelector
+        tableId: RandomSatchelCircuitboardsTable
+    # potentially interesting items
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: ToiletCisternLootPublic
+      - !type:NestedSelector
+        tableId: FilLockerOldAISat
+      - !type:NestedSelector
+        tableId: CubeTable
+      - !type:NestedSelector
+        tableId: AnomalyFloraLootTable
+      - !type:NestedSelector
+        tableId: BookRewardItems
+      - !type:NestedSelector
+        tableId: PsionicArtifacts
+      - !type:NestedSelector
+        tableId: RandomSatchelMysteriesTable
+    # food, smokes, and beverages
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: RandomAllAlcoholTable
+      - !type:NestedSelector
+        tableId: RandomAllSodaTable
+      - !type:NestedSelector
+        tableId: MeatTable
+      - !type:NestedSelector
+        tableId: RandomSnackTable
+      - !type:NestedSelector
+        tableId: SmokablesTable
+      - !type:NestedSelector
+        tableId: FoodRandomCakeTable
+      - !type:NestedSelector
+        tableId: FillHydroCoJuiceRandomTin
+      - !type:NestedSelector
+        tableId: FillRandomAlcoholicBottle
+      - !type:NestedSelector
+        tableId: RandomSatchelCannabisTable
+      - !type:NestedSelector
+        tableId: RandomSatchelTobaccoTable
+      - !type:NestedSelector
+        tableId: RandomSatchelBurgerTable
+      - !type:NestedSelector
+        tableId: RandomSatchelAlcoholTable
+    # fun
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: SalvageInstrumentTable
+      - !type:NestedSelector
+        tableId: AllToysTable
+      - !type:NestedSelector
+        tableId: SlipTable
+      - !type:NestedSelector
+        tableId: RandomSatchelFunnyTable
+      - !type:NestedSelector
+        tableId: RandomSatchelPartyTable
+    # loot
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: RingTableCommon
+      - !type:NestedSelector
+        weight: 0.5
+        tableId: RingTableRare
+      - !type:NestedSelector
+        tableId: SalvageTreasureCommon
+      - !type:NestedSelector
+        tableId: SalvageTreasureUncommon
+      - !type:NestedSelector
+        weight: 0.5
+        tableId: SalvageTreasureRare
+      - !type:NestedSelector
+        weight: 0.1
+        tableId: SalvageTreasureLegendary
+      - !type:NestedSelector
+        tableId: TreasureCoinPile
+      - !type:NestedSelector
+        weight: 0.25
+        tableId: TreasureCoinPileRare
+    # critters
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: SmallCritterEntityTable
+      - !type:NestedSelector
+        weight: 0.5
+        tableId: RareFishTable
+      - !type:NestedSelector
+        tableId: WaterFishTable
+    # misc
+    - !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: RandomSatchelPayloadTable
+      - !type:NestedSelector
+        tableId: RandomSatchelWeaponTable
+      - !type:NestedSelector
+        tableId: RandomSatchelKeysTable
+      - !type:NestedSelector
+        tableId: RandomSatchelImplantersTable
+      - !type:NestedSelector
+        tableId: RandomSatchelSyndicateTable
+    # admin tears
+    - !type:GroupSelector
+      weight: 0.0001
+      children:
+      - !type:NestedSelector
+        tableId: RandomSuperweaponTable
+      - !type:NestedSelector
+        tableId: AdvancedWeaponTable
+      - !type:NestedSelector
+        tableId: NT3Table
+    #Use as fallback
+    - !type:NestedSelector
+      weight: 0.01
+      tableId: RandomItemTable
+    - !type:NestedSelector
+      weight: 0.05
+      tableId: AdditionalPresentsTable
+
+- type: entityTable
+  id: AdditionalPresentsTable
+  table: !type:GroupSelector
+    children:
+    # tools and gadgets
+    - !type:GroupSelector
+      children:
+      - id: HandTeleporter
+      - id: HandheldGPSBasic
+      - id: ClothingBeltUtilityFilled
+      - id: ClothingMaskGasExplorer
+      - id: ChameleonProjector
+      - id: ClothingMaskGasVoiceChameleon
+      - id: ToolboxEmergencyFilled
+      - id: ToolboxElectricalFilled
+      - id: ToolboxArtisticFilled
+      - id: ToolboxMechanicalFilled
+      - id: ToolboxSyndicateFilled
+      - id: ToolboxGoldFilled
+      - id: ToolboxMechanicalFilledAllTools
+      - id: FoolboxFilled
+      - id: WelderIndustrial
+      - id: WelderExperimental
+      - id: JetpackBlueFilled
+      - id: JetpackBlackFilled
+      - id: JetpackMiniFilled
+      - id: JetpackVoidFilled
+      - id: HandheldHealthAnalyzer
+      - id: JetpackXenoborg
+        weight: 0.001
+    # chems
+    - !type:GroupSelector
+      children:
+      - id: MedkitFilled
+      - id: MedkitBurnFilled
+      - id: MedkitBruteFilled
+      - id: MedkitToxinFilled
+      - id: MedkitOxygenFilled
+      - id: MedkitRadiationFilled
+      - id: MedkitAdvancedFilled
+      - id: MedkitCombatFilled
+      - id: StimkitFilled
+      - id: HealingToolbox
+      # Rare
+      - !type:GroupSelector
+        weight: 0.2
+        children:
+        - id: PillRomerol
+        - id: SyringeStimulants
+        - id: Hypospray
+        - id: AdvancedJetInjector
+        - id: SyndiHypo
+        - id: AdvancedJetInjector
+        - id: AntiPoisonMedipen
+        - id: BruteAutoInjector
+        - id: BurnAutoInjector
+        - id: RadAutoInjector
+        - id: PunctAutoInjector
+        - id: PyraAutoInjector
+        - id: AirlossAutoInjector
+        - id: SpaceMedipen
+        - id: Stimpack
+        - id: CombatMedipen
+        - id: WehMedipen
+    # weapons
+    - !type:GroupSelector
+      children:
+      - id: WeaponShotgunDoubleBarreledRubber
+      - id: WeaponRevolverDeckard
+    # gear
+    - !type:GroupSelector
+      children:
+      - id: ClothingUniformJumpsuitOperative
+      - id: ClothingOuterHardsuitEVA
+      - id: ClothingHeadHelmetEVA
+      - id: ClothingHeadHelmetEVALarge
+      - id: ClothingOuterHardsuitPirateEVA
+      - id: ClothingBeltMilitaryWebbing
+      - id: ClothingHandsGlovesCombat
+      - id: ClothingShoesBootsCombat
+      - id: ClothingShoesBootsMagAdv
+      - id: ClothingShoesBootsMagBlinding
+      - id: ClothingShoesBootsMag
+      - id: ClothingShoesBootsMagSyndie
+      - id: ClothingBackpackSatchelSmugglerUnanchored
+      - id: ClothingHeadHatCatEars
+    # Misc
+    - !type:GroupSelector
+      weight: 0.01
+      children:
+      - id: ComplexXenoArtifactItem
+      - id: ToolDebug
+      - id: ClothingBackpackDebug2
+      - id: ClothingBackpackDebug3
+      - id: DebugItemShapeWeird
+      - id: BottomlessLube
+      - id: BedsheetInvisibilityCloak
+      - id: ClothingHandsGlovesColorYellowUnsulated
+      - id: ClothingEyesTelegnosisSpectacles
+      - id: ClothingOuterHardsuitSyndieReverseEngineered
