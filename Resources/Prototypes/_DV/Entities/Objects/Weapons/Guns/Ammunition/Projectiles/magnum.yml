@@ -7,6 +7,6 @@
   - type: Projectile
     damage:
       types:
-        Blunt: 3
+        Blunt: 12 # 36 damage to stun
   - type: StaminaDamageOnCollide
     damage: 35 # 3 hits to stun cuz revolver

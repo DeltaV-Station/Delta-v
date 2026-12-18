@@ -7,4 +7,6 @@
   - type: Projectile
     damage:
       types:
-        Blunt: 3
+        Blunt: 6 # 42 damage to stun
+  - type: StaminaDamageOnCollide
+    damage: 16 # dare i say 7 feels fair for pistol rounds
