@@ -98,3 +98,26 @@
   - type: ConditionalSpawner
     prototypes:
     - MobPossumPoppy
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGnome
+  name: gnome spawner
+  suffix: Ghost Role
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - state: gnome
+        sprite: _DV/Mobs/Animals/gnome.rsi
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      prob: 0.5
+      children:
+      - id: MobGnome
+        weight: 5
+        amount: !type:RangeNumberSelector
+          range: 1, 3
+      - id: MobGnome
+        amount: !type:RangeNumberSelector
+          range: 4, 8
