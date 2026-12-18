@@ -141,6 +141,12 @@
   - type: GunSpreadModifier
     spread: 0.4
   - type: GunRequiresWield
+  - type: Clothing
+    sprite: _DV/Objects/Weapons/Guns/Shotguns/deadeye.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
 
 - type: entity
   parent: [ BaseWeaponShotgun, BaseGunWieldable ]
@@ -154,8 +160,18 @@
     sprite: _DV/Objects/Weapons/Guns/Shotguns/bulldozer.rsi
   - type: Gun
     fireRate: 3
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
   - type: BallisticAmmoProvider
     capacity: 6
   - type: GunSpreadModifier
     spread: 1.1
   - type: GunRequiresWield
+  - type: Clothing
+    sprite: _DV/Objects/Weapons/Guns/Shotguns/bulldozer.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
