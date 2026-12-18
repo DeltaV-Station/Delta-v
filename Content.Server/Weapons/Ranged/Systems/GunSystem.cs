@@ -21,6 +21,7 @@ using Robust.Shared.Random;
 using Content.Shared.Interaction; // Frontier
 using Content.Shared.Examine; // Frontier
 using Content.Shared.Power; // Frontier
+using Content.Shared._DV.Weapons.Ranged; // DeltaV
 
 namespace Content.Server.Weapons.Ranged.Systems;
 
@@ -80,6 +81,14 @@ public sealed partial class GunSystem : SharedGunSystem
         var mapDirection = toMap - fromMap.Position;
         var mapAngle = mapDirection.ToAngle();
         var angle = GetRecoilAngle(Timing.CurTime, gun, mapDirection.ToAngle());
+
+        // Begin DeltaV - add a gun inaccuracy event for PlayerAccuracyModifierSystem
+        var inaccuracy = new GunInaccuracyEvent();
+        if (user is { } userVal)
+            RaiseLocalEvent(userVal, ref inaccuracy);
+
+        angle += inaccuracy.Angle;
+        // End DeltaV - add a gun inaccuracy event for PlayerAccuracyModifierSystem
 
         // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.
         var fromEnt = MapManager.TryFindGridAt(fromMap, out var gridUid, out _)
@@ -172,15 +181,15 @@ public sealed partial class GunSystem : SharedGunSystem
             Shooter = user, //starlight
         });
 
-        void CreateAndFireProjectiles(EntityUid ammoEnt, AmmoComponent ammoComp)
+        void CreateAndFireProjectiles(EntityUid ammoEnt, AmmoComponent ammoComp) 
         {
             if (TryComp<ProjectileSpreadComponent>(ammoEnt, out var ammoSpreadComp))
             {
                 var spreadEvent = new GunGetAmmoSpreadEvent(ammoSpreadComp.Spread);
                 RaiseLocalEvent(gun, ref spreadEvent);
 
-                var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2,
-                    mapAngle + spreadEvent.Spread / 2, ammoSpreadComp.Count);
+                var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2 + inaccuracy.Angle,
+                    mapAngle + spreadEvent.Spread / 2 + inaccuracy.Angle, ammoSpreadComp.Count); // DeltaV - use inaccuracy for spread projectiles
 
                 ShootOrThrow(ammoEnt, angles[0].ToVec(), gunVelocity, gun, user);
                 shotProjectiles.Add(ammoEnt);
