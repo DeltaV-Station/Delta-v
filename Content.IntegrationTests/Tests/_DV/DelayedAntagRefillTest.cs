@@ -6,7 +6,6 @@ using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._DV;
 
@@ -21,7 +20,7 @@ public sealed class DelayedAntagRefillTest : AntagTest
     private const int Delay = 5;
     private const int AntagCount = 3;
     private const int PlayerCount = 6;
-    private static readonly EntProtoId RuleId = "DelayedAntagRefillTestRule";
+    private const string RuleId = "DelayedAntagRefillTestRule";
 
     // Uses the existing Traitor preference since the test only needs players to opt in
     [TestPrototypes]
