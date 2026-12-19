@@ -126,8 +126,8 @@
 
 - type: entity
   parent: [ BaseWeaponShotgun, BaseGunWieldable ]
-  id: WeaponShotgunDeadeye 
-  name: deadeye 
+  id: WeaponShotgunDeadeye
+  name: deadeye
   description: A shotgun favored by those looking for accuracy. Boasts a tighter pellet spread due to the long barrel.
   components:
   - type: Item
@@ -152,8 +152,8 @@
 - type: entity
   parent: [ BaseWeaponShotgun, BaseGunWieldable ]
   id: WeaponShotgunBulldozer
-  name: bulldozer 
-  description: A rugged short shotgun. Compact and deadly, but also an absolute menace to control considering the high fire rate. 
+  name: bulldozer
+  description: A rugged short shotgun. Compact and deadly, but also an absolute menace to control considering the high fire rate.
   components:
   - type: Item
     shape:
