@@ -63,9 +63,6 @@
   components:
   - type: Item
     size: Small
-  - type: Solution #Delta-V: revert to smaller glass sizes
-    solution:
-      maxVol: 20
   - type: Sprite
     sprite: Objects/Consumable/Drinks/glass_coupe_shape.rsi
   - type: SolutionContainerVisuals
