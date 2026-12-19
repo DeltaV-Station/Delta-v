@@ -12,13 +12,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Goobstation.Factory;
 
-public sealed class AutomationSystem : EntitySystem
+public sealed partial class AutomationSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
-    [Dependency] private readonly EntityQuery<AutomationSlotsComponent> _slotsQuery = default!;
-    [Dependency] private readonly EntityQuery<AutomatedComponent> _automatedQuery = default!;
+    [Dependency] private EntityQuery<AutomationSlotsComponent> _slotsQuery = default!;
+    [Dependency] private EntityQuery<AutomatedComponent> _automatedQuery = default!;
 
     private List<EntProtoId> _automatable = new();
     /// <summary>

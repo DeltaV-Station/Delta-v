@@ -19,11 +19,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server._DV.StationEvents.GameRules;
 
-public sealed class DebrisSpawnerRule : StationEventSystem<DebrisSpawnerRuleComponent>
+public sealed partial class DebrisSpawnerRule : StationEventSystem<DebrisSpawnerRuleComponent>
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
 
     public override void Initialize()
     {
