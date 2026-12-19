@@ -101,7 +101,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         if (_roundEnd.LastCountdownStart is { } start && _roundEnd.ExpectedShuttleLength is { } expected)
         {
             // Check if the point of no return has not yet been reached
-            TimeSpan expectedTurningPoint = start + (expected * recallThreshold);
+            TimeSpan expectedTurningPoint = start + (expected * (1f - recallThreshold));
             if (_timing.CurTime < expectedTurningPoint)
                 // If it has not been reached, we set the expected turning point to be used in the Update() method
                 _expectedTurningPoint = expectedTurningPoint;
