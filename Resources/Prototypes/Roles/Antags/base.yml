@@ -11,6 +11,16 @@
   - ERTMedical
   - ERTJanitor
   - CBURN
+  # DeltaV
+  - CentralCommandIntern
+  - SRTAgent
+  - RoleK9Officer
+  - RoleLaika
+  - RoleShiva
+  - RoleSilvia
+  - RoleIfrit
+  - RoleCarpy
+  # DeltaV end
   blacklist:
     components:
     - AntagImmune
@@ -45,9 +55,10 @@
   id: InternBlacklistedAntag
   jobBlacklist:
   - SecurityCadet
-  - MedicalIntern
-  - ResearchAssistant
-  - TechnicalAssistant
+# DeltaV - our learner roles can be antag
+#  - MedicalIntern
+#  - ResearchAssistant
+#  - TechnicalAssistant
   - Visitor
 
 # Security
@@ -63,6 +74,7 @@
   - SecurityOfficer
   - SecurityCadet
   - PrisonGuard # DeltaV - prison guard is part of sec
+  - Armorer # DeltaV
 
 - type: antagSpecifier
   abstract: true
