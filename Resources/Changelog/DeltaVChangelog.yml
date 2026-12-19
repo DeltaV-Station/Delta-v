@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Sugarcane
-  changes:
-  - message: Paper can no longer be attached to nuclear reactor flatpacks
-    type: Fix
-  id: 2271
-  time: '2026-05-04T08:55:22.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5747
 - author: Velcroboy
   changes:
   - message: 'The Hive: Removed superweapon fun!'
@@ -4412,4 +4405,19 @@
   id: 2770
   time: '2026-12-18T21:26:10.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6903
+- author: MilonPL
+  changes:
+  - message: Armorers, attorneys, CentComm interns, SRT agents, pets and K9s can no
+      longer become antagonists.
+    type: Fix
+  - message: Syndicate refugees can no longer roll antagonist roles.
+    type: Fix
+  - message: Mindshielded crew can no longer become sleeper agents.
+    type: Fix
+  - message: Medical interns, research assistants and technical assistants can become
+      antagonists again.
+    type: Fix
+  id: 2771
+  time: '2026-12-19T00:19:02.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6905
 Order: 1
