@@ -1,7 +1,7 @@
 - type: entity
   name: adder plasma bolt
   id: BulletPlasmaAdder
-  parent: BaseBullet
+  parent: [SolutionVapor, SolutionSmall, BaseBullet] # DeltaV - solution refactor
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
