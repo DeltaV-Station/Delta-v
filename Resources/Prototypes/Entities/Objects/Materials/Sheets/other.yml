@@ -100,7 +100,7 @@
     count: 1
 
 - type: entity
-  parent: SheetOtherBase
+  parent: [SheetOtherBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetPlastic
   name: plastic
   suffix: Full
@@ -136,6 +136,8 @@
         Quantity: 5
       - ReagentId: Phosphorus
         Quantity: 5
+  - type: QuickConstructable # DEN quick construction
+    category: Plastic
 
 - type: entity
   parent: SheetPlastic
