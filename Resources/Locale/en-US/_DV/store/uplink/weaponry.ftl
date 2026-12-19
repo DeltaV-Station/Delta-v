@@ -29,3 +29,12 @@ uplink-pacifier-bundle-desc = A compact grenade launcher that fires cluster bomb
 
 uplink-akm-bundle-name = AKM Bundle
 uplink-akm-bundle-desc = An ancient relic of a rifle that can still take a beating. Comes bundled with 2 spare .30 rifle magazines.
+
+uplink-executioner-name = Executioner
+uplink-executioner-desc = An impractical three shot revolver that uses shotgun shells. Good if you want to look cool.
+
+uplink-bulldozer-bundle-name = Bulldozer Bundle
+uplink-bulldozer-bundle-desc = A bundle with a high fire rate shotgun with poor accuracy and an extra box of shells.
+
+uplink-deadeye-bundle-name = Deadeye Bundle
+uplink-deadeye-bundle-desc = A bundle with a lower fire rate shotgun with great accuracy and an extra box of shells

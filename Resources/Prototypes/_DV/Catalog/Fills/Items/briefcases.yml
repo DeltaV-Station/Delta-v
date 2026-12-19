@@ -89,3 +89,39 @@
         - id: WeaponSubMachineGunAnaconda
         - id: MagazineLightRifleBox
         - id: MagazineLightRifleBox
+
+- type: entity
+  parent: BriefcaseSyndie
+  id: BriefcaseSyndieDeadeyeBundleFilled
+  suffix: Syndicate, Deadeye Bundle
+  components:
+  - type: Item
+    size: Ginormous
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,6,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponShotgunDeadeye
+        - id: BoxLethalshot
+
+- type: entity
+  parent: BriefcaseSyndie
+  id: BriefcaseSyndieBulldozerBundleFilled
+  suffix: Syndicate, Bulldozer Bundle
+  components:
+  - type: Item
+    size: Ginormous
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,6,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponShotgunBulldozer
+        - id: BoxLethalshot

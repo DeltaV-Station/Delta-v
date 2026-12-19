@@ -128,6 +128,7 @@
   parent: [ BaseWeaponShotgun, BaseGunWieldable ]
   id: WeaponShotgunDeadeye 
   name: deadeye 
+  description: A shotgun favored by those looking for accuracy. Boasts a tighter pellet spread due to the long barrel.
   components:
   - type: Item
     shape:
@@ -152,6 +153,7 @@
   parent: [ BaseWeaponShotgun, BaseGunWieldable ]
   id: WeaponShotgunBulldozer
   name: bulldozer 
+  description: A rugged short shotgun. Compact and deadly, but also an absolute menace to control considering the high fire rate. 
   components:
   - type: Item
     shape:
@@ -167,7 +169,7 @@
   - type: BallisticAmmoProvider
     capacity: 6
   - type: GunSpreadModifier
-    spread: 1.1
+    spread: 1.2
   - type: GunRequiresWield
   - type: Clothing
     sprite: _DV/Objects/Weapons/Guns/Shotguns/bulldozer.rsi
