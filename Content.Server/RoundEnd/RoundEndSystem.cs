@@ -266,6 +266,7 @@ namespace Content.Server.RoundEnd
 
             LastCountdownStart = null;
             ExpectedCountdownEnd = null;
+            CantRecall = false; // Delta V - Allow crew to call the shuttle after an unrecallable shuttle was force recalled via command
             ActivateCooldown();
             RaiseLocalEvent(RoundEndSystemChangedEvent.Default);
 
