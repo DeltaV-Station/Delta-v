@@ -96,7 +96,7 @@ namespace Content.Shared.Chemistry
     [Serializable, NetSerializable]
     public sealed class ChemMasterSortingTypeCycleMessage : BoundUserInterfaceMessage;
 
-    // Begin DeltaV - Base 12 chemistry
+    // Begin DeltaV - Classic chem buttons
     public enum ChemMasterReagentAmount
     {
         U1 = 1,
@@ -104,7 +104,6 @@ namespace Content.Shared.Chemistry
         U10 = 10,
         U15 = 15,
         U20 = 20,
-        U25 = 25,
         U30 = 30,
         U40 = 40,
         U50 = 50,
@@ -113,7 +112,7 @@ namespace Content.Shared.Chemistry
         U120 = 120,
         All,
     }
-    // End DeltaV - Base 12 chemistry
+    // End DeltaV - Classic chem buttons
 
     public enum ChemMasterDrawSource
     {

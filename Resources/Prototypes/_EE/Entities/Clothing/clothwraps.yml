@@ -1,11 +1,10 @@
 - type: entity
-  parent: Clothing
+  parent: ClothingShoesBaseButcherable
   id: ClothingClothWrap
   name: cloth wraps
   description: A roll of treated canvas used for wrapping claws or paws.
   components:
   - type: Item
-    size: Small
     storedRotation: -90
   - type: Sprite
     sprite: _EE/Clothing/Shoes/Misc/clothWrap.rsi
@@ -18,19 +17,8 @@
   - type: Construction
     graph: ClothingClothWrap
     node: shoes
-  - type: Butcherable
-    butcheringType: Knife
-    spawned:
-    - id: MaterialCloth1
-      amount: 1
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
-  - type: Tag
-    tags:
-    - ClothMade
-    - WhitelistChameleon
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 30

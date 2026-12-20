@@ -5,36 +5,28 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Database;
 using Content.Shared._DV.Salvage.Components;
 using Content.Shared._DV.Salvage.Systems;
-using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Maths;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
-using System.Numerics;
+using Robust.Shared.Random;
 
 namespace Content.Server._DV.Salvage.Systems;
 
-public sealed class ShelterCapsuleSystem : SharedShelterCapsuleSystem
+public sealed partial class ShelterCapsuleSystem : SharedShelterCapsuleSystem
 {
-    [Dependency] private readonly DungeonSystem _dungeon = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
+    [Dependency] private DungeonSystem _dungeon = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SmokeSystem _smoke = default!;
+
+    [Dependency] private EntityQuery<FixturesComponent> _fixturesQuery = default!;
 
     public static readonly EntProtoId SmokePrototype = "Smoke";
 
-    private EntityQuery<FixturesComponent> _fixturesQuery;
     private HashSet<EntityUid> _entities = new();
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _fixturesQuery = GetEntityQuery<FixturesComponent>();
-    }
 
     protected override LocId? TrySpawnRoom(Entity<ShelterCapsuleComponent> ent)
     {
@@ -70,7 +62,7 @@ public sealed class ShelterCapsuleSystem : SharedShelterCapsuleSystem
             grid,
             origin,
             room,
-            new Random(),
+            new RobustRandom(),
             null,
             clearExisting: true); // already checked for mobs and structures here
 

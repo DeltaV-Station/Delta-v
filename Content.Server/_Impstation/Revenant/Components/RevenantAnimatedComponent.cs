@@ -2,6 +2,7 @@ using System.Threading;
 using Content.Server._Impstation.Revenant.EntitySystems;
 using Content.Shared.Revenant.Components;
 using Robust.Shared.GameStates;
+using Robust.Shared.Physics;
 
 namespace Content.Server._Impstation.Revenant.Components;
 
@@ -21,6 +22,11 @@ public sealed partial class RevenantAnimatedComponent : Component
     /// Removed when the item becomes inanimate.
     /// </summary>
     public List<Component> AddedComponents = new();
+
+    /// <summary>
+    /// The kind of physics type it was before being animated.
+    /// </summary>
+    public BodyType PreviousBodyType;
 
     /// <summary>
     /// When the item should become inanimate. If null,
