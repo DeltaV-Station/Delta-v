@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 270.1.0
+  engineVersion: 277.2.7
   forkId: ""
   forkVersion: ""
-  time: 06/07/2026 17:52:38
-  entityCount: 44441
+  time: 12/18/2026 21:59:33
+  entityCount: 44442
 maps:
 - 18185
 grids:
@@ -30085,84 +30085,6 @@ entities:
     - type: Transform
       pos: 80.69027,36.716953
       parent: 2
-- proto: ArrivalsShuttleTimer
-  entities:
-  - uid: 4255
-    components:
-    - type: Transform
-      pos: -3.5,-30.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 15926
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -0.5,80.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 25096
-    components:
-    - type: Transform
-      pos: -4.5,-49.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 25187
-    components:
-    - type: Transform
-      pos: 7.5,-49.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 27243
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -91.5,19.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 27244
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -90.5,19.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 29189
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -91.5,-2.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 29190
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -90.5,-2.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 30497
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -19.5,60.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 34759
-    components:
-    - type: Transform
-      pos: 6.5,-30.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
 - proto: ArtifactFragment1
   entities:
   - uid: 36098
@@ -112154,13 +112076,6 @@ entities:
     - type: Transform
       pos: 18.5,79.5
       parent: 2
-- proto: CrateVendingMachineRestockChefvendFilled
-  entities:
-  - uid: 44887
-    components:
-    - type: Transform
-      pos: 76.5,0.5
-      parent: 2
 - proto: CrayonMime
   entities:
   - uid: 3707
@@ -124560,6 +124475,10 @@ entities:
         path: /Audio/Effects/closetclose.ogg
       openSound: !type:SoundPathSpecifier
         path: /Audio/Effects/closetopen.ogg
+      whitelist:
+        components:
+        - MobState
+        - Item
   - uid: 40121
     components:
     - type: Transform
@@ -137219,6 +137138,14 @@ entities:
     components:
     - type: Transform
       pos: 6.5122967,85.16547
+      parent: 2
+- proto: FloraTreeChristmas02
+  entities:
+  - uid: 43913
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -23.469452,15.242395
       parent: 2
 - proto: FloraTreeConifer
   entities:
@@ -196087,23 +196014,6 @@ entities:
     - type: Transform
       pos: -35.5,62.5
       parent: 2
-- proto: HatSpawner
-  entities:
-  - uid: 21090
-    components:
-    - type: Transform
-      pos: -6.5,-38.5
-      parent: 2
-  - uid: 21091
-    components:
-    - type: Transform
-      pos: -3.5,-18.5
-      parent: 2
-  - uid: 21098
-    components:
-    - type: Transform
-      pos: -61.5,-31.5
-      parent: 2
 - proto: HeatExchanger
   entities:
   - uid: 41594
@@ -206848,6 +206758,14 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 19.428522,86.14931
+      parent: 2
+- proto: OrganHumanLegRight
+  entities:
+  - uid: 35335
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 19.756647,84.235245
       parent: 2
 - proto: OrganHumanStomach
   entities:
@@ -224326,6 +224244,23 @@ entities:
     - type: Transform
       pos: 64.5,-4.5
       parent: 2
+- proto: RandomHatSpawner
+  entities:
+  - uid: 21090
+    components:
+    - type: Transform
+      pos: -6.5,-38.5
+      parent: 2
+  - uid: 21091
+    components:
+    - type: Transform
+      pos: -3.5,-18.5
+      parent: 2
+  - uid: 21098
+    components:
+    - type: Transform
+      pos: -61.5,-31.5
+      parent: 2
 - proto: RandomIngredient
   entities:
   - uid: 27039
@@ -233167,14 +233102,6 @@ entities:
     - type: Transform
       pos: 47.731464,45.64143
       parent: 2
-- proto: RightLegHuman
-  entities:
-  - uid: 35335
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 19.756647,84.235245
-      parent: 2
 - proto: RiotBulletShield
   entities:
   - uid: 5116
@@ -233650,36 +233577,6 @@ entities:
     - type: Transform
       pos: 26.34055,-32.94742
       parent: 2
-- proto: Screen
-  entities:
-  - uid: 1834
-    components:
-    - type: Transform
-      pos: -0.5,8.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 25418
-    components:
-    - type: Transform
-      pos: 8.5,47.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 26879
-    components:
-    - type: Transform
-      pos: -0.5,24.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
-  - uid: 36939
-    components:
-    - type: Transform
-      pos: -15.5,51.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
 - proto: Screwdriver
   entities:
   - uid: 10154
@@ -243021,6 +242918,16 @@ entities:
       parent: 2
 - proto: SpawnPointBorg
   entities:
+  - uid: 39377
+    components:
+    - type: Transform
+      pos: 12.5,14.5
+      parent: 2
+  - uid: 39378
+    components:
+    - type: Transform
+      pos: 16.5,14.5
+      parent: 2
   - uid: 39838
     components:
     - type: Transform
@@ -243490,18 +243397,6 @@ entities:
     components:
     - type: Transform
       pos: 42.5,-22.5
-      parent: 2
-- proto: SpawnPointMedicalBorg
-  entities:
-  - uid: 39377
-    components:
-    - type: Transform
-      pos: 12.5,14.5
-      parent: 2
-  - uid: 39378
-    components:
-    - type: Transform
-      pos: 16.5,14.5
       parent: 2
 - proto: SpawnPointMedicalDoctor
   entities:
@@ -246123,6 +246018,114 @@ entities:
     - type: Transform
       pos: -41.5,-27.5
       parent: 2
+- proto: StatusDisplay
+  entities:
+  - uid: 1834
+    components:
+    - type: Transform
+      pos: -0.5,8.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 25418
+    components:
+    - type: Transform
+      pos: 8.5,47.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26879
+    components:
+    - type: Transform
+      pos: -0.5,24.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 36939
+    components:
+    - type: Transform
+      pos: -15.5,51.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+- proto: StatusDisplayShuttle
+  entities:
+  - uid: 4255
+    components:
+    - type: Transform
+      pos: -3.5,-30.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 15926
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -0.5,80.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 25096
+    components:
+    - type: Transform
+      pos: -4.5,-49.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 25187
+    components:
+    - type: Transform
+      pos: 7.5,-49.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 27243
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -91.5,19.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 27244
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -90.5,19.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 29189
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -91.5,-2.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 29190
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -90.5,-2.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30497
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: -19.5,60.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 34759
+    components:
+    - type: Transform
+      pos: 6.5,-30.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
 - proto: SteelBench
   entities:
   - uid: 2730
@@ -254809,6 +254812,13 @@ entities:
     components:
     - type: Transform
       pos: -25.5,-7.5
+      parent: 2
+- proto: VendingMachineRestockChefvend
+  entities:
+  - uid: 44887
+    components:
+    - type: Transform
+      pos: 76.5,0.5
       parent: 2
 - proto: VendingMachineRestockClothes
   entities:
