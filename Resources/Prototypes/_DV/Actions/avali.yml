@@ -5,7 +5,9 @@
   description: Look further away!
   components:
   - type: Action
-    icon: _Impstation/Interface/Emotes/blink.png
     useDelay: 0.5
+  - type: Sprite
+    layers:
+    - texture: _Impstation/Interface/Emotes/blink.png
   - type: InstantAction
     event: !type:CursorOffsetActionEvent

@@ -9,9 +9,10 @@
     requiresSpeech: false
   - type: Action
     useDelay: 22
-    icon:
-      sprite: Objects/Magic/magicactions.rsi
-      state: jaunt
+  - type: Sprite
+    sprite: Objects/Magic/magicactions.rsi
+    layers:
+    - state: jaunt
   - type: InstantAction
     event: !type:PolymorphActionEvent
       protoId: GnomeMorph

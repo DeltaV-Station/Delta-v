@@ -5,8 +5,11 @@
   description: Fabricate a lollipop that contains a small dose of Omnizine.
   components:
   - type: Action
-    icon: { sprite: _DV/Objects/Consumable/Food/candy.rsi, state: lollipop }
     useDelay: 120
+  - type: Sprite
+    sprite: _DV/Objects/Consumable/Food/candy.rsi
+    layers:
+    - state: lollipop
   - type: InstantAction
     event: !type:FabricateCandyActionEvent
       item: FoodLollipop
@@ -18,9 +21,12 @@
   description: Fabricate a gumball full of sugar and medicine to treat small injuries.
   components:
   - type: Action
-    icon: { sprite: _DV/Objects/Consumable/Food/candy.rsi, state: gumball }
-    iconColor: '#FFAED7'
     useDelay: 40
+  - type: Sprite
+    sprite: _DV/Objects/Consumable/Food/candy.rsi
+    layers:
+    - state: gumball
+      color: '#FFAED7'
   - type: InstantAction
     event: !type:FabricateCandyActionEvent
       item: FoodGumball
@@ -33,9 +39,10 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: pda
     useDelay: 0.5
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: pda
   - type: InstantAction
     event: !type:TogglePdaScreenEvent
