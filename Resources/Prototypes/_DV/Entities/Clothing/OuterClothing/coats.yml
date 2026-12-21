@@ -37,7 +37,7 @@
   - type: AllowSuitStorage
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterCoatOvercoat
   name: overcoat
   description: A warm, dark overcoat, suitable for formal occasions.
@@ -46,8 +46,6 @@
     sprite: _DV/Clothing/OuterClothing/Coats/overcoat.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/overcoat.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -55,7 +53,7 @@
         Heat: 0.75
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterCoatLeatherJacket
   name: leather jacket
   description: A rugged leather jacket, for fashion or for utility.
@@ -64,8 +62,6 @@
     sprite: _DV/Clothing/OuterClothing/Coats/leatherjacket.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/leatherjacket.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -73,7 +69,7 @@
         Heat: 0.75
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterCoatCybersunWindbreaker
   name: cybersun windbreaker
   description: A paramedics windbreaker, sporting the official heraldry of Cybersuns meditech division. Its made of sturdy ballistic fiber.
@@ -82,8 +78,6 @@
     sprite: _DV/Clothing/OuterClothing/Coats/cybersunwindbreaker.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/cybersunwindbreaker.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -94,7 +88,7 @@
   - type: AllowSuitStorage #Syndicate Windbreaker, so gun.
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterCoatHoPFormal
   name: head of personnel's formal jacket
   description: A showy and over-the-top jacket with gold buttons and red trim. More tacky than classy.
@@ -103,11 +97,9 @@
     sprite: _DV/Clothing/OuterClothing/Coats/repcoat.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/repcoat.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterChiefJustice
   name: chief justice's robes
   description: Heavy black robes with magenta and gold trim. It smells old.
@@ -116,11 +108,9 @@
     sprite: _DV/Clothing/OuterClothing/Coats/cjrobe.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/cjrobe.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterCybersunOvercoat
   name: cybersun overcoat
   description: Heavy black robes with magenta and gold trim. It smells old.
@@ -129,8 +119,6 @@
     sprite: _DV/Clothing/OuterClothing/Coats/cybersunovercoat.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/cybersunovercoat.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatRndMysta]
@@ -138,7 +126,7 @@
   name: mystagogue lab coat
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: DetPlatedCoat
   name: detective's long coat
   description: Custom fitted coat worn on top of a plate carrier. Smells like rain and gunpowder.
@@ -155,12 +143,9 @@
         Piercing: 0.65
         Heat: 0.75
   - type: AllowSuitStorage
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
-    heatingCoefficient: 1.1
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterCoatHarbingerCoat
   name: harbinger's leather coat
   description: A loose-fitting leather coat worn by those who take up the title of harbinger.
@@ -179,12 +164,9 @@
         Holy: 0.60
         Soul: 0.60
   - type: AllowSuitStorage
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
-    heatingCoefficient: 1.1
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterCoatNavalCoat
   name: Naval Coat
   description: A thick naval coat with gold trimming for formal occasions.
@@ -193,12 +175,9 @@
     sprite: _DV/Clothing/OuterClothing/Coats/navalcoat.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/navalcoat.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
-    heatingCoefficient: 1.1
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ ClothingOuterStorageBase, TemperatureProtection ]
   id: ClothingOuterDusterCoat
   name: rugged duster
   description: A rugged duster with a bandana scarf made for keeping off the ash and dust. Not much of that up in space though.
@@ -207,8 +186,6 @@
     sprite: _DV/Clothing/OuterClothing/Coats/duster.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/duster.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
   - type: Armor
     modifiers:
       coefficients:
@@ -354,7 +331,7 @@
 ## Paramedic
 
 - type: entity
-  parent: ClothingOuterStorageFoldableBase
+  parent: [ ClothingOuterStorageFoldableBase, TemperatureProtection ]
   id: ClothingOuterCoatParamedicJacket
   name: paramedics jacket
   description: A stylish dark blue jacket decorated with white stripes and cross. Nine out of ten paramedic recommend "Do Not Revive."
@@ -363,9 +340,6 @@
     sprite: _DV/Clothing/OuterClothing/Coats/paramedic.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Coats/paramedic.rsi
-  - type: TemperatureProtection
-    coolingCoefficient: 0.1
-    heatingCoefficient: 1.1
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatParamedicJacket]
