@@ -67,7 +67,6 @@
     organs:
       Torso: OrganSlimePersonTorso
       Head: OrganSlimePersonHead
-      Eyes: OrganSlimePersonEyes # DeltaV - Made custom Slime eye organ
       ArmLeft: OrganSlimePersonArmLeft
       ArmRight: OrganSlimePersonArmRight
       HandRight: OrganSlimePersonHandRight
@@ -269,13 +268,15 @@
     metabolizerTypes: [ Slime ]
     stages: [ Digestion, Bloodstream, Metabolites ]
 
-- type: entity
-  parent: [ OrganBaseEyes, OrganSlimePersonInternal, OrganSlimePersonExternal ]
-  id: OrganSlimePersonEyes
-  components:
-  - type: VisualOrgan
-    data:
-      sprite: Mobs/Customization/eyes.rsi
+# Begin DeltaV - replaced by our marking based slime eyes below
+#- type: entity
+#  parent: [ OrganBaseEyes, OrganSlimePersonInternal, OrganSlimePersonExternal ]
+#  id: OrganSlimePersonEyes
+#  components:
+#  - type: VisualOrgan
+#    data:
+#      sprite: Mobs/Customization/eyes.rsi
+# End DeltaV
 
 - type: entity
   parent: [ OrganBaseLungs, OrganSlimePersonInternal, OrganSlimePersonMetabolizer ]

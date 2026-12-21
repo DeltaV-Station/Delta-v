@@ -8,6 +8,8 @@
   - JobIconQuarterMaster
   - JobIconCargoTechnician
   - JobIconShaftMiner
+  - JobIconCargoAssistant # DeltaV
+  - JobIconCourier # DeltaV
 
 - type: jobIconGroup
   id: CommandIconGroup
@@ -24,6 +26,7 @@
   - JobIconHeadOfSecurity
   - JobIconQuarterMaster
   - JobIconResearchDirector
+  - JobIconChiefJustice # DeltaV
 
 - type: jobIconGroup
   id: EngineeringIconGroup
@@ -36,6 +39,7 @@
   - JobIconStationEngineer
   - JobIconTechnicalAssistant
   - JobIconAtmosphericTechnician
+  - JobIconNuclearScientist # DeltaV
 
 - type: jobIconGroup
   id: MedicalIconGroup
@@ -52,6 +56,7 @@
   - JobIconParamedic
   - JobIconPsychologist
   - JobIconVirologist
+  - JobIconSurgeon # DeltaV
 
 - type: jobIconGroup
   id: ResearchIconGroup
@@ -64,6 +69,7 @@
   - JobIconScientist
   - JobIconResearchAssistant
   - JobIconRoboticist
+  - JobIconForensicMantis # DeltaV
 
 - type: jobIconGroup
   id: SecurityIconGroup
@@ -78,6 +84,8 @@
   - JobIconBrigmedic
   - JobIconDetective
   - JobIconWarden
+  - JobIconPrisonGuard # DeltaV
+  - JobIconSecurityK9Officer # DeltaV
 
 - type: jobIconGroup
   id: ServiceIconGroup
@@ -98,6 +106,7 @@
   - JobIconReporter
   - JobIconServiceWorker
   - JobIconZookeeper
+  - JobIconMartialArtist # DeltaV
 
 # Not exactly service workers, but not civilians either
 - type: jobIconGroup
@@ -137,6 +146,7 @@
   - JobIconERTMedic
   - JobIconERTSecurity
   - JobIconNanotrasen
+  - JobIconCentCommIntern # DeltaV
 
 - type: jobIconGroup
   id: SiliconIconGroup
@@ -176,6 +186,7 @@
   - JobIconSyndicateOperative
   - JobIconWizard
   - JobIconSus
+  - JobIconGladiator # DeltaV
 
 - type: jobIconGroup
   id: AdminIconGroup

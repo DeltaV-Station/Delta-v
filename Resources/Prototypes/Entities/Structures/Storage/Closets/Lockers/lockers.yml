@@ -294,7 +294,7 @@
 # Science
 - type: entity
   id: LockerResearchDirector
-  parent: LockerBaseSecure # DeltaV - replaced the parent (previously LockerBase) with LockerBaseSecure to ensure locker had 75 health instead of 50
+  parent: LockerBase
   name: mystagogue's locker # DeltaV - Epistemics Department replacing Science
   components:
   - type: Appearance

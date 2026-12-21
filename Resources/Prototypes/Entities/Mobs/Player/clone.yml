@@ -95,7 +95,7 @@
   - AnglishAccent
   - SlavicAccent
   # End DeltaV Additions
-  blacklist:
+  equipmentBlacklist:
     components:
     - AttachedClothing # helmets, which are part of the suit
     - Implanter # they will spawn full again, but you already get the implant. And we can't do item slot copying yet

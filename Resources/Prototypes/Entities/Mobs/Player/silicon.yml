@@ -702,7 +702,10 @@
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
   - type: RandomMetadata # Delta V - Gives syndiborgs cool names!
-    nameSegments: [NamesDeathCommando]
+    nameSegments:
+    - NamesDeathCommandoFirst
+    - NamesDeathCommandoLast
+    nameFormat: name-format-standard
 
 - type: entity
   id: PlayerBorgSyndicateAssaultGhostRole
@@ -743,7 +746,10 @@
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
   - type: RandomMetadata # Delta V - Gives syndiborgs cool names!
-    nameSegments: [NamesDeathCommando]
+    nameSegments:
+    - NamesDeathCommandoFirst
+    - NamesDeathCommandoLast
+    nameFormat: name-format-standard
 
 - type: entity
   id: PlayerBorgSyndicateSaboteurGhostRole

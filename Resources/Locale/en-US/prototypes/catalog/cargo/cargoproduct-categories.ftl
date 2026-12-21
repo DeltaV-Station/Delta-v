@@ -15,8 +15,6 @@ cargoproduct-category-name-medical = Medical
 cargoproduct-category-name-science = Science
 cargoproduct-category-name-security = Security
 cargoproduct-category-name-service = Service
-# DeltaV - still used by _DV cargo_shuttle.yml
-cargoproduct-category-name-shuttle = Shuttle
 cargoproduct-category-name-space = Space
 
 cargoproduct-category-name-epistemics = Epistemics

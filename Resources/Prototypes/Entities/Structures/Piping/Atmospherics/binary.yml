@@ -457,7 +457,8 @@
         - sprite: Structures/Piping/Atmospherics/pipe.rsi
           state: pipeBinaryConnectors
           map: [ "enum.PipeVisualLayers.Pipe" ]
-        - state: vent_direction
+        - sprite: Structures/Piping/Atmospherics/vent.rsi # DeltaV - our vent.rsi has no direction overlay
+          state: vent_direction
         - state: vent_off
           map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
     - type: AtmosPipeLayers
