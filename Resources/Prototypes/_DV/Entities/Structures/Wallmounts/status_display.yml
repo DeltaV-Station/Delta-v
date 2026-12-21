@@ -49,29 +49,29 @@
           False: { visible: false }
       enum.DVScreenVisuals.AlertLevel:
         alert_border:
-          green: { state: alert_border_green }
-          blue: { state: alert_border_blue }
-          red: { state: alert_border_red }
-          white: { state: alert_border_white }
-          yellow: { state: alert_border_yellow }
-          violet: { state: alert_border_violet }
-          delta: { state: alert_border_delta }
-          epsilon: { state: alert_border_epsilon }
-          gamma: { state: alert_border_gamma }
-          octarine: { state: alert_border_octarine }
-          zeta: { state: alert_border_zeta }
+          Green: { state: alert_border_green }
+          Blue: { state: alert_border_blue }
+          Red: { state: alert_border_red }
+          White: { state: alert_border_white }
+          Yellow: { state: alert_border_yellow }
+          Violet: { state: alert_border_violet }
+          DeltaNuke: { state: alert_border_delta }
+          Epsilon: { state: alert_border_epsilon }
+          Gamma: { state: alert_border_gamma }
+          Octarine: { state: alert_border_octarine }
+          Zeta: { state: alert_border_zeta }
         alert_status:
-          green: { state: status_display_green }
-          blue: { state: status_display_blue }
-          red: { state: status_display_red }
-          white: { state: status_display_white }
-          yellow: { state: status_display_yellow }
-          violet: { state: status_display_violet }
-          delta: { state: status_display_delta }
-          epsilon: { state: status_display_epsilon }
-          gamma: { state: status_display_gamma }
-          octarine: { state: status_display_octarine }
-          zeta: { state: status_display_zeta }
+          Green: { state: status_display_green }
+          Blue: { state: status_display_blue }
+          Red: { state: status_display_red }
+          White: { state: status_display_white }
+          Yellow: { state: status_display_yellow }
+          Violet: { state: status_display_violet }
+          DeltaNuke: { state: status_display_delta }
+          Epsilon: { state: status_display_epsilon }
+          Gamma: { state: status_display_gamma }
+          Octarine: { state: status_display_octarine }
+          Zeta: { state: status_display_zeta }
       enum.DVScreenVisuals.Content:
         enum.DVTextScreenVisualLayers.Line1:
           Text: { visible: true }

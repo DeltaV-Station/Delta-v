@@ -1,6 +1,6 @@
 using Content.Server._DV.Station.Components;
 using Content.Server._DV.Station.Systems;
-using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Communications;
 using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Systems;
@@ -30,7 +30,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
     }
 
-    private void OnAlertLevelChanged(AlertLevelChangedEvent ev)
+    private void OnAlertLevelChanged(ref AlertLevelChangedEvent ev)
     {
         var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -38,11 +38,8 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
             if (_station.GetOwningStation(uid) != ev.Station)
                 continue;
 
-            var alertLevel = Comp<AlertLevelComponent>(ev.Station);
-            comp.CanSetAlertAt = Timing.CurTime + TimeSpan.FromSeconds(alertLevel.CurrentDelay);
             comp.CurrentAlertLevel = ev.AlertLevel;
-            if (alertLevel.IsLevelLocked)
-                comp.CanSetAlertAt = null;
+            comp.CanSetAlertAt = GetCanSetAlertAt(ev.Station);
             Dirty(uid, comp);
         }
     }
@@ -82,15 +79,9 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         if (!TryComp<AlertLevelComponent>(station, out var alertLevel))
             return;
 
-        ent.Comp.CurrentAlertLevel = alertLevel.CurrentLevel;
-        var proto = ProtoMan.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype);
-        foreach (var (name, detail) in proto.Levels)
-        {
-            ent.Comp.AlertLevels.Add(new($"alert-level-{name}", $"alert-level-{name}-announcement", name, !detail.DisableSelection, detail.Color));
-        }
-        ent.Comp.CanSetAlertAt = Timing.CurTime + TimeSpan.FromSeconds(alertLevel.CurrentDelay);
-        if (alertLevel.IsLevelLocked)
-            ent.Comp.CanSetAlertAt = null;
+        ent.Comp.CurrentAlertLevel = alertLevel.CurrentAlertLevel;
+        ent.Comp.AlertLevels = new(alertLevel.AvailableAlertLevels);
+        ent.Comp.CanSetAlertAt = GetCanSetAlertAt((station, alertLevel));
         ent.Comp.ShuttlesCallable = ShuttlesCallable();
 
         ent.Comp.ExpectedEvacuationArrival = _roundEnd.ExpectedCountdownEnd;
@@ -122,6 +113,14 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         return !(left.TotalSeconds / expected.TotalSeconds < recallThreshold);
     }
 
+    private TimeSpan? GetCanSetAlertAt(Entity<AlertLevelComponent?> station)
+    {
+        if (!Resolve(station, ref station.Comp, false) || station.Comp.IsLevelLocked)
+            return null;
+
+        return Timing.CurTime + _alertLevel.GetAlertLevelDelay(station);
+    }
+
     protected override void OnAlertLevel(Entity<DVCommunicationsConsoleComponent> ent, ref DVCommunicationsConsoleAlertLevelMessage args)
     {
         base.OnAlertLevel(ent, ref args);
@@ -132,7 +131,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         if (_station.GetOwningStation(ent) is not { } station)
             return;
 
-        _alertLevel.SetLevel(station, args.AlertLevel, true, true);
+        _alertLevel.SetLevel(station, args.AlertLevel);
         AdminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(args.Actor):player} has set the alert level to {args.AlertLevel:level} on {ToPrettyString(station):station} using {ToPrettyString(ent):console}");
     }
 

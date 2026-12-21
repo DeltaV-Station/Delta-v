@@ -1,4 +1,4 @@
-using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Screens.Components;
 using Content.Shared._DV.Communications;
 using Content.Shared._DV.Screens;
@@ -95,7 +95,7 @@ public sealed partial class DVScreenSystem : DVSharedScreenSystem
         UpdateVisuals(ent);
     }
 
-    private void OnAlertLevelChanged(AlertLevelChangedEvent ev)
+    private void OnAlertLevelChanged(ref AlertLevelChangedEvent ev)
     {
         var query = EntityQueryEnumerator<DVScreenComponent>();
         while (query.MoveNext(out var uid, out var screen))
