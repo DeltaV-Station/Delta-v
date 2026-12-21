@@ -1,7 +1,12 @@
-namespace Content.Server.Speech.Components;
+using Content.Shared._DV.Speech.EntitySystems;
+using Content.Shared.Speech.Components;
+using Robust.Shared.GameStates;
 
-[RegisterComponent]
-public sealed partial class SlavicAccentComponent : Component
+namespace Content.Shared._DV.Speech.Components;
+
+[RegisterComponent, NetworkedComponent]
+[Access(typeof(SlavicAccentSystem))]
+public sealed partial class SlavicAccentComponent : BaseAccentComponent
 {
     /// <summary>
     /// The chance (0.0 to 1.0) that articles like "the", "a", "an" will be removed from sentences, default is 80%.

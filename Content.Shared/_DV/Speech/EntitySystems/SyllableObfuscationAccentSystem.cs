@@ -1,30 +1,26 @@
 using System.Linq;
 using System.Text;
-using Content.Server._DV.Speech.Components;
+using Content.Shared._DV.Speech.Components;
 using Content.Shared._DV.Speech.Prototypes;
-using Content.Shared.Speech;
 using Content.Shared.GameTicking;
+using Content.Shared.Speech.EntitySystems;
+using Robust.Shared.Prototypes;
 
-namespace Content.Server._DV.Speech.EntitySystems;
+namespace Content.Shared._DV.Speech.EntitySystems;
 
-public sealed partial class SyllableObfuscationAccentSystem : EntitySystem
+public sealed partial class SyllableObfuscationAccentSystem : RelayAccentSystem<SyllableObfuscationAccentComponent>
 {
     [Dependency] private SharedGameTicker _ticker = default!;
 
-    public override void Initialize()
+    public override string Accentuate(string message, Entity<SyllableObfuscationAccentComponent>? ent = null)
     {
-        SubscribeLocalEvent<SyllableObfuscationAccentComponent, AccentGetEvent>(OnAccent);
-    }
-
-    private void OnAccent(EntityUid uid, SyllableObfuscationAccentComponent component, AccentGetEvent args)
-    {
-        args.Message = ApplyReplacements(args.Message, component.Accent);
+        return ent is { } accent ? ApplyReplacements(message, accent.Comp.Accent) : message;
     }
 
     // stolen and slightly modified from EE: Content.Shared/_EinsteinEngines/Language/ObfuscationMethods.cs
-    public string ApplyReplacements(string message, string accent)
+    public string ApplyReplacements(string message, ProtoId<SyllableObfuscationAccentPrototype> accent)
     {
-        if (!ProtoMan.TryIndex<SyllableObfuscationAccentPrototype>(accent, out var prototype))
+        if (!ProtoMan.TryIndex(accent, out var prototype))
             return message;
 
         StringBuilder builder = new();
@@ -78,7 +74,7 @@ public sealed partial class SyllableObfuscationAccentSystem : EntitySystem
         }
         var result = builder.ToString();
         if (!string.IsNullOrEmpty(result)) // capitalize first character since capitals are lost from ic.punctuation
-            result = char.ToUpperInvariant(result[0]) + result.Substring(1);
+            result = result[0].ToString().ToUpperInvariant() + result.Substring(1); // char + string (even char.ToString() + string) lowers to a ReadOnlySpan ctor the sandbox blocks
         return result;
     }
 
