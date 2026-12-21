@@ -103,7 +103,8 @@
     title: objective-condition-maroon-person-title
   - type: PickRandomPerson
     conditions:
-    - !type:ObjectiveImmuneFilter # DeltaV
+    - !type:ObjectiveImmuneCondition # DeltaV
+      inverted: true
   - type: KillPersonCondition
     requireMaroon: true
 
@@ -167,7 +168,8 @@
       whitelist:
         components:
         - TraitorRole
-    - !type:ObjectiveImmuneFilter # DeltaV
+    - !type:ObjectiveImmuneCondition # DeltaV
+      inverted: true
     # Can't have multiple objectives to help/save the same person
     - !type:ObjectiveTargetCondition
       inverted: true
@@ -199,7 +201,8 @@
       whitelist:
         components:
         - HelpProgressCondition
-    - !type:ObjectiveImmuneFilter # DeltaV
+    - !type:ObjectiveImmuneCondition # DeltaV
+      inverted: true
     # Can't have multiple objectives to help/save the same person
     - !type:ObjectiveTargetCondition
       inverted: true
