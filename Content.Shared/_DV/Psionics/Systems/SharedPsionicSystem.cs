@@ -67,7 +67,7 @@ public abstract partial class SharedPsionicSystem : EntitySystem
         // If all were removed, remove the psionic component.
         if (!ev.AllRemoved)
         {
-            Popup.PopupEntity(Loc.GetString("psionic-partly-mindbrokenpsionic-partly-mindbroken"), psionic, psionic, PopupType.Medium);
+            Popup.PopupEntity(Loc.GetString("psionic-partly-mindbroken"), psionic, psionic, PopupType.Medium);
             return;
         }
 
