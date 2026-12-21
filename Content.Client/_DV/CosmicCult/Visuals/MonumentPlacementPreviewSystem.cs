@@ -28,7 +28,6 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private TransformSystem _transform = default!;
@@ -147,7 +146,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         _cancellationTokenSource = new CancellationTokenSource();
         //it's probably inefficient to make a new one every time, but this'll be happening like four times a round maybe
         //massive ctor because iocmanager hates me
-        _cachedOverlay = new MonumentPlacementPreviewOverlay(EntityManager, _player, _proto, _timing, ent.Comp.Tier);
+        _cachedOverlay = new MonumentPlacementPreviewOverlay(EntityManager, _player, ProtoMan, _timing, ent.Comp.Tier);
         _overlay.AddOverlay(_cachedOverlay);
 
         StartTimers(confirmableAction, _cancellationTokenSource, _cachedOverlay);

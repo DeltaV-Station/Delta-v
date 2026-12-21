@@ -12,7 +12,6 @@ namespace Content.Shared._DV.ChronicPain.EntitySystems;
 public abstract partial class SharedChronicPainSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] protected IPrototypeManager ProtoManager = default!;
     [Dependency] protected IRobustRandom RobustRandom = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] protected StatusEffectsSystem StatusEffects = default!;
@@ -86,7 +85,7 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
         if (IsChronicPainSuppressed((entity.Owner, entity.Comp)))
             return;
 
-        if (!ProtoManager.TryIndex(entity.Comp.DatasetPrototype, out var dataset))
+        if (!ProtoMan.TryIndex(entity.Comp.DatasetPrototype, out var dataset))
             return;
 
         var effects = dataset.Values;

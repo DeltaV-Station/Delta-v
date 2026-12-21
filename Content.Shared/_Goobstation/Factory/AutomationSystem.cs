@@ -14,7 +14,6 @@ namespace Content.Shared._Goobstation.Factory;
 
 public sealed partial class AutomationSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
 
     [Dependency] private EntityQuery<AutomationSlotsComponent> _slotsQuery = default!;
@@ -92,7 +91,7 @@ public sealed partial class AutomationSystem : EntitySystem
     {
         _automatable.Clear();
         var factory = EntityManager.ComponentFactory;
-        foreach (var proto in _proto.EnumeratePrototypes<EntityPrototype>())
+        foreach (var proto in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (proto.HasComponent<AutomationSlotsComponent>(factory))
                 _automatable.Add(proto.ID);

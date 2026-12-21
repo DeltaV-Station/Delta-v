@@ -25,7 +25,6 @@ public sealed partial class TraitSystem : EntitySystem
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private ILogManager _log = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
@@ -46,7 +45,7 @@ public sealed partial class TraitSystem : EntitySystem
     {
         // Check if player's job allows traits
         if (args.JobId == null ||
-            !_prototype.TryIndex<JobPrototype>(args.JobId, out var jobProto) ||
+            !ProtoMan.TryIndex<JobPrototype>(args.JobId, out var jobProto) ||
             !jobProto.ApplyTraits)
             return;
 
@@ -65,7 +64,7 @@ public sealed partial class TraitSystem : EntitySystem
         var validPrototypes = new List<TraitPrototype>();
         foreach (var traitId in validTraits)
         {
-            if (!_prototype.TryIndex(traitId, out var trait))
+            if (!ProtoMan.TryIndex(traitId, out var trait))
                 continue;
             validPrototypes.Add(trait);
         }
@@ -103,7 +102,7 @@ public sealed partial class TraitSystem : EntitySystem
             Player = player,
             Session = session,
             EntMan = EntityManager,
-            Proto = _prototype,
+            Proto = ProtoMan,
             CompFactory = _factory,
             LogMan = _log,
             JobId = jobId,
@@ -115,7 +114,7 @@ public sealed partial class TraitSystem : EntitySystem
 
         foreach (var traitId in selectedTraits)
         {
-            if (!_prototype.TryIndex(traitId, out var trait))
+            if (!ProtoMan.TryIndex(traitId, out var trait))
             {
                 Log.Warning($"Unknown trait ID in player preferences: {traitId}");
                 continue;
@@ -157,7 +156,7 @@ public sealed partial class TraitSystem : EntitySystem
                 if (trait.Conflicts.Contains(validTraitId))
                 {
                     Log.Warning($"Trait {traitId} rejected: conflicts with {validTraitId}");
-                    if (_prototype.TryIndex(validTraitId, out var conflictTrait))
+                    if (ProtoMan.TryIndex(validTraitId, out var conflictTrait))
                     {
                         rejectionReasons.Add(Loc.GetString("disabled-traits-reason-conflict",
                             ("trait", Loc.GetString(conflictTrait.Name))));
@@ -167,7 +166,7 @@ public sealed partial class TraitSystem : EntitySystem
                 }
 
                 // Check if valid trait conflicts with current trait
-                if (_prototype.TryIndex(validTraitId, out var validTrait) &&
+                if (ProtoMan.TryIndex(validTraitId, out var validTrait) &&
                     validTrait.Conflicts.Contains(traitId))
                 {
                     Log.Warning($"Trait {traitId} rejected: {validTraitId} conflicts with it");
@@ -217,7 +216,7 @@ public sealed partial class TraitSystem : EntitySystem
         Dictionary<ProtoId<TraitCategoryPrototype>, int> categoryPointTotals,
         List<string> rejectionReasons)
     {
-        if (!_prototype.TryIndex(trait.Category, out var category))
+        if (!ProtoMan.TryIndex(trait.Category, out var category))
             return true; // Unknown category, allow it
 
         categoryTraitCounts.TryGetValue(trait.Category, out var currentCount);
@@ -275,7 +274,7 @@ public sealed partial class TraitSystem : EntitySystem
         {
             Player = player,
             EntMan = EntityManager,
-            Proto = _prototype,
+            Proto = ProtoMan,
             CompFactory = _factory,
             LogMan = _log,
             Transform = transform,

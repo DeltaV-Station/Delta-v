@@ -13,7 +13,6 @@ using Content.Shared.Popups;
 using Content.Shared.Psionics.Glimmer;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._DV.Chapel;
@@ -22,7 +21,6 @@ public sealed partial class SacrificialAltarSystem : SharedSacrificialAltarSyste
 {
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private GlimmerSystem _glimmer = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -60,7 +58,7 @@ public sealed partial class SacrificialAltarSystem : SharedSacrificialAltarSyste
         _glimmer.Glimmer -= ent.Comp.GlimmerReduction.Next(_random);
 
         // spawn all the loot
-        var proto = _proto.Index(ent.Comp.RewardPool);
+        var proto = ProtoMan.Index(ent.Comp.RewardPool);
         var coords = Transform(ent).Coordinates;
         foreach (var id in _entityTable.GetSpawns(proto.Table))
         {

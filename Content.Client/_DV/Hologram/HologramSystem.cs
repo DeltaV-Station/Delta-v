@@ -7,7 +7,6 @@ namespace Content.Client._DV.Hologram;
 
 public sealed partial class HologramSystem : SharedHologramSystem
 {
-    [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private OccluderSystem _occluder = default!;
     [Dependency] private EntityManager _entMan = default!;
 
@@ -18,7 +17,7 @@ public sealed partial class HologramSystem : SharedHologramSystem
     {
         base.Initialize();
 
-        _shader = _protoMan.Index(HologramProto).InstanceUnique();
+        _shader = ProtoMan.Index(HologramProto).InstanceUnique();
         SubscribeLocalEvent<HologramComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<HologramComponent, ComponentStartup>(OnStartup);
     }
