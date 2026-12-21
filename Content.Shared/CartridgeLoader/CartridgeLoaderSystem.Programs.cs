@@ -85,6 +85,9 @@ public sealed partial class CartridgeLoaderSystem
         RaiseLocalEvent(program, ref evt);
         ent.Comp.ActiveProgram = program;
         Dirty(ent);
+
+        var changedEv = new ActiveProgramChangedEvent(ent, null, program); // DeltaV
+        RaiseLocalEvent(ent, ref changedEv); // DeltaV
         UpdateUiState(ent.AsNullable());
     }
 
@@ -97,6 +100,9 @@ public sealed partial class CartridgeLoaderSystem
         RaiseLocalEvent(program, ref evt);
         ent.Comp.ActiveProgram = null;
         Dirty(ent);
+
+        var changedEv = new ActiveProgramChangedEvent(ent, program, null); // DeltaV
+        RaiseLocalEvent(ent, ref changedEv); // DeltaV
         UpdateUiState(ent.AsNullable());
     }
 

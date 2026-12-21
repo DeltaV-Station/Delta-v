@@ -21,16 +21,16 @@ public sealed partial class GlimmerMonitorCartridgeSystem : EntitySystem
     /// <summary>
     /// This gets called when the ui fragment needs to be updated for the first time after activating
     /// </summary>
-    private void OnUiReady(EntityUid uid, GlimmerMonitorCartridgeComponent component, CartridgeUiReadyEvent args)
+    private void OnUiReady(Entity<GlimmerMonitorCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
-        UpdateUiState(uid, args.Loader, component);
+        UpdateUiState(ent, args.Loader, ent.Comp);
     }
 
     private void OnMessage(EntityUid uid, GlimmerMonitorCartridgeComponent component, CartridgeMessageEvent args)
     {
         if (args is not GlimmerMonitorSyncMessageEvent)
             return;
-        ;
+
         UpdateUiState(uid, GetEntity( args.LoaderUid ), component);
     }
 

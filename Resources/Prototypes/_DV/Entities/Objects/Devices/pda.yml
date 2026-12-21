@@ -35,16 +35,18 @@
   name: corpsman PDA
   description: Blue and Sterile. Has a built-in health analyzer.
   components:
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - CrimeAssistCartridge
-    - SecWatchCartridge
-    - NanoChatCartridge
-    - MedTekCartridge
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: CrimeAssistCartridge
+        - id: SecWatchCartridge
+        - id: NanoChatCartridge
+        - id: MedTekCartridge
   - type: Pda
     id: BrigmedicIDCard
   - type: Appearance
@@ -120,15 +122,17 @@
       whitelist:
         tags:
         - Write
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - CrimeAssistCartridge
-    - SecWatchCartridge
-    - NanoChatCartridge
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: CrimeAssistCartridge
+        - id: SecWatchCartridge
+        - id: NanoChatCartridge
   - type: Pager
     autoLinkDepartments: [Justice]
 
@@ -207,15 +211,17 @@
     borderColor: "#6f6192"
   - type: Icon
     state: pda-lawyer
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - NanoChatCartridge
-    - CrimeAssistCartridge
-    - LogProbeCartridge
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: NanoChatCartridge
+        - id: CrimeAssistCartridge
+        - id: LogProbeCartridge
   - type: Pager
     autoLinkJobs: [Attorney]
 
@@ -321,14 +327,16 @@
     accentVColor: "#050c4d"
   - type: Icon
     state: pda-mailcarrier
-  - type: CartridgeLoader # DeltaV - Courier Performance
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - MailMetricsCartridge
-    - NanoChatCartridge
+  - type: EntityTableContainerFill # DeltaV - Courier Performance
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MailMetricsCartridge
+        - id: NanoChatCartridge
 
 - type: entity
   parent: CourierPDA
@@ -877,14 +885,16 @@
   name: security cyborg PDA
   description: A smaller PDA that allows security cyborg's to collect information. Even comes with Sec Watch!
   components:
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - SecWatchCartridge
-    - LogProbeCartridge
-    - NanoTaskCartridge
-    - CrimeAssistCartridge
-    - NotekeeperCartridge
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: SecWatchCartridge
+        - id: LogProbeCartridge
+        - id: NanoTaskCartridge
+        - id: CrimeAssistCartridge
+        - id: NotekeeperCartridge
   - type: PdaBorderColor
     borderColor: "#48484B"
     accentVColor: "#5C1F2D"

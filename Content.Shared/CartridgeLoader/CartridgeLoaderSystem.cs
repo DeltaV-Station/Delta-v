@@ -162,6 +162,12 @@ public record struct CartridgeActivatedEvent(Entity<CartridgeLoaderComponent> Lo
 public record struct CartridgeDeactivatedEvent(Entity<CartridgeLoaderComponent> Loader);
 
 /// <summary>
+/// DeltaV: Raised on the cartridge loader whenever the currently open program changes.
+/// </summary>
+[ByRefEvent]
+public readonly record struct ActiveProgramChangedEvent(EntityUid LoaderUid, EntityUid? OldActiveProgram, EntityUid? NewActiveProgram);
+
+/// <summary>
 /// Gets sent to program / cartridge entities when the ui is ready to be updated by the cartridge.
 /// </summary>
 /// <remarks>

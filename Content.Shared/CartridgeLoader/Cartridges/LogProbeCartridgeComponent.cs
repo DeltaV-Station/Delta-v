@@ -32,7 +32,7 @@ public sealed partial class LogProbeCartridgeComponent : Component
     /// <summary>
     /// DeltaV: The last scanned NanoChat data, if any
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public NanoChatData? ScannedNanoChatData;
 
     /// <summary>
