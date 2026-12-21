@@ -643,7 +643,7 @@ public sealed partial class AntagSelectionSystem
     public bool IsAssignedExclusiveAntag(ICommonSession player, params HashSet<EntityUid> ignored)
     {
         // First check our mindroles.
-        if (_role.MindIsExclusiveAntagonist(player.AttachedEntity))
+        if (_role.PlayerIsExclusiveAntagonist(player)) // DeltaV - check the mind, upstream passes AttachedEntity which is the body. Not fixed upstream
             return true;
 
         var query = QueryAllRules();
