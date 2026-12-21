@@ -9,8 +9,9 @@
     checkConsciousness: false
     itemIconStyle: BigAction
     priority: -20
-    icon:
-      sprite: _Goobstation/Textures/Effects/bluespace_lifeline.rsi
-      state: bluespace_lifeline
+  - type: Sprite
+    sprite: _Goobstation/Textures/Effects/bluespace_lifeline.rsi
+    layers:
+    - state: bluespace_lifeline
   - type: InstantAction
     event: !type:ActivateImplantEvent
