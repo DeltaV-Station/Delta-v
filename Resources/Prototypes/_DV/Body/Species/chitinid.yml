@@ -128,8 +128,6 @@
         layer:
         - MobLayer
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
   - type: TemperatureDamage # Ants hate the cold
     heatDamageThreshold: 320
     coldDamageThreshold: 230

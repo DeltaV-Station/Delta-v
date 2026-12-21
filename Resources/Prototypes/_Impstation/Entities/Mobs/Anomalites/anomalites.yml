@@ -203,8 +203,6 @@
   - type: Damageable
     damageModifierSet: AnomalitePyroclastic
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage # DeltaV - Update for TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 0
@@ -301,8 +299,6 @@
   - type: Damageable
     damageModifierSet: AnomaliteIce
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage # DeltaV - Update for TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 0
