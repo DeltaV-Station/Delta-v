@@ -184,7 +184,7 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
         foreach (var prototype in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (prototype.Abstract
-                || !prototype.TryGetComponent<PrecognitionResultComponent>(out var precognitionResult, _factory))
+                || !prototype.TryComp<PrecognitionResultComponent>(out var precognitionResult, _factory))
                 continue;
 
             Results.Add(prototype.ID, precognitionResult);

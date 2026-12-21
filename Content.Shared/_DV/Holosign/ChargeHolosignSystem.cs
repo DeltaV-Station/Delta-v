@@ -68,7 +68,7 @@ public sealed partial class ChargeHolosignSystem : EntitySystem
 
         var holoUid = PredictedSpawnAtPosition(ent.Comp1.SignProto, args.ClickLocation.SnapToGrid(EntityManager));
         var xform = Transform(holoUid);
-        xform.LocalRotation = Angle.Zero;
+        _transform.SetLocalRotation(holoUid, Angle.Zero, xform);
         if (!xform.Anchored)
             _transform.AnchorEntity(holoUid, xform); // anchor to prevent any tempering with (don't know what could even interact with it)
 

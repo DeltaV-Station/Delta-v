@@ -190,7 +190,7 @@ public sealed class PlanetTest : GameTest
         if (config.StationComponentOverrides.TryGetValue(name, out var entry))
             return (StationPlanetSpawnerComponent) entry.Component;
 
-        return SProtoMan.Index(config.StationPrototype).TryGetComponent<StationPlanetSpawnerComponent>(out var comp, factory)
+        return SProtoMan.Index(config.StationPrototype).TryComp<StationPlanetSpawnerComponent>(out var comp, factory)
             ? comp
             : null;
     }

@@ -93,7 +93,7 @@ public abstract partial class SharedMailSystem : EntitySystem
             args.User,
             ent.Owner,
             ent.Comp.OpenToolTime,
-            ent.Comp.OpenToolQualities,
+            ent.Comp.OpenToolQualities.Select(q => q.Id),
             toolDoAfter,
             out _);
     }
