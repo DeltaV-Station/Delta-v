@@ -47,7 +47,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Body.Components; // Delta V - Nubody Merge
 
 namespace Content.Server._Goobstation.Devil;

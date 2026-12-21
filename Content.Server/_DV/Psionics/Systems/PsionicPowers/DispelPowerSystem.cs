@@ -1,4 +1,4 @@
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Shared.Guardian;
 using Content.Shared.Guardian.Components;
 using Content.Shared._DV.Psionics.Events;

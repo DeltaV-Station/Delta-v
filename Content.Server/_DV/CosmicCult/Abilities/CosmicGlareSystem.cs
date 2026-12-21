@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Flash;
 using Content.Server.Light.EntitySystems;
 using Content.Server.Stunnable;

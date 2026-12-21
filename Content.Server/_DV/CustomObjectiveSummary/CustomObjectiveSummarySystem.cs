@@ -13,7 +13,7 @@ public sealed partial class CustomObjectiveSummarySystem : EntitySystem
     [Dependency] private IServerNetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedMindSystem _mind = default!;
-    [Dependency] private TargetSystem _target = default!;
+    [Dependency] private AliveHumanoidTargetSystem _target = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
 
     public override void Initialize()
@@ -41,7 +41,7 @@ public sealed partial class CustomObjectiveSummarySystem : EntitySystem
 
     private void OnEvacShuttleLeft(EvacShuttleLeftEvent args)
     {
-        var allMinds = _target.GetAliveHumans();
+        var allMinds = _target.GetMinds();
 
         foreach (var mind in allMinds)
         {

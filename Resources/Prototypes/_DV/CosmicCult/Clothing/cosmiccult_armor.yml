@@ -110,8 +110,5 @@
   - type: FlashImmunity
   - type: TypingIndicatorClothing
     proto: CosmicTyping
-  #- type: SpeechOverride # For some reason, this doesn't exist in the component, but it totally does. Problems for later.
-  #  overrideIDs:
-  #    Male: CosmicEmotesMale
-  #    Female: CosmicEmotesFemale
-  #    Unsexed: CosmicEmotesMale # Humans use male sounds for unsexed so here we are.
+  #- type: SpeechOverride
+  #  overrideVoice: CosmicEmotesMale

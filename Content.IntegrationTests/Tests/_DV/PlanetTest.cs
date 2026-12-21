@@ -52,7 +52,6 @@ public sealed class PlanetTest : GameTest
 
     private static readonly string[] Planets = GameDataScrounger.PrototypesOfKind<PlanetPrototype>();
 
-    [SidedDependency(Side.Server)] private IMapManager _mapMan = default!;
     [SidedDependency(Side.Server)] private PlanetSystem _planet = default!;
     [SidedDependency(Side.Server)] private SharedMapSystem _map = default!;
     [SidedDependency(Side.Server)] private StationSystem _station = default!;
@@ -121,7 +120,7 @@ public sealed class PlanetTest : GameTest
 
                 var mapId = SEntMan.GetComponent<MapComponent>(map).MapId;
                 // The planet map is a grid itself, so we leave it out
-                var grids = _mapMan.GetAllGrids(mapId).Where(grid => grid.Owner != map).ToList();
+                var grids = _map.GetAllGrids(mapId).Where(grid => grid.Owner != map).ToList();
                 Assert.That(grids, Has.Count.EqualTo(1), $"Expected exactly one grid on {usedBy}.");
                 Assert.That(grids.All(grid => SEntMan.GetComponent<TransformComponent>(grid).ChildCount > 0),
                     Is.True,

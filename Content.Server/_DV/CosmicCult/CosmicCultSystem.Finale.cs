@@ -7,7 +7,8 @@ using Content.Shared.Audio;
 using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
-using Content.Shared.UserInterface;
+using Content.Shared.AlertLevel;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server._DV.CosmicCult;
@@ -16,6 +17,9 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
 {
     [Dependency] private RoundEndSystem _roundEnd = default!;
     [Dependency] private EmergencyShuttleSystem _evac = default!;
+
+    private static readonly ProtoId<AlertLevelPrototype> OctarineAlertLevel = "Octarine";
+    private static readonly ProtoId<AlertLevelPrototype> GreenAlertLevel = "Green";
 
     /// <summary>
     ///     Used to calculate when the finale song should start playing
@@ -89,11 +93,10 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         var stationUid = _station.GetStationInMap(Transform(uid).MapID);
         if (stationUid != null)
         {
-            _alert.SetLevel(stationUid.Value, "octarine", true, true, true, true);
+            _alert.SetLevel(stationUid.Value, OctarineAlertLevel, true, true, true, true);
         }
 
-        if (TryComp<ActivatableUIComponent>(uid, out var uiComp))
-            uiComp.Key = MonumentKey.Key; // wow! This is the laziest way to enable a UI ever!
+        comp.UiDisabled = false;
 
         _monument.Enable((uid, monument));
         comp.FinaleActive = true;
@@ -124,7 +127,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         var stationUid = _station.GetOwningStation(uid);
 
         if (stationUid != null)
-            _alert.SetLevel(stationUid.Value, "green", true, true, true);
+            _alert.SetLevel(stationUid.Value, GreenAlertLevel, true, true, true);
 
         _sound.PlayGlobal(_audio.ResolveSound(comp.CancelEventSound));
         _sound.StopGlobalEventMusic(StationEventMusicType.CosmicCult);
@@ -133,12 +136,8 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         if (TryComp<CosmicCorruptingComponent>(uid, out var corruptingComp))
             _corrupting.SetCorruptionTime((uid, corruptingComp), TimeSpan.FromSeconds(6));
 
-        if (TryComp<ActivatableUIComponent>(uid, out var uiComp))
-        {
-            _ui.CloseUi(uid.Owner, MonumentKey.Key);
-
-            uiComp.Key = null; //kazne called this the laziest way to disable a UI ever
-        }
+        _ui.CloseUi(uid.Owner, MonumentKey.Key);
+        uid.Comp.UiDisabled = true;
 
         _appearance.SetData(uid, MonumentVisuals.FinaleReached, 1);
 

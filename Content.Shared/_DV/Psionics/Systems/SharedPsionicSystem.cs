@@ -21,7 +21,7 @@ public abstract partial class SharedPsionicSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;
-    [Dependency] private SharedStutteringSystem  _stuttering = default!;
+    [Dependency] private StutteringSystem _stuttering = default!;
 
     [Dependency] protected EntityQuery<PotentialPsionicComponent> PotentialQuery = default!;
     [Dependency] protected EntityQuery<PsionicComponent> PsionicQuery = default!;

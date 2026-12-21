@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared.Damage.Systems;

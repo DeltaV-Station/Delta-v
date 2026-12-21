@@ -28,7 +28,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Robust.Shared.Prototypes;
 using Content.Shared._Goobstation.Religion;
 

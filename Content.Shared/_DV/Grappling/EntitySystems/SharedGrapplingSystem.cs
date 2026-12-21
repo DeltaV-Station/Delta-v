@@ -588,7 +588,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
         // Cleanup the grappling on the victim
         RemComp<GrappledComponent>(victim);
         _actionBlocker.UpdateCanMove(victim); // Must be done AFTER the component is removed.
-        _movement.RefreshFrictionModifiers(victim);
+        _movement.RefreshFrictionModifiers(victim.Owner);
 
         // Automatically get the grappler back up
         if (grappler.Comp.ProneOnGrapple && TryComp<StandingStateComponent>(grappler, out var standingState) && _standingState.IsDown((grappler, standingState)))

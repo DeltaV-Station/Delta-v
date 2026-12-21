@@ -36,7 +36,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Components;
 using Robust.Shared.Player;
 using Content.Shared.StatusEffect;
-using Content.Shared.Flash.Components;
+using Content.Shared.Flash;
 using Robust.Shared.Audio.Systems; // End Imp Changes
 using Content.Shared.IdentityManagement;
 
@@ -60,9 +60,7 @@ public sealed partial class RevenantSystem
 
     [ValidatePrototypeId<StatusEffectPrototype>]
     private const string RevenantEssenceRegen = "EssenceRegen";
-
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string FlashedId = "Flashed"; // End Imp Changes
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!; // End Imp Changes
 
 
     [Dependency] private EntityQuery<TagComponent> _tagQuery = default!;
@@ -290,11 +288,7 @@ public sealed partial class RevenantSystem
 
         foreach (var witness in witnesses)
         {
-            _statusEffects.TryAddStatusEffect<FlashedComponent>(GetEntity(witness),
-                FlashedId,
-                comp.HauntFlashDuration,
-                false
-            );
+            _statusEffectsNew.TryAddStatusEffectDuration(GetEntity(witness), SharedFlashSystem.FlashedKey, comp.HauntFlashDuration); // Imp
             if (!EnsureComp<HauntedComponent>(GetEntity(witness), out var haunted))
                 newHaunts += 1;
         }

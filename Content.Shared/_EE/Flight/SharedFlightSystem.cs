@@ -101,9 +101,9 @@ public abstract partial class SharedFlightSystem : EntitySystem
         _stamina.ToggleStaminaDrain(ent, ent.Comp.StaminaDrainRate, active, false);
 
         _gravity.RefreshWeightless(ent.Owner, active);
-        _movementSpeed.RefreshMovementSpeedModifiers(ent);
-        _movementSpeed.RefreshFrictionModifiers(ent);
-        _movementSpeed.RefreshWeightlessModifiers(ent);
+        _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
+        _movementSpeed.RefreshFrictionModifiers(ent.Owner);
+        _movementSpeed.RefreshWeightlessModifiers(ent.Owner);
 
         Dirty(ent, ent.Comp);
     }
