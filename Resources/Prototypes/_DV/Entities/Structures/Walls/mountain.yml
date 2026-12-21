@@ -11,9 +11,9 @@
   - type: Icon
     sprite: _DV/Structures/Walls/asteroid_rock.rsi
     state: full
+  - type: Wall
   - type: Tag
     tags:
-    - Wall
     - Natural
   - type: MiningScannerViewable
   - type: Damageable
