@@ -38,10 +38,7 @@
     speechSounds: Alto
     allowedEmotes: ['Growl', 'Squeak']
   - type: Vocal
-    sounds:
-      Male: MaleKitsune
-      Female: FemaleKitsune
-      Unsexed: MaleKitsune
+    emoteSounds: MaleKitsune
   - type: DamageStateVisuals
     states:
       Alive:

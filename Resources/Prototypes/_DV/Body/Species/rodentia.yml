@@ -116,10 +116,7 @@
   - type: TypingIndicator
     proto: rodentia
   - type: Vocal
-    sounds:
-      Male: MaleRodentia
-      Female: FemaleRodentia
-      Unsexed: MaleRodentia
+    emoteSounds: MaleRodentia
   - type: Rummager
   - type: AlwaysTriggerMousetrap
   - type: PseudoItem

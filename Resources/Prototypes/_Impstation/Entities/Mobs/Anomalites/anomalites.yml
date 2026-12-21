@@ -92,10 +92,7 @@
     speechSounds: Anomalite
     allowedEmotes: [ 'Scream' ]
   - type: Vocal
-    sounds:
-      Male: Anomalite
-      Female: Anomalite
-      Unsexed: Anomalite
+    emoteSounds: Anomalite
   - type: Emoting
   - type: BodyEmotes
     soundsId: GeneralBodyEmotes

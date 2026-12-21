@@ -10,6 +10,7 @@
 - type: emoteSounds
   #parent: [RMCUnisexAvali, RMCMaleHuman] # DeltaV - no inheritence
   id: RMCMaleAvali
+  voiceSelectorName: humanoid-profile-editor-voice-masculine # DeltaV
   # Begin DeltaV Additions
   sounds:
     Scream:
@@ -45,6 +46,7 @@
 - type: emoteSounds
   #parent: [RMCUnisexAvali, RMCFemaleHuman] # DeltaV - no inheritence
   id: RMCFemaleAvali
+  voiceSelectorName: humanoid-profile-editor-voice-feminine # DeltaV
   # Begin DeltaV Additions
   sounds:
     Scream:

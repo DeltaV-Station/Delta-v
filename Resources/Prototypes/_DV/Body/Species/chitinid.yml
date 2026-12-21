@@ -114,10 +114,7 @@
 #      Brute:
 #        color: "#808A51"
   - type: Vocal
-    sounds:
-      Male: UnisexChitinid
-      Female: UnisexChitinid
-      Unsexed: UnisexChitinid
+    emoteSounds: UnisexChitinid
   - type: Fixtures
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:
