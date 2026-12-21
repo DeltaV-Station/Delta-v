@@ -1,7 +1,7 @@
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.Actions;
 using Content.Server.Atmos.Components;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;

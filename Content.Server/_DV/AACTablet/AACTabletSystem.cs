@@ -1,7 +1,7 @@
 using Content.Shared.Chat;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Shared._DV.AACTablet;
 using Content.Shared._DV.AACTablet.Components;
 using Content.Shared._DV.AACTablet.Events;

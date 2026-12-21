@@ -21,7 +21,7 @@ public sealed partial class ClothingSlowResistanceSystem : EntitySystem
         ent.Comp.Modifier = modifier;
         Dirty(ent, ent.Comp);
 
-        _movementSpeed.RefreshMovementSpeedModifiers(ent);
+        _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
     private void OnModifyClothingSlowdown(Entity<ClothingSlowResistanceComponent> ent, ref ModifyClothingSlowdownEvent args)

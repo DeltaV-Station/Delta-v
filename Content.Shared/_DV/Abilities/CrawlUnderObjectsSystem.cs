@@ -146,7 +146,7 @@ public sealed partial class CrawlUnderObjectsSystem : EntitySystem
 
         _appearance.SetData(ent, SneakingVisuals.Sneaking, enabled);
 
-        _moveSpeed.RefreshMovementSpeedModifiers(ent);
+        _moveSpeed.RefreshMovementSpeedModifiers(ent.Owner);
 
         _actions.SetToggled(ent.Comp.ToggleHideAction, enabled); // L5
 

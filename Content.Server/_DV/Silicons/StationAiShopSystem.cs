@@ -16,7 +16,6 @@ namespace Content.Server._DV.Silicons;
 public sealed partial class StationAiShopSystem : SharedStationAiShopSystem
 {
     [Dependency] private StoreSystem _store = default!;
-    [Dependency] private IMapManager _mapManager = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SmokeSystem _smoke = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -67,7 +66,7 @@ public sealed partial class StationAiShopSystem : SharedStationAiShopSystem
     private void OnEmergencySealant(Entity<StationAiShopComponent> ent, ref StationAiSmokeActionEvent args)
     {
         var mapCoords = _transform.ToMapCoordinates(args.Target);
-        if (!_mapManager.TryFindGridAt(mapCoords, out var gridUid, out var grid) ||
+        if (!_map.TryFindGridAt(mapCoords, out var gridUid, out var grid) ||
             !_map.TryGetTileRef(gridUid, grid, args.Target, out var tileRef) ||
             tileRef.Tile.IsEmpty)
         {

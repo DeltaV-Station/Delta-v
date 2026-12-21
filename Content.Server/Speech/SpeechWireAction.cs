@@ -1,6 +1,7 @@
 using Content.Server.Popups;
 using Content.Server.Wires;
 using Content.Shared.Speech;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Wires;
 
 namespace Content.Server.Speech;
@@ -29,14 +30,14 @@ public sealed partial class SpeechWireAction : ComponentWireAction<SpeechCompone
     public override bool Cut(EntityUid user, Wire wire, SpeechComponent component)
     {
         _speech.SetSpeech(wire.Owner, false, component);
-        EntityManager.GetComponentOrNull<Components.UnblockableSpeechComponent>(user)?.Active = false; // DeltaV - we need this to override unblockable speech
+        EntityManager.System<UnblockableSpeechSystem>().SetActive(user, false); // DeltaV - we need this to override unblockable speech
         return true;
     }
 
     public override bool Mend(EntityUid user, Wire wire, SpeechComponent component)
     {
         _speech.SetSpeech(wire.Owner, true, component);
-        EntityManager.GetComponentOrNull<Components.UnblockableSpeechComponent>(user)?.Active = true; // DeltaV - we need this to override unblockable speech
+        EntityManager.System<UnblockableSpeechSystem>().SetActive(user, true); // DeltaV - we need this to override unblockable speech
         return true;
     }
 

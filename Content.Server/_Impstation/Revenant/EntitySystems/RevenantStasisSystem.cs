@@ -1,5 +1,5 @@
-using Content.Server.Bible;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Server.Construction;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Ghost.Roles;
@@ -7,7 +7,7 @@ using Content.Server.Ghost.Roles.Components;
 using Content.Server.Kitchen.EntitySystems;
 using Content.Server.Mind;
 using Content.Server.Revenant.Components;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Shared.Alert;
 using Content.Shared.Chat;
 using Content.Shared.DoAfter;

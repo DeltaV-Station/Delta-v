@@ -41,14 +41,6 @@ public sealed partial class VocalSystem : EntitySystem
         LoadSounds(ent, args.NewVoice);
     }
 
-    // Begin DeltaV - support for changing vocal sounds on the go
-    [SubscribeLocalEvent]
-    private void OnSoundsChanged(Entity<VocalComponent> ent, ref SoundsChangedEvent args)
-    {
-        LoadSounds(ent);
-    }
-    // End DeltaV
-
     [SubscribeLocalEvent]
     private void OnEmote(Entity<VocalComponent> ent, ref EmoteEvent args)
     {
@@ -96,6 +88,19 @@ public sealed partial class VocalSystem : EntitySystem
         LoadSounds((target, targetComp));
 
         Dirty(target, targetComp);
+    }
+
+    /// <summary>
+    /// DeltaV - Sets the emote sounds directly, for entities without a humanoid profile (e.g. polymorphs).
+    /// </summary>
+    [PublicAPI]
+    public void SetEmoteSounds(Entity<VocalComponent?> ent, ProtoId<EmoteSoundsPrototype>? sounds)
+    {
+        if (!Resolve(ent, ref ent.Comp, false) || sounds is { } id && !ProtoMan.HasIndex(id))
+            return;
+
+        ent.Comp.EmoteSounds = sounds;
+        Dirty(ent);
     }
 
     private bool TryPlayScreamSound(Entity<VocalComponent> ent, EntityUid user)

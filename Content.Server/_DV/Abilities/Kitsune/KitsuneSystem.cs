@@ -11,6 +11,7 @@ using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Polymorph;
 using Content.Shared.Speech.Components;
+using Content.Shared.Speech.EntitySystems;
 using Robust.Shared.Player;
 
 namespace Content.Server._DV.Abilities.Kitsune;
@@ -23,6 +24,7 @@ public sealed partial class KitsuneSystem : SharedKitsuneSystem
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private VocalSystem _vocal = default!;
 
     public override void Initialize()
     {
@@ -57,10 +59,7 @@ public sealed partial class KitsuneSystem : SharedKitsuneSystem
         }
 
         if (TryComp<HumanoidProfileComponent>(oldEntity, out var humanoidAppearance))
-        {
-            var ev = new SexChangedEvent(Sex.Unsexed, humanoidAppearance.Sex);
-            RaiseLocalEvent(newEntity, ref ev);
-        }
+            _vocal.SetEmoteSounds(newEntity, humanoidAppearance.Voice);
 
         // Code after this point will not run when reverting to human form.
         if (HasComp<KitsuneFoxComponent>(oldEntity))

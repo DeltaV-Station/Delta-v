@@ -56,6 +56,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         SubscribeLocalEvent<EvacShuttleDockedEvent>(OnEvacDocked); // for no more finale once the evac shuttle docks
         SubscribeLocalEvent<MonumentComponent, InteractUsingEvent>(OnInfuseHeldEntropy);
         SubscribeLocalEvent<MonumentComponent, ActivateInWorldEvent>(OnInfuseEntropy);
+        SubscribeLocalEvent<CosmicFinaleComponent, ActivatableUIOpenAttemptEvent>(OnUiOpenAttempt);
     }
 
 
@@ -120,6 +121,12 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
                 comp.PhaseInTimer = null;
             }
         }
+    }
+
+    private void OnUiOpenAttempt(EntityUid uid, CosmicFinaleComponent comp, ActivatableUIOpenAttemptEvent args)
+    {
+        if (comp.UiDisabled)
+            args.Cancel();
     }
 
     /// <summary>
@@ -427,15 +434,8 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         if (TryComp<CosmicCorruptingComponent>(uid, out var comp))
             _corrupting.Enable((uid, comp));
 
-        if (TryComp<ActivatableUIComponent>(uid, out var uiComp))
-        {
-            if (TryComp<UserInterfaceComponent>(uid, out var uiComp2)) //close the UI for everyone who has it open
-            {
-                _ui.CloseUi((uid.Owner, uiComp2), MonumentKey.Key);
-            }
-
-            uiComp.Key = null; //kazne called this the laziest way to disable a UI ever
-        }
+        _ui.CloseUi(uid.Owner, MonumentKey.Key); // close the UI for everyone who has it open
+        finaleComp.UiDisabled = true;
 
         finaleComp.CurrentState = FinaleState.ReadyFinale;
         uid.Comp.Enabled = false;

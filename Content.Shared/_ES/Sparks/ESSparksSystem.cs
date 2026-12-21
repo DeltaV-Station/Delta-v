@@ -73,6 +73,10 @@ public sealed partial class ESSparksSystem : EntitySystem
         float tileFireChance = 0f,
         bool cooldown = true)
     {
+        // DeltaV - damage state rollbacks raise DamageChangedEvent, and adding a component while resetting predicted entities throws
+        if (_timing.ApplyingState)
+            return;
+
         // track last spark time
         var comp = EnsureComp<ESSparkCooldownComponent>(source);
         if (cooldown && _timing.CurTime - comp.LastSparkTime < comp.SparkDelay)

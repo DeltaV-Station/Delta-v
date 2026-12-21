@@ -10,7 +10,7 @@ namespace Content.Server._DV.Objectives.Systems;
 
 public sealed partial class KidnapHeadsConditionSystem : EntitySystem
 {
-    [Dependency] private TargetSystem _target = default!;
+    [Dependency] private AliveHumanoidTargetSystem _target = default!;
     [Dependency] private NumberObjectiveSystem _number = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
 
@@ -47,7 +47,7 @@ public sealed partial class KidnapHeadsConditionSystem : EntitySystem
 
     private void GetTotalAndCuffedHeads(out int totalHeads, out int cuffedHeads)
     {
-        var allHumanMinds = _target.GetAliveHumans();
+        var allHumanMinds = _target.GetMinds();
         totalHeads = 0;
         cuffedHeads = 0;
         foreach (var mind in allHumanMinds)

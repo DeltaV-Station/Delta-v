@@ -10,4 +10,15 @@ public sealed partial class UnblockableSpeechSystem : EntitySystem
     {
         args.IgnoreBlocker = ent.Comp.Active; // DeltaV
     }
+
+    /// <summary>
+    /// DeltaV - Sets whether the unblockable speech is active, e.g. when the speech wire is cut.
+    /// </summary>
+    public void SetActive(Entity<UnblockableSpeechComponent?> ent, bool active)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
+        ent.Comp.Active = active;
+    }
 }

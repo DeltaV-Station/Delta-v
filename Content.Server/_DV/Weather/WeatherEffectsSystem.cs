@@ -22,7 +22,6 @@ public sealed partial class WeatherEffectsSystem : EntitySystem
     /// <summary>
     /// How long to wait between updating weather effects.
     /// </summary>
-    [DataField]
     public TimeSpan UpdateDelay = TimeSpan.FromSeconds(1);
 
     public override void Update(float frameTime)
