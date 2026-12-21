@@ -60,8 +60,7 @@
     speechVerb: Canine
     speechSounds: Vulpkanin
   - type: Vocal
-    sounds:
-      Unsexed: MobDog
+    emoteSounds: MobDog
   - type: ReplacementAccent
     accent: dog
   - type: InteractionPopup

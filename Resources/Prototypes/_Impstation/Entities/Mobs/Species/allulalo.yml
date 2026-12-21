@@ -96,10 +96,7 @@
     shape:
     - 0,0,3,3
   - type: Vocal
-    sounds:
-      Male: Allulalo
-      Female: Allulalo
-      Unsexed: Allulalo
+    emoteSounds: Allulalo
   - type: Speech
     speechSounds: Allulalo
     speechVerb: Allulalo

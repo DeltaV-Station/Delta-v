@@ -3,6 +3,14 @@
   name: species-name-harpy
   roundStart: true
   prototype: MobHarpy
+  defaultSoundsBySex:
+  - SoundsHarpyMale
+  - SoundsHarpyFemale
+  - SoundsHarpy
+  voices:
+  - SoundsHarpyMale
+  - SoundsHarpyFemale
+  - SoundsHarpy
   dollPrototype: AppearanceHarpy
   skinColoration: HumanToned
   baseScale: 0.95, 0.95

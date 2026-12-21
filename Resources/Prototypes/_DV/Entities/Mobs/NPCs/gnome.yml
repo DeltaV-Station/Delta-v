@@ -81,10 +81,7 @@
     speechSounds: Gnome
   - type: Emoting
   - type: Vocal
-    sounds:
-      Male: GnomeSounds
-      Female: GnomeSounds
-      Unsexed: GnomeSounds
+    emoteSounds: GnomeSounds
   - type: RandomMetadata
     nameSegments:
     - NamesGnome

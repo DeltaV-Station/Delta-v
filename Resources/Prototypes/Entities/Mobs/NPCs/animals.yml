@@ -1727,10 +1727,7 @@
       path: /Audio/Animals/monkey_scream.ogg
 #Begin DeltaV additions
   - type: Vocal
-    sounds:
-      Male: MonkeySounds
-      Female: MonkeySounds
-      Unsexed: MonkeySounds
+    emoteSounds: MonkeySounds
     wilhelmProbability: 0.01
   - type: BodyEmotes
     soundsId: MonkeySounds
@@ -1771,10 +1768,7 @@
     prototypes: [SyndicateOperativeGearMonkey]
   #Begin DeltaV additions
   - type: Vocal
-    sounds:
-      Male: MonkeySounds
-      Female: MonkeySounds
-      Unsexed: MonkeySounds
+    emoteSounds: MonkeySounds
     wilhelmProbability: 0.01
   - type: BodyEmotes
     soundsId: MonkeySounds
@@ -2277,10 +2271,7 @@
     speechVerb: Reptilian
     allowedEmotes: ['Hiss'] # Can't thump tail because no body component
   - type: Vocal
-    sounds:
-      Male: MaleReptilian
-      Female: FemaleReptilian
-      Unsexed: MaleReptilian
+    emoteSounds: MaleReptilian
   # Impstation End.
   - type: MovementSpeedModifier
     baseWalkSpeed: 2

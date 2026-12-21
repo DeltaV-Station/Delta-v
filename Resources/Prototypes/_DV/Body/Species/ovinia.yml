@@ -120,10 +120,7 @@
     speechSounds: Alto
     speechVerb: Ovinia
   - type: Vocal
-    sounds:
-      Male: MaleOvinia
-      Female: FemaleOvinia
-      Unsexed: MaleOvinia
+    emoteSounds: MaleOvinia
   - type: Tag
     tags:
     - CanPilot

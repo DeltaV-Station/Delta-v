@@ -101,10 +101,7 @@
   name: Urist McRaptor
   components:
   - type: Vocal
-    sounds:
-      Male: RMCMaleAvali
-      Unsexed: RMCMaleAvali
-      Female: RMCFemaleAvali
+    emoteSounds: RMCMaleAvali
   - type: Speech
     speechVerb: Parrot # Didn't come with one
     speechSounds: MaleAvali

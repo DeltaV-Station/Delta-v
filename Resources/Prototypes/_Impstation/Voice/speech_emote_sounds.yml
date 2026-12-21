@@ -1,5 +1,6 @@
 - type: emoteSounds
   id: MaleThaven
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   sounds:
     Scream:
       collection: MaleScreams
@@ -44,6 +45,7 @@
 
 - type: emoteSounds
   id: FemaleThaven
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   sounds:
     Scream:
       collection: FemaleScreams
@@ -87,6 +89,7 @@
 
 - type: emoteSounds
   id: UnisexThaven
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   sounds:
     Scream:
       collection: MaleScreams
@@ -130,6 +133,7 @@
 
 - type: emoteSounds
   id: Allulalo
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   params:
     variation: 0.125
   sounds:

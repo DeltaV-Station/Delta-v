@@ -195,8 +195,7 @@
     - TrackingImplant
     - K9IDCardImplant
   - type: Vocal
-    sounds:
-      Unsexed: MobDog
+    emoteSounds: MobDog
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 90
@@ -236,10 +235,7 @@
   - type: Speech
     allowedEmotes: ['Whine', 'Mew']
   - type: Vocal
-    sounds:
-      Male: WhimperletSounds
-      Female: WhimperletSounds
-      Unsexed: WhimperletSounds
+    emoteSounds: WhimperletSounds
   - type: TypingIndicator
     proto: slime
   - type: Sprite
@@ -433,10 +429,7 @@
   - type: ZombieAccentOverride
     accent: zombieMoth
   - type: Vocal
-    sounds:
-      Male: UnisexMoth
-      Female: UnisexMoth
-      Unsexed: UnisexMoth
+    emoteSounds: UnisexMoth
     wilhelmProbability: 0.001
   - type: MobPrice
     price: 150

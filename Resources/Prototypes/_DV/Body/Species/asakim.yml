@@ -139,10 +139,7 @@
   - type: TypingIndicator
     proto: lizard
   - type: Vocal
-    sounds:
-      Male: MaleReptilian
-      Female: FemaleReptilian
-      Unsexed: MaleReptilian
+    emoteSounds: MaleReptilian
   #- type: LanguageKnowledge # DeltaV - ee language port when
   #  speaks:
   #  - Draconic

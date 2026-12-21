@@ -3,6 +3,12 @@
   name: species-name-chitinid
   roundStart: true
   prototype: MobChitinid
+  defaultSoundsBySex:
+  - UnisexChitinid
+  - UnisexChitinid
+  - UnisexChitinid
+  voices:
+  - UnisexChitinid
   defaultSkinTone: "#ffda93"
   dollPrototype: AppearanceChitinid
   skinColoration: Hues
