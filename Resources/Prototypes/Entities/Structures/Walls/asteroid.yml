@@ -66,9 +66,9 @@
           params:
             volume: -6
   # Delta V - add Tag
+  - type: Wall
   - type: Tag
     tags:
-    - Wall
     - Natural
   # Delta V - end tags
 
@@ -857,9 +857,9 @@
     - map: [ "enum.EdgeLayer.West" ]
       state: rock_west
   # Delta V - add Tag
+  - type: Wall
   - type: Tag
     tags:
-    - Wall
     - Natural
   # Delta V - end tags
 

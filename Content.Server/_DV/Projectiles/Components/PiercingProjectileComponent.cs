@@ -25,7 +25,7 @@ public sealed partial class PiercingProjectileComponent : Component
     /// The whitelist for checking what increments the <see cref="PierceCounter"/>.
     /// </summary>
     /// <example>
-    /// If this has the tag "Wall" in it, any entity with the tag "Wall" will increment <see cref="PierceCounter"/>
+    /// If this has the component "Wall" in it, any entity with a WallComponent will increment <see cref="PierceCounter"/>
     /// upon being hit.
     /// </example>
     [DataField]
