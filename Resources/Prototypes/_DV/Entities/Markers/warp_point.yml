@@ -36,7 +36,7 @@
   suffix: Evac Shuttle, Ghost Only
   components:
   - type: WarpPoint
-    location: Evac Shuttle
+    location: warp-point-evacshuttle
 
 - type: entity
   id: WarpPointShuttle
@@ -44,7 +44,7 @@
   suffix: Shuttle, Ghost Only
   components:
   - type: WarpPoint
-    location: Shuttle
+    location: warp-point-shuttle
 
 - type: entity
   id: WarpPointDebris
@@ -52,7 +52,7 @@
   suffix: Space Debris, Ghost Only
   components:
   - type: WarpPoint
-    location: Space Debris
+    location: warp-point-debris
 
 - type: entity
   id: WarpPointRuin
@@ -60,7 +60,7 @@
   suffix: Space Ruin, Ghost Only
   components:
   - type: WarpPoint
-    location: Space Ruin
+    location: warp-point-ruin
 
 # Command
 - type: entity
@@ -69,7 +69,7 @@
   suffix: Bridge
   components:
   - type: WarpPoint
-    location: Bridge
+    location: warp-point-bridge
 
 - type: entity
   id: WarpPointVault
@@ -77,7 +77,7 @@
   suffix: Vault
   components:
   - type: WarpPoint
-    location: Vault
+    location: warp-point-vault
 
 - type: entity
   id: WarpPointConference
@@ -85,7 +85,7 @@
   suffix: Conference Room
   components:
   - type: WarpPoint
-    location: Conference Room
+    location: warp-point-conference-room
 
 # Security
 - type: entity
@@ -94,7 +94,7 @@
   suffix: Security
   components:
   - type: WarpPoint
-    location: Security
+    location: warp-point-sec
 
 - type: entity
   id: WarpPointPerma
@@ -102,7 +102,7 @@
   suffix: Perma
   components:
   - type: WarpPoint
-    location: Perma
+    location: warp-point-perma
 
 - type: entity
   id: WarpPointDetective
@@ -110,7 +110,7 @@
   suffix: Detective
   components:
   - type: WarpPoint
-    location: Detective
+    location: warp-point-detective
 
 - type: entity
   id: WarpPointBrig
@@ -118,7 +118,7 @@
   suffix: Brig
   components:
   - type: WarpPoint
-    location: Brig
+    location: warp-point-brig
 
 - type: entity
   id: WarpPointSecurityCheckpoint
@@ -126,7 +126,7 @@
   suffix: Security Checkpoint
   components:
   - type: WarpPoint
-    location: Security Checkpoint
+    location: warp-point-security-checkpoint
 
 - type: entity
   id: WarpPointArmorer
@@ -134,7 +134,7 @@
   suffix: Armorer
   components:
   - type: WarpPoint
-    location: Armorer
+    location: warp-point-armorer
 
 - type: entity
   parent: WarpPointStation
@@ -142,7 +142,7 @@
   suffix: Armory
   components:
   - type: WarpPoint
-    location: Armory
+    location: warp-point-armory
 
 # Justice
 - type: entity
@@ -151,7 +151,7 @@
   suffix: Courtroom
   components:
   - type: WarpPoint
-    location: Courtroom
+    location: warp-point-court
 
 - type: entity
   id: WarpPointJustice
@@ -159,7 +159,7 @@
   suffix: Justice
   components:
   - type: WarpPoint
-    location: Justice
+    location: warp-point-justice
 
 - type: entity
   id: WarpPointLawyer
@@ -167,7 +167,7 @@
   suffix: Attorney
   components:
   - type: WarpPoint
-    location: Attorney
+    location: warp-point-attorney
 
 - type: entity
   id: WarpPointJusticeWarden
@@ -175,7 +175,7 @@
   suffix: Justice Warden
   components:
   - type: WarpPoint
-    location: Warden
+    location: warp-point-warden
 
 - type: entity
   id: WarpPointMarshal
@@ -183,7 +183,7 @@
   suffix: Marshal
   components:
   - type: WarpPoint
-    location: Marshal
+    location: warp-point-marshal
 
 - type: entity
   parent: WarpPointStation
@@ -191,7 +191,7 @@
   suffix: Non-lethal Armory
   components:
   - type: WarpPoint
-    location: Non-lethal armory
+    location: warp-point-non-lethal-armory
 
 - type: entity
   parent: WarpPointStation
@@ -199,7 +199,7 @@
   suffix: GenPop
   components:
   - type: WarpPoint
-    location: GenPop
+    location: warp-point-genpop
 
 #Medical
 - type: entity
@@ -208,7 +208,7 @@
   suffix: Medical, No Bomb Target
   components:
   - type: WarpPoint
-    location: Medical
+    location: warp-point-medical
 
 - type: entity
   id: WarpPointMorgue
@@ -216,7 +216,7 @@
   suffix: Morgue
   components:
   - type: WarpPoint
-    location: Morgue
+    location: warp-point-morgue
 
 - type: entity
   id: WarpPointPsych
@@ -224,7 +224,7 @@
   suffix: Psychologist
   components:
   - type: WarpPoint
-    location: Psychologist
+    location: warp-point-psychologist
 
 #Epistemics
 - type: entity
@@ -233,7 +233,7 @@
   suffix: Epistemics, No Bomb Target
   components:
   - type: WarpPoint
-    location: Epistemics
+    location: warp-point-epistemics
 
 - type: entity
   parent: WarpPointNoBomb
@@ -241,7 +241,7 @@
   suffix: Xenoarchaeology Lab, No Bomb Target
   components:
   - type: WarpPoint
-    location: Xenoarchaeology Lab
+    location: warp-point-xenoarchaeology-lab
 
 - type: entity
   parent: WarpPointNoBomb
@@ -249,7 +249,7 @@
   suffix: Anomaly Lab, No Bomb Target
   components:
   - type: WarpPoint
-    location: Anomaly Lab
+    location: warp-point-anomaly-lab
 
 - type: entity
   parent: WarpPointStation
@@ -257,7 +257,7 @@
   suffix: Chapel
   components:
   - type: WarpPoint
-    location: Chapel
+    location: warp-point-chapel
 
 - type: entity
   parent: WarpPointStation
@@ -265,7 +265,7 @@
   suffix: Library
   components:
   - type: WarpPoint
-    location: Library
+    location: warp-point-library
 
 - type: entity
   parent: WarpPointStation
@@ -273,7 +273,7 @@
   suffix: Robotics
   components:
   - type: WarpPoint
-    location: Robotics
+    location: warp-point-robotics
 
 - type: entity
   parent: WarpPointStation
@@ -281,7 +281,7 @@
   suffix: Psionic Mantis
   components:
   - type: WarpPoint
-    location: Psionic Mantis
+    location: warp-point-psionic-mantis
 
 #Logistics
 - type: entity
@@ -290,7 +290,7 @@
   suffix: Logistics
   components:
   - type: WarpPoint
-    location: Logistics
+    location: warp-point-logistics
 
 - type: entity
   parent: WarpPointStation
@@ -298,7 +298,7 @@
   suffix: Mail
   components:
   - type: WarpPoint
-    location: Mail
+    location: warp-point-mail
 
 - type: entity
   parent: WarpPointStation
@@ -306,7 +306,7 @@
   suffix: Salvage
   components:
   - type: WarpPoint
-    location: Salvage
+    location: warp-point-salvage
 
 - type: entity
   parent: WarpPointNoBomb
@@ -314,7 +314,7 @@
   suffix: Salvage Dock, No Bomb Target
   components:
   - type: WarpPoint
-    location: Salvage Dock
+    location: warp-point-salvage-dock
 
 #Engineering
 - type: entity
@@ -323,7 +323,7 @@
   suffix: Engineering
   components:
   - type: WarpPoint
-    location: Engineering
+    location: warp-point-engineering
 
 - type: entity
   parent: WarpPointStation
@@ -331,7 +331,7 @@
   suffix: Singularity
   components:
   - type: WarpPoint
-    location: Singularity
+    location: warp-point-singularity
 
 - type: entity
   parent: WarpPointStation
@@ -339,7 +339,7 @@
   suffix: Atmos
   components:
   - type: WarpPoint
-    location: Atmos
+    location: warp-point-atmospherics
 
 - type: entity
   parent: WarpPointStation
@@ -347,7 +347,7 @@
   suffix: AME
   components:
   - type: WarpPoint
-    location: AME
+    location: warp-point-ame
 
 - type: entity
   parent: WarpPointStation
@@ -355,7 +355,7 @@
   suffix: TEG
   components:
   - type: WarpPoint
-    location: TEG
+    location: warp-point-teg
 
 #Service
 - type: entity
@@ -364,7 +364,7 @@
   suffix: HoP
   components:
   - type: WarpPoint
-    location: HoP
+    location: warp-point-hop
 
 - type: entity
   parent: WarpPointStation
@@ -372,7 +372,7 @@
   suffix: Kitchen
   components:
   - type: WarpPoint
-    location: Kitchen
+    location: warp-point-kitchen
 
 - type: entity
   parent: WarpPointStation
@@ -380,7 +380,7 @@
   suffix: Bar
   components:
   - type: WarpPoint
-    location: Bar
+    location: warp-point-bar
 
 - type: entity
   parent: WarpPointStation
@@ -388,7 +388,7 @@
   suffix: Botany
   components:
   - type: WarpPoint
-    location: Botany
+    location: warp-point-botany
 
 - type: entity
   parent: WarpPointStation
@@ -396,7 +396,7 @@
   suffix: Janitor
   components:
   - type: WarpPoint
-    location: Janitor
+    location: warp-point-janitor
 
 - type: entity
   parent: WarpPointStation
@@ -404,7 +404,7 @@
   suffix: Reporter
   components:
   - type: WarpPoint
-    location: Reporter
+    location: warp-point-reporter
 
 - type: entity
   parent: WarpPointStation
@@ -412,7 +412,7 @@
   suffix: Boxing Ring
   components:
   - type: WarpPoint
-    location: Boxing Ring
+    location: warp-point-boxing-ring
 
 #Misc
 - type: entity
@@ -421,7 +421,7 @@
   suffix: AI
   components:
   - type: WarpPoint
-    location: AI
+    location: warp-point-ai
 
 - type: entity
   parent: WarpPointNoBomb
@@ -429,7 +429,7 @@
   suffix: Arrivals, No Bomb Target
   components:
   - type: WarpPoint
-    location: Arrivals
+    location: warp-point-arrivals
 
 - type: entity
   parent: WarpPointNoBomb
@@ -437,7 +437,7 @@
   suffix: Evac, No Bomb Target
   components:
   - type: WarpPoint
-    location: Evac
+    location: warp-point-evac
 
 - type: entity
   parent: WarpPointNoBomb
@@ -445,7 +445,7 @@
   suffix: Cryo, No Bomb Target
   components:
   - type: WarpPoint
-    location: Cryo
+    location: warp-point-cryo
 
 - type: entity
   parent: WarpPointStation
@@ -453,7 +453,7 @@
   suffix: Dorms
   components:
   - type: WarpPoint
-    location: Dorms
+    location: warp-point-dorms
 
 - type: entity
   parent: WarpPointStation
@@ -461,7 +461,7 @@
   suffix: Disposals
   components:
   - type: WarpPoint
-    location: Disposals
+    location: warp-point-disposals
 
 - type: entity
   parent: WarpPointStation
@@ -469,7 +469,7 @@
   suffix: Park
   components:
   - type: WarpPoint
-    location: Park
+    location: warp-point-park
 
 - type: entity
   parent: WarpPointStation
@@ -477,4 +477,4 @@
   suffix: Arcade
   components:
   - type: WarpPoint
-    location: Arcade
+    location: warp-point-arcade
