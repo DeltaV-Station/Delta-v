@@ -58,9 +58,9 @@ public sealed partial class RevenantSystem
     [Dependency] private RevenantAnimatedSystem _revenantAnimated = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
 
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string RevenantEssenceRegen = "EssenceRegen";
-    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!; // End Imp Changes
+    private readonly ProtoId<StatusEffectPrototype> _revenantEssenceRegen = "EssenceRegen";
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!;
+    // End Imp Changes
 
 
     [Dependency] private EntityQuery<TagComponent> _tagQuery = default!;
@@ -294,7 +294,7 @@ public sealed partial class RevenantSystem
         }
 
         if (newHaunts > 0 && _statusEffects.TryAddStatusEffect(uid,
-            RevenantEssenceRegen,
+            _revenantEssenceRegen,
             comp.HauntEssenceRegenDuration,
             true,
             component: new RevenantRegenModifierComponent(witnesses, newHaunts)

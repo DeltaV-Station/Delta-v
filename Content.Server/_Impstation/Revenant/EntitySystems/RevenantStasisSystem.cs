@@ -37,8 +37,7 @@ public sealed partial class RevenantStasisSystem : EntitySystem
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
 
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string RevenantStasisId = "Stasis";
+    private static readonly ProtoId<StatusEffectPrototype> RevenantStasisId = "Stasis";
 
     private ProtoId<TagPrototype> HolyId = "Holy"; // DV - Fix Errors
     private ProtoId<TagPrototype> SaltId = "Salt"; // DV - Fix Errors
