@@ -37,10 +37,12 @@
   - type: TargetObjective
     title: objective-skeleton-haunt-title
   - type: PickRandomPerson
-    filters:
-    - !type:ObjectiveImmuneFilter
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    conditions:
+    - !type:ObjectiveImmuneCondition
+      inverted: true
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
 
@@ -57,8 +59,8 @@
   - type: TargetObjective
     title: objective-skeleton-frame-title
   - type: PickRandomPerson
-    filters:
-    - !type:BodyMindFilter
+    conditions:
+    - !type:BodyWhitelistCondition
       whitelist:
         components:
         - CommandStaff

@@ -45,13 +45,14 @@
   - type: TargetObjective
     title: objective-roboneuroticist-kill-title
   - type: PickRandomPerson
-    filters:
-    - !type:BodyMindFilter
+    conditions:
+    - !type:BodyWhitelistCondition
       whitelist:
         components:
         - CommandStaff
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - Unborgable # It would not make sense to condemn someone to metal who cannot be borged
   - type: KillPersonCondition
