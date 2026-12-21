@@ -75,7 +75,7 @@ public abstract partial class BasePsionicPowerSystem<T, T1> : EntitySystem where
             return;
         }
 
-        Popup.PopupClient(Loc.GetString("psionic-cannot-use-psionics"), args.Performer, args.Performer);
+        Popup.PopupEntity(Loc.GetString("psionic-cannot-use-psionics"), args.Performer, args.Performer);
     }
 
     /// <summary>
@@ -105,7 +105,7 @@ public abstract partial class BasePsionicPowerSystem<T, T1> : EntitySystem where
             return;
 
         DoAfter.Cancel(doAfterId);
-        Popup.PopupClient(Loc.GetString("psionic-dispelled"), args.Target, args.Target, PopupType.MediumCaution);
+        Popup.PopupEntity(Loc.GetString("psionic-dispelled"), args.Target, args.Target, PopupType.MediumCaution);
         psionic.Comp.RemoveSavedDoAfterId();
 
         args.Handled = true;
@@ -199,7 +199,7 @@ public abstract partial class BasePsionicPowerSystem<T, T1> : EntitySystem where
 
         DoAfter.Cancel(doAfterId);
         if (popup != null)
-            Popup.PopupClient(Loc.GetString(popup), performer, performer, PopupType.MediumCaution);
+            Popup.PopupEntity(Loc.GetString(popup), performer, performer, PopupType.MediumCaution);
 
         psionic.Comp.RemoveSavedDoAfterId();
         Dirty(psionic);

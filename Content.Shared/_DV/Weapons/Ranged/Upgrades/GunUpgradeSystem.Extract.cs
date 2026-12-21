@@ -36,11 +36,11 @@ public sealed partial class GunUpgradeSystem
         var upgrades = GetCurrentUpgrades(ent);
         if (upgrades.Count == 0)
         {
-            _popup.PopupClient(Loc.GetString("upgradeable-gun-popup-no-upgrades"), ent, user);
+            _popup.PopupEntity(Loc.GetString("upgradeable-gun-popup-no-upgrades"), ent, user);
             return;
         }
 
-        _popup.PopupClient(Loc.GetString("upgradeable-gun-popup-remove-upgrades"), ent, user);
+        _popup.PopupEntity(Loc.GetString("upgradeable-gun-popup-remove-upgrades"), ent, user);
         _tool.PlayToolSound(tool, toolComp, user);
         TryComp<HandsComponent>(user, out var hands);
         foreach (var upgrade in upgrades)

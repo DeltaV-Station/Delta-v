@@ -42,7 +42,7 @@ public sealed partial class GunUpgradeCostSystem : EntitySystem
         if (comp.UsedCost + ent.Comp.Cost <= comp.MaxCost)
             return;
 
-        _popup.PopupClient(Loc.GetString("upgradeable-gun-popup-insufficient-cost"), gun, args.User);
+        _popup.PopupEntity(Loc.GetString("upgradeable-gun-popup-insufficient-cost"), gun, args.User);
         args.Cancelled = true;
     }
 

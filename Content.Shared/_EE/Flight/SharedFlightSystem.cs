@@ -112,19 +112,19 @@ public abstract partial class SharedFlightSystem : EntitySystem
     {
         if (TryComp<StandingStateComponent>(uid, out var standing) && _standing.IsDown((uid, standing)))
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-while-down"), uid, uid, PopupType.Small);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-while-down"), uid, uid, PopupType.Small);
             return false;
         }
 
         if (TryComp<CuffableComponent>(uid, out var cuffableComp) && !cuffableComp.CanStillInteract)
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Small);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Small);
             return false;
         }
 
         if (HasComp<ZombieComponent>(uid))
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Small);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Small);
             return false;
         }
 
@@ -135,7 +135,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         var hasEnoughStamina = stam.StaminaDamage + component.InitialStaminaCost < stam.CritThreshold || stam.Critical;
         if (!hasEnoughStamina)
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-exhausted"), uid, uid, PopupType.MediumCaution);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-exhausted"), uid, uid, PopupType.MediumCaution);
             return false;
         }
 

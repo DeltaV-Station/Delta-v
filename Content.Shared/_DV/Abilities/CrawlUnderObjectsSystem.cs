@@ -134,7 +134,7 @@ public sealed partial class CrawlUnderObjectsSystem : EntitySystem
         SetEnabled(ent, enabled);
 
         var msg = Loc.GetString("crawl-under-objects-toggle-" + (enabled ? "on" : "off"));
-        _popup.PopupPredicted(msg, ent, ent);
+        _popup.PopupEntity(msg, ent);
 
         return true;
     }

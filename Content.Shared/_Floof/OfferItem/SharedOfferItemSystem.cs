@@ -195,7 +195,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
             return false;
 
         // Sender popup (client-side only)
-        _popup.PopupClient(
+        _popup.PopupEntity(
             Loc.GetString("offer-item-try-give",
                 ("item", Identity.Entity(offererComponent.GetRealEntity(EntityManager), EntityManager)),
                 ("target", Identity.Entity(receiver, EntityManager))),
@@ -297,7 +297,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         // Normally this method is called right after a transfer is done, but this part can be called from SetInOfferMode when the player presses F again to cancel an ongoing offer
         if (offererComp.Item != null)
         {
-            _popup.PopupClient(
+            _popup.PopupEntity(
                 Loc.GetString("offer-item-no-give",
                     ("item", Identity.Entity(offererComp.GetRealEntity(EntityManager), EntityManager)), // Floof - resolve virtual items
                     ("target", Identity.Entity(receiver, EntityManager))),

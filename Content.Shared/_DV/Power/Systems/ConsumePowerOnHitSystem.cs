@@ -53,7 +53,7 @@ public sealed partial class ConsumePowerOnHitSystem : EntitySystem
             _toggle.TryDeactivate(weapon.Owner, args.User);
 
             var message = Loc.GetString("comp-consume-power-swing-turned-off", ("weapon", weapon));
-            _popup.PopupPredicted(message, weapon, args.User, PopupType.MediumCaution);
+            _popup.PopupEntity(message, weapon, PopupType.MediumCaution);
         }
     }
 }

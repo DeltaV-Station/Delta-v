@@ -17,7 +17,7 @@ public abstract partial class SharedJetpackSystem
 
         if (!_actionBlocker.CanComplexInteract(args.Performer))
         {
-            _popup.PopupClient(Loc.GetString("jetpack-too-complex"), jetpack, args.Performer);
+            _popup.PopupEntity(Loc.GetString("jetpack-too-complex"), jetpack, args.Performer);
             return;
         }
 
@@ -33,13 +33,13 @@ public abstract partial class SharedJetpackSystem
                 RemComp<AutomaticJetpackUserComponent>(args.Performer);
 
             var message = jetpack.Comp.AutomaticMode ? "jetpack-activated-on-grid" : "jetpack-deactivated";
-            _popup.PopupClient(Loc.GetString(message), jetpack, args.Performer);
+            _popup.PopupEntity(Loc.GetString(message), jetpack, args.Performer);
             DirtyEntity(args.Performer);
             return;
         }
 
         var messageOffGrid = jetpack.Comp.AutomaticMode ? "jetpack-activated-off-grid" : "jetpack-deactivated";
-        _popup.PopupClient(Loc.GetString(messageOffGrid), jetpack, args.Performer);
+        _popup.PopupEntity(Loc.GetString(messageOffGrid), jetpack, args.Performer);
 
         SetEnabled(jetpack.Owner, jetpack.Comp, !IsEnabled(jetpack.Owner));
     }
@@ -51,7 +51,7 @@ public abstract partial class SharedJetpackSystem
             return;
 
         SetEnabled(jetpackUser.Comp.Jetpack, jetpack, true, args.Entity);
-        _popup.PopupClient(Loc.GetString("jetpack-activates-automatically"), args.Entity, args.Entity);
+        _popup.PopupEntity(Loc.GetString("jetpack-activates-automatically"), args.Entity, args.Entity);
     }
 
     private void RemoveAutomaticJetpack(Entity<JetpackComponent> jetpack)

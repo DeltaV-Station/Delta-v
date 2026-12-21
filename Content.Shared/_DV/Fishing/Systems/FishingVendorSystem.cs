@@ -25,7 +25,7 @@ public sealed partial class FishingVendorSystem : EntitySystem
         // Check if the used item is a fish
         if (!TryComp<FishComponent>(args.Used, out var fishComp))
         {
-            _popup.PopupClient(Loc.GetString("fishing-vendor-invalid-item"), vendor, args.User);
+            _popup.PopupEntity(Loc.GetString("fishing-vendor-invalid-item"), vendor, args.User);
             args.Handled = true;
             return;
         }
@@ -34,7 +34,7 @@ public sealed partial class FishingVendorSystem : EntitySystem
         var idCard = _fishingPoints.TryFindIdCard(args.User);
         if (idCard == null)
         {
-            _popup.PopupClient(Loc.GetString("fishing-vendor-no-id-card"), vendor, args.User);
+            _popup.PopupEntity(Loc.GetString("fishing-vendor-no-id-card"), vendor, args.User);
             args.Handled = true;
             return;
         }
@@ -59,7 +59,7 @@ public sealed partial class FishingVendorSystem : EntitySystem
         // Add points to the ID card
         if (!_fishingPoints.AddPoints(idCard, pointsAwarded))
         {
-            _popup.PopupClient(Loc.GetString("fishing-vendor-failed-to-add-points"), vendor, user);
+            _popup.PopupEntity(Loc.GetString("fishing-vendor-failed-to-add-points"), vendor, user);
             return;
         }
 
@@ -67,7 +67,7 @@ public sealed partial class FishingVendorSystem : EntitySystem
         QueueDel(fishEntity);
 
         // Show success message
-        _popup.PopupClient(
+        _popup.PopupEntity(
             Loc.GetString("fishing-vendor-fish-exchanged",
                 ("points", pointsAwarded),
                 ("type", fishType)),

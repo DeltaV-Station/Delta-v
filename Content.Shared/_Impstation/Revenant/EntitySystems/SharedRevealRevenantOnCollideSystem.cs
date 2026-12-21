@@ -30,7 +30,7 @@ public abstract partial class SharedRevealRevenantOnCollideSystem : EntitySystem
             return;
 
         if (!string.IsNullOrEmpty(comp.PopupText) && !_status.HasStatusEffect(args.OtherEntity, CorporealStatusId))
-            _popup.PopupClient(
+            _popup.PopupEntity(
                 Loc.GetString(comp.PopupText, ("revealer", uid), ("revenant", args.OtherEntity)),
                 args.OtherEntity,
                 args.OtherEntity

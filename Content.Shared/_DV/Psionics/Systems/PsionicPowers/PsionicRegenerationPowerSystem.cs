@@ -35,8 +35,7 @@ public sealed partial class PsionicRegenerationPowerSystem : BasePsionicPowerSys
 
         psionic.Comp.SaveDoAfterId(doAfterId.Value);
 
-        Popup.PopupPredicted(Loc.GetString("psionic-regeneration-begin", ("entity", performer)),
-            performer,
+        Popup.PopupEntity(Loc.GetString("psionic-regeneration-begin", ("entity", performer)),
             performer,
             PopupType.Medium);
 

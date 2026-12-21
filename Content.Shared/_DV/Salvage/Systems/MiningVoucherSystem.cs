@@ -42,13 +42,13 @@ public sealed partial class MiningVoucherSystem : EntitySystem
 
         if (ent.Comp.Selected is not {} index)
         {
-            _popup.PopupClient(Loc.GetString("mining-voucher-select-first"), target, user);
+            _popup.PopupEntity(Loc.GetString("mining-voucher-select-first"), target, user);
             return;
         }
 
         if (!_power.IsPowered(target))
         {
-            _popup.PopupClient(Loc.GetString("mining-voucher-vendor-unpowered", ("vendor", target)), target, user);
+            _popup.PopupEntity(Loc.GetString("mining-voucher-vendor-unpowered", ("vendor", target)), target, user);
             return;
         }
 

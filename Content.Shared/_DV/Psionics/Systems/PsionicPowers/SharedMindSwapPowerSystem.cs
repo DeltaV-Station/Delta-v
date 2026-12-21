@@ -43,7 +43,7 @@ public abstract partial class SharedMindSwapPowerSystem : BasePsionicPowerSystem
         if (performerIsCause && !ignorePsionicShielding && !Psionic.CanUsePsionicAbility(performer))
         {
             // client-side prediction.
-            Popup.PopupClient(Loc.GetString("psionic-cannot-use-psionics"), performer, performer);
+            Popup.PopupEntity(Loc.GetString("psionic-cannot-use-psionics"), performer, performer);
             return false;
         }
         // If the performer isn't the cause, like mindswap events, they can be shielded.
@@ -61,14 +61,14 @@ public abstract partial class SharedMindSwapPowerSystem : BasePsionicPowerSystem
                 Popup.PopupEntity(Loc.GetString("psionic-power-mindswap-target-mindshielded"), performer, performer, PopupType.MediumCaution);
                 return false;
             }
-            Popup.PopupClient(Loc.GetString("psionic-power-mindswap-own-mindshield"), performer, performer, PopupType.SmallCaution);
+            Popup.PopupEntity(Loc.GetString("psionic-power-mindswap-own-mindshield"), performer, performer, PopupType.SmallCaution);
             return false;
         }
         if (_mindshieldQuery.HasComponent(target) && !ignoreMindshields)
         {
             // Performer should only be notified if they're the cause of the attempt.
             if (performerIsCause)
-                Popup.PopupClient(Loc.GetString("psionic-cannot-target-shielded"), performer, performer, PopupType.SmallCaution);
+                Popup.PopupEntity(Loc.GetString("psionic-cannot-target-shielded"), performer, performer, PopupType.SmallCaution);
             Popup.PopupEntity(Loc.GetString("psionic-power-mindswap-target-mindshielded"), target, target, PopupType.MediumCaution);
             return false;
         }

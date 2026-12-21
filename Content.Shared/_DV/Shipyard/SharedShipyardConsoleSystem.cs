@@ -33,7 +33,7 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
         var user = msg.Actor;
         if (!_access.IsAllowed(user, ent.Owner))
         {
-            Popup.PopupClient(Loc.GetString("comms-console-permission-denied"), ent, user);
+            Popup.PopupEntity(Loc.GetString("comms-console-permission-denied"), ent, user);
             Audio.PlayPredicted(ent.Comp.DenySound, ent, user);
             return;
         }

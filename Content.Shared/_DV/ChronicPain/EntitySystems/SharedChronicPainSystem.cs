@@ -93,7 +93,7 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
             return;
 
         var effect = RobustRandom.Pick(effects);
-        Popup.PopupClient(Loc.GetString(effect), entity, entity);
+        Popup.PopupEntity(Loc.GetString(effect), entity, entity);
 
         // Set next popup time
         var delay = RobustRandom.Next(entity.Comp.MinimumPopupDelay, entity.Comp.MaximumPopupDelay);

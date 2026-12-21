@@ -89,7 +89,7 @@ public abstract partial class SharedRecruiterPenSystem : EntitySystem
         var user = args.User;
         if (!comp.Bound)
         {
-            Popup.PopupClient(Loc.GetString("recruiter-pen-locked", ("pen", uid)), user, user);
+            Popup.PopupEntity(Loc.GetString("recruiter-pen-locked", ("pen", uid)), user, user);
             return;
         }
 
@@ -98,7 +98,7 @@ public abstract partial class SharedRecruiterPenSystem : EntitySystem
 
         if (blood.Value.Comp.Solution.AvailableVolume > 0)
         {
-            Popup.PopupClient(Loc.GetString("recruiter-pen-empty", ("pen", uid)), user, user);
+            Popup.PopupEntity(Loc.GetString("recruiter-pen-empty", ("pen", uid)), user, user);
             return;
         }
 
@@ -114,7 +114,7 @@ public abstract partial class SharedRecruiterPenSystem : EntitySystem
         var (uid, comp) = ent;
         if (_whitelist.IsWhitelistPass(comp.Blacklist, user) || _faction.IsMemberOfAny(user, ent.Comp.FactionBlacklist))
         {
-            Popup.PopupPredicted(Loc.GetString($"recruiter-pen-{action}-forbidden", ("pen", uid)), user, user);
+            Popup.PopupEntity(Loc.GetString($"recruiter-pen-{action}-forbidden", ("pen", uid)), user);
             return true;
         }
 

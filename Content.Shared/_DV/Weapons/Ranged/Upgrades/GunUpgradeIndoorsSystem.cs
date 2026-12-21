@@ -31,7 +31,7 @@ public sealed partial class GunUpgradeIndoorsSystem : EntitySystem
             if (!HasComp<GunUpgradeIndoorsComponent>(ent) || ++count < 2)
                 continue;
 
-            _popup.PopupClient(Loc.GetString("upgradeable-gun-popup-too-many"), args.Gun, args.User);
+            _popup.PopupEntity(Loc.GetString("upgradeable-gun-popup-too-many"), args.Gun, args.User);
             args.Cancelled = true;
             return;
         }

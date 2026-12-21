@@ -62,7 +62,7 @@ public sealed partial class ChargeHolosignSystem : EntitySystem
     {
         if (!_charges.TryUseCharge((ent, ent.Comp2)))
         {
-            _popup.PopupClient(Loc.GetString("charge-holoprojector-no-charges", ("item", ent)), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("charge-holoprojector-no-charges", ("item", ent)), ent, args.User);
             return false;
         }
 
@@ -83,7 +83,7 @@ public sealed partial class ChargeHolosignSystem : EntitySystem
         _charges.AddCharges((ent, ent.Comp2), 1);
 
         var userIdentity = Identity.Name(user, EntityManager);
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("charge-holoprojector-reclaim", ("sign", sign)),
             Loc.GetString("charge-holoprojector-reclaim-others", ("sign", sign), ("user", userIdentity)),
             ent,

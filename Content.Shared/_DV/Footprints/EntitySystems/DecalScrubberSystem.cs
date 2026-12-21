@@ -43,7 +43,7 @@ public sealed partial class DecalScrubberSystem : EntitySystem
             var toRemove = new ReagentQuantity(ent.Comp.CleaningReagent.Id, ent.Comp.CleaningReagentCost);
             if (solution.GetReagentQuantity(toRemove.Reagent) <= ent.Comp.CleaningReagentCost)
             {
-                _popup.PopupPredicted(Loc.GetString("decal-scrubber-dry-popup", ("user", args.User)), ent.Owner, args.User);
+                _popup.PopupEntity(Loc.GetString("decal-scrubber-dry-popup", ("user", args.User)), ent.Owner);
                 return;
             }
 
@@ -77,6 +77,6 @@ public sealed partial class DecalScrubberSystem : EntitySystem
         };
 
         if (_doAfter.TryStartDoAfter(doArgs))
-            _popup.PopupPredicted(Loc.GetString("decal-scrubber-popup", ("user", args.User)), ent.Owner, args.User);
+            _popup.PopupEntity(Loc.GetString("decal-scrubber-popup", ("user", args.User)), ent.Owner);
     }
 }

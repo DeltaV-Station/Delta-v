@@ -171,26 +171,26 @@ public sealed partial class PossessionSystem : EntitySystem
         // Possessing a dead guy? What.
         if (_mobState.IsIncapacitated(possessed) || HasComp<ZombieComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-dead"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-dead"), possessor, possessor);
             return false;
         }
 
         // if you ever wanted to prevent this
         if (doesMindshieldBlock && HasComp<MindShieldComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-shielded"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-shielded"), possessor, possessor);
             return false;
         }
 
         if (doesChaplainBlock && HasComp<BibleUserComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-chaplain"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-chaplain"), possessor, possessor);
             return false;
         }
 
         if (HasComp<PossessedComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-already-possessed"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-already-possessed"), possessor, possessor);
             return false;
         }
 
@@ -273,7 +273,7 @@ public sealed partial class PossessionSystem : EntitySystem
         if (!HasComp(possessed, type))
             return false;
 
-        _popup.PopupClient(Loc.GetString($"possession-fail-{message}"), possessor, possessor);
+        _popup.PopupEntity(Loc.GetString($"possession-fail-{message}"), possessor, possessor);
         return true;
     }
 

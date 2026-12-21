@@ -37,7 +37,7 @@ public sealed partial class CPRSystem : EntitySystem
 
             var msgUser = Loc.GetString("cpr-popup-continue-user", ("patient", ev.Target.Value));
             var msgOthers = Loc.GetString("cpr-popup-continue-others", ("patient", ev.Target.Value), ("provider", entity.Owner));
-            _popupSystem.PopupPredicted(msgUser, msgOthers, entity.Owner, entity.Owner);
+            _popupSystem.PopupEntity(msgUser, msgOthers, entity.Owner, entity.Owner);
         }
         else
         {
@@ -45,7 +45,7 @@ public sealed partial class CPRSystem : EntitySystem
 
             var msgUser = Loc.GetString("cpr-popup-stop-user", ("patient", ev.Target.Value));
             var msgOthers = Loc.GetString("cpr-popup-stop-others", ("patient", ev.Target.Value), ("provider", entity.Owner));
-            _popupSystem.PopupPredicted(msgUser, msgOthers, entity.Owner, entity.Owner);
+            _popupSystem.PopupEntity(msgUser, msgOthers, entity.Owner, entity.Owner);
         }
         ev.Handled = true;
     }
@@ -67,7 +67,7 @@ public sealed partial class CPRSystem : EntitySystem
         AddComp<AffectedByCPRComponent>(target);
         var msgUser = Loc.GetString("cpr-popup-start-user", ("patient", target));
         var msgOthers = Loc.GetString("cpr-popup-start-others", ("patient", target), ("provider", user));
-        _popupSystem.PopupPredicted(msgUser, msgOthers, user, user, PopupType.Medium);
+        _popupSystem.PopupEntity(msgUser, msgOthers, user, user, PopupType.Medium);
         _doAfterSystem.TryStartDoAfter(doAfterArgs);
     }
 
