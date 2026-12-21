@@ -33,7 +33,7 @@
         - id: DrinkWaterBottleFull
   # Intentionally wrong picture on the box. NT did not care enough to change it.
   - type: Label
-    currentLabel: reagent-name-nitrogen
+    localizedLabel: reagent-name-nitrogen
 
 # Water Vapor Breather Boxes
 - type: entity
@@ -54,7 +54,7 @@
         - id: DrinkWaterBottleFull
   # Intentionally wrong picture on the box. NT did not care enough to change it.
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water
 
 - type: entity
   parent: BoxSurvival
@@ -73,7 +73,7 @@
         - id: FoodPSB
         - id: DrinkWaterBottleFull
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water
 
 - type: entity
   parent: BoxSurvivalEngineering
@@ -92,7 +92,7 @@
         - id: FoodPSB
         - id: DrinkWaterBottleFull
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water
 
 - type: entity
   parent: BoxSurvivalSecurity
@@ -111,7 +111,7 @@
         - id: FoodPSB
         - id: DrinkWaterBottleFull
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water
 
 - type: entity
   parent: BoxSurvivalMedical
@@ -130,7 +130,7 @@
         - id: FoodPSB
         - id: DrinkWaterBottleFull
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water
 
 - type: entity
   parent: BoxHug
@@ -149,7 +149,7 @@
         - id: FoodPSB
         - id: DrinkWaterBottleFull
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water
 
 - type: entity
   parent: BoxSurvivalWaterVapor
@@ -168,7 +168,7 @@
         - id: DrinkWaterBottleFull
         - id: ClothingMaskBreath
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water
 
 - type: entity
   parent: BoxSurvivalSyndicate
@@ -186,4 +186,4 @@
         - id: FoodPSB
         - id: DrinkWaterBottleFull
   - type: Label
-    currentLabel: reagent-name-water
+    localizedLabel: reagent-name-water

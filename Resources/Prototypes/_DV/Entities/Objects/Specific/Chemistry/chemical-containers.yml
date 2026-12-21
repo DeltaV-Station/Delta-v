@@ -5,7 +5,7 @@
   suffix: salbutamol
   components:
   - type: Label
-    currentLabel: reagent-name-salbutamol
+    localizedLabel: reagent-name-salbutamol
   - type: Solution
     solution:
       reagents:
@@ -18,7 +18,7 @@
   suffix: salbutamol + saline
   components:
   - type: Label
-    currentLabel: reagent-name-salbutamol-saline
+    localizedLabel: reagent-name-salbutamol-saline
   - type: Solution
     solution:
       reagents:

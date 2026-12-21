@@ -58,9 +58,9 @@
     invert: true
     tooltip: trait-condition-borg-not
   effects:
-  - !type:AddCompsEffect
-    components:
-    - type: Muted
+  - !type:ApplyStatusEffect
+    statusEffects:
+    - TraitStatusEffectMuted
 
 - type: trait
   id: FrenchAccent

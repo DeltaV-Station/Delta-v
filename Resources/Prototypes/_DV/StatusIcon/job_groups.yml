@@ -1,0 +1,11 @@
+- type: jobIconGroup
+  id: JusticeIconGroup
+  groupName: job-icon-group-justice
+  sprite:
+    sprite: /Textures/_DV/Interface/Misc/job_icons.rsi
+    state: ChiefJustice
+  icons:
+  - JobIconChiefJustice
+  - JobIconClerk
+  - JobIconProsecutor
+  - JobIconLawyer

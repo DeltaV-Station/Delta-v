@@ -264,3 +264,8 @@ ClothingHeadHatBeretHop: null
 
 # 2026-12-17
 GhostWarpPoint: WarpPointGhost # Upstream removed ghost-only warp points (#40758), ours live on as WarpPointGhost
+
+# 2026-12-22
+TrashBagOfHolding: TrashBagHolding # Upstream added its own trash bag of holding (#39416)
+SpawnVehicleWheelchair: VehicleWheelchair # Upstream brought wheelchairs back (#43532) and stopped deleting the spawner, which no longer exists
+SpawnVehicleJanicart: VehicleJanicart # Same as above, for the janicart

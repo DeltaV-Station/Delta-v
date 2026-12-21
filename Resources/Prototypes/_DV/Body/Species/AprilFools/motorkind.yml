@@ -370,7 +370,7 @@
 
 - type: entity
   abstract: true
-  parent: OrganBase
+  parent: [ OrganBase, OrganBaseChildExternal ]
   id: OrganBaseInvisibleHand
   name: invisible hand
   components:

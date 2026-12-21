@@ -837,7 +837,7 @@ PartRodMetalLingering0: null
 FloorTileItemSteelLingering0: null
 FloorTileItemWhiteLingering0: null
 FloorTileItemDarkLingering0: null
-SoapBorg: Soap
+#SoapBorg: Soap # DeltaV - already migrated to SoapNT in deltaMigrations.yml, duplicate keys crash map loading
 Ointment10Lingering: Ointment
 RegenerativeMeshLingering0: null
 Brutepack10Lingering: Brutepack
@@ -848,7 +848,7 @@ BorgVial: ChemistryEmptyVial
 BorgBeaker: Beaker
 CableHVStackLingering10: CableHVStack10
 CableMVStackLingering10: CableMVStack10
-CableApcStackLingering10: CableApcStack10
+#CableApcStackLingering10: CableApcStack10 # DeltaV - already migrated in deltaMigrations.yml, duplicate keys crash map loading
 
 # 2026-07-19
 CrateChemistryVials: null

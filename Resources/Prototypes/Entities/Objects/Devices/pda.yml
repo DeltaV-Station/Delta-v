@@ -448,12 +448,12 @@
     accentHColor: "#333333"
   - type: Icon
     state: pda-mime
-  - type: EntityTableContainerFill
-    containers:
-      preinstalled-program-container: !type:AllSelector
-        children:
-        - id: CrewManifestCartridge
-        - id: NewsReaderCartridge
+  #- type: EntityTableContainerFill # DeltaV - Mime can use BasePDA cartridges
+  #  containers:
+  #    preinstalled-program-container: !type:AllSelector
+  #      children:
+  #      - id: CrewManifestCartridge
+  #      - id: NewsReaderCartridge
   - type: PermanentStatusEffects # for random sentience event
     statusEffects:
     - TraitStatusEffectMuted
@@ -1414,7 +1414,13 @@
   - type: PdaBorderColor
     borderColor: "#454a50"
     accentVColor: "#ffc500"
+  # Begin DeltaV - no aPDA resprite for this one yet, use the upstream sprite
+  - type: Sprite
+    sprite: Objects/Devices/pda.rsi
+    scale: 1, 1
+  # End DeltaV
   - type: Icon
+    sprite: Objects/Devices/pda.rsi # DeltaV
     state: pda-tramdriver
 
 - type: entity

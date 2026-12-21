@@ -51,12 +51,13 @@
 - type: latheRecipe
   id: TrashBagHolding
   result: TrashBagHolding
-  completetime: 5
-  materials:
-    Plastic: 1500
-    Silver: 300
-    Plasma: 1000
-    Uranium: 100
+  completetime: 1.2 # DeltaV - was 5
+  materials: # Begin DeltaV - keep our trash bag of holding cost
+    Plastic: 1000
+    Bluespace: 100
+    Plasma: 200
+    Silver: 200
+    # End DeltaV
 
 - type: latheRecipe
   id: LightReplacer
