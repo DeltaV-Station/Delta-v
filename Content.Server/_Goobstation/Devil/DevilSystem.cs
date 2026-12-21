@@ -28,12 +28,10 @@ using Content.Server.Popups;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Server.Stunnable;
-using Content.Server.Temperature.Components;
 using Content.Shared.Zombies;
 using Content.Shared._Lavaland.Chasm;
 using Content.Shared.Actions;
 using Content.Shared.CombatMode;
-using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
@@ -47,12 +45,10 @@ using Content.Shared.Temperature.Components;
 using Robust.Server.Containers;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Server.Bible.Components;
 using Content.Server.Body.Components; // Delta V - Nubody Merge
-using Content.Shared.Body; // Delta V - Nubody Merge
 
 namespace Content.Server._Goobstation.Devil;
 
@@ -61,7 +57,6 @@ public sealed partial class DevilSystem : EntitySystem
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private PolymorphSystem _poly = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private StunSystem _stun = default!;
     [Dependency] private PopupSystem _popup = default!;
@@ -165,7 +160,7 @@ public sealed partial class DevilSystem : EntitySystem
         var popup = Loc.GetString($"devil-power-level-increase-{args.NewLevel.ToString().ToLowerInvariant()}");
         _popup.PopupEntity(popup, args.User, args.User, PopupType.Large);
 
-        if (!_prototype.TryIndex(devil.Comp.DevilBranchPrototype, out var proto))
+        if (!ProtoMan.TryIndex(devil.Comp.DevilBranchPrototype, out var proto))
             return;
 
         foreach (var ability in proto.PowerActions)
@@ -277,8 +272,8 @@ public sealed partial class DevilSystem : EntitySystem
     private void GenerateTrueName(DevilComponent comp)
     {
         // Generate true name.
-        var firstNameOptions = _prototype.Index(comp.FirstNameTrue);
-        var lastNameOptions = _prototype.Index(comp.LastNameTrue);
+        var firstNameOptions = ProtoMan.Index(comp.FirstNameTrue);
+        var lastNameOptions = ProtoMan.Index(comp.LastNameTrue);
 
         comp.TrueName = string.Concat(_random.Pick(firstNameOptions.Values), " ", _random.Pick(lastNameOptions.Values));
     }

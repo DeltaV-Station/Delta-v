@@ -30,7 +30,6 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
     [Dependency] private CosmicCultRuleSystem _cultRule = default!;
     [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -65,6 +64,13 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
             !TryComp<CosmicGlyphDrawComponent>(args.Action, out var drawComp))
             return;
 
+        // Can't use glyphs if the monument isn't down yet, so let them know.
+        if (!cult.Comp.MonumentPlaced)
+        {
+            _popup.PopupEntity(Loc.GetString("cosmicability-glpyh-no-monument"), ent, Shared.Popups.PopupType.SmallCaution);
+            return;
+        }
+
         args.Handled = true;
 
         var glyphs = GetAvailableGlyphs(cult.Comp.CurrentTier);
@@ -84,7 +90,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
     {
         if (ent.Comp.Target is not { } target ||  !TryComp<ActionComponent>(ent, out var action) ||  action.Container != args.Actor
             || !TryComp<CosmicCultComponent>(args.Actor, out _) || _cultRule.AssociatedGamerule(args.Actor) is not { } cult
-            || !_prototype.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
+            || !ProtoMan.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
         {
             ent.Comp.Target = null;
             _ui.CloseUi(ent.Owner, CosmicGlyphDrawUiKey.Key, args.Actor);
@@ -100,7 +106,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
     private List<ProtoId<GlyphPrototype>> GetAvailableGlyphs(int currentTier)
     {
-        return _prototype.EnumeratePrototypes<GlyphPrototype>()
+        return ProtoMan.EnumeratePrototypes<GlyphPrototype>()
             .Where(glyph => glyph.Tier <= currentTier)
             .OrderBy(glyph => Loc.GetString(glyph.Name))
             .Select(glyph => new ProtoId<GlyphPrototype>(glyph.ID))

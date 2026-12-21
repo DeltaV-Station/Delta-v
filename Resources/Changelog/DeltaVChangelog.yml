@@ -1,56 +1,4 @@
 ﻿Entries:
-- author: BarryNorfolk
-  changes:
-  - message: Kitsunes can no longer polymorph as Zombies
-    type: Fix
-  id: 2266
-  time: '2026-05-03T13:20:07.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5376
-- author: Eternally-Confused
-  changes:
-  - message: The CMO's long lab coat now protects as well as the CMO's normal lab
-      coat.
-    type: Tweak
-  id: 2267
-  time: '2026-05-03T17:59:41.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5744
-- author: Eternally-Confused
-  changes:
-  - message: The new medical clothing is now available in the uniform printer!
-    type: Add
-  id: 2268
-  time: '2026-05-03T19:45:41.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5741
-- author: Velcroboy
-  changes:
-  - message: Added Poppy the engineer possum.
-    type: Add
-  id: 2269
-  time: '2026-05-03T19:46:59.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5770
-- author: Stxcking
-  changes:
-  - message: Added an Avali Plushie !
-    type: Add
-  id: 2270
-  time: '2026-05-04T07:49:19.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5761
-- author: Sugarcane
-  changes:
-  - message: Paper can no longer be attached to nuclear reactor flatpacks
-    type: Fix
-  id: 2271
-  time: '2026-05-04T08:55:22.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5747
-- author: Velcroboy
-  changes:
-  - message: 'The Hive: Removed superweapon fun!'
-    type: Remove
-  - message: 'The Hive: Reinforced Logi a little'
-    type: Tweak
-  id: 2272
-  time: '2026-05-04T09:16:40.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5733
 - author: Sugarcane, ErrorByte
   changes:
   - message: A beret for the virology department, obtainable from the Virodrobe!
@@ -4409,4 +4357,77 @@
   id: 2765
   time: '2026-12-16T00:55:49.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6878
+- author: MilonPL
+  changes:
+  - message: Merged upstream content up to the end of May! Check the in-game changelog
+      for more details.
+    type: Tweak
+  id: 2766
+  time: '2026-12-16T18:49:01.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6848
+- author: ShepardToTheStars
+  changes:
+  - message: Trying to place a cosmic glyph without a monument will say that it needs
+      a monument to be summoned.
+    type: Tweak
+  id: 2767
+  time: '2026-12-17T01:15:11.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6866
+- author: MilonPL
+  changes:
+  - message: Fixed only one of the Initial Infected being able to turn.
+    type: Fix
+  id: 2768
+  time: '2026-12-18T03:00:06.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6901
+- author: Velcroboy
+  changes:
+  - message: Added more fun but less insane presents back to the Santa anomaly and
+      Yule tree pools
+    type: Add
+  id: 2769
+  time: '2026-12-18T08:16:58.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6896
+- author: MilonPL
+  changes:
+  - message: Fixed rounds starting with fewer traitors, initial infected or cosmic
+      cultists than they should have.
+    type: Fix
+  id: 2770
+  time: '2026-12-18T21:26:10.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6903
+- author: MilonPL
+  changes:
+  - message: Armorers, attorneys, CentComm interns, SRT agents, pets and K9s can no
+      longer become antagonists.
+    type: Fix
+  - message: Syndicate refugees can no longer roll antagonist roles.
+    type: Fix
+  - message: Mindshielded crew can no longer become sleeper agents.
+    type: Fix
+  - message: Medical interns, research assistants and technical assistants can become
+      antagonists again.
+    type: Fix
+  id: 2771
+  time: '2026-12-19T00:19:02.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6905
+- author: IamVelcroboy
+  changes:
+  - message: 'Asterisk: Added fa!'
+    type: Add
+  - message: 'Chibi: Added la!'
+    type: Add
+  - message: 'Division: Added la!'
+    type: Add
+  - message: 'Glacier: Added la!'
+    type: Add
+  - message: 'Shoukou: Added la!'
+    type: Add
+  - message: 'Submarine: Added fa!'
+    type: Add
+  - message: 'Terra: Added lalala!'
+    type: Add
+  id: 2772
+  time: '2026-12-20T19:55:33.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6904
 Order: 1

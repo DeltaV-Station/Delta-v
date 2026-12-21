@@ -18,7 +18,6 @@ public sealed partial class ReadyManifestSystem : EntitySystem
 {
     [Dependency] private EuiManager _euiManager = default!;
     [Dependency] private IConfigurationManager _configManager = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private IServerPreferencesManager _prefsManager = default!;
 
@@ -131,7 +130,7 @@ public sealed partial class ReadyManifestSystem : EntitySystem
         foreach (var job in jobs)
         {
             var priority = profile.JobPriorities[job];
-            if (priority == JobPriority.High || (_prototypeManager.Index(job).Weight >= 10 && priority > JobPriority.Never))
+            if (priority == JobPriority.High || (ProtoMan.Index(job).Weight >= 10 && priority > JobPriority.Never))
             {
                 priorityJobs.Add(job);
             }

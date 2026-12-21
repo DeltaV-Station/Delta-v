@@ -54,7 +54,9 @@
     instrumentList:
       "Aah": {52: 0}
       "Ooh": {53: 0}
-      "Kweh": {4: 1} # Delta-V change - The very gods despair at the sight of the re implementation of this accursed instrument style - Solaris
+      "Kweh": {4: 100} # Defined in space-station-14.sf2 # DeltaV - moved to bank 100 (upstream #39210), no longer clashes with MIDIs
+      "Waa": {5: 100} # Defined in space-station-14.sf2
+      "Wah": {6: 100} # Defined in space-station-14.sf2
   - type: Sprite
     sprite: Objects/Fun/Instruments/microphone.rsi
   - type: Item

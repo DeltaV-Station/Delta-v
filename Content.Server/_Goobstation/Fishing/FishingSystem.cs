@@ -10,7 +10,6 @@
 using System.Linq;
 using System.Numerics;
 using Content.Shared._Goobstation.Fishing.Components;
-using Content.Shared._Goobstation.Fishing.Events;
 using Content.Shared._Goobstation.Fishing.Systems;
 using Content.Shared.EntityTable;
 using Content.Shared.Interaction.Events;
@@ -31,7 +30,6 @@ public sealed partial class FishingSystem : SharedFishingSystem
     // Here we calculate the start of fishing, because apparently StartCollideEvent
     // works janky on clientside so we can't predict when fishing starts.
     [Dependency] private IComponentFactory _compFactory = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PhysicsSystem _physics = default!;
 
@@ -67,10 +65,10 @@ public sealed partial class FishingSystem : SharedFishingSystem
         Anchor(ent, attachedEnt);
 
         // Currently we don't support multiple loots from this
-        var fish = spotComp.FishList.GetSpawns(_random.GetRandom(), EntityManager, _proto, new EntityTableContext()).First();
+        var fish = spotComp.FishList.GetSpawns(_random, EntityManager, ProtoMan, new EntityTableContext()).First();
 
         // Get fish difficulty
-        _proto.Index(fish).TryGetComponent(out FishComponent? fishComp, _compFactory);
+        ProtoMan.Index(fish).TryComp(out FishComponent? fishComp, _compFactory);
 
         // Assign things that depend on the fish
         var activeFishSpot = EnsureComp<ActiveFishingSpotComponent>(attachedEnt);

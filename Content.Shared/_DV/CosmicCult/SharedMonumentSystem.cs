@@ -3,7 +3,6 @@ using Content.Shared._DV.CosmicCult.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.UserInterface;
 using Robust.Shared.Physics.Events;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 
@@ -13,7 +12,6 @@ public abstract partial class SharedMonumentSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
@@ -74,7 +72,7 @@ public abstract partial class SharedMonumentSystem : EntitySystem
     #region UI listeners
     private void OnInfluenceSelected(Entity<MonumentComponent> ent, ref InfluenceSelectedMessage args)
     {
-        if (!_prototype.TryIndex(args.InfluenceProtoId, out var proto) || !TryComp<ActivatableUIComponent>(ent, out var uiComp) || !TryComp<CosmicCultComponent>(args.Actor, out var cultComp))
+        if (!ProtoMan.TryIndex(args.InfluenceProtoId, out var proto) || !TryComp<ActivatableUIComponent>(ent, out var uiComp) || !TryComp<CosmicCultComponent>(args.Actor, out var cultComp))
             return;
 
         if (cultComp.EntropyBudget < proto.Cost || cultComp.OwnedInfluences.Contains(proto))

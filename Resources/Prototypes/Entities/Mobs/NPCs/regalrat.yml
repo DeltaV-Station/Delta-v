@@ -1,7 +1,7 @@
 - type: entity
   name: rat king
   id: MobRatKing
-  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, BaseSlicingRefinable ] # DeltaV - node Crawling
+  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, BaseSlicingRefinable, MobNightVision ] # DeltaV - node Crawling
   description: He's da rat. He make da roolz.
   components:
   - type: CombatMode
@@ -129,8 +129,6 @@
       gender: male
   - type: Tool
     qualities: Slicing
-  - type: NightVision #Delta-v - Added nightvision
-    color: "#808080"
 
 - type: entity
   id: MobRatKingBuff
@@ -172,7 +170,7 @@
 - type: entity
   name: rat servant
   id: MobRatServant
-  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionTiny, BaseSlicingRefinable ] # DeltaV - node crawling & food
+  parent: [ BaseMobRat, SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionTiny, BaseSlicingRefinable, MobNightVision ] # DeltaV - node crawling & food, nightvision
   description: He's da mini rat. He don't make da roolz.
   categories: [ HideSpawnMenu ] #Must be configured to a King or the AI breaks.
   components:
@@ -324,8 +322,6 @@
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Mouse_burning
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entityTable
   id: RatKingLoot

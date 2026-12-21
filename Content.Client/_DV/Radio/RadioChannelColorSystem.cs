@@ -8,7 +8,6 @@ namespace Content.Client._DV.Radio;
 public sealed partial class RadioChannelColorSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _config = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
 
     // Feels like there should be a better way to do this but I'd rather not add a client-side cvar ID or reference
     // to a prototype in Content.Shared, since I don't want people thinking they can ever use it on the server-side.
@@ -44,6 +43,6 @@ public sealed partial class RadioChannelColorSystem : EntitySystem
     private void SetChannelColor(ProtoId<RadioChannelPrototype> channel, string newColor)
     {
         if (Color.TryParse(newColor, out var color))
-            _proto.Index(channel).Color = color;
+            ProtoMan.Index(channel).Color = color;
     }
 }
