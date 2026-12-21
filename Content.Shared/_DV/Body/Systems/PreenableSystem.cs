@@ -82,12 +82,12 @@ public sealed partial class PreenableSystem : EntitySystem
 
         if (userUid == ent.Owner)
         {
-            _popup.PopupClient(Loc.GetString(ent.Comp.SelfPreeningMessage), ent, ent);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.SelfPreeningMessage), ent, ent);
         }
         else
         {
             _popup.PopupEntity(Loc.GetString(ent.Comp.GettingPreenedMessage, ("preener", Identity.Entity(userUid, EntityManager))), ent, ent, PopupType.Medium);
-            _popup.PopupClient(Loc.GetString(ent.Comp.PreeningOtherMessage, ("preenee", Identity.Entity(ent, EntityManager))), userUid, userUid);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.PreeningOtherMessage, ("preenee", Identity.Entity(ent, EntityManager))), userUid, userUid);
         }
 
         _doAfter.TryStartDoAfter(doArgs);
@@ -151,7 +151,7 @@ public sealed partial class PreenableSystem : EntitySystem
         Dirty(feather, meta);
 
         // yeeeowch!
-        _popup.PopupClient(Loc.GetString(ent.Comp.DroppedFeatherString), ent, ent, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.DroppedFeatherString), ent, ent, PopupType.MediumCaution);
         _chat.TryEmoteWithoutChat(ent, ent.Comp.ScreamEmote);
 
         // old StatusEffects is obsolete, however Adrenaline has not been moved over to the new system yet

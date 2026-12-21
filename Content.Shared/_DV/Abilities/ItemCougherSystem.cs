@@ -64,12 +64,12 @@ public sealed partial class ItemCougherSystem : EntitySystem
             TryComp<MaskComponent>(maskUid, out var mask) &&
             !mask.IsToggled)
         {
-            _popup.PopupClient(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
+            _popup.PopupEntity(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
             return;
         }
 
         var msg = Loc.GetString(ent.Comp.CoughPopup, ("name", Identity.Entity(ent, EntityManager)));
-        _popup.PopupPredicted(msg, ent, ent);
+        _popup.PopupEntity(msg, ent);
         _audio.PlayPredicted(ent.Comp.Sound, ent, ent);
 
         var path = _audio.ResolveSound(ent.Comp.Sound);

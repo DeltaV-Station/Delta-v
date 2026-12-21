@@ -61,7 +61,7 @@ public sealed partial class IdChipSlotSystem : EntitySystem
 
         if (!_wires.IsPanelOpen(ent.Owner))
         {
-            _popup.PopupClient(Loc.GetString("borg-panel-not-open"), ent, user);
+            _popup.PopupEntity(Loc.GetString("borg-panel-not-open"), ent, user);
             return;
         }
 

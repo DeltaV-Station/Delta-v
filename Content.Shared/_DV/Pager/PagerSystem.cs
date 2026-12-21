@@ -51,7 +51,7 @@ public sealed partial class PagerSystem : EntitySystem
         var ourNetwork = Comp<DeviceNetworkComponent>(ent);
         if (ourNetwork.DeviceNetId != targetNetwork.DeviceNetId)
         {
-            _popup.PopupPredicted(Loc.GetString("pager-error-different-networks", ("sender", args.Target.Value), ("receiver", ent)), args.Target.Value, args.User);
+            _popup.PopupEntity(Loc.GetString("pager-error-different-networks", ("sender", args.Target.Value), ("receiver", ent)), args.Target.Value);
             return;
         }
 

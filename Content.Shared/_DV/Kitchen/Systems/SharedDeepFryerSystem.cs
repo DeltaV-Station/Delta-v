@@ -64,7 +64,7 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
         // Check if the item can be inserted
         if (!CanInsertItem(ent, args.Used, out var reason))
         {
-            Popup.PopupClient(reason, ent, args.User);
+            Popup.PopupEntity(reason, ent, args.User);
             return;
         }
 
@@ -90,7 +90,7 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
         // Re-check if we can still insert (things might have changed)
         if (!CanInsertItem(ent, args.Used.Value, out var reason))
         {
-            Popup.PopupClient(reason, ent, args.User);
+            Popup.PopupEntity(reason, ent, args.User);
             return;
         }
 
@@ -152,7 +152,7 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
             Xform.SetCoordinates(item, xform.Coordinates);
         }
 
-        Popup.PopupClient(Loc.GetString("deep-fryer-eject-item-success", ("item", item)), ent, user);
+        Popup.PopupEntity(Loc.GetString("deep-fryer-eject-item-success", ("item", item)), ent, user);
         return true;
     }
 
@@ -219,7 +219,7 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
         if (!_container.Insert(item, container))
             return false;
 
-        Popup.PopupClient(Loc.GetString("deep-fryer-insert-item", ("item", item)), ent, user ?? EntityUid.Invalid);
+        Popup.PopupEntity(Loc.GetString("deep-fryer-insert-item", ("item", item)), ent, user ?? EntityUid.Invalid);
         return true;
     }
 

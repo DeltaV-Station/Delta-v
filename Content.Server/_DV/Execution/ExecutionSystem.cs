@@ -205,7 +205,7 @@ public sealed partial class ExecutionSystem : EntitySystem
         {
             if (attemptEv.Message != null)
             {
-                _popupSystem.PopupClient(attemptEv.Message, weapon, attacker);
+                _popupSystem.PopupEntity(attemptEv.Message, weapon, attacker);
                 return;
             }
         }

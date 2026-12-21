@@ -128,13 +128,13 @@ public abstract partial class SharedMailSystem : EntitySystem
         {
             if (idCard.FullName != ent.Comp.Recipient || idCard.LocalizedJobTitle != ent.Comp.RecipientJob)
             {
-                _popup.PopupPredicted(Loc.GetString("mail-recipient-mismatch"), ent, args.User);
+                _popup.PopupEntity(Loc.GetString("mail-recipient-mismatch"), ent);
                 return;
             }
 
             if (!Access.IsAllowed(ent, args.User))
             {
-                _popup.PopupPredicted(Loc.GetString("mail-invalid-access"), ent, args.User);
+                _popup.PopupEntity(Loc.GetString("mail-invalid-access"), ent);
                 return;
             }
         }
@@ -152,11 +152,11 @@ public abstract partial class SharedMailSystem : EntitySystem
 
         if (!ent.Comp.IsProfitable)
         {
-            _popup.PopupPredicted(Loc.GetString("mail-unlocked"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("mail-unlocked"), ent);
             return;
         }
 
-        _popup.PopupPredicted(Loc.GetString("mail-unlocked-reward", ("bounty", ent.Comp.Bounty)), ent, args.User);
+        _popup.PopupEntity(Loc.GetString("mail-unlocked-reward", ("bounty", ent.Comp.Bounty)), ent);
         ent.Comp.IsProfitable = false;
 
         var query = EntityQueryEnumerator<StationBankAccountComponent>();
@@ -295,7 +295,7 @@ public abstract partial class SharedMailSystem : EntitySystem
 
         if (ent.Comp.IsLocked)
         {
-            _popup.PopupPredicted(Loc.GetString("mail-locked"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("mail-locked"), ent);
             args.Handled = true;
             return;
         }
