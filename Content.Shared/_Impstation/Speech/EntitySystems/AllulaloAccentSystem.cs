@@ -1,10 +1,10 @@
 using System.Text.RegularExpressions;
-using Content.Server.Speech.Components;
-using Content.Shared.Speech;
+using Content.Shared._Impstation.Speech.Components;
+using Content.Shared.Speech.EntitySystems;
 
-namespace Content.Server._Impstation.Speech.EntitySystems;
+namespace Content.Shared._Impstation.Speech.EntitySystems;
 
-public sealed class AllulaloAccentSystem : EntitySystem
+public sealed class AllulaloAccentSystem : RelayAccentSystem<AllulaloAccentComponent>
 {
     private static readonly Regex RegexLowerslurR = new Regex("r{1,3}");
     private static readonly Regex RegexUpperslurR = new Regex("R{1,3}");
@@ -17,15 +17,8 @@ public sealed class AllulaloAccentSystem : EntitySystem
     private static readonly Regex RegexCasedoubleCKT = new Regex("Ct{1,3}");
     private static readonly Regex RegexCameldoubleCKT = new Regex("cT{1,3}");
 
-    public override void Initialize()
+    public override string Accentuate(string message, Entity<AllulaloAccentComponent>? ent = null)
     {
-        base.Initialize();
-        SubscribeLocalEvent<AllulaloAccentComponent, AccentGetEvent>(OnAccent);
-    }
-
-    private void OnAccent(EntityUid uid, AllulaloAccentComponent component, AccentGetEvent args)
-    {
-        var message = args.Message;
 
         // Im not writing music in this one
         message = RegexLowerslurR.Replace(message, "rr");
@@ -47,6 +40,6 @@ public sealed class AllulaloAccentSystem : EntitySystem
         message = RegexCasedoubleCKT.Replace(message, "Ck-ct");
         //
         message = RegexCameldoubleCKT.Replace(message, "cK-CT");
-        args.Message = message;
+        return message;
     }
 }

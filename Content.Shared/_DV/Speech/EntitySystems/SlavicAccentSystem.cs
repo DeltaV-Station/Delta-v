@@ -1,14 +1,17 @@
 using System.Text.RegularExpressions;
-using Content.Server.Speech.Components;
-using Content.Shared.Speech;
+using Content.Shared._DV.Speech.Components;
+using Content.Shared.Random.Helpers;
+using Content.Shared.Speech.EntitySystems;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
-namespace Content.Server.Speech.EntitySystems;
+namespace Content.Shared._DV.Speech.EntitySystems;
 
-public sealed partial class SlavicAccentSystem : EntitySystem
+public sealed partial class SlavicAccentSystem : RelayAccentSystem<SlavicAccentComponent>
 {
-    [Dependency] private ReplacementAccentSystem _replacement = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ReplacementAccentSystem _replacement = default!;
 
     // Sound replacement regexes
     private static readonly Regex ThToZVowelRegex = new(@"\bTh(?=[aeiou])", RegexOptions.Compiled);
@@ -35,28 +38,29 @@ public sealed partial class SlavicAccentSystem : EntitySystem
 
     private static readonly Regex TovarischRegex = new(@"\btovarisch\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    public override void Initialize()
-    {
-        SubscribeLocalEvent<SlavicAccentComponent, AccentGetEvent>(OnAccent);
-    }
-
     // Applies Slavic accent to a message
-    public string Accentuate(string message, SlavicAccentComponent component)
+    public override string Accentuate(string message, Entity<SlavicAccentComponent>? ent = null)
     {
-        var accentedMessage = _replacement.ApplyReplacements(message, "slavic");
-        accentedMessage = ApplyKomradeReplacement(accentedMessage, component);
-        accentedMessage = ApplyGrammarRules(accentedMessage, component);
+        var random = ent.HasValue
+            ? SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent.Value))
+            : _random;
+        var komradeChance = ent?.Comp.KomradeReplacementChance ?? 0.2f;
+        var articleRemovalChance = ent?.Comp.ArticleRemovalChance ?? 0.8f;
+
+        var accentedMessage = _replacement.ApplyReplacements(message, "slavic", ent?.Owner);
+        accentedMessage = ApplyKomradeReplacement(accentedMessage, random, komradeChance);
+        accentedMessage = ApplyGrammarRules(accentedMessage, random, articleRemovalChance);
         accentedMessage = ApplySoundReplacements(accentedMessage);
         return accentedMessage;
     }
 
     // Randomly replaces 'tovarisch' with 'Komrade' while preserving capitalization.
     // TODO: The ReplacementAccentSystem REALLY should have random replacements built-in.
-    private string ApplyKomradeReplacement(string message, SlavicAccentComponent component)
+    private static string ApplyKomradeReplacement(string message, IRobustRandom random, float chance)
     {
         return TovarischRegex.Replace(message, match =>
         {
-            if (!_random.Prob(component.KomradeReplacementChance))
+            if (!random.Prob(chance))
                 return match.Value;
             var original = match.Value;
             if (IsAllUpperCase(original))
@@ -116,14 +120,14 @@ public sealed partial class SlavicAccentSystem : EntitySystem
         if (result.Length > 0 && message.Length > 0 &&
             char.IsLetter(message[0]) && char.IsLower(result[0]) && char.IsUpper(message[0]))
         {
-            result = char.ToUpper(result[0]) + result[1..];
+            result = result[0].ToString().ToUpper() + result[1..]; // char + string (even char.ToString() + string) lowers to a ReadOnlySpan ctor the sandbox blocks
         }
 
         return result;
     }
 
     // Applies grammar rules typical of Slavic-accented English, such as article and verb removal.
-    private string ApplyGrammarRules(string message, SlavicAccentComponent component)
+    private static string ApplyGrammarRules(string message, IRobustRandom random, float articleRemovalChance)
     {
         if (string.IsNullOrEmpty(message))
             return message;
@@ -138,7 +142,7 @@ public sealed partial class SlavicAccentSystem : EntitySystem
         }
 
         // Instead of checking per word we're just gonna check for the whole message.
-        if (!_random.Prob(component.ArticleRemovalChance))
+        if (!random.Prob(articleRemovalChance))
         {
             return message;
         }
@@ -175,14 +179,9 @@ public sealed partial class SlavicAccentSystem : EntitySystem
         // Restore capitalization
         if (wasFirstLetterCapitalized && !string.IsNullOrEmpty(result) && char.IsLetter(result[0]) && char.IsLower(result[0]))
         {
-            result = char.ToUpper(result[0]) + result.Substring(1);
+            result = result[0].ToString().ToUpper() + result.Substring(1);
         }
 
         return result;
-    }
-
-    private void OnAccent(Entity<SlavicAccentComponent> entity, ref AccentGetEvent args)
-    {
-        args.Message = Accentuate(args.Message, entity.Comp);
     }
 }
