@@ -137,7 +137,8 @@
       borg_id_chip: !type:ContainerSlot # DeltaV - borg id chips
       borg_module: !type:Container { }
       part-container: !type:Container
-      program-container: !type:Container # DeltaV - Borg PDAs
+      preinstalled-program-container: !type:Container # DeltaV - Borg PDAs
+      removable-program-container: !type:Container # DeltaV - Borg PDAs
       Cartridge-Slot: !type:ContainerSlot # DeltaV - Borg PDAs
   - type: PowerCellSlot
     cellSlotId: cell_slot

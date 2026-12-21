@@ -1,11 +1,8 @@
-using Content.Shared.Audio;
-using Content.Shared.CartridgeLoader;
 using Content.Shared._DV.CartridgeLoader.Cartridges;
 using Content.Shared._DV.NanoChat;
-using Robust.Shared.Audio;
-using Robust.Shared.Random;
+using Content.Shared.Interaction;
 
-namespace Content.Server.CartridgeLoader.Cartridges;
+namespace Content.Shared.CartridgeLoader.Cartridges;
 
 public sealed partial class LogProbeCartridgeSystem
 {
@@ -32,6 +29,7 @@ public sealed partial class LogProbeCartridgeSystem
                 card.Number,
                 GetNetEntity(args.CardUid));
 
+            Dirty(uid, probe);
             if (cartridge.LoaderUid != null)
                 UpdateUiState((uid, probe), cartridge.LoaderUid.Value);
         }
@@ -54,21 +52,20 @@ public sealed partial class LogProbeCartridgeSystem
                 card.Number,
                 GetNetEntity(args.CardUid));
 
+            Dirty(uid, probe);
             if (cartridge.LoaderUid != null)
                 UpdateUiState((uid, probe), cartridge.LoaderUid.Value);
         }
     }
 
     private void ScanNanoChatCard(Entity<LogProbeCartridgeComponent> ent,
-        CartridgeAfterInteractEvent args,
+        EntityUid loader,
+        AfterInteractEvent args,
         EntityUid target,
         NanoChatCardComponent card)
     {
-        _audio.PlayEntity(ent.Comp.SoundScan,
-            args.InteractEvent.User,
-            target,
-            AudioParams.Default.WithVariation(0.25f));
-        _popup.PopupCursor(Loc.GetString("log-probe-scan-nanochat", ("card", target)), args.InteractEvent.User);
+        _audio.PlayPredicted(ent.Comp.SoundScan, target, args.User);
+        _popup.PopupCursor(Loc.GetString("log-probe-scan-nanochat", ("card", target)), args.User);
 
         ent.Comp.PulledAccessLogs.Clear();
 
@@ -79,6 +76,7 @@ public sealed partial class LogProbeCartridgeSystem
             GetNetEntity(target)
         );
 
-        UpdateUiState(ent, args.Loader);
+        Dirty(ent);
+        UpdateUiState(ent, loader);
     }
 }

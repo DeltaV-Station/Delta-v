@@ -47,8 +47,8 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // DeltaV - M
         // DeltaV begin - Add NanoChat card scanning
         if (TryComp<NanoChatCardComponent>(target, out var nanoChatCard))
         {
-            ScanNanoChatCard(ent, args, target, nanoChatCard);
-            args.InteractEvent.Handled = true;
+            ScanNanoChatCard(ent, args.Loader, args.Args, target, nanoChatCard);
+            args.Args.Handled = true;
             return;
         }
         // DeltaV end

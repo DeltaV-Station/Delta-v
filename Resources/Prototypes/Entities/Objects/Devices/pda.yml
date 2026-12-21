@@ -537,14 +537,16 @@
     borderColor: "#e39751"
   - type: Icon
     state: pda-cargo
-  - type: CartridgeLoader # DeltaV
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - StockTradingCartridge # DeltaV - StockTrading
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # DeltaV
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: StockTradingCartridge # DeltaV - StockTrading
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [BaseLogisticsPDA, BasePDA] # DeltaV
@@ -652,15 +654,17 @@
     borderColor: "#6f6192"
   - type: Icon
     state: pda-lawyer
-  - type: CartridgeLoader # DeltaV - Add CrimeAssist and LogProbe cartridges
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - NanoChatCartridge
-    - CrimeAssistCartridge
-    - LogProbeCartridge
+  - type: EntityTableContainerFill # DeltaV - Add CrimeAssist and LogProbe cartridges
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: NanoChatCartridge
+        - id: CrimeAssistCartridge
+        - id: LogProbeCartridge
 
 - type: entity
   parent: [BaseVisitorPDA, LawyerPDA] # DeltaV
@@ -908,14 +912,16 @@
     accentVColor: "#8900c9"
   - type: Icon
     state: pda-rd
-  - type: CartridgeLoader # Nyanotrasen - Glimmer Monitor
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - GlimmerMonitorCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # Nyanotrasen - Glimmer Monitor
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: GlimmerMonitorCartridge
+        - id: NanoChatCartridge # DeltaV
   # Begin DeltaV
   - type: Pager
     autoLinkDepartments: [Command, Epistemics]
@@ -940,14 +946,16 @@
     accentVColor: "#8900c9"
   - type: Icon
     state: pda-science
-  - type: CartridgeLoader # Nyanotrasen - Glimmer Monitor
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - GlimmerMonitorCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # Nyanotrasen - Glimmer Monitor
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: GlimmerMonitorCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1432,14 +1440,16 @@
     borderColor: "#3f3f74"
   - type: Icon
     state: pda-reporter
-  - type: CartridgeLoader # DeltaV
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - StockTradingCartridge # DeltaV - StockTrading
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # DeltaV
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: StockTradingCartridge # DeltaV - StockTrading
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [BaseServicePDA, BasePDA] # DeltaV
