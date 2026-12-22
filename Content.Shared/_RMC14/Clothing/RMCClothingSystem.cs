@@ -53,7 +53,7 @@ public sealed partial class RMCClothingSystem : EntitySystem
                 if (type.BlacklistPopup != null && user != null)
                 {
                     var msg = Loc.GetString(type.BlacklistPopup);
-                    _popup.PopupClient(msg, user.Value, user.Value, PopupType.SmallCaution);
+                    _popup.PopupEntity(msg, user.Value, user.Value, PopupType.SmallCaution);
                 }
 
                 return;
