@@ -13,10 +13,12 @@ using Content.Server._Goobstation.Devil.GameTicking.Rules;
 using Content.Server.Administration.Managers;
 using Content.Server.Antag;
 using Content.Shared.Administration;
+using Content.Shared.Antag;
 using Content.Shared.Database;
 using Content.Shared.Mind.Components;
 using Content.Shared.Verbs;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Goobstation.Administration.Systems;
@@ -25,6 +27,9 @@ public sealed partial class GoobAdminVerbSystem
 {
     [Dependency] private AntagSelectionSystem _antag = default!;
     [Dependency] private IAdminManager _admin = default!;
+
+    private static readonly EntProtoId DevilRule = "Devil";
+    private static readonly ProtoId<AntagSpecifierPrototype> DevilSpec = "Devil";
 
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
     {
@@ -38,7 +43,7 @@ public sealed partial class GoobAdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new("_Goobstation/Actions/devil.rsi"), "summon-contract"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<DevilRuleComponent>(targetPlayer, "Devil");
+                _antag.ForceMakeAntag<DevilRuleComponent>(targetPlayer, DevilRule, DevilSpec);
             },
             Impact = LogImpact.High,
             Message = Loc.GetString("admin-verb-make-devil"),

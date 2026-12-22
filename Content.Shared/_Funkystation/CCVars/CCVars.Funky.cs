@@ -7,7 +7,7 @@ public sealed class CCVars_Funky
 {
     // imp start. Automatically disable content warnings in debug builds. // DeltaV - and tools, too
 #if DEBUG || TOOLS
-    private static bool _cwOnBuildType;
+    private static bool _cwOnBuildType = false;
 #else
     private static bool _cwOnBuildType = true;
 #endif

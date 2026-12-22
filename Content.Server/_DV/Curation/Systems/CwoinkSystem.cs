@@ -686,7 +686,12 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
             return;
 
         if (IsSpam(message.UserId, message.Text))
-            _banManager.CreateServerBan(senderSession.UserId, senderSession.Name, null, null, null, 0, NoteSeverity.High, "Automatic AHELP Antispam system Ban, If this ban is wrong, file an appeal.");
+        {
+            var ban = new CreateServerBanInfo("Automatic AHELP Antispam system Ban, If this ban is wrong, file an appeal.");
+            ban.AddUser(senderSession.UserId, senderSession.Name);
+            ban.WithSeverity(NoteSeverity.High);
+            _banManager.CreateServerBan(ban);
+        }
 
         AddToRecentMessages(message.UserId, message.Text, currentTime);
         // End Starlight Changes
