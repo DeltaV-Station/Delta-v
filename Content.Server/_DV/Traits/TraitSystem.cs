@@ -312,7 +312,7 @@ public sealed partial class TraitSystem : EntitySystem
         var coords = transform.Coordinates;
         var item = Spawn(effect.Item, coords);
 
-        if (!_hands.TryPickup(player, item, checkActionBlocker: false, handsComp: hands))
+        if (!_hands.TryPickupAnyHand(player, item, checkActionBlocker: false, handsComp: hands))
             Log.Debug($"Could not pick up trait item {effect.Item}, leaving at feet");
     }
 }
