@@ -9,7 +9,7 @@ namespace Content.Client.Nyanotrasen.Chat
         [Dependency] private IChatManager _chatManager = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
 
-        public PsionicComponent? Player => CompOrNull<PsionicComponent>(_playerManager.LocalPlayer?.ControlledEntity);
+        public PsionicComponent? Player => CompOrNull<PsionicComponent>(_playerManager.LocalEntity);
         public bool IsPsionic => Player != null;
 
         [SubscribeLocalEvent]

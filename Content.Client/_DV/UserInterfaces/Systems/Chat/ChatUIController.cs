@@ -71,7 +71,7 @@ public sealed partial class ChatUIController : IOnSystemChanged<CharacterInfoSys
             // Convert the job ID to lowercase and use it as a key for the loc file.
             var jobKey = job.Value.Id.Replace(' ', '-').ToLower();
 
-            if (Loc.TryGetString($"highlights-{jobKey}", out var jobMatches))
+            if (_loc.TryGetString($"highlights-{jobKey}", out var jobMatches))
                 newHighlights += '\n' + jobMatches.Replace(", ", "\n");
         }
 
