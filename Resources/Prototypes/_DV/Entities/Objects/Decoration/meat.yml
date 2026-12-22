@@ -63,8 +63,21 @@
   - type: Sprite
     state: teeth3
 
+# BaseSign without its threshold, which would push-inherit (#44644) next to MeatDecorBase's
 - type: entity
-  parent: [MeatDecorBase, BaseSign]
+  abstract: true
+  parent: [MeatDecorBase, BaseWallmountMetallic]
+  id: MeatWallDecorBase
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Rotatable
+  - type: Anchorable
+    flags:
+    - None
+
+- type: entity
+  parent: MeatWallDecorBase
   id: MeatWallMouth
   name: wall mouth
   description: It hungers.
@@ -75,7 +88,7 @@
     state: wallmouth
 
 - type: entity
-  parent: [MeatDecorBase, BaseSign]
+  parent: MeatWallDecorBase
   id: MeatWhisperers
   name: whisperers
   description: It whispers.

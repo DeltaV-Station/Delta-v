@@ -24,6 +24,16 @@
   placement:
     mode: SnapgridCenter
   components:
+  # Begin DeltaV - no longer on BaseHolosign
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  # End DeltaV
   #- type: Transform # DeltaV - Moved all these commented out attributes to BaseHolosign
   #  anchored: true
   #- type: Physics

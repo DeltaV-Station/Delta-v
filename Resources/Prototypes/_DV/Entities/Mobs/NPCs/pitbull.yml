@@ -1,5 +1,5 @@
 - type: entity
-  parent: [SimpleMobBase, BaseSlicingRefinable]
+  parent: [SimpleMobBase, BaseSlicingRefinable, BaseMobDestructible]
   id: MobBasePitbull
   abstract: true
   components:

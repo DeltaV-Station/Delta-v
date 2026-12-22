@@ -1,5 +1,5 @@
 - type: entity
-  parent: [SimpleMobBase, BaseSlicingRefinable]
+  parent: [SimpleMobBase, BaseSlicingRefinable, BaseMobDestructible]
   id: MobArcticFox
   name: arctic fox
   description: Wears a regal coat of snowy elegance, belying its cold and resourceful nature.
@@ -70,7 +70,7 @@
     - VimPilot
 
 - type: entity
-  parent: [SimpleMobBase, BaseSlicingRefinable]
+  parent: [SimpleMobBase, BaseSlicingRefinable, BaseMobDestructible]
   abstract: true
   id: MobSecDogBase
   name: security dog

@@ -1,5 +1,5 @@
 - type: entity
-  id: N14FreeTableBase # Base off this for wood tables
+  id: N14FreeTableCommon # DeltaV - shared table parts without thresholds, they push-inherit (#44644)
   parent: BaseStructure
   name: table
   description: A square piece of wood standing on four wood legs.
@@ -9,22 +9,6 @@
     damageModifierSet: Wood # DeltaV
   - type: Injurable
     damageContainer: Inorganic
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WoodDestroy
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          MaterialWoodPlank1: # DeltaV
-            min: 1
-            max: 2 # DeltaV
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
   - type: PlaceableSurface
   - type: Fixtures
     fixtures:
@@ -47,7 +31,29 @@
   - type: Clickable
 
 - type: entity
-  parent: N14FreeTableBase # Begin DeltaV Additions
+  parent: N14FreeTableCommon # DeltaV
+  id: N14FreeTableBase # Base off this for wood tables
+  abstract: true
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1: # DeltaV
+            min: 1
+            max: 2 # DeltaV
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: N14FreeTableCommon # Begin DeltaV Additions
   id: N14FreeMetalTableBase # Base off THIS for metal tables
   description: A cold piece of metal standing on four metal legs.
   components:
