@@ -20,7 +20,7 @@ public sealed class ListPsionicsCommand : IConsoleCommand
         while (query.MoveNext(out var uid, out var actor, out _, out var psionic, out var meta)) {
             // filter out xenos, etc, with innate telepathy
             if (psionic.PsionicPowersActionEntities.Count == 0)
-                return;
+                continue;
 
             var psiPowerName = "";
             foreach (var power in psionic.PsionicPowersActionEntities)

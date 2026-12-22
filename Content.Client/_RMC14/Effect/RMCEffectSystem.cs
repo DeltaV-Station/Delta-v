@@ -32,10 +32,10 @@ public sealed partial class RMCEffectSystem : SharedRMCEffectSystem
             var parent = Transform(uid).ParentUid;
 
             if (!_spriteQuery.TryComp(parent, out var parentSprite))
-                return;
+                continue;
 
             if (!_spriteQuery.TryComp(uid, out var sprite))
-                return;
+                continue;
 
             // Only apply the reduced opacity to the effect if the parent's opacity is < 1.
             if (sprite.Color.A < 1)
