@@ -16,7 +16,6 @@ namespace Content.Server.Nyanotrasen.Objectives.Systems
 
         private float GetProgress(MindComponent mind)
         {
-            var entMan = IoCManager.Resolve<IEntityManager>();
             if (!_metaQuery.TryGetComponent(mind.OwnedEntity, out var meta))
                 return 0;
             /*EntityManager.TryGetComponent<GolemComponent>(mind.CurrentEntity, out var GolemComp);

@@ -18,6 +18,7 @@ public abstract partial class SharedWeaponDismantleOnShootSystem : EntitySystem
     [Dependency] protected ThrowingSystem Throwing = default!;
     [Dependency] protected DamageableSystem Damageable = default!;
     [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -26,9 +27,8 @@ public abstract partial class SharedWeaponDismantleOnShootSystem : EntitySystem
     public bool DismantleCheck(Entity<WeaponDismantleOnShootComponent> ent, ref AmmoShotEvent args)
     {
         //roll to see if we explode or not
-        var random = IoCManager.Resolve<IRobustRandom>();
         //1.0f means always true, 0.0f means always false
-        if (!random.Prob(ent.Comp.DismantleChance))
+        if (!_random.Prob(ent.Comp.DismantleChance))
             return false;
 
         return true;
@@ -63,13 +63,12 @@ public abstract partial class SharedWeaponDismantleOnShootSystem : EntitySystem
             return;
 
         //loop through all of the items
-        var random = IoCManager.Resolve<IRobustRandom>();
         foreach (var item in ent.Comp.items)
         {
             for (var i = 0; i < item.Amount; i++)
             {
                 //roll to see if we destroy the item or not
-                if (!random.Prob(item.SpawnProbability))
+                if (!_random.Prob(item.SpawnProbability))
                     continue;
 
                 //get the item entity
@@ -84,7 +83,7 @@ public abstract partial class SharedWeaponDismantleOnShootSystem : EntitySystem
                 direction = item.LaunchAngle.RotateVec(direction);
 
                 //roll for random angle modifier
-                double randomAngle = random.NextDouble(-item.AngleRandomness.Degrees, item.AngleRandomness.Degrees);
+                double randomAngle = _random.NextDouble(-item.AngleRandomness.Degrees, item.AngleRandomness.Degrees);
                 //rotate it by the random angle
                 direction = Angle.FromDegrees(randomAngle).RotateVec(direction);
 
