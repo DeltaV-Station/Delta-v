@@ -14,7 +14,6 @@ public sealed partial class PageSenderSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<PageSenderComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedDeviceNetworkSystem)]);
-        SubscribeLocalEvent<PageSenderComponent, DeviceNetworkPacketEvent>(OnDeviceNetworkPacket);
     }
 
     private void OnMapInit(Entity<PageSenderComponent> ent, ref MapInitEvent args)
@@ -22,6 +21,7 @@ public sealed partial class PageSenderSystem : EntitySystem
         AutoLink(ent, null);
     }
 
+    [SubscribeLocalEvent]
     private void OnDeviceNetworkPacket(Entity<PageSenderComponent> ent, ref DeviceNetworkPacketEvent args)
     {
         if (!args.Data.TryGetValue(DeviceNetworkConstants.Command, out string? command) ||

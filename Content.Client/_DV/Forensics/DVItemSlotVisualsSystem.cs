@@ -15,14 +15,6 @@ public sealed partial class DVItemSlotVisualsSystem : EntitySystem
 
     private static readonly ResPath TextureRoot = new("/Textures");
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVItemSlotVisualsComponent, EntInsertedIntoContainerMessage>(OnInsertedIntoContainer);
-        SubscribeLocalEvent<DVItemSlotVisualsComponent, EntRemovedFromContainerMessage>(OnRemovedFromContainer);
-    }
-
     private void RefreshVisuals(Entity<DVItemSlotVisualsComponent> ent)
     {
         var slot = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ItemSlot);
@@ -55,6 +47,7 @@ public sealed partial class DVItemSlotVisualsSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInsertedIntoContainer(Entity<DVItemSlotVisualsComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot)
@@ -63,6 +56,7 @@ public sealed partial class DVItemSlotVisualsSystem : EntitySystem
         RefreshVisuals(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemovedFromContainer(Entity<DVItemSlotVisualsComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot)

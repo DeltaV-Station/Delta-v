@@ -28,10 +28,6 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<HandPlaceholderRemoveableComponent, EntGotRemovedFromContainerMessage>(OnEntityRemovedFromContainer);
-
-        SubscribeLocalEvent<HandPlaceholderComponent, BeforeRangedInteractEvent>(BeforeRangedInteract);
-        SubscribeLocalEvent<HandPlaceholderComponent, ContainerGettingRemovedAttemptEvent>(OnRemoveAttempt);
     }
 
     /// <summary>
@@ -102,11 +98,13 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
         SetEnabled(placeholder, true); // prevent dropping it now that it's in hand
     }
 
+    [SubscribeLocalEvent]
     private void OnEntityRemovedFromContainer(Entity<HandPlaceholderRemoveableComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         SwapPlaceholder(ent, args.Container);
     }
 
+    [SubscribeLocalEvent]
     private void BeforeRangedInteract(Entity<HandPlaceholderComponent> ent, ref BeforeRangedInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target is not { } target)
@@ -116,6 +114,7 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
         TryToPickUpTarget(ent, target, args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoveAttempt(Entity<HandPlaceholderComponent> ent, ref ContainerGettingRemovedAttemptEvent args)
     {
         if (ent.Comp.Enabled)

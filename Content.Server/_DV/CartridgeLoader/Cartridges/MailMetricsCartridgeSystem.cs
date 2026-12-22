@@ -14,25 +14,19 @@ public sealed partial class MailMetricsCartridgeSystem : EntitySystem
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private StationSystem _station = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MailMetricsCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<LogisticStatsUpdatedEvent>(OnLogisticsStatsUpdated);
-        SubscribeLocalEvent<MailComponent, MapInitEvent>(OnMapInit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnUiReady(Entity<MailMetricsCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
         UpdateUI(ent, args.Loader);
     }
 
+    [SubscribeLocalEvent]
     private void OnLogisticsStatsUpdated(ref LogisticStatsUpdatedEvent args)
     {
         UpdateAllCartridges(args.Station);
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, MailComponent mail, MapInitEvent args)
     {
         if (_station.GetOwningStation(uid) is { } station)

@@ -23,21 +23,13 @@ public sealed partial class StationAiShopSystem : SharedStationAiShopSystem
     [Dependency] private PoweredLightSystem _poweredLight = default!;
     [Dependency] private TurfSystem _turf = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<StationAiShopComponent, StationAiShopActionEvent>(OnShopAction);
-
-        SubscribeLocalEvent<StationAiShopComponent, StationAiLightSynthesizerActionEvent>(OnLightSynthesizer);
-        SubscribeLocalEvent<StationAiShopComponent, StationAiSmokeActionEvent>(OnEmergencySealant);
-    }
-
+    [SubscribeLocalEvent]
     private void OnShopAction(Entity<StationAiShopComponent> ent, ref StationAiShopActionEvent args)
     {
         _store.ToggleUi(args.Performer, ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnLightSynthesizer(Entity<StationAiShopComponent> ent, ref StationAiLightSynthesizerActionEvent args)
     {
         // Grab what light exists on the fixture, delete it. Then add light with respect to fixture.
@@ -63,6 +55,7 @@ public sealed partial class StationAiShopSystem : SharedStationAiShopSystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnEmergencySealant(Entity<StationAiShopComponent> ent, ref StationAiSmokeActionEvent args)
     {
         var mapCoords = _transform.ToMapCoordinates(args.Target);

@@ -18,13 +18,6 @@ public sealed partial class RerollAfterCompletionSystem : EntitySystem
 
     private readonly HashSet<RerollAfterCompletionComponent> _objectivesToAdd = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RerollAfterCompletionComponent, ObjectiveAfterAssignEvent>(OnObjectiveAfterAssign);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -86,6 +79,7 @@ public sealed partial class RerollAfterCompletionSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnObjectiveAfterAssign(EntityUid uid, RerollAfterCompletionComponent comp, ref ObjectiveAfterAssignEvent args)
     {
         // If the objective is assigned, we can set the mind UID.

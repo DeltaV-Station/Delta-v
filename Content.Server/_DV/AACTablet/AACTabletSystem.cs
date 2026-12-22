@@ -32,8 +32,6 @@ public sealed partial class AACTabletSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<AACTabletComponent, AACTabletSendPhraseMessage>(OnSendPhrase);
-        SubscribeLocalEvent<AACTabletComponent, ActivatableUIOpenAttemptEvent>(OnAACOpenAttempt);
 
         Subs.BuiEvents<AACTabletComponent>(AACTabletKey.Key, subs =>
         {
@@ -63,6 +61,7 @@ public sealed partial class AACTabletSystem : EntitySystem
         _userInterface.SetUiState(args.Entity, AACTabletKey.Key, state);
     }
 
+    [SubscribeLocalEvent]
     private void OnSendPhrase(Entity<AACTabletComponent> ent, ref AACTabletSendPhraseMessage message)
     {
         if (ent.Comp.NextPhrase > _timing.CurTime || message.PhraseIds.Count > MaxPhrases)
@@ -108,6 +107,7 @@ public sealed partial class AACTabletSystem : EntitySystem
         ent.Comp.NextPhrase = curTime + ent.Comp.Cooldown;
     }
 
+    [SubscribeLocalEvent]
     private void OnAACOpenAttempt(Entity<AACTabletComponent> tablet, ref ActivatableUIOpenAttemptEvent args)
     {
         var ev = new AACTabletOpenAttemptEvent(tablet);

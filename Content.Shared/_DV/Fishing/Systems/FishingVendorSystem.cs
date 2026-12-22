@@ -11,12 +11,7 @@ public sealed partial class FishingVendorSystem : EntitySystem
     [Dependency] private FishingPointsSystem _fishingPoints = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<FishingVendorComponent, AfterInteractUsingEvent>(OnAfterInteractUsing);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAfterInteractUsing(Entity<FishingVendorComponent> vendor, ref AfterInteractUsingEvent args)
     {
         if (args.Handled)

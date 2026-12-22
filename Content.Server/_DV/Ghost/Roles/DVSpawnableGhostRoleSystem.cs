@@ -47,9 +47,6 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
 
         Subs.CVar(_cfg, DCCVars.VentCritterGhostRoleSpawnCooldown, value => _spawnCooldown = value < TimeSpan.Zero ? TimeSpan.Zero : value, true);
-
-        SubscribeNetworkEvent<DVSpawnableGhostRoleRequestEvent>(OnSpawnRequest);
-        SubscribeNetworkEvent<DVSpawnableGhostRoleCooldownRequestEvent>(OnCooldownRequest);
     }
 
     public override void Shutdown()
@@ -67,6 +64,7 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
         }
     }
 
+    [SubscribeNetworkEvent]
     private void OnSpawnRequest(DVSpawnableGhostRoleRequestEvent msg, EntitySessionEventArgs args)
     {
         var session = args.SenderSession;
@@ -119,6 +117,7 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{session:player} spawned as a vent critter {msg.Prototype}");
     }
 
+    [SubscribeNetworkEvent]
     private void OnCooldownRequest(DVSpawnableGhostRoleCooldownRequestEvent msg, EntitySessionEventArgs args)
     {
         SendCooldownUpdate(args.SenderSession);

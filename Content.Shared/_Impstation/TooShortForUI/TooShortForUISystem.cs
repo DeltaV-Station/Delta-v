@@ -18,13 +18,7 @@ public sealed partial class TooShortForUI : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<TooShortForUIComponent, UserOpenActivatableUIAttemptEvent>(OnUIOpenAttempt);
-    }
-
+    [SubscribeLocalEvent]
     public void OnUIOpenAttempt(Entity<TooShortForUIComponent> ent, ref UserOpenActivatableUIAttemptEvent args)
     {
         // first, check if we're buckled to something, and if we are, return

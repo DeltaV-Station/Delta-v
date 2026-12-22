@@ -10,13 +10,6 @@ public sealed partial class StationAiFaxSystem : SharedStationAiFaxSystem
     [Dependency] private UserInterfaceSystem _userInterface = default!;
     [Dependency] private SharedContainerSystem _container = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<StationAiFaxComponent, EntRemovedFromContainerMessage>(OnRemoved);
-    }
-
     protected override void OnInserted(Entity<StationAiFaxComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         base.OnInserted(ent, ref args);
@@ -27,6 +20,7 @@ public sealed partial class StationAiFaxSystem : SharedStationAiFaxSystem
         bui.UpdateFaxes(_container.EnsureContainer<Container>(ent, StationAiFaxComponent.Container, out _));
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoved(Entity<StationAiFaxComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (!_userInterface.TryGetOpenUi<StationAiFaxBoundUserInterface>(ent.Owner, FaxUiKey.Key, out var bui))

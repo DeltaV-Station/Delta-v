@@ -33,9 +33,6 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PrecognitionPowerComponent, PrecognitionDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-
         CachePrecognitionResults();
     }
 
@@ -44,6 +41,7 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     /// </summary>
     /// <param name="psionic">The source of the psionic usage.</param>
     /// <param name="args">The doAfter event.</param>
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<PrecognitionPowerComponent> psionic, ref PrecognitionDoAfterEvent args)
     {
         if (args.Handled)
@@ -170,6 +168,7 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     }
 
 
+    [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (!args.WasModified<EntityPrototype>())

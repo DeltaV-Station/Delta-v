@@ -54,9 +54,6 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         base.Initialize();
 
         SubscribeLocalEvent<EvacShuttleDockedEvent>(OnEvacDocked); // for no more finale once the evac shuttle docks
-        SubscribeLocalEvent<MonumentComponent, InteractUsingEvent>(OnInfuseHeldEntropy);
-        SubscribeLocalEvent<MonumentComponent, ActivateInWorldEvent>(OnInfuseEntropy);
-        SubscribeLocalEvent<CosmicFinaleComponent, ActivatableUIOpenAttemptEvent>(OnUiOpenAttempt);
     }
 
 
@@ -123,6 +120,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUiOpenAttempt(EntityUid uid, CosmicFinaleComponent comp, ActivatableUIOpenAttemptEvent args)
     {
         if (comp.UiDisabled)
@@ -194,6 +192,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         ent.Comp.CurrentProgress = ent.Comp.TotalEntropy + cult.Comp.TotalCult * _config.GetCVar(DCCVars.CosmicCultistEntropyValue);
     }
 
+    [SubscribeLocalEvent]
     private void OnInfuseEntropy(Entity<MonumentComponent> uid, ref ActivateInWorldEvent args)
     {
         if (!args.Complex)
@@ -204,6 +203,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInfuseHeldEntropy(Entity<MonumentComponent> uid, ref InteractUsingEvent args)
     {
         if (!HasComp<CosmicEntropyMoteComponent>(args.Used) || !TryComp<CosmicCultComponent>(args.User, out var cultComp) || !uid.Comp.Enabled || args.Handled)

@@ -21,15 +21,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
     [Dependency] private AlertLevelSystem _alertLevel = default!;
     [Dependency] private StationExfiltrationSystem _stationExfiltration = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RoundEndSystemChangedEvent>(OnRoundEndChanged);
-        SubscribeLocalEvent<StationExfiltrationChangedEvent>(OnExfiltrationChanged);
-        SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAlertLevelChanged(ref AlertLevelChangedEvent ev)
     {
         var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();
@@ -44,6 +36,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExfiltrationChanged(ref StationExfiltrationChangedEvent ev)
     {
         var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();
@@ -57,6 +50,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRoundEndChanged(RoundEndSystemChangedEvent ev)
     {
         var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();

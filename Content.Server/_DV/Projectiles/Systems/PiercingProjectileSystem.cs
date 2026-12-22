@@ -11,13 +11,7 @@ public sealed partial class PiercingProjectileSystem : EntitySystem
     // Mobs return a required Damage amount of Float.MaxValue. Therefore, we need to check for absurdly high values.
     private readonly int _indestructibleNumber = 20000000;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PiercingProjectileComponent, ProjectilePierceEvent>(OnPierce);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPierce(Entity<PiercingProjectileComponent> bullet, ref ProjectilePierceEvent args)
     {
         // If the target doesn't have any tags to stop the bullet from piercing, it's automatically true.

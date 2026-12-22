@@ -13,14 +13,6 @@ public sealed partial class CosmicImpositionSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicImposingComponent, BeforeDamageChangedEvent>(OnImpositionDamaged);
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicImposition>(OnCosmicImposition);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -35,6 +27,7 @@ public sealed partial class CosmicImpositionSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicImposition(Entity<CosmicCultComponent> uid, ref EventCosmicImposition args)
     {
         EnsureComp<CosmicImposingComponent>(uid, out var comp);
@@ -45,6 +38,7 @@ public sealed partial class CosmicImpositionSystem : EntitySystem
         _cult.MalignEcho(uid);
     }
 
+    [SubscribeLocalEvent]
     private void OnImpositionDamaged(Entity<CosmicImposingComponent> uid, ref BeforeDamageChangedEvent args)
     {
         args.Cancelled = true;

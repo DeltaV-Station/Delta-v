@@ -22,13 +22,13 @@ public sealed partial class MiningVoucherSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MiningVoucherComponent, AfterInteractEvent>(OnAfterInteract);
         Subs.BuiEvents<MiningVoucherComponent>(MiningVoucherUiKey.Key, subs =>
         {
             subs.Event<MiningVoucherSelectMessage>(OnSelect);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<MiningVoucherComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Target is not {} target)

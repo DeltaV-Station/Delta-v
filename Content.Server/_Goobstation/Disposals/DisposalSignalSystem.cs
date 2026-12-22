@@ -22,13 +22,7 @@ public sealed partial class DisposalSignalSystem : EntitySystem
     public static readonly ProtoId<SinkPortPrototype> EjectPort = "DisposalEject";
     public static readonly ProtoId<SinkPortPrototype> TogglePort = "Toggle";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DisposalUnitComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<DisposalUnitComponent> ent, ref SignalReceivedEvent args)
     {
         if (args.Port == FlushPort)

@@ -55,11 +55,10 @@ public sealed partial class ExecutionSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GunComponent, GetVerbsEvent<UtilityVerb>>(OnGetInteractionVerbsGun);
-
         SubscribeLocalEvent<GunComponent, ExecutionDoAfterEvent>(OnDoafterGun);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetInteractionVerbsGun(
         EntityUid uid,
         GunComponent component,

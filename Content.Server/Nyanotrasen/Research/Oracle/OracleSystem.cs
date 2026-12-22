@@ -63,20 +63,13 @@ public sealed partial class OracleSystem : EntitySystem
         }
     }
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<OracleComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<OracleComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<OracleComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<OracleComponent, GetVerbsEvent<Verb>>(AddInsertDesiredItemVerb);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, OracleComponent component, ComponentInit args)
     {
         NextItem(component);
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractHand(Entity<OracleComponent> oracle, ref InteractHandEvent args)
     {
         if (!HasComp<PotentialPsionicComponent>(args.User)
@@ -103,6 +96,7 @@ public sealed partial class OracleSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void AddInsertDesiredItemVerb(Entity<OracleComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!args.CanAccess
@@ -130,6 +124,7 @@ public sealed partial class OracleSystem : EntitySystem
         args.Verbs.Add(insertVerb);
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractUsing(EntityUid uid, OracleComponent component, InteractUsingEvent args)
     {
         args.Handled = DoOnInteractUsing((uid, component), args.User, args.Used);

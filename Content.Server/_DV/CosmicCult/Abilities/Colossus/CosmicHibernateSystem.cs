@@ -15,13 +15,7 @@ public sealed partial class CosmicHibernateSystem : EntitySystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicColossusComponent, EventCosmicColossusHibernate>(OnColossusHibernate);
-    }
-
+    [SubscribeLocalEvent]
     private void OnColossusHibernate(Entity<CosmicColossusComponent> ent, ref EventCosmicColossusHibernate args)
     {
         if (ent.Comp.Attacking || ent.Comp.Hibernating || !_transform.AnchorEntity(ent))

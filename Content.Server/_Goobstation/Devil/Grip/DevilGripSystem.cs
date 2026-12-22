@@ -32,13 +32,7 @@ public sealed partial class DevilGripSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DevilGripComponent, AfterInteractEvent>(OnAfterInteract);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<DevilGripComponent> ent, ref AfterInteractEvent args)
     {
         if (!args.CanReach

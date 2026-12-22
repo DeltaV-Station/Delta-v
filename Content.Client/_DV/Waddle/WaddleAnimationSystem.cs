@@ -11,19 +11,13 @@ public sealed partial class WaddleAnimationSystem : SharedWaddleAnimationSystem
 {
     [Dependency] private AnimationPlayerSystem _animation = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<WaddleAnimationComponent, AfterAutoHandleStateEvent>(OnHandleState);
-        SubscribeLocalEvent<WaddleAnimationComponent, AnimationCompletedEvent>(OnAnimationCompleted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHandleState(Entity<WaddleAnimationComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         UpdateAnimation(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnAnimationCompleted(Entity<WaddleAnimationComponent> ent, ref AnimationCompletedEvent args)
     {
         if (args.Key != ent.Comp.KeyName || !ent.Comp.IsWaddling)

@@ -26,9 +26,9 @@ public sealed partial class SignatureSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<PaperComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAltVerbs(Entity<PaperComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)

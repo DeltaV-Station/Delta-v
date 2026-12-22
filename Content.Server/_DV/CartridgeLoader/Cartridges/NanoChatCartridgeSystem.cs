@@ -46,18 +46,11 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CartridgeLoaderComponent, ActiveProgramChangedEvent>(OnActiveProgramChanged);
-
-        SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIOpenedEvent>(OnUiOpened);
-        SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIClosedEvent>(OnUiClosed);
-
-        SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeMessageEvent>(OnMessage);
-
         Subs.CVar(_cfg, CCVars.MaxNameLength, x => _maxNameLength = x, true);
         Subs.CVar(_cfg, CCVars.MaxIdJobLength, x => _maxIdJobLength = x, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnActiveProgramChanged(Entity<CartridgeLoaderComponent> ent, ref ActiveProgramChangedEvent args)
     {
         if (!GetCardEntity(ent, out var nanoChatCard))
@@ -66,6 +59,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
         _nanoChat.SetClosed(nanoChatCard.Value.AsNullable(), !HasComp<NanoChatCartridgeComponent>(args.NewActiveProgram));
     }
 
+    [SubscribeLocalEvent]
     private void OnUiOpened(Entity<CartridgeLoaderComponent> ent, ref BoundUIOpenedEvent args)
     {
         if (!PdaUiKey.Key.Equals(args.UiKey))
@@ -79,6 +73,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnUiClosed(Entity<CartridgeLoaderComponent> ent, ref BoundUIClosedEvent args)
     {
         if (!PdaUiKey.Key.Equals(args.UiKey))
@@ -127,6 +122,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     /// <summary>
     ///     Handles incoming UI messages from the NanoChat cartridge.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnMessage(Entity<NanoChatCartridgeComponent> ent, ref CartridgeMessageEvent args)
     {
         if (args is not NanoChatUiMessageEvent msg)
@@ -669,6 +665,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
         return null;
     }
 
+    [SubscribeLocalEvent]
     private void OnUiReady(Entity<NanoChatCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
         UpdateUI(ent, args.Loader);

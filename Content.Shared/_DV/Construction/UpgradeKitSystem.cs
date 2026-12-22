@@ -20,14 +20,7 @@ public sealed partial class UpgradeKitSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedWiresSystem _wires = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<UpgradeKitComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<UpgradeKitComponent, UpgradeKitDoAfterEvent>(OnDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<UpgradeKitComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target is not {} target)
@@ -51,6 +44,7 @@ public sealed partial class UpgradeKitSystem : EntitySystem
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.Delay, ev, ent, target, ent));
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<UpgradeKitComponent> ent, ref UpgradeKitDoAfterEvent args)
     {
         ent.Comp.SoundStream = _audio.Stop(ent.Comp.SoundStream);

@@ -18,8 +18,6 @@ public sealed partial class CustomObjectiveSummarySystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<EvacShuttleLeftEvent>(OnEvacShuttleLeft);
-
         _net.RegisterNetMessage<CustomObjectiveClientSetObjective>(OnCustomObjectiveFeedback);
     }
 
@@ -39,6 +37,7 @@ public sealed partial class CustomObjectiveSummarySystem : EntitySystem
         _adminLog.Add(LogType.ObjectiveSummary, $"{ToPrettyString(mind.Value.Comp.OwnedEntity)} wrote objective summery: {msg.Summary}");
     }
 
+    [SubscribeLocalEvent]
     private void OnEvacShuttleLeft(EvacShuttleLeftEvent args)
     {
         var allMinds = _target.GetMinds();

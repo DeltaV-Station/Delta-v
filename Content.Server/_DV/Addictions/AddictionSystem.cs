@@ -27,13 +27,6 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
 
     private readonly ProtoId<LocalizedDatasetPrototype> _datasetId = "AddictionEffects";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AddictedComponent, ComponentStartup>(OnInit);
-    }
-
     protected override void UpdateAddictionSuppression(Entity<AddictedComponent> ent, float duration)
     {
         var curTime = _timing.CurTime;
@@ -72,6 +65,7 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
     }
 
     // Make sure we don't get a popup on the first update
+    [SubscribeLocalEvent]
     private void OnInit(Entity<AddictedComponent> ent, ref ComponentStartup args)
     {
         var curTime = _timing.CurTime;

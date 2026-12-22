@@ -24,13 +24,7 @@ public sealed partial class KitsuneSystem : SharedKitsuneSystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private VocalSystem _vocal = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<KitsuneComponent, MorphIntoKitsune>(OnMorphIntoKitsune);
-        SubscribeLocalEvent<KitsuneComponent, PolymorphedEvent>(OnPolymorphed);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPolymorphed(Entity<KitsuneComponent> oldEntity, ref PolymorphedEvent args)
     {
         var newEntity = args.NewEntity;
@@ -80,6 +74,7 @@ public sealed partial class KitsuneSystem : SharedKitsuneSystem
         _popup.PopupEntity(Loc.GetString("kitsune-popup-morph-message-user"), args.NewEntity, args.NewEntity);
     }
 
+    [SubscribeLocalEvent]
     private void OnMorphIntoKitsune(Entity<KitsuneComponent> ent, ref MorphIntoKitsune args)
     {
         // Ensure the fox form isn't going to be instantly stunned and reverted, causing RR

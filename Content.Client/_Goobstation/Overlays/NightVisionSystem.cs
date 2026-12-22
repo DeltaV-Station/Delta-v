@@ -25,8 +25,6 @@ public sealed partial class NightVisionSystem : EquipmentHudSystem<NightVisionCo
     {
         base.Initialize();
 
-        SubscribeLocalEvent<NightVisionComponent, SwitchableOverlayToggledEvent>(OnToggle);
-
         _overlay = new BaseSwitchableOverlay<NightVisionComponent>();
     }
 
@@ -44,6 +42,7 @@ public sealed partial class NightVisionSystem : EquipmentHudSystem<NightVisionCo
             base.OnRefreshEquipmentHud(ent, ref args);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggle(Entity<NightVisionComponent> ent, ref SwitchableOverlayToggledEvent args)
     {
         RefreshOverlay();

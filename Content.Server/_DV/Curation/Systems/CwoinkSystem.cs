@@ -133,11 +133,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         _maxAdditionalChars = GenerateAHelpMessage(defaultParams, _discordReplyPrefix).Message.Length;
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
-        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnGameRunLevelChanged);
-        SubscribeNetworkEvent<CwoinkClientTypingUpdated>(OnClientTypingUpdated);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _activeConversations.Clear());
-        SubscribeLocalEvent<AFKEvent>(OnAFK);
-        SubscribeLocalEvent<UnAFKEvent>(OnUnAFK);
 
         _adminManager.OnPermsChanged += OnAdminPermsChanged;
 
@@ -170,11 +166,13 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAFK(ref AFKEvent ev)
     {
         _nonAfkCurators.Remove(ev.Session.Channel);
     }
 
+    [SubscribeLocalEvent]
     private void OnUnAFK(ref UnAFKEvent ev)
     {
         if (_activeCurators.Contains(ev.Session.Channel))
@@ -356,6 +354,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGameRunLevelChanged(GameRunLevelChangedEvent args)
     {
         // Don't make a new embed if we
@@ -381,6 +380,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         _relayMessages.Clear();
     }
 
+    [SubscribeNetworkEvent]
     private void OnClientTypingUpdated(CwoinkClientTypingUpdated msg, EntitySessionEventArgs args)
     {
         if (_typingUpdateTimestamps.TryGetValue(args.SenderSession.UserId, out var tuple) &&

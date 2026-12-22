@@ -30,13 +30,7 @@ public sealed partial class CosmicGlareSystem : EntitySystem
 
     private HashSet<Entity<PoweredLightComponent>> _lights = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicGlare>(OnCosmicGlare);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCosmicGlare(Entity<CosmicCultComponent> uid, ref EventCosmicGlare args)
     {
         _audio.PlayPvs(uid.Comp.GlareSFX, uid);

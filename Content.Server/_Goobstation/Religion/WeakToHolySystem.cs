@@ -40,7 +40,6 @@ public sealed partial class WeakToHolySystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<WeakToHolyComponent, InteractUsingEvent>(AfterBibleUse);
         SubscribeLocalEvent<WeakToHolyComponent, MapInitEvent>(OnInit); // DeltaV - Add damage set
         SubscribeLocalEvent<WeakToHolyComponent, ComponentRemove>(OnRemove); // DeltaV - Clean up on removal
     }
@@ -72,6 +71,7 @@ public sealed partial class WeakToHolySystem : EntitySystem
     }
     // End DeltaV additions
 
+    [SubscribeLocalEvent]
     private void AfterBibleUse(Entity<WeakToHolyComponent> ent, ref InteractUsingEvent args)
     {
         if (!TryComp<BibleComponent>(args.Used, out var bibleComp))

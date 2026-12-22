@@ -13,14 +13,7 @@ public sealed partial class DVScreenSystem : DVSharedScreenSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedStationSystem _station = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVScreenComponent, DeviceNetworkPacketEvent>(OnPacket);
-        SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPacket(Entity<DVScreenComponent> ent, ref DeviceNetworkPacketEvent args)
     {
         if (args.Data.TryGetValue(ShuttleTimerMasks.ShuttleMap, out _))
@@ -95,6 +88,7 @@ public sealed partial class DVScreenSystem : DVSharedScreenSystem
         UpdateVisuals(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnAlertLevelChanged(ref AlertLevelChangedEvent ev)
     {
         var query = EntityQueryEnumerator<DVScreenComponent>();

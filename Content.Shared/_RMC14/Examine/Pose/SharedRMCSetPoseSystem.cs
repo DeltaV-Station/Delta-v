@@ -5,17 +5,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Examine.Pose;
 
-public abstract class SharedRMCSetPoseSystem : EntitySystem
+public abstract partial class SharedRMCSetPoseSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<RMCSetPoseComponent, GetVerbsEvent<Verb>>(OnSetPoseGetVerbs);
-        SubscribeLocalEvent<RMCSetPoseComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<RMCSetPoseComponent, MobStateChangedEvent>(OnMobStateChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSetPoseGetVerbs(Entity<RMCSetPoseComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!args.CanInteract)
@@ -35,6 +28,7 @@ public abstract class SharedRMCSetPoseSystem : EntitySystem
         args.Verbs.Add(verb);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<RMCSetPoseComponent> ent, ref ExaminedEvent args)
     {
         var comp = ent.Comp;
@@ -49,6 +43,7 @@ public abstract class SharedRMCSetPoseSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(Entity<RMCSetPoseComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.NewMobState == MobState.Alive)

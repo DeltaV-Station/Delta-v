@@ -10,20 +10,14 @@ public sealed partial class ShopVendorSystem : SharedShopVendorSystem
     [Dependency] private AnimationPlayerSystem _animationPlayer = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ShopVendorComponent, AppearanceChangeEvent>(OnAppearanceChange);
-        SubscribeLocalEvent<ShopVendorComponent, AnimationCompletedEvent>(OnAnimationCompleted);
-    }
-
     // copied from vending machines because its not reusable in other systems :)
+    [SubscribeLocalEvent]
     private void OnAnimationCompleted(Entity<ShopVendorComponent> ent, ref AnimationCompletedEvent args)
     {
         UpdateAppearance((ent, ent.Comp));
     }
 
+    [SubscribeLocalEvent]
     private void OnAppearanceChange(Entity<ShopVendorComponent> ent, ref AppearanceChangeEvent args)
     {
         UpdateAppearance((ent, ent.Comp, args.Sprite));

@@ -24,9 +24,6 @@ public abstract partial class SharedSmartFridgeSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SmartFridgeComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<SmartFridgeComponent, EntInsertedIntoContainerMessage>(OnItemInserted);
-        SubscribeLocalEvent<SmartFridgeComponent, EntRemovedFromContainerMessage>(OnItemRemoved);
         SubscribeLocalEvent<SmartFridgeComponent, AfterAutoHandleStateEvent>((ent, ref _) => UpdateUI(ent));
 
         Subs.BuiEvents<SmartFridgeComponent>(SmartFridgeUiKey.Key,
@@ -110,6 +107,7 @@ public abstract partial class SharedSmartFridgeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<SmartFridgeComponent> ent, ref InteractUsingEvent args)
     {
         if (!_hands.CanDrop(args.User, args.Used))
@@ -121,6 +119,7 @@ public abstract partial class SharedSmartFridgeSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.InsertSound, ent, args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemInserted(Entity<SmartFridgeComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.Container || _timing.ApplyingState)
@@ -139,6 +138,7 @@ public abstract partial class SharedSmartFridgeSystem : EntitySystem
         UpdateUI(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemRemoved(Entity<SmartFridgeComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.Container  || _timing.ApplyingState)

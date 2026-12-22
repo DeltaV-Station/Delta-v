@@ -18,13 +18,7 @@ public sealed partial class MedicalRecordsSystem : SharedMedicalRecordsSystem
     [Dependency] private IdCardSystem _idCard = default!;
     private static readonly TimeSpan ExpirationTime = TimeSpan.FromMinutes(5);
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<GeneralRecordCreatedEvent>(OnGeneralRecordCreated);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGeneralRecordCreated(ref GeneralRecordCreatedEvent evt)
     {
         _records.AddRecordEntry(evt.Key, new MedicalRecord());

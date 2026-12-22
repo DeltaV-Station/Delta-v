@@ -10,14 +10,8 @@ public sealed partial class MouthStorageSystem : SharedMouthStorageSystem
 {
     [Dependency] private ReplacementAccentSystem _replacement = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MouthStorageComponent, AccentGetEvent>(OnAccent);
-    }
-
     // Force you to mumble if you have items in your mouth
+    [SubscribeLocalEvent]
     private void OnAccent(Entity<MouthStorageComponent> ent, ref AccentGetEvent args)
     {
         if (IsMouthBlocked(ent.Comp))

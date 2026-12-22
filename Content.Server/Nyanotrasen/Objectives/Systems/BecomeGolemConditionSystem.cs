@@ -4,17 +4,11 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server.Nyanotrasen.Objectives.Systems
 {
-    public sealed class BecomeGolemConditionSystem : EntitySystem
+    public sealed partial class BecomeGolemConditionSystem : EntitySystem
     {
         private readonly EntityQuery<MetaDataComponent> _metaQuery = new EntityQuery<MetaDataComponent>();
 
-        public override void Initialize()
-        {
-            base.Initialize();
-
-            SubscribeLocalEvent<BecomeGolemConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
-        }
-
+        [SubscribeLocalEvent]
         private void OnGetProgress(EntityUid uid, BecomeGolemConditionComponent comp, ref ObjectiveGetProgressEvent args)
         {
             args.Progress = GetProgress(args.Mind);

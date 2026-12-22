@@ -19,14 +19,7 @@ public sealed partial class DecalScrubberSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DecalScrubberComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<DecalScrubberComponent, DecalScrubberDoAfterEvent>(OnDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<DecalScrubberComponent> ent, ref DecalScrubberDoAfterEvent args)
     {
         if (args.Cancelled
@@ -60,6 +53,7 @@ public sealed partial class DecalScrubberSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.ScrubSound, loc, args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<DecalScrubberComponent> ent, ref AfterInteractEvent args)
     {
         if (!args.CanReach || args.Handled || args.Target != null)

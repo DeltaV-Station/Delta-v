@@ -11,17 +11,10 @@ namespace Content.Shared._Impstation.Clothing;
 /// <summary>
 /// Adds examine text to the entity that wears item, for making things obvious.
 /// </summary>
-public sealed class WearerGetsExamineTextSystem : EntitySystem
+public sealed partial class WearerGetsExamineTextSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<WearerGetsExamineTextComponent, GotEquippedEvent>(OnEquipped);
-        SubscribeLocalEvent<WearerGetsExamineTextComponent, GotUnequippedEvent>(OnUnequipped);
-        SubscribeLocalEvent<WearerGetsExamineTextComponent, ExaminedEvent>(OnExamine);
-    }
-
+    [SubscribeLocalEvent]
     private void OnEquipped(Entity<WearerGetsExamineTextComponent> entity, ref GotEquippedEvent args)
     {
         if (!TryComp(entity, out ClothingComponent? clothing))
@@ -68,6 +61,7 @@ public sealed class WearerGetsExamineTextSystem : EntitySystem
         return prefix + " " + suffix;
     }
 
+    [SubscribeLocalEvent]
     private void OnUnequipped(Entity<WearerGetsExamineTextComponent> entity, ref GotUnequippedEvent args)
     {
         if (entity.Comp.Wearer is not { } wearer)
@@ -82,6 +76,7 @@ public sealed class WearerGetsExamineTextSystem : EntitySystem
         Dirty(entity);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<WearerGetsExamineTextComponent> entity, ref ExaminedEvent args)
     {
         var currentlyWorn = entity.Comp.Wearer != null;
