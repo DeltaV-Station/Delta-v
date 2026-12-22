@@ -29,13 +29,7 @@ public sealed partial class FootPrintsSystem : EntitySystem
     // CrayonSystem uses a hardcoded offset of [-0.5, -0.5] for clicks
     private static readonly Vector2 BaseDecalOffset = new(-0.5f, -0.5f);
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FootPrintsComponent, MoveEvent>(OnMove);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMove(Entity<FootPrintsComponent> ent, ref MoveEvent args)
     {
         if (ent.Comp.PrintsColor.A <= 0f)

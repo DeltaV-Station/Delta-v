@@ -15,8 +15,6 @@ public sealed partial class MappingCategoriesSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-
         CacheCategories();
         CacheMaps();
     }
@@ -59,6 +57,7 @@ public sealed partial class MappingCategoriesSystem : EntitySystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (args.WasModified<MappingCategoryPrototype>())

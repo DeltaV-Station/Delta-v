@@ -14,13 +14,7 @@ public sealed partial class InteractorSystem : SharedInteractorSystem
 {
     [Dependency] private EntityQuery<ConstructionComponent> _constructionQuery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<InteractorComponent, MachineStartedEvent>(OnStarted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStarted(Entity<InteractorComponent> ent, ref MachineStartedEvent args)
     {
         // nothing there or another doafter is already running

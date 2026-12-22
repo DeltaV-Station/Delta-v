@@ -74,29 +74,12 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
-
-        SubscribeLocalEvent<CosmicCultComponent, ComponentInit>(OnStartCultist);
-        SubscribeLocalEvent<CosmicCultLeadComponent, ComponentInit>(OnStartCultLead);
-        SubscribeLocalEvent<CosmicCultLeadComponent, ComponentShutdown>(OnCultLeadShutdown);
-        SubscribeLocalEvent<CosmicCultComponent, GetVisMaskEvent>(OnGetVisMask);
-
         SubscribeLocalEvent<CosmicEquipmentComponent, GotEquippedEvent>(OnGotCosmicItemEquipped);
         SubscribeLocalEvent<CosmicEquipmentComponent, GotUnequippedEvent>(OnGotCosmicItemUnequipped);
-        SubscribeLocalEvent<CosmicEquipmentComponent, GotEquippedHandEvent>(OnGotHeld);
-        SubscribeLocalEvent<CosmicEquipmentComponent, GotUnequippedHandEvent>(OnGotUnheld);
 
-        SubscribeLocalEvent<InfluenceStrideComponent, ComponentInit>(OnStartInfluenceStride);
-        SubscribeLocalEvent<InfluenceStrideComponent, ComponentRemove>(OnEndInfluenceStride);
         SubscribeLocalEvent<InfluenceStrideComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMoveSpeed);
-        SubscribeLocalEvent<CosmicImposingComponent, ComponentInit>(OnStartImposition);
-        SubscribeLocalEvent<CosmicImposingComponent, ComponentRemove>(OnEndImposition);
         SubscribeLocalEvent<CosmicImposingComponent, RefreshMovementSpeedModifiersEvent>(OnImpositionMoveSpeed);
 
-        SubscribeLocalEvent<RadioSendAttemptEvent>(OnRadioSendAttempt);
-        SubscribeLocalEvent<CosmicJammerComponent, AnchorStateChangedEvent>(OnJammerAnchorStateChange);
-
-        SubscribeLocalEvent<CosmicCultComponent, PolymorphedEvent>(OnCultistPolymorphed);
         SubscribeLocalEvent<SpeechOverrideComponent, GotEquippedEvent>(OnGotSpeechOverrideEquipped);
         SubscribeLocalEvent<SpeechOverrideComponent, GotUnequippedEvent>(OnGotSpeechOverrideUnequipped);
 
@@ -117,6 +100,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// Creates the Cosmic Void pocket dimension map.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnRoundStart(RoundStartingEvent ev)
     {
         if (_mapLoader.TryLoadMap(_mapPath, out var map, out _, new DeserializationOptions { InitializeMaps = true }))
@@ -129,6 +113,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// Add the starting powers to the cultist.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnStartCultist(Entity<CosmicCultComponent> ent, ref ComponentInit args)
     {
         _eye.RefreshVisibilityMask(ent.Owner);
@@ -145,6 +130,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// Add the Monument summon action to the cult lead.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnStartCultLead(Entity<CosmicCultLeadComponent> ent, ref ComponentInit args)
     {
         if (_cultRule.AssociatedGamerule(ent) is not { } cult)
@@ -162,6 +148,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVisMask(Entity<CosmicCultComponent> ent, ref GetVisMaskEvent args)
     {
         args.VisibilityMask |= (int)VisibilityFlags.CosmicCultMonument;
@@ -183,6 +170,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         if (!EntityIsCultist(args.EquipTarget))
             _statusEffects.TryRemoveStatusEffect(args.EquipTarget, EntropicDegen);
     }
+    [SubscribeLocalEvent]
     private void OnGotHeld(Entity<CosmicEquipmentComponent> ent, ref GotEquippedHandEvent args)
     {
         if (!EntityIsCultist(args.User))
@@ -193,6 +181,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGotUnheld(Entity<CosmicEquipmentComponent> ent, ref GotUnequippedHandEvent args)
     {
         if (!EntityIsCultist(args.User))
@@ -220,18 +209,22 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     #endregion
 
     #region Movespeed
+    [SubscribeLocalEvent]
     private void OnStartInfluenceStride(Entity<InfluenceStrideComponent> ent, ref ComponentInit args) // i wish movespeed was easier to work with
     {
         _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
+    [SubscribeLocalEvent]
     private void OnEndInfluenceStride(Entity<InfluenceStrideComponent> ent, ref ComponentRemove args) // that movespeed applies more-or-less correctly
     {
         _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
+    [SubscribeLocalEvent]
     private void OnStartImposition(Entity<CosmicImposingComponent> ent, ref ComponentInit args) // these functions just make sure
     {
         _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
+    [SubscribeLocalEvent]
     private void OnEndImposition(Entity<CosmicImposingComponent> ent, ref ComponentRemove args) // as various cosmic cult effects get added and removed
     {
         _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
@@ -251,6 +244,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// <summary>
     /// When a cultist gets polymorphed, ensure that the resulting entity has all the necessary components. Mostly there for kitsune my behated.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnCultistPolymorphed(Entity<CosmicCultComponent> ent, ref PolymorphedEvent args)
     {
         if (_cultRule.AssociatedGamerule(args.OldEntity) is not { } cult)
@@ -289,6 +283,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnCultLeadShutdown(Entity<CosmicCultLeadComponent> ent, ref ComponentShutdown args)
     {
         if (TerminatingOrDeleted(ent))
@@ -299,6 +294,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     #endregion
 
     #region Cosmic jammer
+    [SubscribeLocalEvent]
     private void OnJammerAnchorStateChange(Entity<CosmicJammerComponent> ent, ref AnchorStateChangedEvent args)
     {
         ent.Comp.Active = args.Anchored;
@@ -306,6 +302,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         _lights.SetEnabled(ent, args.Anchored);
     }
 
+    [SubscribeLocalEvent]
     private void OnRadioSendAttempt(ref RadioSendAttemptEvent args)
     {
         if (args.Channel == CosmicRadio) return; // Cult can still communicate within range of a jammer.

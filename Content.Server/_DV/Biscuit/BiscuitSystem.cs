@@ -15,9 +15,9 @@ public sealed partial class BiscuitSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<BiscuitComponent, GetVerbsEvent<AlternativeVerb>>(AddCrackVerb);
     }
 
+    [SubscribeLocalEvent]
     private void AddCrackVerb(EntityUid uid, BiscuitComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess || component.Cracked)

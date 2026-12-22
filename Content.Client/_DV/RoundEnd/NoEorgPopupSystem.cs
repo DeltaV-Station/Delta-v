@@ -10,12 +10,7 @@ public sealed partial class NoEorgPopupSystem : EntitySystem
 
     private NoEorgPopup? _window;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeNetworkEvent<RoundEndMessageEvent>(OnRoundEnd);
-    }
-
+    [SubscribeNetworkEvent]
     private void OnRoundEnd(RoundEndMessageEvent ev)
     {
         if (_cfg.GetCVar(DCCVars.SkipRoundEndNoEorgPopup) || _cfg.GetCVar(DCCVars.RoundEndNoEorgPopup) == false)

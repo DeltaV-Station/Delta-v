@@ -17,13 +17,6 @@ public sealed partial class PsionicRegenerationPowerSystem : BasePsionicPowerSys
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private SharedBloodstreamSystem _bloodstreamSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PsionicRegenerationPowerComponent, PsionicRegenerationDoAfterEvent>(OnDoAfter);
-    }
-
     protected override void OnPowerUsed(Entity<PsionicRegenerationPowerComponent> psionic, ref PsionicRegenerationPowerActionEvent args)
     {
         var ev = new PsionicRegenerationDoAfterEvent(Timing.CurTime);
@@ -43,6 +36,7 @@ public sealed partial class PsionicRegenerationPowerSystem : BasePsionicPowerSys
         AfterPowerUsed(psionic, args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<PsionicRegenerationPowerComponent> psionic, ref PsionicRegenerationDoAfterEvent args)
     {
         if (args.Handled)

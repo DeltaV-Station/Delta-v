@@ -15,15 +15,7 @@ public sealed partial class SecWatchCartridgeSystem : EntitySystem
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private StationSystem _station = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RecordModifiedEvent>(OnRecordModified);
-
-        SubscribeLocalEvent<SecWatchCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-    }
-
+    [SubscribeLocalEvent]
     private void OnRecordModified(ref RecordModifiedEvent args)
     {
         // when a record is modified update the ui of every loaded cartridge tuned to the same station
@@ -37,6 +29,7 @@ public sealed partial class SecWatchCartridgeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUiReady(Entity<SecWatchCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
         UpdateUI(ent, args.Loader);

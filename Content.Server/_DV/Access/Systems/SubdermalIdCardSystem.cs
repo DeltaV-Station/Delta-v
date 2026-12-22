@@ -17,19 +17,13 @@ public sealed partial class SubdermalIdCardSystem : SharedSubdermalIdCardSystem
     [Dependency] private IdCardSystem _cardSystem = default!;
     [Dependency] private SharedNanoChatSystem _nanochat = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SubdermalIdCardComponent, EntGotInsertedIntoContainerMessage>(OnImplantInserted);
-    }
-
     /// <summary>
     /// Handles when a subdermal ID implant is inserted into a container matching the correct ID.
     /// Will then spawn the relevant ID card and binding it to the owner of the implant.
     /// </summary>
     /// <param name="ent">Implant which was inserted into a container.</param>
     /// <param name="args">Args for the event, notably the container the implant was inserted into.</param>
+    [SubscribeLocalEvent]
     private void OnImplantInserted(Entity<SubdermalIdCardComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ImplanterComponent.ImplantSlotId)

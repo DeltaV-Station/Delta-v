@@ -23,13 +23,7 @@ public sealed partial class PuddleFootPrintsSystem : EntitySystem
 
     private static readonly ProtoId<ReagentPrototype> WaterPrototype = "Water";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PuddleFootPrintsComponent, EndCollideEvent>(OnEndCollide);
-    }
-
+    [SubscribeLocalEvent]
     private void OnEndCollide(Entity<PuddleFootPrintsComponent> puddle, ref EndCollideEvent args)
     {
         var collidingEntity = args.OtherEntity;

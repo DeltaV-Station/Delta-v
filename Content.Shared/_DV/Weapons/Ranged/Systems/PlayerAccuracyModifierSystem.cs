@@ -3,15 +3,10 @@ using Content.Shared._DV.Weapons.Ranged.Components;
 
 namespace Content.Shared._DV.Weapons.Ranged.Systems;
 
-public sealed class GunAccuracyModifierSystem : EntitySystem
+public sealed partial class GunAccuracyModifierSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<PlayerAccuracyModifierComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGunRefreshModifiers(Entity<PlayerAccuracyModifierComponent> ent, ref GunRefreshModifiersEvent args)
     {
         var maxSpread = MathHelper.DegreesToRadians(ent.Comp.MaxSpreadAngle);

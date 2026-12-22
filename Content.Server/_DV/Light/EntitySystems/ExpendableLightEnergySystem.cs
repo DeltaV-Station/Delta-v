@@ -6,13 +6,8 @@ namespace Content.Server._DV.Light.EntitySystems;
 
 public sealed partial class ExpendableLightEnergySystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<ExpendableLightComponent, OnGetLightEnergyEvent>(GetLightEnergy);
-    }
-
+    [SubscribeLocalEvent]
     private void GetLightEnergy(Entity<ExpendableLightComponent> ent, ref OnGetLightEnergyEvent args)
     {
         // This isn't a perfect clone of the Clientside code, as it relies on animation behaviours

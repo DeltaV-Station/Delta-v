@@ -21,13 +21,6 @@ public sealed partial class MassSleepPowerSystem : SharedMassSleepPowerSystem
     public static readonly EntProtoId MassSleepStatusEffect = "MassSleepForcedSleepStatusEffect";
     [Dependency] private EntityQuery<PsionicPowerDetectorComponent> _psionicDetectorQuery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MassSleepPowerComponent, MassSleepDoAfterEvent>(OnMassSleepDoAfter);
-    }
-
     protected override void OnPowerUsed(Entity<MassSleepPowerComponent> psionic, ref MassSleepPowerActionEvent args)
     {
         var ev = new MassSleepDoAfterEvent();
@@ -59,6 +52,7 @@ public sealed partial class MassSleepPowerSystem : SharedMassSleepPowerSystem
         AfterPowerUsed(psionic, args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnMassSleepDoAfter(Entity<MassSleepPowerComponent> psionic, ref MassSleepDoAfterEvent args)
     {
         if (args.Handled)

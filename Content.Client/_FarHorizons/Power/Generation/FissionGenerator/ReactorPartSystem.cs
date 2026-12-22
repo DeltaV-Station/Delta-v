@@ -7,14 +7,7 @@ public sealed partial class ReactorPartSystem : SharedReactorPartSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ReactorPartComponent, AppearanceChangeEvent>(OnAppearanceChange);
-        SubscribeLocalEvent<ReactorPartComponent, ComponentInit>(OnComponentInit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAppearanceChange(EntityUid uid, ReactorPartComponent component, ref AppearanceChangeEvent args)
     {
         if (args.Sprite == null)
@@ -27,6 +20,7 @@ public sealed partial class ReactorPartSystem : SharedReactorPartSystem
         _sprite.LayerSetColor((uid, args.Sprite), 0, ProtoMan.Index(component.Material).Color);
     }
 
+    [SubscribeLocalEvent]
     private void OnComponentInit(Entity<ReactorPartComponent> ent, ref ComponentInit args)
         => _sprite.LayerSetColor((ent.Owner, Comp<SpriteComponent>(ent.Owner)), 0, ProtoMan.Index(ent.Comp.Material).Color);
 }

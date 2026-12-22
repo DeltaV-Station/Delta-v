@@ -11,14 +11,8 @@ public sealed partial class NukieOperationSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private ObjectivesSystem _objectives = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<NukieOperationComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected);
-        SubscribeLocalEvent<GetNukeCodePaperWriting>(OnNukeCodePaperWritingEvent);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAntagSelected(Entity<NukieOperationComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
         // Yes this is bad, but I couldn't easily find an event that would work.
@@ -48,6 +42,7 @@ public sealed partial class NukieOperationSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnNukeCodePaperWritingEvent(ref GetNukeCodePaperWriting ev)
     {
         // This is suspect AT BEST

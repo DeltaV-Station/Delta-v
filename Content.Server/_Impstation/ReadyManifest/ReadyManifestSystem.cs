@@ -26,11 +26,9 @@ public sealed partial class ReadyManifestSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeNetworkEvent<RequestReadyManifestMessage>(OnRequestReadyManifest);
-        SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
-        SubscribeLocalEvent<PlayerToggleReadyEvent>(OnPlayerToggleReady);
     }
 
+    [SubscribeLocalEvent]
     private void OnRoundStarting(RoundStartingEvent ev)
     {
         foreach (var (_, eui) in _openEuis)
@@ -41,6 +39,7 @@ public sealed partial class ReadyManifestSystem : EntitySystem
         _openEuis.Clear();
     }
 
+    [SubscribeNetworkEvent]
     private void OnRequestReadyManifest(RequestReadyManifestMessage message, EntitySessionEventArgs args)
     {
         if (args.SenderSession is not { } sessionCast
@@ -52,6 +51,7 @@ public sealed partial class ReadyManifestSystem : EntitySystem
         OpenEui(sessionCast, args.SenderSession.AttachedEntity);
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerToggleReady(PlayerToggleReadyEvent ev)
     {
         var userId = ev.PlayerSession.Data.UserId;

@@ -8,13 +8,7 @@ public sealed partial class PreventSelfRevivalSystem : EntitySystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PreventSelfRevivalComponent, BeforeSelfRevivalEvent>(OnAttemptSelfRevive);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAttemptSelfRevive(Entity<PreventSelfRevivalComponent> ent, ref BeforeSelfRevivalEvent args)
     {
         if (args.Handled || args.Cancelled)

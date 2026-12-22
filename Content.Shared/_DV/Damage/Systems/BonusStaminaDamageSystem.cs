@@ -5,13 +5,8 @@ namespace Content.Shared._DV.Damage.Systems;
 
 public sealed partial class BonusStaminaDamageSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<BonusStaminaDamageComponent, StaminaMeleeHitEvent>(OnStamHit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStamHit(Entity<BonusStaminaDamageComponent> ent, ref StaminaMeleeHitEvent args)
     {
         args.Multiplier *= ent.Comp.Multiplier;

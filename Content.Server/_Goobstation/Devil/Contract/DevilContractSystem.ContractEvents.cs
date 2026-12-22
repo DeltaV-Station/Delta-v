@@ -21,11 +21,8 @@ public sealed partial class DevilContractSystem
 
     private void InitializeSpecialActions()
     {
-        SubscribeLocalEvent<DevilContractSoulOwnershipEvent>(OnSoulOwnership);
-        SubscribeLocalEvent<DevilContractLoseHandEvent>(OnLoseHand);
-        SubscribeLocalEvent<DevilContractLoseOrganEvent>(OnLoseOrgan);
-        SubscribeLocalEvent<DevilContractChanceEvent>(OnChance);
     }
+    [SubscribeLocalEvent]
     private void OnSoulOwnership(DevilContractSoulOwnershipEvent args)
     {
         if (args.Contract?.ContractOwner is not { } contractOwner)
@@ -34,6 +31,7 @@ public sealed partial class DevilContractSystem
         TryTransferSouls(contractOwner, args.Target, 1);
     }
 
+    [SubscribeLocalEvent]
     private void OnLoseHand(DevilContractLoseHandEvent args)
     {
         if (_hands.GetHandCount(args.Target) <= 0)
@@ -46,6 +44,7 @@ public sealed partial class DevilContractSystem
         Log.Debug($"Removed part {pick} from {ToPrettyString(args.Target)}"); // DeltaV - Use EntitySystem Logger intead of _sawmill
     }
 
+    [SubscribeLocalEvent]
     private void OnLoseOrgan(DevilContractLoseOrganEvent args)
     {
         if (!TryComp<BodyComponent>(args.Target, out var body))
@@ -69,6 +68,7 @@ public sealed partial class DevilContractSystem
     }
 
     // LETS GO GAMBLING!!!!!
+    [SubscribeLocalEvent]
     private void OnChance(DevilContractChanceEvent args)
     {
         AddRandomClause(args.Target);

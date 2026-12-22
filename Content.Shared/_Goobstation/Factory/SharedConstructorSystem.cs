@@ -22,14 +22,13 @@ public abstract partial class SharedConstructorSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ConstructorComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<ConstructorComponent, ConstructedEvent>(OnConstructed);
         Subs.BuiEvents<ConstructorComponent>(ConstructorUiKey.Key, subs =>
         {
             subs.Event<ConstructorSetProtoMessage>(OnSetProto);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<ConstructorComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -41,6 +40,7 @@ public abstract partial class SharedConstructorSystem : EntitySystem
         args.PushMarkup(msg);
     }
 
+    [SubscribeLocalEvent]
     private void OnConstructed(Entity<ConstructorComponent> ent, ref ConstructedEvent args) =>
         _transform.SetCoordinates(args.Entity, OutputPosition(ent));
 

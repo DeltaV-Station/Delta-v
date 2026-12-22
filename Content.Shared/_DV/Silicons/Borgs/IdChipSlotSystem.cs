@@ -30,22 +30,19 @@ public sealed partial class IdChipSlotSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<IdChipSlotComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<IdChipSlotComponent, AfterInteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<IdChipSlotComponent, GetAdditionalAccessEvent>(OnGetAdditionalAccess);
-        SubscribeLocalEvent<IdChipSlotComponent, EntInsertedIntoContainerMessage>(OnChipInserted);
-        SubscribeLocalEvent<IdChipSlotComponent, EntRemovedFromContainerMessage>(OnChipRemoved);
         Subs.BuiEvents<IdChipSlotComponent>(BorgUiKey.Key, subs =>
         {
             subs.Event<BorgEjectIdChipMessage>(OnEjectMessage);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(Entity<IdChipSlotComponent> ent, ref ComponentStartup args)
     {
         ent.Comp.Container = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ContainerId);
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<IdChipSlotComponent> ent, ref AfterInteractUsingEvent args)
     {
         var user = args.User;
@@ -70,12 +67,14 @@ public sealed partial class IdChipSlotSystem : EntitySystem
             $"{ToPrettyString(user):player} installed id chip {ToPrettyString(chip)} into borg {ToPrettyString(ent)}");
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAdditionalAccess(Entity<IdChipSlotComponent> ent, ref GetAdditionalAccessEvent args)
     {
         if (ent.Comp is { Active: true, Chip: {} chip })
             args.Entities.Add(chip);
     }
 
+    [SubscribeLocalEvent]
     private void OnChipInserted(Entity<IdChipSlotComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ContainerId)
@@ -85,6 +84,7 @@ public sealed partial class IdChipSlotSystem : EntitySystem
         _access.SetAccessEnabled(args.Entity, ent.Comp.Active);
     }
 
+    [SubscribeLocalEvent]
     private void OnChipRemoved(Entity<IdChipSlotComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ContainerId)

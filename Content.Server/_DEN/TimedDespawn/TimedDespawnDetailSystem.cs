@@ -20,8 +20,6 @@ public sealed partial class TimedDespawnDetailedSystem : EntitySystem
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<TimedDespawnDetailedComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<TimedDespawnDetailedComponent, ExaminedEvent>(OnExamine);
     }
 
     public override void Update(float frameTime)
@@ -35,6 +33,7 @@ public sealed partial class TimedDespawnDetailedSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<TimedDespawnDetailedComponent> ent, ref ExaminedEvent args)
     {
         var timeLeft = GetTimeRemaining(ent);
@@ -93,6 +92,7 @@ public sealed partial class TimedDespawnDetailedSystem : EntitySystem
         QueueDel(ent); // Delta V - Change to Proxy
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<TimedDespawnDetailedComponent> ent, ref MapInitEvent args)
     {
         var entCoords = _transformSystem.GetMoverCoordinates(ent);

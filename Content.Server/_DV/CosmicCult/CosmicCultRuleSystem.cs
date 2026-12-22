@@ -130,16 +130,6 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         _sawmill = IoCManager.Resolve<ILogManager>().GetSawmill("cosmiccult");
 
-        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
-        SubscribeLocalEvent<CosmicCultAssociateRuleEvent>(OnAssociateRule);
-
-        SubscribeLocalEvent<CosmicCultRuleComponent, AfterAntagEntitySelectedEvent>(OnAntagSelect);
-
-        SubscribeLocalEvent<CosmicCultComponent, ComponentShutdown>(OnComponentShutdown);
-        SubscribeLocalEvent<CosmicGodComponent, ComponentInit>(OnGodSpawn);
-        SubscribeLocalEvent<CosmicCultComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<CosmicCultComponent, CuffedStateChangeEvent>(OnCuffStateChanged);
-
         Subs.CVar(_config,
             DCCVars.CosmicCultT2RevealDelaySeconds,
             value => _t2RevealDelay = TimeSpan.FromSeconds(value),
@@ -389,6 +379,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAntagSelect(Entity<CosmicCultRuleComponent> uid, ref AfterAntagEntitySelectedEvent args)
     {
         TryStartCult(args.EntityUid, uid);
@@ -397,6 +388,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
     #region Round & Objectives
 
+    [SubscribeLocalEvent]
     private void OnGodSpawn(Entity<CosmicGodComponent> uid, ref ComponentInit args)
     {
         var query = QueryActiveRules();
@@ -456,6 +448,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             ent.Comp.WinLocked = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
     {
         if (ev.New is not GameRunLevel.PostRound) //Are we moving to post-round?
@@ -483,11 +476,13 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         return cultistsAlive;
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(Entity<CosmicCultComponent> ent, ref MobStateChangedEvent args)
     {
         CheckForActiveCultists();
     }
 
+    [SubscribeLocalEvent]
     private void OnCuffStateChanged(Entity<CosmicCultComponent> ent, ref CuffedStateChangeEvent args)
     {
         CheckForActiveCultists();
@@ -732,6 +727,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         rule.Comp.Cultists.Add(uid);
     }
 
+    [SubscribeLocalEvent]
     private void OnAssociateRule(ref CosmicCultAssociateRuleEvent args)
     {
         TransferCultAssociation(args.Originator, args.Target);
@@ -837,6 +833,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         UpdateCultData(cult.Comp.MonumentInGame);
     }
 
+    [SubscribeLocalEvent]
     private void OnComponentShutdown(Entity<CosmicCultComponent> ent, ref ComponentShutdown args)
     {
         if (AssociatedGamerule(ent) is not { } cult)

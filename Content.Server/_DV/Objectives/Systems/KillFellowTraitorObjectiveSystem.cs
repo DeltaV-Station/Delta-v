@@ -16,12 +16,7 @@ public sealed partial class KillFellowTraitorObjectiveSystem : EntitySystem
     [Dependency] private TargetObjectiveSystem _target = default!;
     [Dependency] private TraitorRuleSystem _traitorRule = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PickRandomTraitorComponent, ObjectiveAssignedEvent>(OnTraitorKillAssigned);
-    }
-
+    [SubscribeLocalEvent]
     private void OnTraitorKillAssigned(EntityUid uid, PickRandomTraitorComponent comp, ref ObjectiveAssignedEvent args)
     {
         if (!TryComp<TargetObjectiveComponent>(uid, out var target))

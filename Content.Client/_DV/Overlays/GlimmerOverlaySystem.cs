@@ -19,11 +19,11 @@ public sealed partial class GlimmerOverlaySystem : EntitySystem
         base.Initialize();
 
         _overlay = new GlimmerOverlay();
-        SubscribeNetworkEvent<GlimmerChangedEvent>(OnGlimmerChanged);
         _cfg.OnValueChanged(DCCVars.DisableGlimmerShader, OnDisableGlimmerShaderChanged);
         OnDisableGlimmerShaderChanged(_cfg.GetCVar(DCCVars.DisableGlimmerShader));
     }
 
+    [SubscribeNetworkEvent]
     private void OnGlimmerChanged(GlimmerChangedEvent eventArgs)
     {
         if(_cvarDisabled)

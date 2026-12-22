@@ -14,13 +14,7 @@ public sealed partial class KidnapHeadsConditionSystem : EntitySystem
     [Dependency] private NumberObjectiveSystem _number = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<KidnapHeadsConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetProgress(Entity<KidnapHeadsConditionComponent> condition, ref ObjectiveGetProgressEvent args)
     {
         args.Progress = GetProgress(condition);

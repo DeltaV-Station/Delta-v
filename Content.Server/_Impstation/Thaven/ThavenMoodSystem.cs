@@ -45,10 +45,6 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 
         NewSharedMoods();
 
-        SubscribeLocalEvent<ThavenMoodsComponent, ComponentStartup>(OnThavenMoodInit);
-        SubscribeLocalEvent<ThavenMoodsComponent, ComponentShutdown>(OnThavenMoodShutdown);
-        SubscribeLocalEvent<ThavenMoodsComponent, ToggleMoodsScreenEvent>(OnToggleMoodsScreen);
-        SubscribeLocalEvent<ThavenMoodsComponent, BoundUIOpenedEvent>(OnBoundUIOpened);
         SubscribeLocalEvent<RoundRestartCleanupEvent>((_) => NewSharedMoods());
     }
 
@@ -90,11 +86,13 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnBoundUIOpened(EntityUid uid, ThavenMoodsComponent component, BoundUIOpenedEvent args)
     {
         UpdateBUIState(uid, component);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleMoodsScreen(EntityUid uid, ThavenMoodsComponent component, ToggleMoodsScreenEvent args)
     {
         if (args.Handled || !TryComp<ActorComponent>(uid, out var actor))
@@ -323,6 +321,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnThavenMoodInit(EntityUid uid, ThavenMoodsComponent comp, ComponentStartup args)
     {
         if (comp.LifeStage != ComponentLifeStage.Starting)
@@ -339,6 +338,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         comp.Action = _actions.AddAction(uid, ActionViewMoods);
     }
 
+    [SubscribeLocalEvent]
     private void OnThavenMoodShutdown(EntityUid uid, ThavenMoodsComponent comp, ComponentShutdown args)
     {
         _actions.RemoveAction(uid, comp.Action);

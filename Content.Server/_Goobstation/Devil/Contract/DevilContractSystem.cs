@@ -56,12 +56,6 @@ public sealed partial class DevilContractSystem : EntitySystem
         base.Initialize();
         InitializeRegex();
         InitializeSpecialActions();
-
-        SubscribeLocalEvent<DevilContractComponent, BeingSignedAttemptEvent>(OnContractSignAttempt);
-        SubscribeLocalEvent<DevilContractComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<DevilContractComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<DevilContractComponent, SignSuccessfulEvent>(OnSignStep);
-        SubscribeLocalEvent<DevilContractComponent, FullyEatenEvent>(OnEaten);
     }
 
     private readonly Dictionary<LocId, Func<DevilContractComponent, EntityUid?>> _targetResolvers = new()
@@ -82,6 +76,7 @@ public sealed partial class DevilContractSystem : EntitySystem
         _clauseRegex = new Regex($@"^\s*(?<target>{targetPattern})\s*:\s*(?<clause>.+?)\s*$",
             RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Multiline);
     }
+    [SubscribeLocalEvent]
     private void OnGetVerbs(Entity<DevilContractComponent> contract, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract
@@ -115,6 +110,7 @@ public sealed partial class DevilContractSystem : EntitySystem
             _popupSystem.PopupCoordinates(Loc.GetString("burn-contract-popup-fail"), coordinates, devil, PopupType.MediumCaution);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<DevilContractComponent> contract, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -124,6 +120,7 @@ public sealed partial class DevilContractSystem : EntitySystem
         args.PushMarkup(Loc.GetString("devil-contract-examined", ("weight", contract.Comp.ContractWeight)));
     }
 
+    [SubscribeLocalEvent]
     private void OnEaten(Entity<DevilContractComponent> contract, ref FullyEatenEvent args)
     {
         _explosion.QueueExplosion(
@@ -138,6 +135,7 @@ public sealed partial class DevilContractSystem : EntitySystem
 
     #region Signing Steps
 
+    [SubscribeLocalEvent]
     private void OnContractSignAttempt(Entity<DevilContractComponent> contract, ref BeingSignedAttemptEvent args)
     {
         // Make sure that weight is set properly!
@@ -188,6 +186,7 @@ public sealed partial class DevilContractSystem : EntitySystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnSignStep(Entity<DevilContractComponent> contract, ref SignSuccessfulEvent args)
     {
         // Determine signing phase

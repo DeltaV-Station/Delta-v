@@ -12,14 +12,8 @@ public sealed partial class PsionicNpcCombatSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NoosphericZapPowerComponent, NPCSteeringEvent>(ZapCombat);
-    }
-
     // TODO: would be useful if this can be reused for other powers like pyrokinesis wyci
+    [SubscribeLocalEvent]
     private void ZapCombat(Entity<NoosphericZapPowerComponent> ent, ref NPCSteeringEvent args)
     {
         var (uid, comp) = ent;

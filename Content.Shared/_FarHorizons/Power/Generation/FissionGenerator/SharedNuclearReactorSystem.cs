@@ -19,9 +19,9 @@ public abstract partial class SharedNuclearReactorSystem : EntitySystem
         base.Initialize();
 
         // BUI event
-        SubscribeLocalEvent<NuclearReactorComponent, ReactorEjectItemMessage>(OnEjectItemMessage);
     }
 
+    [SubscribeLocalEvent]
     private void OnEjectItemMessage(EntityUid uid, NuclearReactorComponent component, ReactorEjectItemMessage args)
     {
         if (component.PartSlot.Item == null)

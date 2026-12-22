@@ -42,10 +42,10 @@ public sealed partial class CosmicCorruptingSystem : EntitySystem
     /// </remarks>
     public override void Initialize()
     {
-        SubscribeLocalEvent<CosmicCorruptingComponent, MapInitEvent>(OnMapInit);
     }
 
     //when the entity spawns, add all neighbouring tiles to the corruptable list
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<CosmicCorruptingComponent> ent, ref MapInitEvent args)
     {
         RecalculateStartingTiles(ent);

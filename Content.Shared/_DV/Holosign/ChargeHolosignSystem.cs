@@ -18,14 +18,7 @@ public sealed partial class ChargeHolosignSystem : EntitySystem
 
     private readonly HashSet<Entity<IComponent>> _placedSigns = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ChargeHolosignProjectorComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<ChargeHolosignProjectorComponent, BeforeRangedInteractEvent>(OnBeforeInteract);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(Entity<ChargeHolosignProjectorComponent> ent, ref ComponentInit args)
     {
         // its required, funny test is still funny
@@ -35,6 +28,7 @@ public sealed partial class ChargeHolosignSystem : EntitySystem
         ent.Comp.SignComponent = EntityManager.ComponentFactory.GetRegistration(ent.Comp.SignComponentName).Type;
     }
 
+    [SubscribeLocalEvent]
     private void OnBeforeInteract(Entity<ChargeHolosignProjectorComponent> ent, ref BeforeRangedInteractEvent args)
     {
         if (args.Handled || !args.CanReach ||

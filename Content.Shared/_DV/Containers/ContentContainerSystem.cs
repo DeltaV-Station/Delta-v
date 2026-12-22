@@ -14,13 +14,7 @@ public sealed partial class ContentContainerSystem : EntitySystem
 
     private List<EntityUid> _found = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ContainerManagerComponent, BeforePolymorphedEvent>(OnBeforePolymorphed);
-    }
-
+    [SubscribeLocalEvent]
     private void OnBeforePolymorphed(Entity<ContainerManagerComponent> ent, ref BeforePolymorphedEvent args)
     {
         // Recursively drop all entities with MindContainerComponent in all containers on the entity

@@ -26,15 +26,7 @@ public abstract partial class SharedRecruiterPenSystem : EntitySystem
     [Dependency] private SharedRoleSystem _role = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RecruiterPenComponent, HandSelectedEvent>(OnHandSelected);
-        SubscribeLocalEvent<RecruiterPenComponent, UseInHandEvent>(OnPrick);
-        SubscribeLocalEvent<RecruiterPenComponent, SignAttemptEvent>(OnSignAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHandSelected(Entity<RecruiterPenComponent> ent, ref HandSelectedEvent args)
     {
         var (uid, comp) = ent;
@@ -56,6 +48,7 @@ public abstract partial class SharedRecruiterPenSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPrick(Entity<RecruiterPenComponent> ent, ref UseInHandEvent args)
     {
         var (uid, comp) = ent;
@@ -75,6 +68,7 @@ public abstract partial class SharedRecruiterPenSystem : EntitySystem
         DrawBlood(ent, dest.Value, user);
     }
 
+    [SubscribeLocalEvent]
     private void OnSignAttempt(Entity<RecruiterPenComponent> ent, ref SignAttemptEvent args)
     {
         var (uid, comp) = ent;

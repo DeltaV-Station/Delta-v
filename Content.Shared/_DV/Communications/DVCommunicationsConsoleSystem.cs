@@ -27,7 +27,6 @@ public abstract partial class SharedDVCommunicationsConsoleSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<DVCommunicationsConsoleComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<DVCommunicationsConsoleComponent, DeviceNetworkPacketEvent>(OnPacketReceive);
         Subs.BuiEvents<DVCommunicationsConsoleComponent>(DVCommunicationsConsoleUi.Key,
             subs =>
             {
@@ -40,6 +39,7 @@ public abstract partial class SharedDVCommunicationsConsoleSystem : EntitySystem
             });
     }
 
+    [SubscribeLocalEvent]
     private void OnPacketReceive(Entity<DVCommunicationsConsoleComponent> ent, ref DeviceNetworkPacketEvent args)
     {
         if (args.Data.TryGetValue(DVScreenPackets.Text, out (string, string)? text))

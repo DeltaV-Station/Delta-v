@@ -16,18 +16,10 @@ public sealed partial class LanyardSystem : EntitySystem
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private ExamineSystemShared _examineSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<LanyardComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<LanyardComponent, InventoryRelayedEvent<ExaminedEvent>>(OnWearerExamined);
-        SubscribeLocalEvent<LanyardComponent, InventoryRelayedEvent<GetVerbsEvent<ExamineVerb>>>(OnGetExamineVerbs);
-    }
-
     /// <summary>
     /// Called when the item is examined, not the wearer.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<LanyardComponent> lanyard, ref ExaminedEvent args)
     {
         using (args.PushGroup(nameof(LanyardComponent)))
@@ -52,6 +44,7 @@ public sealed partial class LanyardSystem : EntitySystem
     /// <summary>
     /// Called when lanyard wearer is examined.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnWearerExamined(Entity<LanyardComponent> lanyard, ref InventoryRelayedEvent<ExaminedEvent> args)
     {
         using (args.Args.PushGroup(nameof(LanyardComponent)))
@@ -66,6 +59,7 @@ public sealed partial class LanyardSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGetExamineVerbs(Entity<LanyardComponent> lanyard, ref InventoryRelayedEvent<GetVerbsEvent<ExamineVerb>> args)
     {
         // Return if there's no paper or if the paper is empty

@@ -18,14 +18,6 @@ public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private PaperSystem _paper = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<TapeRecorderComponent, ListenEvent>(OnListen);
-        SubscribeLocalEvent<TapeRecorderComponent, PrintTapeRecorderMessage>(OnPrintMessage);
-    }
-
     /// <summary>
     /// Given a time range, play all messages on a tape within said range, [start, end).
     /// Split into this system as shared does not have ChatSystem access
@@ -53,6 +45,7 @@ public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem
     /// <summary>
     /// Whenever someone speaks within listening range, record it to tape
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnListen(Entity<TapeRecorderComponent> ent, ref ListenEvent args)
     {
         // mode should never be set when it isn't active but whatever
@@ -78,6 +71,7 @@ public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem
         cassette.Comp.Buffer.Add(new TapeCassetteRecordedMessage(cassette.Comp.CurrentPosition, name, verb, args.Message));
     }
 
+    [SubscribeLocalEvent]
     private void OnPrintMessage(Entity<TapeRecorderComponent> ent, ref PrintTapeRecorderMessage args)
     {
         var (uid, comp) = ent;

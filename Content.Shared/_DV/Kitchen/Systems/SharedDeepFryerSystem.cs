@@ -24,22 +24,13 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
     [Dependency] protected SharedSolutionContainerSystem Solution = default!;
     [Dependency] protected SharedTransformSystem Xform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DeepFryerComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<DeepFryerComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<DeepFryerComponent, DeepFryerInsertDoAfterEvent>(OnInsertDoAfter);
-        SubscribeLocalEvent<DeepFryerComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerbs);
-        SubscribeLocalEvent<DeepFryerComponent, ExaminedEvent>(OnExamined);
-    }
-
+    [SubscribeLocalEvent]
     private void OnComponentInit(Entity<DeepFryerComponent> ent, ref ComponentInit args)
     {
         _container.EnsureContainer<Container>(ent, ent.Comp.ContainerName);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<DeepFryerComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -56,6 +47,7 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
             ("state", labelName)));
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<DeepFryerComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled)
@@ -82,6 +74,7 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
         _doAfter.TryStartDoAfter(doAfterArgs);
     }
 
+    [SubscribeLocalEvent]
     private void OnInsertDoAfter(Entity<DeepFryerComponent> ent, ref DeepFryerInsertDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || args.Used == null)
@@ -101,6 +94,7 @@ public abstract partial class SharedDeepFryerSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAlternativeVerbs(Entity<DeepFryerComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)

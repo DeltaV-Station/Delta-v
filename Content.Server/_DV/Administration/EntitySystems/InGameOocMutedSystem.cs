@@ -5,15 +5,10 @@ using Content.Shared.Players;
 
 namespace Content.Server._DV.Administration.EntitySystems;
 
-public sealed class InGameOocMutedSystem : EntitySystem
+public sealed partial class InGameOocMutedSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<InGameOocMessageAttemptEvent>(OnIngameOoc);
-    }
-
+    [SubscribeLocalEvent]
     private void OnIngameOoc(ref InGameOocMessageAttemptEvent args)
     {
         if (args.Session.GetMind() is not { } mind)

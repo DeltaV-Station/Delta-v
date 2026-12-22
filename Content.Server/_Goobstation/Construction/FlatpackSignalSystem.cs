@@ -10,17 +10,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Construction;
 
-public sealed class FlatpackSignalSystem : EntitySystem
+public sealed partial class FlatpackSignalSystem : EntitySystem
 {
     public static readonly ProtoId<SinkPortPrototype> OnPort = "On";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FlatpackCreatorComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<FlatpackCreatorComponent> ent, ref SignalReceivedEvent args)
     {
         if (args.Port != OnPort)

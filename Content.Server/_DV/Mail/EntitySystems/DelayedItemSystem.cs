@@ -9,15 +9,13 @@ namespace Content.Server._DV.Mail.EntitySystems;
 /// A placeholder for another entity, spawned when taken out of a container, with the placeholder deleted shortly after.
 /// Useful for storing instant effect entities, e.g. smoke, in the mail.
 /// </summary>
-public sealed class DelayedItemSystem : EntitySystem
+public sealed partial class DelayedItemSystem : EntitySystem
 {
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DelayedItemComponent, DropAttemptEvent>(OnDropAttempt);
         SubscribeLocalEvent<DelayedItemComponent, GotEquippedHandEvent>(OnHandEquipped);
-        SubscribeLocalEvent<DelayedItemComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<DelayedItemComponent, EntGotRemovedFromContainerMessage>(OnRemovedFromContainer);
     }
 
@@ -40,6 +38,7 @@ public sealed class DelayedItemSystem : EntitySystem
     /// <summary>
     /// OnDropAttempt handler - destroy the placeholder.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnDropAttempt(EntityUid uid, DelayedItemComponent component, DropAttemptEvent args)
     {
         Del(uid);
@@ -48,6 +47,7 @@ public sealed class DelayedItemSystem : EntitySystem
     /// <summary>
     /// OnDamageChanged handler - item has taken damage (e.g. inside the envelope), spawn the intended entity outside of any container and delete the placeholder.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnDamageChanged(EntityUid uid, DelayedItemComponent component, DamageChangedEvent args)
     {
         Spawn(component.Item, Transform(uid).Coordinates);

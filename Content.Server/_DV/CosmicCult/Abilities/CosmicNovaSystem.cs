@@ -30,17 +30,10 @@ public sealed partial class CosmicNovaSystem : EntitySystem
 
     private static readonly EntProtoId Projectile = "ProjectileCosmicNova";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicNova>(OnCosmicNova);
-        SubscribeLocalEvent<CosmicAstralNovaComponent, StartCollideEvent>(OnNovaCollide);
-    }
-
     /// <summary>
     /// This is the basic spell projectile code but updated to use non-obsolete functions, all so i can change the default projectile speed. Fuck.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnCosmicNova(Entity<CosmicCultComponent> uid, ref EventCosmicNova args)
     {
         var startPos = _transform.GetMapCoordinates(args.Performer);
@@ -58,6 +51,7 @@ public sealed partial class CosmicNovaSystem : EntitySystem
         _cult.MalignEcho(uid);
     }
 
+    [SubscribeLocalEvent]
     private void OnNovaCollide(Entity<CosmicAstralNovaComponent> uid, ref StartCollideEvent args)
     {
         if (_cosmicCult.EntityIsCultist(args.OtherEntity) || HasComp<BibleUserComponent>(args.OtherEntity) || !HasComp<MobStateComponent>(args.OtherEntity))

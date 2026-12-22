@@ -20,13 +20,7 @@ public sealed partial class MindSwappedReturnPowerSystem : BasePsionicPowerSyste
 
     [Dependency] private EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MindSwappedReturnPowerComponent, ComponentShutdown>(OnShutDown);
-    }
-
+    [SubscribeLocalEvent]
     private void OnShutDown(Entity<MindSwappedReturnPowerComponent> psionic, ref ComponentShutdown args)
     {
         // If the person is gibbed or otherwise deleted, it'll remove the links.

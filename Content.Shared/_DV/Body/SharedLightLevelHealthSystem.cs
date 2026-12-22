@@ -17,14 +17,6 @@ public abstract partial class SharedLightLevelHealthSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<LightLevelHealthComponent, RefreshMovementSpeedModifiersEvent>(OnGetMoveSpeedModifiers);
-        SubscribeLocalEvent<LightLevelDamageMultComponent, DamageModifyEvent>(OnDamageModify);
-        SubscribeLocalEvent<LightLevelDamageMultComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
-    }
-
     public int CurrentThreshold(float lightLevel, LightLevelHealthComponent comp)
     {
         bool lowLight = lightLevel < comp.DarkThreshold;
@@ -43,6 +35,7 @@ public abstract partial class SharedLightLevelHealthSystem : EntitySystem
         _damageable.TryChangeDamage(target.Owner, damage, true, false);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetMoveSpeedModifiers(Entity<LightLevelHealthComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (!TryComp<LightReactiveComponent>(ent, out var lightReactive))
@@ -54,6 +47,7 @@ public abstract partial class SharedLightLevelHealthSystem : EntitySystem
             args.ModifySpeed(ent.Comp.LightMovementSpeedMultiplier);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageModify(Entity<LightLevelDamageMultComponent> ent, ref DamageModifyEvent args)
     {
         if (!TryComp<LightLevelHealthComponent>(ent, out var lightHealth))
@@ -78,6 +72,7 @@ public abstract partial class SharedLightLevelHealthSystem : EntitySystem
             args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, modifiers);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetMeleeDamage(Entity<LightLevelDamageMultComponent> ent, ref GetMeleeDamageEvent args)
     {
         if (!TryComp<LightLevelHealthComponent>(ent, out var lightHealth))

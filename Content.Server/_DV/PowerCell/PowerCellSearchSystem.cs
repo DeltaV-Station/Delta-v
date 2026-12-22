@@ -8,13 +8,7 @@ public sealed partial class PowerCellSearchSystem : EntitySystem
 {
     [Dependency] private PowerCellSystem _powerCell = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PowerCellSlotComponent, SearchForBatteryEvent>(OnSearchForBattery);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSearchForBattery(Entity<PowerCellSlotComponent> ent, ref SearchForBatteryEvent args)
     {
         if (_powerCell.TryGetBatteryFromSlot(ent.AsNullable(), out var battery))

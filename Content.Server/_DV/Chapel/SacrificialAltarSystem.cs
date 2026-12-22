@@ -28,13 +28,7 @@ public sealed partial class SacrificialAltarSystem : SharedSacrificialAltarSyste
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private GibbingSystem _gibbing = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SacrificialAltarComponent, SacrificeDoAfterEvent>(OnDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<SacrificialAltarComponent> ent, ref SacrificeDoAfterEvent args)
     {
         ent.Comp.SacrificeStream = _audio.Stop(ent.Comp.SacrificeStream);

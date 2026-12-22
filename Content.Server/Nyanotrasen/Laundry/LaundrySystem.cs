@@ -16,13 +16,12 @@ public sealed partial class LaundrySystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SharedWashingMachineComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<SharedWashingMachineComponent, BreakageEventArgs>(OnBreak);
         SubscribeLocalEvent<SharedWashingMachineComponent, EntInsertedIntoContainerMessage>(OnContainerModified);
         SubscribeLocalEvent<SharedWashingMachineComponent, EntRemovedFromContainerMessage>(OnContainerModified);
 
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, SharedWashingMachineComponent component, MapInitEvent args)
     {
         if (!_containerSystem.TryGetContainer(uid, "storagebase", out var container))
@@ -31,6 +30,7 @@ public sealed partial class LaundrySystem : EntitySystem
         _appearanceSystem.SetData(uid, StorageVisuals.HasContents, container.ContainedEntities.Count > 0);
     }
 
+    [SubscribeLocalEvent]
     private void OnBreak(EntityUid uid, SharedWashingMachineComponent component, BreakageEventArgs args)
     {
         _appearanceSystem.SetData(uid, WashingMachineVisualState.Broken, true);

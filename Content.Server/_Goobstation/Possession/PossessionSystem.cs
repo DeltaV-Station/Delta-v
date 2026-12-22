@@ -52,17 +52,6 @@ public sealed partial class PossessionSystem : EntitySystem
     // private static readonly ProtoId<TagPrototype> CannotSuicideAnyTag = "CannotSuicideAny"; // DeltaV - Don't use literals. // DV - ShitMed Removal
     private static readonly EntProtoId LolipopProto = "FoodLollipop"; // DeltaV - Don't use literals.
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PossessedComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<PossessedComponent, ComponentRemove>(OnComponentRemoved);
-
-        SubscribeLocalEvent<PossessedComponent, ExaminedEvent>(OnExamined);
-
-        SubscribeLocalEvent<PossessedComponent, EndPossessionEarlyEvent>(OnEarlyEnd);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -77,6 +66,7 @@ public sealed partial class PossessionSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<PossessedComponent> possessed, ref MapInitEvent args)
     {
         if (!HasComp<WeakToHolyComponent>(possessed))
@@ -94,6 +84,7 @@ public sealed partial class PossessionSystem : EntitySystem
         possessed.Comp.PossessedContainer = _container.EnsureContainer<Container>(possessed, "PossessedContainer");
     }
 
+    [SubscribeLocalEvent]
     private void OnEarlyEnd(EntityUid uid, PossessedComponent comp, ref EndPossessionEarlyEvent args)
     {
         if (args.Handled)
@@ -105,6 +96,7 @@ public sealed partial class PossessionSystem : EntitySystem
 
         args.Handled = true;
     }
+    [SubscribeLocalEvent]
     private void OnComponentRemoved(Entity<PossessedComponent> possessed, ref ComponentRemove args)
     {
         MapCoordinates? coordinates = null;
@@ -146,6 +138,7 @@ public sealed partial class PossessionSystem : EntitySystem
         _container.CleanContainer(possessed.Comp.PossessedContainer);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<PossessedComponent> possessed, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange

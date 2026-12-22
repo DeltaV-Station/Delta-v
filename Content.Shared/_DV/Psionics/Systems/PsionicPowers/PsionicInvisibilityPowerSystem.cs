@@ -17,21 +17,13 @@ public sealed partial class PsionicInvisibilityPowerSystem : BasePsionicPowerSys
     [Dependency] private SharedStealthSystem _stealth = default!;
     [Dependency] private SharedStunSystem _stunSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, DamageChangedEvent>(OnDamageChanged);
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, DispelledEvent>(OnDispelled);
-    }
-
     protected override void OnPowerUsed(Entity<PsionicInvisibilityPowerComponent> psionic, ref PsionicInvisibilityPowerActionEvent args)
     {
         ToggleInvisibility(args.Performer);
         AfterPowerUsed(psionic, args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<PsionicInvisibilityUsedComponent> invisible, ref MapInitEvent args)
     {
         EnsureComp<PsionicallyInvisibleComponent>(invisible);
@@ -42,6 +34,7 @@ public sealed partial class PsionicInvisibilityPowerSystem : BasePsionicPowerSys
         Psionic.SetCanSeePsionicInvisiblity(invisible, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<PsionicInvisibilityUsedComponent> invisible, ref ComponentShutdown args)
     {
         if (Terminating(invisible))
@@ -56,6 +49,7 @@ public sealed partial class PsionicInvisibilityPowerSystem : BasePsionicPowerSys
         _stunSystem.TryAddParalyzeDuration(invisible, invisible.Comp.StunDuration);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageChanged(Entity<PsionicInvisibilityUsedComponent> invisible, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased)
@@ -74,6 +68,7 @@ public sealed partial class PsionicInvisibilityPowerSystem : BasePsionicPowerSys
         RemComp<PsionicInvisibilityUsedComponent>(psionic);
     }
 
+    [SubscribeLocalEvent]
     private void OnDispelled(Entity<PsionicInvisibilityUsedComponent> invisible, ref DispelledEvent args)
     {
         ToggleInvisibility(invisible);

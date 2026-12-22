@@ -17,9 +17,9 @@ public sealed partial class RMCClothingSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<RMCClothingFoldableComponent, GetVerbsEvent<AlternativeVerb>>(AddFoldVerb);
     }
 
+    [SubscribeLocalEvent]
     private void AddFoldVerb(Entity<RMCClothingFoldableComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands == null)

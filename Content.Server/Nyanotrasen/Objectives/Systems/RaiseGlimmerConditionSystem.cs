@@ -8,14 +8,8 @@ namespace Content.Server.Objectives.Systems
     {
         [Dependency] private IEntitySystemManager _sysMan = default!;
         [Dependency] private MetaDataSystem _metaData = default!;
-        public override void Initialize()
-        {
-            base.Initialize();
 
-            SubscribeLocalEvent<RaiseGlimmerConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
-            SubscribeLocalEvent<RaiseGlimmerConditionComponent, ObjectiveAfterAssignEvent>(OnAfterAssign);
-        }
-
+        [SubscribeLocalEvent]
         private void OnAfterAssign(EntityUid uid, RaiseGlimmerConditionComponent comp, ref ObjectiveAfterAssignEvent args)
         {
             var title = Loc.GetString("objective-condition-raise-glimmer-title", ("target", comp.Target));
@@ -25,6 +19,7 @@ namespace Content.Server.Objectives.Systems
             _metaData.SetEntityDescription(uid, description, args.Meta);
         }
 
+        [SubscribeLocalEvent]
         private void OnGetProgress(EntityUid uid, RaiseGlimmerConditionComponent comp, ref ObjectiveGetProgressEvent args)
         {
             args.Progress = GetProgress(comp.Target);

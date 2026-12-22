@@ -34,10 +34,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<OfferItemComponent, AcceptOfferAlertEvent>(OnAcceptOffer);
         SubscribeLocalEvent<OfferItemComponent, InteractUsingEvent>(OnInteractWithReceiver, before: [typeof(IngestionSystem)]);
-        SubscribeLocalEvent<OfferableVirtualItemComponent, BeforeRangedInteractEvent>(OnRangedInteractWithReceiver);
-        SubscribeLocalEvent<OfferItemComponent, MoveEvent>(OnMove);
 
         SubscribeLocalEvent<BeingCarriedComponent, ItemTransferredEvent>(OnCarryTransfer);
         SubscribeLocalEvent<PullableComponent, ItemTransferredEvent>(OnPulledTransfer);
@@ -76,6 +73,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
     }
 
     #region Events
+    [SubscribeLocalEvent]
     private void OnAcceptOffer(Entity<OfferItemComponent> ent, ref AcceptOfferAlertEvent args)
     {
         Receive((ent, ent.Comp));
@@ -92,6 +90,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         args.Handled = CreateOffer(receiver, (args.User, offererComponent));
     }
 
+    [SubscribeLocalEvent]
     private void OnRangedInteractWithReceiver(Entity<OfferableVirtualItemComponent> virtItem, ref BeforeRangedInteractEvent args)
     {
         // If the entity being offered is a virtual item, InteractUsing will not be raised
@@ -127,6 +126,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         args.Handled = CreateOffer((receiver.Value, receiverComponent), (offerer, offererComponent));
     }
 
+    [SubscribeLocalEvent]
     private void OnMove(EntityUid uid, OfferItemComponent component, MoveEvent args)
     {
         if (_net.IsClient) // Client often mispredicts movement, we cant trust it here

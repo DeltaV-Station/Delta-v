@@ -14,17 +14,6 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
     [Dependency] private AnimationPlayerSystem _anim = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AnimatedEmotesComponent, ComponentHandleState>(OnHandleState);
-
-        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationFlipEmoteEvent>(OnFlip);
-        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationSpinEmoteEvent>(OnSpin);
-        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationJumpEmoteEvent>(OnJump);
-    }
-
     public void PlayEmote(EntityUid uid, Animation anim, string animationKey = "emoteAnimKeyId")
     {
         if (_anim.HasRunningAnimation(uid, animationKey))
@@ -33,6 +22,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         _anim.Play(uid, anim, animationKey);
     }
 
+    [SubscribeLocalEvent]
     private void OnHandleState(EntityUid uid, AnimatedEmotesComponent component, ref ComponentHandleState args)
     {
         if (args.Current is not AnimatedEmotesComponentState state
@@ -43,6 +33,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
             RaiseLocalEvent(uid, emote.Event);
     }
 
+    [SubscribeLocalEvent]
     private void OnFlip(Entity<AnimatedEmotesComponent> ent, ref AnimationFlipEmoteEvent args)
     {
         var angle = Angle.Zero;
@@ -80,6 +71,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         };
         PlayEmote(ent, a);
     }
+    [SubscribeLocalEvent]
     private void OnSpin(Entity<AnimatedEmotesComponent> ent, ref AnimationSpinEmoteEvent args)
     {
         var a = new Animation
@@ -109,6 +101,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         };
         PlayEmote(ent, a, "emoteAnimSpin");
     }
+    [SubscribeLocalEvent]
     private void OnJump(Entity<AnimatedEmotesComponent> ent, ref AnimationJumpEmoteEvent args)
     {
         var a = new Animation

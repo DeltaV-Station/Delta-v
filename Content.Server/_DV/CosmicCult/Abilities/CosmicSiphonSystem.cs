@@ -32,14 +32,7 @@ public sealed partial class CosmicSiphonSystem : EntitySystem
 
     private readonly HashSet<Entity<PoweredLightComponent>> _lights = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicSiphon>(OnCosmicSiphon);
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicSiphonDoAfter>(OnCosmicSiphonDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCosmicSiphon(Entity<CosmicCultComponent> ent, ref EventCosmicSiphon args)
     {
         if (ent.Comp.EntropyStored >= ent.Comp.EntropyStoredCap)
@@ -69,6 +62,7 @@ public sealed partial class CosmicSiphonSystem : EntitySystem
         _doAfter.TryStartDoAfter(doargs);
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicSiphonDoAfter(Entity<CosmicCultComponent> ent, ref EventCosmicSiphonDoAfter args)
     {
         if (args.Args.Target is not { } target)

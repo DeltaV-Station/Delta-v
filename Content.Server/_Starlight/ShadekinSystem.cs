@@ -55,13 +55,11 @@ public sealed partial class ShadekinSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<ShadekinComponent, ComponentStartup>(OnInit);
-        SubscribeLocalEvent<ShadekinComponent, EyeColorInitEvent>(OnEyeColorChange);
-        SubscribeLocalEvent<ShadekinComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeedModifiers);
         SubscribeLocalEvent<ShadekinComponent, AfterFlashedEvent>(OnShadekinFlashed); // Delta V - Prevent Chain Flashing
         SubscribeLocalEvent<ShadekinComponent, FlashDurationMultiplierEvent>(GetFlashModifier); // Delta V - Flash Modifier to Shadekin
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, ShadekinComponent component, ComponentStartup args)
     {
         // Spread shadekin across the cooldown window instead of all of them hitting the same tick
@@ -74,6 +72,7 @@ public sealed partial class ShadekinSystem : EntitySystem
         RemComp<AffectedByCPRComponent>(uid); // No lungs = no CPR
     }
 
+    [SubscribeLocalEvent]
     private void OnEyeColorChange(EntityUid uid, ShadekinComponent component, EyeColorInitEvent args)
     {
         if (!TryComp<HumanoidProfileComponent>(uid, out var humanoid))
@@ -240,6 +239,7 @@ public sealed partial class ShadekinSystem : EntitySystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshMovementSpeedModifiers(EntityUid uid, ShadekinComponent component, RefreshMovementSpeedModifiersEvent args)
     {
         if (component.CurrentState == ShadekinState.Low || component.CurrentState == ShadekinState.Annoying ||

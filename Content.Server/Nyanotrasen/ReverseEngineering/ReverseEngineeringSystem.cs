@@ -15,13 +15,6 @@ public sealed partial class ReverseEngineeringSystem : SharedReverseEngineeringS
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private NameModifierSystem _nameModifier = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ReverseEngineeringMachineComponent, PowerChangedEvent>(OnPowerChanged);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -42,6 +35,7 @@ public sealed partial class ReverseEngineeringSystem : SharedReverseEngineeringS
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerChanged(Entity<ReverseEngineeringMachineComponent> ent, ref PowerChangedEvent args)
     {
         if (!args.Powered)

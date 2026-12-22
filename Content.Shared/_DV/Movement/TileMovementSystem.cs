@@ -36,15 +36,6 @@ public sealed partial class TileMovementSystem : EntitySystem
 
     private HashSet<EntityUid> _ticked = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<TileMovementComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<TileMovementComponent, PullStartedMessage>(OnPullStarted);
-        SubscribeLocalEvent<TileMovementComponent, PullStoppedMessage>(OnPullStopped);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -52,6 +43,7 @@ public sealed partial class TileMovementSystem : EntitySystem
         _ticked.Clear();
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<TileMovementComponent> ent, ref MapInitEvent args)
     {
         if (GetTarget(ent) is not {} target)
@@ -62,6 +54,7 @@ public sealed partial class TileMovementSystem : EntitySystem
         UpdateSlide(target);
     }
 
+    [SubscribeLocalEvent]
     private void OnPullStarted(Entity<TileMovementComponent> ent, ref PullStartedMessage args)
     {
         var target = args.PulledUid;
@@ -76,6 +69,7 @@ public sealed partial class TileMovementSystem : EntitySystem
         DirtyField(target, comp, nameof(TileMovementComponent.Temporary));
     }
 
+    [SubscribeLocalEvent]
     private void OnPullStopped(Entity<TileMovementComponent> ent, ref PullStoppedMessage args)
     {
         // only remove temporary tile movement when no longer pulled

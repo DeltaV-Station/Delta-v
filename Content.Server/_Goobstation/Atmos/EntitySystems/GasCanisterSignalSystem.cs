@@ -12,15 +12,10 @@ namespace Content.Server._Goobstation.Atmos.EntitySystems;
 /// <summary>
 /// Handles control signals for automated gas canisters.
 /// </summary>
-public sealed class GasCanisterSignalSystem : EntitySystem
+public sealed partial class GasCanisterSignalSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<GasCanisterComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<GasCanisterComponent> ent, ref SignalReceivedEvent args)
     {
         var valve = args.Port switch

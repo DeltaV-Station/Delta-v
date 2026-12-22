@@ -14,20 +14,14 @@ public sealed partial class GlimmerStructuresSystem : EntitySystem
     [Dependency] private PowerReceiverSystem _powerReceiverSystem = default!;
     [Dependency] private GlimmerSystem _glimmerSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<AnomalyVesselComponent, PowerChangedEvent>(OnAnomalyVesselPowerChanged);
-        SubscribeLocalEvent<GlimmerSourceComponent, AnomalyPulseEvent>(OnAnomalyPulse);
-        SubscribeLocalEvent<GlimmerSourceComponent, AnomalySupercriticalEvent>(OnAnomalySupercritical);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAnomalyVesselPowerChanged(EntityUid uid, AnomalyVesselComponent component, ref PowerChangedEvent args)
     {
         if (TryComp<GlimmerSourceComponent>(component.Anomaly, out var glimmerSource))
             glimmerSource.Active = args.Powered;
     }
 
+    [SubscribeLocalEvent]
     private void OnAnomalyPulse(EntityUid uid, GlimmerSourceComponent component, ref AnomalyPulseEvent args)
     {
         // Anomalies are meant to have GlimmerSource on them with the
@@ -45,6 +39,7 @@ public sealed partial class GlimmerStructuresSystem : EntitySystem
             _glimmerSystem.Glimmer += (int) (5f * anomaly.Severity);
     }
 
+    [SubscribeLocalEvent]
     private void OnAnomalySupercritical(EntityUid uid, GlimmerSourceComponent component, ref AnomalySupercriticalEvent args)
     {
         _glimmerSystem.Glimmer += 100;

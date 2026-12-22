@@ -14,14 +14,7 @@ public sealed partial class CosmicReturnSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicAstralBodyComponent, EventCosmicReturn>(OnCosmicReturn);
-        SubscribeLocalEvent<CosmicGlyphAstralProjectionComponent, TryActivateGlyphEvent>(OnAstralProjectionGlyph);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAstralProjectionGlyph(Entity<CosmicGlyphAstralProjectionComponent> uid, ref TryActivateGlyphEvent args)
     {
         _damageable.TryChangeDamage(args.User, uid.Comp.ProjectionDamage, true);
@@ -39,6 +32,7 @@ public sealed partial class CosmicReturnSystem : EntitySystem
     /// <summary>
     ///     This action is exclusive to the Glyph-created Astral Projection, and allows the user to return to their original body.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnCosmicReturn(Entity<CosmicAstralBodyComponent> uid, ref EventCosmicReturn args)
     {
         if (_mind.TryGetMind(args.Performer, out var mindId, out var _))

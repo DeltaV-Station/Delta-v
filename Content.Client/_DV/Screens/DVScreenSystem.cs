@@ -13,14 +13,6 @@ public sealed partial class DVScreenSystem : DVSharedScreenSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ClientGameTicker _ticker = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVScreenComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<DVScreenComponent, AfterAutoHandleStateEvent>(OnScreenState);
-    }
-
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
@@ -46,12 +38,14 @@ public sealed partial class DVScreenSystem : DVSharedScreenSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<DVScreenComponent> ent, ref ComponentInit args)
     {
         // Remove interaction outline because it outlines the offscreen text and looks bad
         RemComp<InteractionOutlineComponent>(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnScreenState(Entity<DVScreenComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         UpdateVisuals(ent);

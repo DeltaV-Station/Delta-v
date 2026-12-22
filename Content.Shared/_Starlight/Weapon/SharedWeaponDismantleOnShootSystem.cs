@@ -21,7 +21,6 @@ public abstract partial class SharedWeaponDismantleOnShootSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<WeaponDismantleOnShootComponent, AmmoShotEvent>(OnGunShot);
     }
 
     public bool DismantleCheck(Entity<WeaponDismantleOnShootComponent> ent, ref AmmoShotEvent args)
@@ -35,6 +34,7 @@ public abstract partial class SharedWeaponDismantleOnShootSystem : EntitySystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnGunShot(Entity<WeaponDismantleOnShootComponent> ent, ref AmmoShotEvent args)
     {
         if (DismantleCheck(ent, ref args) == false)

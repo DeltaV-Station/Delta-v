@@ -26,7 +26,6 @@ public sealed partial class SharedESScreenshakeSystem : EntitySystem
 
         // SubscribeLocalEvent<ESScreenshakeComponent, ESGetEyeRotationEvent>(OnGetEyeRotation); // DeltaV - Moved to Client system
         // SubscribeLocalEvent<ESScreenshakeComponent, GetEyeOffsetEvent>(OnGetEyeOffset); // DeltaV - Moved to Client system
-        SubscribeLocalEvent<ESScreenshakeComponent, EntityUnpausedEvent>(OnEntityUnpaused);
     }
 
 
@@ -55,6 +54,7 @@ public sealed partial class SharedESScreenshakeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnEntityUnpaused(Entity<ESScreenshakeComponent> ent, ref EntityUnpausedEvent args)
     {
         // rebuild screenshake commands but with offset times

@@ -17,13 +17,7 @@ public abstract partial class SharedRevealRevenantOnCollideSystem : EntitySystem
     private static readonly ProtoId<StatusEffectPrototype> CorporealStatusId = "Corporeal";
     private static readonly ProtoId<StatusEffectPrototype> StunStatusId = "Stun";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevealRevenantOnCollideComponent, StartCollideEvent>(OnCollideStart);
-    }
-
+    [SubscribeLocalEvent]
     public void OnCollideStart(EntityUid uid, RevealRevenantOnCollideComponent comp, StartCollideEvent args)
     {
         if (!HasComp<RevenantComponent>(args.OtherEntity))

@@ -11,15 +11,10 @@ using Content.Shared.Atmos.Piping.Unary.Components;
 
 namespace Content.Server._Goobstation.Factory.Filters;
 
-public sealed class PressureFilterSystem : EntitySystem
+public sealed partial class PressureFilterSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<PressureFilterComponent, AutomationFilterEvent>(OnPressureFilter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPressureFilter(Entity<PressureFilterComponent> ent, ref AutomationFilterEvent args)
     {
         // TODO: replace this shit with InternalAir if it gets refactored

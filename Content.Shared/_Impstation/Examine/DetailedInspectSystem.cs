@@ -10,13 +10,7 @@ public sealed partial class DetailedInspectSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DetailedInspectComponent, GetVerbsEvent<ExamineVerb>>(OnGetVerb);
-    }
-
+    [SubscribeLocalEvent]
     public void OnGetVerb(Entity<DetailedInspectComponent> ent, ref GetVerbsEvent<ExamineVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess || !_net.IsServer)

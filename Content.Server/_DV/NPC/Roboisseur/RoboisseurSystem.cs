@@ -25,13 +25,10 @@ namespace Content.Server.Roboisseur.Roboisseur
         {
             base.Initialize();
 
-
-            SubscribeLocalEvent<RoboisseurComponent, ComponentInit>(OnInit);
-            SubscribeLocalEvent<RoboisseurComponent, InteractHandEvent>(OnInteractHand);
-            SubscribeLocalEvent<RoboisseurComponent, InteractUsingEvent>(OnInteractUsing);
         }
 
 
+        [SubscribeLocalEvent]
         private void OnInit(EntityUid uid, RoboisseurComponent component, ComponentInit args)
         {
             NextItem(component);
@@ -85,6 +82,7 @@ namespace Content.Server.Roboisseur.Roboisseur
             return;
         }
 
+        [SubscribeLocalEvent]
         private void OnInteractHand(EntityUid uid, RoboisseurComponent component, InteractHandEvent args)
         {
             if (!TryComp<ActorComponent>(args.User, out var actor))
@@ -102,6 +100,7 @@ namespace Content.Server.Roboisseur.Roboisseur
             _chat.TrySendInGameICMessage(component.Owner, message, InGameICChatType.Speak, true);
         }
 
+        [SubscribeLocalEvent]
         private void OnInteractUsing(EntityUid uid, RoboisseurComponent component, InteractUsingEvent args)
         {
             if (HasComp<MobStateComponent>(args.Used) ||

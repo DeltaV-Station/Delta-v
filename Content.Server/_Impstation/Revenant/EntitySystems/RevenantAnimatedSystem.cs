@@ -47,15 +47,6 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
     private const string BluntName = "Blunt";
     private const string SimpleHostileName = "SimpleHostile";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevenantAnimatedComponent, ComponentStartup>(OnComponentStartup);
-        SubscribeLocalEvent<RevenantAnimatedComponent, ComponentShutdown>(OnComponentShutdown);
-        SubscribeLocalEvent<RevenantAnimatedComponent, MobStateChangedEvent>(OnMobStateChange);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -72,6 +63,7 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnComponentStartup(Entity<RevenantAnimatedComponent> ent, ref ComponentStartup _)
     {
         if (ent.Comp.LifeStage != ComponentLifeStage.Starting)
@@ -143,6 +135,7 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
         EnsureHelper<CombatModeComponent>(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnComponentShutdown(Entity<RevenantAnimatedComponent> ent, ref ComponentShutdown _)
     {
         if (ent.Comp.LifeStage != ComponentLifeStage.Stopping)
@@ -163,6 +156,7 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
         _physics.SetBodyType(ent, ent.Comp.PreviousBodyType, fixtures, physics);
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChange(Entity<RevenantAnimatedComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.NewMobState == MobState.Dead)

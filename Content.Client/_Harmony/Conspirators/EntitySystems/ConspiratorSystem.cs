@@ -11,13 +11,7 @@ public sealed partial class ConspiratorSystem : SharedConspiratorSystem
 {
     [Dependency] private IPlayerManager _playerManager = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ConspiratorComponent, GetStatusIconsEvent>(OnConspiratorGetIcons);
-    }
-
+    [SubscribeLocalEvent]
     private void OnConspiratorGetIcons(Entity<ConspiratorComponent> entity, ref GetStatusIconsEvent args)
     {
         if (_playerManager.LocalSession?.AttachedEntity is { } playerEntity)

@@ -25,14 +25,7 @@ public sealed partial class SynthSystem : EntitySystem
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private ChatSystem _chat = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SynthComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<SynthComponent, EmoteEvent>(OnEmote);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, SynthComponent component, ComponentStartup args)
     {
         if (TryComp<TypingIndicatorComponent>(uid, out var indicator))
@@ -57,6 +50,7 @@ public sealed partial class SynthSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnEmote(EntityUid uid, SynthComponent component, ref EmoteEvent args)
     {
         if (args.Handled)

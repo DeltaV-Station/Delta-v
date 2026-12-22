@@ -25,26 +25,24 @@ public abstract partial class SharedWaddleAnimationSystem : EntitySystem
     public override void Initialize()
     {
         // Startup
-        SubscribeLocalEvent<WaddleAnimationComponent, ComponentStartup>(OnComponentStartup);
 
         // Start moving possibilities
-        SubscribeLocalEvent<WaddleAnimationComponent, MoveInputEvent>(OnMovementInput);
-        SubscribeLocalEvent<WaddleAnimationComponent, StoodEvent>(OnStood);
 
         // Stop moving possibilities
         SubscribeLocalEvent((Entity<WaddleAnimationComponent> ent, ref StunnedEvent _) => StopWaddling(ent));
         SubscribeLocalEvent((Entity<WaddleAnimationComponent> ent, ref DownedEvent _) => StopWaddling(ent));
         SubscribeLocalEvent((Entity<WaddleAnimationComponent> ent, ref BuckledEvent _) => StopWaddling(ent));
         SubscribeLocalEvent((Entity<WaddleAnimationComponent> ent, ref MobStateChangedEvent _) => StopWaddling(ent));
-        SubscribeLocalEvent<WaddleAnimationComponent, GravityChangedEvent>(OnGravityChanged);
     }
 
+    [SubscribeLocalEvent]
     private void OnGravityChanged(Entity<WaddleAnimationComponent> ent, ref GravityChangedEvent args)
     {
         if (!args.HasGravity)
             StopWaddling(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnComponentStartup(Entity<WaddleAnimationComponent> ent, ref ComponentStartup args)
     {
         if (!TryComp<InputMoverComponent>(ent, out var mover))
@@ -55,12 +53,14 @@ public abstract partial class SharedWaddleAnimationSystem : EntitySystem
             SetWaddling(ent, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnMovementInput(Entity<WaddleAnimationComponent> ent, ref MoveInputEvent args)
     {
         // Only start waddling if we're actually moving.
         SetWaddling(ent, args.HasDirectionalMovement);
     }
 
+    [SubscribeLocalEvent]
     private void OnStood(Entity<WaddleAnimationComponent> ent, ref StoodEvent args)
     {
         if (!TryComp<InputMoverComponent>(ent, out var mover))

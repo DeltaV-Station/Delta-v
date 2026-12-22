@@ -38,15 +38,7 @@ public sealed partial class CosmicEffigySystem : EntitySystem
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IPlayerManager _player = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicColossusComponent, EventCosmicColossusEffigy>(OnColossusEffigy);
-        SubscribeLocalEvent<CosmicEffigyComponent, AnomalySupercriticalEvent>(OnSupercritical);
-        SubscribeLocalEvent<CosmicEffigyComponent, AnomalyShutdownEvent>(OnAnomShutdown);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAnomShutdown(Entity<CosmicEffigyComponent> ent, ref AnomalyShutdownEvent args)
     {
         if (args.Forced || args.Supercritical || !Exists(ent.Comp.Colossus) || !TryComp<CosmicColossusComponent>(ent.Comp.Colossus, out var colossusComp))
@@ -56,6 +48,7 @@ public sealed partial class CosmicEffigySystem : EntitySystem
         colossusComp.Timed = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnSupercritical(Entity<CosmicEffigyComponent> ent, ref AnomalySupercriticalEvent args)
     {
         if (!Exists(ent.Comp.Colossus)
@@ -121,6 +114,7 @@ public sealed partial class CosmicEffigySystem : EntitySystem
         colossusComp.Timed = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnColossusEffigy(Entity<CosmicColossusComponent> ent, ref EventCosmicColossusEffigy args)
     {
         if (!VerifyPlacement(ent, out var pos))

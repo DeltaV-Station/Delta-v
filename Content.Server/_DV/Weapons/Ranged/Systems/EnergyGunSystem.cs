@@ -18,15 +18,7 @@ public sealed partial class EnergyGunSystem : EntitySystem
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<EnergyGunComponent, ActivateInWorldEvent>(OnInteractHandEvent);
-        SubscribeLocalEvent<EnergyGunComponent, GetVerbsEvent<Verb>>(OnGetVerb);
-        SubscribeLocalEvent<EnergyGunComponent, ExaminedEvent>(OnExamined);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(EntityUid uid, EnergyGunComponent component, ExaminedEvent args)
     {
         if (component.FireModes == null || component.FireModes.Count < 2)
@@ -46,6 +38,7 @@ public sealed partial class EnergyGunSystem : EntitySystem
         args.PushMarkup(Loc.GetString("energygun-examine-fire-mode", ("mode", component.CurrentFireMode.Name != string.Empty ? component.CurrentFireMode.Name : proto.Name)));
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVerb(EntityUid uid, EnergyGunComponent component, GetVerbsEvent<Verb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands == null)
@@ -81,6 +74,7 @@ public sealed partial class EnergyGunSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractHandEvent(EntityUid uid, EnergyGunComponent component, ActivateInWorldEvent args)
     {
         if (component.FireModes == null || component.FireModes.Count < 2)

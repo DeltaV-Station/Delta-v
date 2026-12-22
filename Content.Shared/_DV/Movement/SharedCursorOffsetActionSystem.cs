@@ -10,7 +10,6 @@ public abstract partial class SharedCursorOffsetActionSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<CursorOffsetActionComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<CursorOffsetActionComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<CursorOffsetActionComponent, CursorOffsetActionEvent>(OnAction);
     }
 
@@ -19,6 +18,7 @@ public abstract partial class SharedCursorOffsetActionSystem : EntitySystem
         _actions.AddAction(ent, ref ent.Comp.CursorOffsetActionEntity, ent.Comp.CursorOffsetActionId);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemove(Entity<CursorOffsetActionComponent> ent, ref ComponentRemove args)
     {
         _actions.RemoveAction(ent.Owner, ent.Comp.CursorOffsetActionEntity);

@@ -9,13 +9,7 @@ public sealed partial class SiliconPdaScreenSystem : EntitySystem
 {
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PdaComponent, TogglePdaScreenEvent>(OnTogglePdaScreen);
-    }
-
+    [SubscribeLocalEvent]
     private void OnTogglePdaScreen(Entity<PdaComponent> ent, ref TogglePdaScreenEvent args)
     {
         if (args.Handled || !TryComp<ActorComponent>(ent, out var actor))

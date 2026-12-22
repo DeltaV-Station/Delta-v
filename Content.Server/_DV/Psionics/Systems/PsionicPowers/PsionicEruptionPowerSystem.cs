@@ -36,13 +36,6 @@ public sealed partial class PsionicEruptionSystem : BasePsionicPowerSystem<Psion
 
     private static readonly EntProtoId? Sparks = "EffectSparks";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PsionicEruptionPowerComponent, PsionicEruptionDoAfterEvent>(OnDoAfter);
-    }
-
     protected override void OnPowerInit(Entity<PsionicEruptionPowerComponent> power, ref MapInitEvent args)
     {
         base.OnPowerInit(power, ref args);
@@ -166,6 +159,7 @@ public sealed partial class PsionicEruptionSystem : BasePsionicPowerSystem<Psion
         comp.NextSpark = curTime + TimeSpan.FromMilliseconds(500);
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<PsionicEruptionPowerComponent> psionic, ref PsionicEruptionDoAfterEvent args)
     {
         if (args.Handled)

@@ -33,16 +33,9 @@ public sealed partial class FishingSystem : SharedFishingSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PhysicsSystem _physics = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FishingLureComponent, StartCollideEvent>(OnFloatCollide);
-        SubscribeLocalEvent<FishingRodComponent, UseInHandEvent>(OnFishingInteract);
-    }
-
     #region Event handling
 
+    [SubscribeLocalEvent]
     private void OnFloatCollide(Entity<FishingLureComponent> ent, ref StartCollideEvent args)
     {
         // TODO:  make it so this can collide with any unacnchored objects (items, mobs, etc) but not the player casting it (get parent of rod?)
@@ -85,6 +78,7 @@ public sealed partial class FishingSystem : SharedFishingSystem
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnFishingInteract(EntityUid uid, FishingRodComponent component, UseInHandEvent args)
     {
         if (!FisherQuery.TryComp(args.User, out var fisherComp) || fisherComp.TotalProgress == null || args.Handled)

@@ -4,7 +4,7 @@ using JetBrains.Annotations;
 
 namespace Content.Shared._DV.Medical;
 
-public sealed class UncloneableSystem : EntitySystem
+public sealed partial class UncloneableSystem : EntitySystem
 {
     [PublicAPI]
     public bool IsUncloneable(Entity<UncloneableComponent?> entity)
@@ -15,13 +15,7 @@ public sealed class UncloneableSystem : EntitySystem
         return true;
     }
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<UncloneableComponent, CloningAttemptEvent>(OnCloningAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCloningAttempt(Entity<UncloneableComponent> ent, ref CloningAttemptEvent args)
     {
         args.Cancelled = true;

@@ -31,10 +31,10 @@ namespace Content.Server.Nyanotrasen.Psionics.Glimmer
         public override void Initialize()
         {
             base.Initialize();
-            SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
             _cfg.OnValueChanged(DCCVars.GlimmerLostPerSecond, UpdatePassiveGlimmer, true);
         }
 
+        [SubscribeLocalEvent]
         private void OnRoundRestartCleanup(RoundRestartCleanupEvent args)
         {
             GlimmerValues.Clear();

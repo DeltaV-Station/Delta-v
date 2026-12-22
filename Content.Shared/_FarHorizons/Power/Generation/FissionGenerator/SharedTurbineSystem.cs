@@ -32,12 +32,10 @@ public abstract partial class SharedTurbineSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TurbineComponent, ExaminedEvent>(OnExamined);
-
-        SubscribeLocalEvent<TurbineComponent, InteractUsingEvent>(RepairTurbine);
         SubscribeLocalEvent<TurbineComponent, RepairDoAfterEvent>(OnRepairTurbineFinished);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<TurbineComponent> ent, ref ExaminedEvent args)
     {
         var comp = ent.Comp;
@@ -134,6 +132,7 @@ public abstract partial class SharedTurbineSystem : EntitySystem
     }
 
     #region Repairs
+    [SubscribeLocalEvent]
     private void RepairTurbine(EntityUid uid, TurbineComponent comp, ref InteractUsingEvent args)
     {
         if (args.Handled)

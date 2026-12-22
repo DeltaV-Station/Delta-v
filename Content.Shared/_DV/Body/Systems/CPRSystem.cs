@@ -16,14 +16,7 @@ public sealed partial class CPRSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CanDoCPRComponent, CPRFinishedEvent>(OnCprFinished);
-        SubscribeLocalEvent<MobStateComponent, GetVerbsEvent<AlternativeVerb>>(AddCPRVerb);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCprFinished(Entity<CanDoCPRComponent> entity, ref CPRFinishedEvent ev)
     {
         if (!ev.Target.HasValue || ev.Handled)
@@ -71,6 +64,7 @@ public sealed partial class CPRSystem : EntitySystem
         _doAfterSystem.TryStartDoAfter(doAfterArgs);
     }
 
+    [SubscribeLocalEvent]
     private void AddCPRVerb(Entity<MobStateComponent> entity, ref GetVerbsEvent<AlternativeVerb> ev)
     {
         if (entity.Owner == ev.User

@@ -14,12 +14,8 @@ namespace Content.Shared._DV.Body.Systems;
 public sealed partial class SmallCharacterSystem : EntitySystem
 {
     private const float NO_PENALTY = 1.0f;
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawn);
-    }
 
+    [SubscribeLocalEvent]
     private void OnSpawn(PlayerSpawnCompleteEvent ev)
     {
         if (TryComp<HumanoidProfileComponent>(ev.Mob, out var profile))

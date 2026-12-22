@@ -26,16 +26,7 @@ public sealed partial class FelinidSystem : SharedFelinidSystem
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private VomitSystem _vomit = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FelinidComponent, ItemCoughedUpEvent>(OnItemCoughedUp);
-
-        SubscribeLocalEvent<HairballComponent, ThrowDoHitEvent>(OnHairballHit);
-        SubscribeLocalEvent<HairballComponent, GettingPickedUpAttemptEvent>(OnHairballPickupAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnItemCoughedUp(Entity<FelinidComponent> ent, ref ItemCoughedUpEvent args)
     {
         if (!TryComp<BloodstreamComponent>(ent, out var blood) || blood.BloodSolution is not {} solution)
@@ -50,11 +41,13 @@ public sealed partial class FelinidSystem : SharedFelinidSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnHairballHit(Entity<HairballComponent> ent, ref ThrowDoHitEvent args)
     {
         TryVomit(ent, args.Target);
     }
 
+    [SubscribeLocalEvent]
     private void OnHairballPickupAttempt(Entity<HairballComponent> ent, ref GettingPickedUpAttemptEvent args)
     {
         if (TryVomit(ent, args.User))

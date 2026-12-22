@@ -9,13 +9,8 @@ namespace Content.Client._DV.Abilities;
 public sealed partial class DrawDepthVisualizerSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<DrawDepthVisualizerComponent, AppearanceChangeEvent>(OnAppearanceChange);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAppearanceChange(Entity<DrawDepthVisualizerComponent> ent, ref AppearanceChangeEvent args)
     {
         if (args.Sprite is not { } sprite || !args.AppearanceData.TryGetValue(ent.Comp.Key, out var value))

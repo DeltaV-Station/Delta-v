@@ -30,11 +30,6 @@ public sealed partial class AutomaticSpareIdSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AutomaticSpareIdComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<AutomaticSpareIdComponent, PlayerJobAddedEvent>(OnPlayerJobAdded);
-        SubscribeLocalEvent<AutomaticSpareIdComponent, PlayerJobsRemovedEvent>(OnPlayerJobsRemoved);
-        SubscribeLocalEvent<WarDeclaredEvent>(OnWarDeclared);
-
         Subs.CVar(_cfg, DCCVars.SpareIdAutoUnlock, a => _autoUnlock = a, true);
         Subs.CVar(_cfg, DCCVars.SpareIdAlertDelay, a => _alertDelay = a, true);
         Subs.CVar(_cfg, DCCVars.SpareIdUnlockDelay, a => _unlockDelay = a, true);
@@ -100,17 +95,20 @@ public sealed partial class AutomaticSpareIdSystem : EntitySystem
         ent.Comp.Timeout = null;
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<AutomaticSpareIdComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.Timeout = _timing.CurTime + _alertDelay;
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerJobAdded(Entity<AutomaticSpareIdComponent> ent, ref PlayerJobAddedEvent args)
     {
         if (args.JobPrototypeId == ent.Comp.CaptainJob)
             MoveToCaptainPresent(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerJobsRemoved(Entity<AutomaticSpareIdComponent> ent, ref PlayerJobsRemovedEvent args)
     {
         if (!args.PlayerJobs.Contains(ent.Comp.CaptainJob) || HasCaptain(ent))
@@ -119,6 +117,7 @@ public sealed partial class AutomaticSpareIdSystem : EntitySystem
         MoveToAlerted(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnWarDeclared(ref WarDeclaredEvent args)
     {
         if (args.Status == WarConditionStatus.YesWar)

@@ -84,32 +84,21 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         base.Initialize();
 
         // Component events
-        SubscribeLocalEvent<NuclearReactorComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<NuclearReactorComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<NuclearReactorComponent, DamageChangedEvent>(OnDamaged);
 
         // Atmos events
-        SubscribeLocalEvent<NuclearReactorComponent, AtmosDeviceUpdateEvent>(OnUpdate);
-        SubscribeLocalEvent<NuclearReactorComponent, GasAnalyzerScanEvent>(OnAnalyze);
 
         // Item events
         SubscribeLocalEvent<NuclearReactorComponent, EntInsertedIntoContainerMessage>(OnPartChanged);
         SubscribeLocalEvent<NuclearReactorComponent, EntRemovedFromContainerMessage>(OnPartChanged);
 
         // BUI events
-        SubscribeLocalEvent<NuclearReactorComponent, ReactorItemActionMessage>(OnItemActionMessage);
-        SubscribeLocalEvent<NuclearReactorComponent, ReactorControlRodModifyMessage>(OnControlRodMessage);
 
         // Signal events
-        SubscribeLocalEvent<NuclearReactorComponent, SignalReceivedEvent>(OnSignalReceived);
-        SubscribeLocalEvent<NuclearReactorComponent, PortDisconnectedEvent>(OnPortDisconnected);
 
         // Anchor events
-        SubscribeLocalEvent<NuclearReactorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<NuclearReactorComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, NuclearReactorComponent comp, ref MapInitEvent args)
     {
         _signal.EnsureSinkPorts(uid, comp.ControlRodInsertPort, comp.ControlRodRetractPort);
@@ -192,6 +181,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnAnalyze(EntityUid uid, NuclearReactorComponent comp, ref GasAnalyzerScanEvent args)
     {
         if (!comp.InletEnt.HasValue || !comp.OutletEnt.HasValue)
@@ -222,9 +212,11 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         UpdateUI(uid, component);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<NuclearReactorComponent> ent, ref ComponentShutdown args) => CleanUp(ent.Comp);
 
     #region Main Loop
+    [SubscribeLocalEvent]
     private void OnUpdate(Entity<NuclearReactorComponent> ent, ref AtmosDeviceUpdateEvent args)
     {
         var comp = ent.Comp;
@@ -786,6 +778,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
            });
     }
 
+    [SubscribeLocalEvent]
     private void OnItemActionMessage(Entity<NuclearReactorComponent> ent, ref ReactorItemActionMessage args)
     {
         var comp = ent.Comp;
@@ -828,6 +821,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         UpdateUI(ent.Owner, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnControlRodMessage(Entity<NuclearReactorComponent> ent, ref ReactorControlRodModifyMessage args)
     {
         if(AdjustControlRods(ent.Comp, args.Change))
@@ -874,6 +868,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(EntityUid uid, NuclearReactorComponent comp, ref SignalReceivedEvent args)
     {
         var state = SignalState.Momentary;
@@ -893,6 +888,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         _adminLog.Add(LogType.Action, $"{ToPrettyString(args.Trigger):trigger} set control rod insertion of {ToPrettyString(uid):target} to {logtext}");
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, NuclearReactorComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port == comp.ControlRodInsertPort)
@@ -902,6 +898,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
     }
 
     #region Anchoring
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, NuclearReactorComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)
@@ -911,6 +908,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUnanchorAttempt(EntityUid uid, NuclearReactorComponent comp, ref UnanchorAttemptEvent args)
     {
         // One does not simply move a reactor that has welded itself in place
@@ -973,6 +971,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         QueueDel(comp.OutletEnt);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamaged(EntityUid uid, NuclearReactorComponent comp, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased || args.DamageDelta == null)

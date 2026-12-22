@@ -34,13 +34,6 @@ public sealed partial class CosmicChantrySystem : EntitySystem
     /// </summary>
     public static readonly EntProtoId MindRole = "MindRoleCosmicColossus";
     private readonly SoundSpecifier _briefingSound = new SoundPathSpecifier("/Audio/_DV/CosmicCult/antag_cosmic_AI_briefing.ogg");
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicChantryComponent, ComponentInit>(OnChantryStarted);
-        SubscribeLocalEvent<CosmicChantryComponent, ComponentShutdown>(OnChantryDestroyed);
-    }
 
     public override void Update(float frameTime)
     {
@@ -73,6 +66,7 @@ public sealed partial class CosmicChantrySystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnChantryStarted(Entity<CosmicChantryComponent> ent, ref ComponentInit args)
     {
         var indicatedLocation = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString((ent, Transform(ent))));
@@ -91,6 +85,7 @@ public sealed partial class CosmicChantrySystem : EntitySystem
             mind.PreventGhosting = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnChantryDestroyed(Entity<CosmicChantryComponent> ent, ref ComponentShutdown args)
     {
         var comp = ent.Comp;
