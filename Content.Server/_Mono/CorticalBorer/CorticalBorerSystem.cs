@@ -83,7 +83,8 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
                 UpdateChems((uid, comp), comp.ChemicalGenerationRate);
         }
 
-        foreach (var comp in EntityQuery<CorticalBorerInfestedComponent>())
+        var infested = EntityQueryEnumerator<CorticalBorerInfestedComponent>();
+        while (infested.MoveNext(out _, out var comp))
         {
             if (_timing.CurTime >= comp.ControlTimeEnd)
                 EndControl(comp.Borer);

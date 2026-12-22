@@ -122,7 +122,8 @@ public sealed partial class AutomaticSpareIdSystem : EntitySystem
     {
         if (args.Status == WarConditionStatus.YesWar)
         {
-            foreach (var spareId in EntityQuery<AutomaticSpareIdComponent>())
+            var query = EntityQueryEnumerator<AutomaticSpareIdComponent>();
+            while (query.MoveNext(out _, out var spareId))
             {
                 spareId.Timeout = _timing.CurTime + spareId.WarOpsUnlockDelay;
                 spareId.State = AutomaticSpareIdState.WarOps;
