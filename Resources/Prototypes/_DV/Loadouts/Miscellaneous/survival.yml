@@ -118,8 +118,9 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: WaterBreather
-  equipment:
-    mask: BoxSurvivalBrigmedicWaterVapor
+  storage:
+    back:
+    - BoxSurvivalBrigmedicWaterVapor
 
 - type: loadout
   id: LoadoutSpeciesBreathToolCorpsman
