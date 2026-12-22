@@ -130,7 +130,7 @@ namespace Content.Server.Psionics.Glimmer
         private void OnMapInit(EntityUid uid, SharedGlimmerReactiveComponent component, MapInitEvent args)
         {
             if (component.RequiresApcPower && !HasComp<ApcPowerReceiverComponent>(uid))
-                Logger.Warning($"{ToPrettyString(uid)} had RequiresApcPower set to true but no ApcPowerReceiverComponent was found on init.");
+                Log.Warning($"{ToPrettyString(uid)} had RequiresApcPower set to true but no ApcPowerReceiverComponent was found on init.");
 
             UpdateEntityState(uid, component, LastGlimmerTier, (int) LastGlimmerTier);
         }
@@ -390,15 +390,15 @@ namespace Content.Server.Psionics.Glimmer
             {
                 var currentGlimmerTier = _glimmerSystem.GetGlimmerTier();
 
-                var reactives = EntityQuery<SharedGlimmerReactiveComponent>();
                 if (currentGlimmerTier != LastGlimmerTier) {
                     var glimmerTierDelta = (int) currentGlimmerTier - (int) LastGlimmerTier;
                     var ev = new GlimmerTierChangedEvent(LastGlimmerTier, currentGlimmerTier, glimmerTierDelta);
 
-                    foreach (var reactive in reactives)
+                    var reactives = EntityQueryEnumerator<SharedGlimmerReactiveComponent>();
+                    while (reactives.MoveNext(out var uid, out var reactive))
                     {
-                        UpdateEntityState(reactive.Owner, reactive, currentGlimmerTier, glimmerTierDelta);
-                        RaiseLocalEvent(reactive.Owner, ev);
+                        UpdateEntityState(uid, reactive, currentGlimmerTier, glimmerTierDelta);
+                        RaiseLocalEvent(uid, ev);
                     }
 
                     LastGlimmerTier = currentGlimmerTier;
@@ -408,9 +408,10 @@ namespace Content.Server.Psionics.Glimmer
                     _ghostSystem.MakeVisible(true);
                     _revenantSystem.MakeVisible(true);
                     GhostsVisible = true;
-                    foreach (var reactive in reactives)
+                    var reactives = EntityQueryEnumerator<SharedGlimmerReactiveComponent>();
+                    while (reactives.MoveNext(out var uid, out _))
                     {
-                        BeamRandomNearProber(reactive.Owner, 1, 12);
+                        BeamRandomNearProber(uid, 1, 12);
                     }
                 } else if (GhostsVisible == true)
                 {
