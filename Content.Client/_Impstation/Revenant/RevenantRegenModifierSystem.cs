@@ -40,10 +40,9 @@ public sealed partial class RevenantRegenModifierSystem : EntitySystem
         if (args.Alert.ID != ent.Comp.Alert)
             return;
 
-        var sprite = args.SpriteViewEnt.Comp;
         var witnesses = Math.Clamp(ent.Comp.Witnesses.Count, 0, 99);
-        sprite.LayerSetState(RevenantVisualLayers.Digit1, $"{witnesses / 10}");
-        sprite.LayerSetState(RevenantVisualLayers.Digit2, $"{witnesses % 10}");
+        _sprite.LayerSetRsiState(args.SpriteViewEnt.AsNullable(), RevenantVisualLayers.Digit1, $"{witnesses / 10}");
+        _sprite.LayerSetRsiState(args.SpriteViewEnt.AsNullable(), RevenantVisualLayers.Digit2, $"{witnesses % 10}");
     }
 }
 
