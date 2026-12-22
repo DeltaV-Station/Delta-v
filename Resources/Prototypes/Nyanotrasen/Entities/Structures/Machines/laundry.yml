@@ -1,5 +1,6 @@
 - type: entity
-  id: WashingMachine
+  id: BaseWashingMachine # DeltaV - threshold-free base, thresholds push-inherit (#44644)
+  abstract: true
   parent: BaseStructureDynamic
   name: washing machine
   description: A machine that washes clothes with a spinning steel drum in a shiny frame.
@@ -94,6 +95,11 @@
     damageModifierSet: Metallic
   - type: Injurable
     damageContainer: Inorganic
+
+- type: entity
+  parent: BaseWashingMachine
+  id: WashingMachine
+  components:
   - type: Destructible
     thresholds:
     - trigger:
@@ -134,7 +140,7 @@
 
 - type: entity
   id: WashingMachineBroken
-  parent: WashingMachine
+  parent: BaseWashingMachine
   name: washing machine
   suffix: broken
   description: A shattered mess of glass and steel that won't be washing anything anytime soon. It looks dusty.

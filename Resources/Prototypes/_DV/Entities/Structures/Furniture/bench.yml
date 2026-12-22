@@ -7,6 +7,17 @@
   parent: SeatBase
   description: Multiple seats spanning a single object. Truly a marvel of science.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Physics
     bodyType: Static
   - type: Transform

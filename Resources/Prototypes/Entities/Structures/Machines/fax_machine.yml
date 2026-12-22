@@ -4,6 +4,12 @@
   name: long range fax machine
   description: Bluespace technologies on the application of bureaucracy.
   components:
+  # Begin DeltaV - BaseMachine stopped providing these (#44644), without them faxes can't take damage
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  # End DeltaV
   - type: Sprite
     sprite: Structures/Machines/fax_machine.rsi
     drawdepth: SmallObjects

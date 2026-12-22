@@ -1,6 +1,6 @@
 - type: entity
   name: nuclear operative mouse
-  parent: [SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionSmall, BaseSlicingRefinable]
+  parent: [SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionSmall, BaseSlicingRefinable, BaseMobDestructible]
   id: MobNukieMouse
   description: A Nuclear Operative... MOUSE?!
   suffix: syndicate

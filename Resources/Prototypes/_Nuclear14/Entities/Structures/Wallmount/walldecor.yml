@@ -1,11 +1,17 @@
 # see adverts for sign base
 - type: entity
-  parent: BaseSign
+  parent: BaseWallmountMetallic # DeltaV - not BaseSign, its 5 damage threshold would push-inherit (#44644); its other components are copied below
   id: N14SignBase # for non directional signs otherwise remove snapCardinals: true
   abstract: true
   components:
   - type: WallMount
     arc: 360
+  - type: Rotatable
+  - type: StaticPrice
+    price: 20
+  - type: Anchorable
+    flags:
+    - None
   - type: Sprite
     drawdepth: Overdoors
     sprite: _Nuclear14/Structures/Wallmounts/adverts.rsi

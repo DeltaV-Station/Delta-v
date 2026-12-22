@@ -1,6 +1,6 @@
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: SurveillanceCameraBase # Not the network cameras, they opt into the 100 threshold (#44644), so children set their network themselves
   id: ReinforcedSurveillanceCameraBase
   abstract: true
   name: reinforced camera
@@ -47,7 +47,7 @@
     damageCoefficient: 0.25
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraEngineering]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraEngineering
   suffix: Engineering
   components:
@@ -67,7 +67,7 @@
       - ReinforcedCameraEngineering
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraSecurity]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraSecurity
   suffix: Security
   components:
@@ -87,7 +87,7 @@
       - ReinforcedCameraSecurity
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraScience]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraScience
   suffix: Epistemics
   components:
@@ -107,7 +107,7 @@
       - ReinforcedCameraScience
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraSupply]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraSupply
   suffix: Logistics
   components:
@@ -127,7 +127,7 @@
       - ReinforcedCameraSupply
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraCommand]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraCommand
   suffix: Command
   components:
@@ -147,7 +147,7 @@
       - ReinforcedCameraCommand
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraService]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraService
   suffix: Service
   components:
@@ -167,7 +167,7 @@
       - ReinforcedCameraService
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraMedical]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraMedical
   suffix: Medical
   components:
@@ -187,7 +187,7 @@
       - ReinforcedCameraMedical
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraGeneral]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraGeneral
   suffix: General
   components:
@@ -207,7 +207,7 @@
       - ReinforcedCameraGeneral
 
 - type: entity
-  parent: [ReinforcedSurveillanceCameraBase, SurveillanceCameraAI]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraAI
   suffix: AI
   components:
@@ -227,10 +227,16 @@
       - ReinforcedCameraAI
 
 - type: entity
-  parent: [ ReinforcedSurveillanceCameraBase, SurveillanceCameraJustice ]
+  parent: ReinforcedSurveillanceCameraBase
   id: ReinforcedSurveillanceCameraJustice
   suffix: Justice
   components:
+  - type: DeviceNetwork
+    deviceNetId: Wired
+    receiveFrequencyId: SurveillanceCameraJustice
+    transmitFrequencyId: SurveillanceCamera
+  - type: SurveillanceCamera
+    networkSet: true
   - type: Construction
     graph: ReinforcedSurveillanceCameraGraph
     node: camera_justice
