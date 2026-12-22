@@ -64,7 +64,6 @@ public sealed partial class SecWatchCartridgeSystem : EntitySystem
             if (!_records.TryGetRecord<GeneralStationRecord>(key, out var general, records))
                 continue;
 
-            var status = criminal.Status;
             entries.Add(new SecWatchEntry(general.Name, general.JobTitle, criminal.Status, criminal.Reason));
         }
 

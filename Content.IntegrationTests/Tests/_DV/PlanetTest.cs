@@ -16,7 +16,6 @@ using Content.Shared.Parallax.Biomes;
 using Content.Shared.Station;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
-using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
