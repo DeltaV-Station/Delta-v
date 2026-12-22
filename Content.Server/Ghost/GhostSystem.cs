@@ -288,7 +288,7 @@ namespace Content.Server.Ghost
         }
 
         #region Warp
-        // DeltaV Start - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+
         public bool CanGhostWarp(ICommonSession session, out EntityUid entity)
         {
             if (session.AttachedEntity is not { Valid: true } sessionEntity
@@ -301,11 +301,10 @@ namespace Content.Server.Ghost
             entity = sessionEntity;
             return true;
         }
-        // DeltaV End - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
 
         private void OnGhostWarpsRequest(GhostWarpsRequestEvent msg, EntitySessionEventArgs args)
         {
-            if (!CanGhostWarp(args.SenderSession, out var entity)) // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            if (!CanGhostWarp(args.SenderSession, out var entity))
             {
                 Log.Warning($"User {args.SenderSession.Name} sent a {nameof(GhostWarpsRequestEvent)} without being a ghost.");
                 return;
@@ -315,22 +314,21 @@ namespace Content.Server.Ghost
             RaiseNetworkEvent(response, args.SenderSession.Channel);
         }
 
-        public void GhostWarpRequest(ICommonSession player, NetEntity target)  // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+        public void GhostWarpRequest(ICommonSession player, NetEntity target)
         {
-            if (!CanGhostWarp(player, out var attached)) // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            if (!CanGhostWarp(player, out var attached))
             {
-                Log.Warning($"User {player.Name} tried to warp to {target} without being a ghost."); // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+                Log.Warning($"User {player.Name} tried to warp to {target} without being a ghost.");
                 return;
             }
 
-            var realTarget = GetEntity(target); // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            var realTarget = GetEntity(target);
 
-            if (!Exists(realTarget)) // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            if (!Exists(realTarget))
             {
-                Log.Warning($"User {player.Name} tried to warp to an invalid entity id: {target}"); // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+                Log.Warning($"User {player.Name} tried to warp to an invalid entity id: {target}");
                 return;
             }
-            // DeltaV Start - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
             // DeltaV - Unorbitable START
             if (!_unorbitable.CanFollow(attached, realTarget))
                 return;
@@ -342,7 +340,6 @@ namespace Content.Server.Ghost
         private void OnGhostWarpToTargetRequest(GhostWarpToTargetRequestEvent msg, EntitySessionEventArgs args)
         {
             GhostWarpRequest(args.SenderSession, msg.Target);
-            // DeltaV End - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
         }
 
         /// <summary>
