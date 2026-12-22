@@ -103,9 +103,10 @@ public sealed partial class NyanoChatSystem : EntitySystem
             _chatManager.ChatMessageToMany(ChatChannel.Telepathic, obfuscated, messageWrap, source, hideChat, false, GetDreamers(clients), Color.PaleVioletRed);
         }
 
-        foreach (var repeater in EntityQuery<TelepathicRepeaterComponent>())
+        var repeaters = EntityQueryEnumerator<TelepathicRepeaterComponent>();
+        while (repeaters.MoveNext(out var repeater, out _))
         {
-            _chatSystem.TrySendInGameICMessage(repeater.Owner, message, InGameICChatType.Speak, false);
+            _chatSystem.TrySendInGameICMessage(repeater, message, InGameICChatType.Speak, false);
         }
     }
 
