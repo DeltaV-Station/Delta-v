@@ -47,8 +47,14 @@ limit    = 10.0
 see_own_notes   = true
 deadmin_on_join = true
 allow_multi_server_play = false
+afk_time = 5400 # 1.5 hours
+
 [admin.alert]
 min_players_sharing_connection = 2
+
+[afk]
+time = 600 # 10 minutes, old value was too aggressive interrupting players on a short break
+confirm_timeout = 300 # 5 minutes, extra time to acknowledge
 
 [server]
 id         = "deltav"
