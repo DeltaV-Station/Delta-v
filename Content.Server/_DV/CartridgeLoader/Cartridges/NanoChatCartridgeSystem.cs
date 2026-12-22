@@ -15,24 +15,22 @@ using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Configuration;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CartridgeLoader.Cartridges;
 
-public sealed class NanoChatCartridgeSystem : EntitySystem
+public sealed partial class NanoChatCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem _cartridge = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedNanoChatSystem _nanoChat = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
+    [Dependency] private CartridgeLoaderSystem _cartridge = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedNanoChatSystem _nanoChat = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private RadioSystem _radio = default!;
 
-    [Dependency] private readonly EntityQuery<PdaComponent> _pdaQuery = default!;
-    [Dependency] private readonly EntityQuery<NanoChatCardComponent> _cardQuery = default!;
+    [Dependency] private EntityQuery<PdaComponent> _pdaQuery = default!;
+    [Dependency] private EntityQuery<NanoChatCardComponent> _cardQuery = default!;
 
     // Messages in notifications get cut off after this point
     // no point in storing it on the comp
@@ -451,7 +449,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         uint recipientNumber)
     {
         // First verify we can send from this device
-        var channel = _prototype.Index(sender.Comp.RadioChannel);
+        var channel = ProtoMan.Index(sender.Comp.RadioChannel);
         if (!CanSend(sender))
             return (true, new List<Entity<NanoChatCardComponent>>());
 
@@ -511,7 +509,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     /// <param name="sender">The NanoChat cartridge trying to send</param>
     private bool CanSend(Entity<NanoChatCartridgeComponent> sender)
     {
-        var sendAttemptEvent = new RadioSendAttemptEvent(_prototype.Index(sender.Comp.RadioChannel), sender);
+        var sendAttemptEvent = new RadioSendAttemptEvent(ProtoMan.Index(sender.Comp.RadioChannel), sender);
         RaiseLocalEvent(ref sendAttemptEvent);
         return !sendAttemptEvent.Cancelled;
     }
@@ -523,7 +521,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     /// <param name="receiver">The receiver cartridge trying to receive</param>
     private bool CanReceive(Entity<NanoChatCartridgeComponent> sender, EntityUid receiver)
     {
-        var receiveAttemptEv = new RadioReceiveAttemptEvent(_prototype.Index(sender.Comp.RadioChannel), sender, receiver);
+        var receiveAttemptEv = new RadioReceiveAttemptEvent(ProtoMan.Index(sender.Comp.RadioChannel), sender, receiver);
         RaiseLocalEvent(ref receiveAttemptEv);
         return !receiveAttemptEv.Cancelled;
     }

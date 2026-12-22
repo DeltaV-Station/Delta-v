@@ -1,5 +1,5 @@
 - type: entity
-  parent: SimpleMobBase
+  parent: [SimpleMobBase, BaseSlicingRefinable]
   id: MobArcticFox
   name: arctic fox
   description: Wears a regal coat of snowy elegance, belying its cold and resourceful nature.
@@ -39,8 +39,8 @@
         Base: arcticfox_crit
       Dead:
         Base: arcticfox_dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 3
   - type: InteractionPopup
@@ -70,7 +70,7 @@
     - VimPilot
 
 - type: entity
-  parent: SimpleMobBase
+  parent: [SimpleMobBase, BaseSlicingRefinable]
   abstract: true
   id: MobSecDogBase
   name: security dog
@@ -159,8 +159,8 @@
     interfaces:
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 2
   - type: ReplacementAccent
@@ -225,7 +225,7 @@
     nameSegments: [NamesSecDogs]
 
 - type: entity
-  parent: MobMouse
+  parent: [MobMouse, BaseSlicingRefinable]
   id: MobWhimperlet
   name: scrimpering whimperlet
   description: A pitiful creature. It loses a lot of salt through its tears.
@@ -280,8 +280,8 @@
       50: Dead
   - type: Hunger
     baseDecayRate: 0.15 # slower than mouse (0.5), even if they will act similarly
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 1
   - type: InteractionPopup
@@ -321,7 +321,7 @@
         Piercing: 0.5 # Minimal damage, 'mostly harmless'.
 
 - type: entity
-  parent: SimpleMobBase # Not parenting off from MobMothroach to remove the ghost role components
+  parent: [SimpleMobBase, BaseSlicingRefinable] # Not parenting off from MobMothroach to remove the ghost role components
   id: MobMothroachEvil
   name: mad mothroach
   description: This is the adorable by-product of multiple attempts at genetically mixing mothpeople with cockroaches... and it's out for blood.
@@ -419,8 +419,8 @@
       types:
         Asphyxiation: -0.5
   - type: CombatMode
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatRat
       amount: 2
     - id: HideMothroach

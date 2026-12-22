@@ -9,11 +9,10 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._DV.IonLaws;
 
-public sealed class DVIonLawSystem : EntitySystem
+public sealed partial class DVIonLawSystem : EntitySystem
 {
-    [Dependency] private readonly ILocalizationManager _localization = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] private ILocalizationManager _localization = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
 
     private const string Culture = "en-US";
 
@@ -47,7 +46,7 @@ public sealed class DVIonLawSystem : EntitySystem
 
     public string GenerateLaw(IRobustRandom random)
     {
-        var template = random.PickId(_proto.Index(IonLawTemplates));
+        var template = random.PickId(ProtoMan.Index(IonLawTemplates));
         var players = _player.Sessions
             .Where(x => HasComp<HumanoidProfileComponent>(x.AttachedEntity))
             .Select(x => x.AttachedEntity!.Value)

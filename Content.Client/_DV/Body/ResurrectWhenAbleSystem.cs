@@ -5,9 +5,8 @@ using Robust.Shared.Prototypes;
 
 public sealed partial class ResurrectWhenAbleSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private ProtoId<AlertPrototype> _resurrectingIcon = "ResurrectingIcon";
 
@@ -27,7 +26,7 @@ public sealed partial class ResurrectWhenAbleSystem : EntitySystem
             return;
         }
 
-        var alertProto = _prototype.Index(_resurrectingIcon);
+        var alertProto = ProtoMan.Index(_resurrectingIcon);
         _alerts.ShowAlert(ent, alertProto, cooldown: (resurrectTime - TimeSpan.FromSeconds(comp.TimeToResurrect), resurrectTime));
     }
 }

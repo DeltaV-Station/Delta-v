@@ -13,22 +13,20 @@ using Content.Shared.Popups;
 using Content.Shared.Psionics.Glimmer;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._DV.Chapel;
 
-public sealed class SacrificialAltarSystem : SharedSacrificialAltarSystem
+public sealed partial class SacrificialAltarSystem : SharedSacrificialAltarSystem
 {
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
-    [Dependency] private readonly GlimmerSystem _glimmer = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly GibbingSystem _gibbing = default!;
+    [Dependency] private EntityTableSystem _entityTable = default!;
+    [Dependency] private GlimmerSystem _glimmer = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private GibbingSystem _gibbing = default!;
 
     public override void Initialize()
     {
@@ -60,7 +58,7 @@ public sealed class SacrificialAltarSystem : SharedSacrificialAltarSystem
         _glimmer.Glimmer -= ent.Comp.GlimmerReduction.Next(_random);
 
         // spawn all the loot
-        var proto = _proto.Index(ent.Comp.RewardPool);
+        var proto = ProtoMan.Index(ent.Comp.RewardPool);
         var coords = Transform(ent).Coordinates;
         foreach (var id in _entityTable.GetSpawns(proto.Table))
         {

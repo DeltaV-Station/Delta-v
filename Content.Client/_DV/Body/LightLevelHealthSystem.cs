@@ -6,12 +6,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._DV.Body;
 
-public sealed class LightLevelHealthSystem : SharedLightLevelHealthSystem
+public sealed partial class LightLevelHealthSystem : SharedLightLevelHealthSystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly LightReactiveSystem _lightReactive = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private LightReactiveSystem _lightReactive = default!;
 
     private ProtoId<AlertPrototype> _lightLevelDarkIcon = "LightLevelDarkIcon";
     private ProtoId<AlertPrototype> _lightLevelNeutralIcon = "LightLevelNeutralIcon";
@@ -41,12 +40,12 @@ public sealed class LightLevelHealthSystem : SharedLightLevelHealthSystem
 
         if (currentThreshold != _lastThreshold)
         {
-            var alertCategory = _prototype.Index(_lightAlertCategory);
+            var alertCategory = ProtoMan.Index(_lightAlertCategory);
             _alerts.ClearAlertCategory(ent, alertCategory);
         }
         _lastThreshold = currentThreshold;
 
-        var alertProto = _prototype.Index(alertIcon);
+        var alertProto = ProtoMan.Index(alertIcon);
         _alerts.ShowAlert(ent, alertProto);
     }
 }

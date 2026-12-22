@@ -4,7 +4,6 @@ using Robust.Shared.GameStates;
 using Robust.Client.GameObjects;
 using Content.Shared.Emoting;
 using System.Numerics;
-using Robust.Shared.Prototypes;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Rotation;
 
@@ -12,9 +11,8 @@ namespace Content.Client.Emoting;
 
 public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _anim = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly IPrototypeManager _prot = default!;
+    [Dependency] private AnimationPlayerSystem _anim = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {
@@ -38,7 +36,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
     private void OnHandleState(EntityUid uid, AnimatedEmotesComponent component, ref ComponentHandleState args)
     {
         if (args.Current is not AnimatedEmotesComponentState state
-        || !_prot.TryIndex<EmotePrototype>(state.Emote, out var emote))
+        || !ProtoMan.TryIndex(state.Emote, out var emote))
             return;
 
         if (emote.Event != null)

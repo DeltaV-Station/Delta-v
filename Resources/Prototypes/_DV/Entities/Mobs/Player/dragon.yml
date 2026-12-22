@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobDragon
+  parent: [BaseMobDragon, BaseSlicingRefinable]
   id: MobDragonMatriarch
   suffix: Admeme
   name: Space Dragon Matriarch
@@ -73,8 +73,8 @@
         Heat: -1
         Cold: -0.5
         Radiation: -0.5
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatDragon
       amount: 8
   - type: InteractionPopup
