@@ -153,8 +153,8 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         if (!ProtoMan.TryIndex(protoID, out var entProto)
                 || !entProto.TryComp<ReactorPartComponent>(out var comp, Factory))
             return new();
-        comp.ProtoId = protoID;
-        return comp;
+        // DeltaV - copy instead of mutating the prototype's shared component
+        return new ReactorPartComponent(comp) { ProtoId = protoID };
     }
 
     private Dictionary<Vector2i, ReactorPartComponent> GetPrefabFromProto(NuclearReactorComponent comp)
@@ -170,8 +170,8 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
                 || !entProto.TryComp<ReactorPartComponent>(out var reactorPart, Factory))
                 continue;
 
-            reactorPart.ProtoId = pair.Value;
-            exportDict.Add(pair.Key, reactorPart);
+            // DeltaV - copy instead of mutating the prototype's shared component
+            exportDict.Add(pair.Key, new ReactorPartComponent(reactorPart) { ProtoId = pair.Value });
         }
 
         return exportDict;
