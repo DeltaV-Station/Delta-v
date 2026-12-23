@@ -1,6 +1,6 @@
 - type: job
   id: Attorney
-  name: job-name-lawyer
+  name: job-name-attorney
   description: job-description-lawyer
   playTimeTracker: JobAttorney
   canBeAntag: false
@@ -11,7 +11,7 @@
     department: Security
     time: 6h
   startingGear: AttorneyGear
-  icon: "JobIconLawyer"
+  icon: "JobIconAttorney"
   supervisors: job-supervisors-cj
   access:
   - Justice
@@ -48,5 +48,5 @@
     mask: ClothingMaskGas
     neck: ClothingNeckLawyerbadge
     gloves: ClothingHandsGlovesColorBlack
-    id: LawyerPDA
+    id: AttorneyPDA
     ears: ClothingHeadsetJustice

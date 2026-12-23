@@ -541,9 +541,7 @@
   id: DetectiveOuterClothingDeltaV
   name: loadout-group-detective-outerclothing
   loadouts:
-  - LongcoatSecurity
   - StasecWinterCoatDet
-  - BomberSecurity
   - PlateCarrier
   - DuraVest
   - DetPlatedCoat
@@ -636,6 +634,38 @@
   - PlateCarrier
   - DuraVest
   - ArmorVestSlim
+
+##Detective
+- type: loadoutGroup
+  id: JusticeDetectiveUniform
+  name: loadout-group-justice-detective-uniform
+  loadouts:
+  - JusticeDetectiveJumpsuit
+  - JusticeDetectiveJumpskirt
+  - NoirJumpsuit
+  - NoirJumpskirt
+
+- type: loadoutGroup
+  id: JusticeDetectiveShoes
+  name: loadout-group-justice-detective-shoes
+  loadouts:
+  - LaceupShoes
+  - BrownLeatherShoes
+  - WhiteLeatherShoes
+
+- type: loadoutGroup
+  id: JusticeDetectiveHead
+  name: loadout-group-detective-head
+  minLimit: 0
+  loadouts:
+  - DetBeret
+
+- type: loadoutGroup
+  id: JusticeDetectiveNeck
+  name: loadout-group-detective-neck
+  minLimit: 0
+  loadouts:
+  - DetectiveTie
 
 ## General
 - type: loadoutGroup

@@ -8,4 +8,4 @@ ent-ClothingUniformJumpsuitSecGrey = grey security jumpsuit
     .desc = A light grey shirt with bright blue highlights, for dedicated and responsive security officers.
 
 ent-ClothingUniformJumpsuitWarden = armorer's jumpsuit
-    .desc = A Blue shirt on charcoal trousers, with white markings and epaulettes that denote a armorer's rank.
+    .desc = A Blue shirt on charcoal trousers, with white markings and epaulettes that denote an armorer's rank.

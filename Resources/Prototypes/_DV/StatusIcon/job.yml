@@ -64,6 +64,14 @@
 
 - type: jobIcon
   parent: JobIcon
+  id: JobIconAttorney
+  icon:
+    sprite: *icon-rsi-dv
+    state: Lawyer
+  jobName: job-name-attorney
+
+- type: jobIcon
+  parent: JobIcon
   id: JobIconArmorer
   icon:
     sprite: *icon-rsi-dv
@@ -85,14 +93,6 @@
     sprite: *icon-rsi-dv
     state: SeniorOfficer
   jobName: job-name-marshal
-
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconSecurityBorg
-  icon:
-    sprite: *icon-rsi-dv
-    state: SeniorOfficer
-  jobName: job-name-security-borg
 
 - type: jobIcon
   parent: JobIcon

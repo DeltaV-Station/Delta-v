@@ -173,6 +173,8 @@ loadout-group-prosecutor-jumpsuit = Prosecutor jumpsuit
 loadout-group-prosecutor-neck = Prosecutor neck
 loadout-group-prosecutor-outer-clothing = Prosecutor outer clothing
 
+loadout-group-justice-detective-uniform = Detective uniform
+loadout-group-justice-detective-shoes = Detective shoes
 # Wildcards
 loadout-group-prisoner-jumpsuit = Prisoner jumpsuit
 

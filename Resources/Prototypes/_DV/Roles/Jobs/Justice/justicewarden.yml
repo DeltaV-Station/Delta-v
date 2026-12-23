@@ -18,11 +18,10 @@
     time: 10h
   weight: 5
   startingGear: JusticeWardenGear
-  icon: "JobIconPrisonGuard"
+  icon: "JobIconJusticeWarden"
   requireAdminNotify: true
   supervisors: job-supervisors-cj
   canBeAntag: false
-  whitelisted: false  # TODO - Decide how to handle the whitelisting.
   access:
   - Justice
   - Prosecutor
@@ -56,7 +55,7 @@
     ears: ClothingHeadsetJustice
     head: ClothingHeadHatBeretJusticeWarden
     mask: ClothingMaskGasSecurity
-    outerClothing: ClothingOuterCoatWarden
+    outerClothing: ClothingOuterCoatJusticeWarden
     jumpsuit: ClothingUniformJumpsuitJusticeWardenMaroon
     neck: ClothingNeckScarfStripedRed
     gloves: ClothingHandsGlovesCombat

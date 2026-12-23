@@ -546,10 +546,10 @@
 # Warden
 
 - type: entity
-  parent: ClothingUniformRollableBase
+  parent: ClothingUniformSkirtRollableBase
   id: ClothingUniformJumpskirtJusticeWardenMaroon
   name: warden's maroon jumpskirt
-  description: A maroon and black jumpskirt, with the warden's rank insignia
+  description: A maroon and black jumpskirt, with the warden's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_maroon.rsi
@@ -557,10 +557,10 @@
     sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_maroon.rsi
 
 - type: entity
-  parent: ClothingUniformRollableBase
+  parent: ClothingUniformSkirtRollableBase
   id: ClothingUniformJumpskirtJusticeWardenWhite
   name: warden's white jumpskirt
-  description: A white and maroon jumpskirt, with the warden's rank insignia
+  description: A white and maroon jumpskirt, with the warden's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_white.rsi
@@ -568,10 +568,10 @@
     sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_white.rsi
 
 - type: entity
-  parent: ClothingUniformRollableBase
+  parent: ClothingUniformSkirtBase
   id: ClothingUniformJumpskirtJusticeWardenSuit
   name: warden's formal wear
-  description: A ceremony black suit with maroon details and white skirt, has a golden warden's rank insignia
+  description: A ceremonial black suit with maroon details and white skirt, has a golden warden's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/warden_suit.rsi
@@ -581,10 +581,10 @@
 # Marshal
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: ClothingUniformSkirtBase
   id: ClothingUniformJumpskirtMarshalMaroon
   name: marshal's maroon jumpskirt
-  description: A maroon and black jumpskirt, with the marshal's rank insignia
+  description: A maroon and black jumpskirt, with the marshal's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/marshal_maroon.rsi
@@ -592,10 +592,10 @@
     sprite: _DV/Clothing/Uniforms/Jumpskirt/marshal_maroon.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: ClothingUniformSkirtBase
   id: ClothingUniformJumpskirtMarshalKhaki
   name: marshal's khaki jumpskirt
-  description: A khaki and black jumpskirt, with the marshal's rank insignia
+  description: A khaki and black jumpskirt, with the marshal's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpskirt/marshal_khaki.rsi

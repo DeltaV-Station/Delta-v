@@ -66,7 +66,6 @@
   id: LockerFillMarshal
   table: !type:AllSelector
     children:
-    - id: ClothingOuterClerkVest
     - id: PaperStationWarrant
       amount: 3
     - id: RubberStampApproved
@@ -130,7 +129,17 @@
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:NestedSelector
-        tableId: FillLockerDetective
+        tableId: FillLockerJusticeDetective
+
+- type: entityTable
+  id: FillLockerJusticeDetective
+  table: !type:AllSelector
+    children:
+    - !type:NestedSelector
+      tableId: FillLockerDetective
+    - id: DVBoxEvidenceBags
+    - id: ClothingHeadsetJustice
+    - id: BoxTapeRecorder
 
 # Non-lethal armory
 

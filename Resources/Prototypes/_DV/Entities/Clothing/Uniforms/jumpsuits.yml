@@ -862,7 +862,7 @@
   parent: ClothingUniformRollableBase
   id: ClothingUniformJumpsuitJusticeWardenMaroon
   name: warden's maroon jumpsuit
-  description: A maroon and black jumpsuit, with the warden's rank insignia
+  description: A maroon and black jumpsuit, with the warden's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_maroon.rsi
@@ -873,7 +873,7 @@
   parent: ClothingUniformRollableBase
   id: ClothingUniformJumpsuitJusticeWardenWhite
   name: warden's white jumpsuit
-  description: A white and maroon jumpsuit, with the warden's rank insignia
+  description: A white and maroon jumpsuit, with the warden's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_white.rsi
@@ -881,10 +881,10 @@
     sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_white.rsi
 
 - type: entity
-  parent: ClothingUniformRollableBase
+  parent: ClothingUniformBase
   id: ClothingUniformJumpsuitJusticeWardenSuit
   name: warden's formal wear
-  description: A ceremony black suit with maroon details and white pants, has a golden warden's rank insignia
+  description: A ceremonial black suit with maroon details and white pants, has a golden warden's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/warden_suit.rsi
@@ -897,7 +897,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitMarshalMaroon
   name: marshal's maroon jumpsuit
-  description: A maroon and black jumpsuit, with the marshal's rank insignia
+  description: A maroon and black jumpsuit, with the marshal's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/marshal_maroon.rsi
@@ -908,7 +908,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitMarshalKhaki
   name: marshal's khaki jumpsuit
-  description: A khaki and black jumpsuit, with the marshal's rank insignia
+  description: A khaki and black jumpsuit, with the marshal's rank insignia.
   components:
   - type: Sprite
     sprite: _DV/Clothing/Uniforms/Jumpsuit/marshal_khaki.rsi

@@ -12,7 +12,7 @@
     time: 10h
   weight: 5
   startingGear: ArmorerGear
-  icon: "JobIconWarden"
+  icon: "JobIconArmorer"
   requireAdminNotify: true
   supervisors: job-supervisors-hos
   canBeAntag: false
@@ -23,7 +23,6 @@
   - Maintenance
   - External
   - Cryogenics
-
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
