@@ -359,4 +359,13 @@ public sealed partial class DCCVars
     /// </summary>
     public static readonly CVarDef<bool> RoundEndIsOOCVote =
         CVarDef.Create("deltav.round_end_is_ooc_vote", false, CVar.SERVER);
+
+    /// <summary>
+    /// Slot ratio required to consider players for AFK kick.
+    /// 0.0 -> Always AFK kick players, 1.0 -> Never AFK kick players.
+    /// Default kicks players when the server is more than 90% full.
+    /// Cvar is replicated because all afk.* cvars are replicated for some reason.
+    /// </summary>
+    public static readonly CVarDef<float> AfkSlotRatio =
+        CVarDef.Create("afk.slot_ratio", 0.9f, CVar.SERVER | CVar.REPLICATED);
 }
