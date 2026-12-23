@@ -509,6 +509,14 @@
   - ArmorVestSlim
   # - WardenArmoredWinterCoat #Disabled during bluesec testing
 
+- type: loadoutGroup
+  id: ArmorerShoes
+  name: loadout-group-armorer-shoes
+  loadouts:
+  - JackBoots
+  - CombatBoots
+  - ArmorerWinterBoots
+
 ## Head of Security
 - type: loadoutGroup
   id: HeadofSecurityOuterClothingDeltaV

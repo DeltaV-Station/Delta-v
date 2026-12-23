@@ -124,6 +124,8 @@ loadout-group-atmospheric-technician-head = Atmospheric Technician head
 # Security
 loadout-group-head-of-security-shoes = Head of Security shoes
 
+loadout-group-armorer-shoes = Armorer shoes
+
 loadout-group-security-cadet-head = Security Cadet head
 loadout-group-security-neck = Security neck
 loadout-group-security-gloves = Security gloves
