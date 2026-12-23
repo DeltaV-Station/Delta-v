@@ -30,8 +30,7 @@ job-name-hop = Head of Personnel
 job-name-hos = Head of Security
 job-name-intern = Medical Intern
 job-name-janitor = Janitor
-# DeltaV - Changed Lawyer to Attorney
-#job-name-lawyer = Lawyer
+job-name-lawyer = Lawyer
 # DeltaV - Changed Librarian to Archivist
 #job-name-librarian = Librarian
 job-name-mime = Mime

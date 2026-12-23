@@ -18,7 +18,7 @@
     department: Command
     time: 5h
   - !type:RoleTimeRequirement
-    role: JobLawyer
+    role: JobAttorney # DeltaV - Switched to Attorney. Was JobLawyer
     time: 1h
 
 - type: startingGear

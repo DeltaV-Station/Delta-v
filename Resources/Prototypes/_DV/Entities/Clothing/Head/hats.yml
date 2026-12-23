@@ -608,3 +608,36 @@
     sprite: _DV/Clothing/Head/Hats/beret_mime_tassled_white.rsi
   - type: Clothing
     sprite: _DV/Clothing/Head/Hats/beret_mime_tassled_white.rsi
+
+- type: entity
+  parent: ClothingHeadHatBeretWarden
+  id: ClothingHeadHatBeretJusticeWarden
+  name: warden's beret
+  description: A black and maroon beret with a warden's rank emblem.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Head/Hats/beret_warden.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Head/Hats/beret_warden.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatMarshalCap
+  name: marshal's cap
+  description: A maroon cap with a golden decoration.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Head/Hats/cap_marshal.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Head/Hats/cap_marshal.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatMarshal
+  name: marshal's hat
+  description: A khaki hat with a golden decoration.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Head/Hats/cap_marshal_alt.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Head/Hats/cap_marshal_alt.rsi

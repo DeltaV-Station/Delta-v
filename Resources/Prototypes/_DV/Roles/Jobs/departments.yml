@@ -6,9 +6,11 @@
   radioChannel: Justice
   roles:
   - ChiefJustice
-  - Clerk
+  - JusticeWarden
+  - Marshal
+  - JusticeDetective
   - Prosecutor
-  - Lawyer
+  - Attorney
 
 - type: department
   id: Incarcerated

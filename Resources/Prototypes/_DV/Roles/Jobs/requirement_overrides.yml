@@ -94,7 +94,7 @@
       department: Security
       time: 20h
     - !type:RoleTimeRequirement
-      role: JobWarden
+      role: JobArmorer
       time: 10h
     - !type:DepartmentTimeRequirement
       department: Command
@@ -199,13 +199,10 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 10h
-    Warden:
+    Armorer:
     - !type:RoleTimeRequirement # Make them experienced in proper officer work.
       role: JobSecurityOfficer
       time: 10h
-    - !type:RoleTimeRequirement # Give them an understanding of basic forensics.
-      role: JobDetective
-      time: 6h
   antags:
     NukeopsMedic:
     - !type:RoleTimeRequirement # They should be able to make advanced brutes + pyra quickly

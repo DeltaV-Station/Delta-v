@@ -15,8 +15,8 @@ public sealed class ChameleonJobLoadoutTest : InteractionTest
 {
     private static readonly List<ProtoId<JobPrototype>> JobBlacklist =
     [
-
-    ];
+        "Warden"
+    ]; // DeltaV - Added Warden.
 
     [Test]
     public Task CheckAllJobs()
