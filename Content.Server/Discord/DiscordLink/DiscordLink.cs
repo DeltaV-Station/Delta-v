@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using Content.Shared._DV.CCVars; // DeltaV
 using Content.Shared.CCVar;
 using NetCord;
 using NetCord.Gateway;
@@ -116,6 +117,13 @@ public sealed partial class DiscordLink : IPostInjectInit
                              | GatewayIntents.MessageContent
                              | GatewayIntents.DirectMessages,
             Logger = new DiscordSawmillLogger(_sawmillLog),
+            // BEGIN DeltaV - configurable hosts so the bot can go through a proxy
+            Hostname = _configuration.GetCVar(DCCVars.DiscordGatewayHostname),
+            RestClientConfiguration = new RestClientConfiguration
+            {
+                Hostname = _configuration.GetCVar(DCCVars.DiscordRestHostname),
+            },
+            // END DeltaV
         });
         _client.MessageCreate += OnCommandReceivedInternal;
         _client.MessageCreate += OnMessageReceivedInternal;
