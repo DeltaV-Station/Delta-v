@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: Cepelinas1
-  changes:
-  - message: NanoTrasen has permitted Warden and HOS veterans to dawn Wizden's sector
-      winter coats.
-    type: Add
-  id: 2275
-  time: '2026-05-08T02:29:47.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5449
 - author: JustTNE
   changes:
   - message: Fixed end-of-round lag issues by hiding characters in the EOR summary
@@ -4431,4 +4423,11 @@
   id: 2774
   time: '2026-12-22T16:01:22.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6917
+- author: Menshin, MilonPL
+  changes:
+  - message: Fixed inventory windows overlapping when locked to the hotbar.
+    type: Fix
+  id: 2775
+  time: '2026-12-24T00:31:42.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6918
 Order: 1
