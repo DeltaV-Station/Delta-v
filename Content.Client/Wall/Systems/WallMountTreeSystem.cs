@@ -24,6 +24,9 @@ public sealed partial class WallMountTreeSystem : ComponentTreeSystem<WallMountT
     protected override bool Recursive => false;
 
     /// <inheritdoc/>
+    protected override int InitialCapacity => DynamicTree.MinimumCapacity; // DeltaV - default is 256, remove with RT v296.0.0
+
+    /// <inheritdoc/>
     protected override Box2 ExtractAabb(in ComponentTreeEntry<WallMountComponent> entry, Vector2 pos, Angle rot)
     {
         return _sprite.CalculateBounds((entry.Uid, Comp<SpriteComponent>(entry.Uid)), pos, rot, default).CalcBoundingBox();
