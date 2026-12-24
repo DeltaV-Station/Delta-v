@@ -26,7 +26,15 @@ namespace Content.Client.HealthAnalyzer.UI
             _window.HealthAnalyzer.OnClaimPatient += SendTriageClaimMessage; // DeltaV - Medical Records
             _window.HealthAnalyzer.OnPrintMedTekRecord += () => SendMessage(new HealthAnalyzerPrintReportMessage()); // DeltaV - MedTekReports
             _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+            Update(); // DeltaV - Medical Records
         }
+
+        // Begin DeltaV - Medical Records
+        public override void Update()
+        {
+            _window?.HealthAnalyzer.UpdateTriage(EntMan.GetComponentOrNull<TriageScannerComponent>(Owner)?.Record);
+        }
+        // End DeltaV - Medical Records
 
         protected override void ReceiveMessage(BoundUserInterfaceMessage message)
         {
@@ -37,14 +45,15 @@ namespace Content.Client.HealthAnalyzer.UI
                 return;
 
             _window.Populate(cast);
+            Update(); // DeltaV - Medical Records
         }
 
         // Begin DeltaV - Medical Records
         private void SendTriageStatusMessage(TriageStatus status)
-            => SendMessage(new HealthAnalyzerTriageStatusMessage(status));
+            => SendPredictedMessage(new HealthAnalyzerTriageStatusMessage(status));
 
         private void SendTriageClaimMessage()
-            => SendMessage(new HealthAnalyzerTriageClaimMessage());
+            => SendPredictedMessage(new HealthAnalyzerTriageClaimMessage());
         // End DeltaV - Medical Records
     }
 }

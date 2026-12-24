@@ -22,7 +22,6 @@ using Content.Server.Body.Systems;
 
 // Begin DeltaV
 using Content.Server._DV.MedicalRecords;
-using Content.Shared._DV.MedicalRecords;
 using Content.Shared.Chemistry.Components;
 // End DeltaV
 
@@ -49,13 +48,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem // DeltaV - Made
         SubscribeLocalEvent<HealthAnalyzerComponent, EntGotInsertedIntoContainerMessage>(OnInsertedIntoContainer);
         SubscribeLocalEvent<HealthAnalyzerComponent, ItemToggledEvent>(OnToggled);
         SubscribeLocalEvent<HealthAnalyzerComponent, DroppedEvent>(OnDropped);
-        // Begin DeltaV - Medical Records
-        Subs.BuiEvents<HealthAnalyzerComponent>(HealthAnalyzerUiKey.Key, subs =>
-        {
-            subs.Event<HealthAnalyzerTriageStatusMessage>(OnHealthAnalyzerTriageStatusSelected);
-            subs.Event<HealthAnalyzerTriageClaimMessage>(OnHealthAnalyzerTriageClaimSelected);
-        });
-        // End DeltaV - Medical Records
+        InitializeTriage(); // DeltaV - Medical Records
         InitializeReportPrinting(); // DeltaV - MedTek Reports
     }
 
@@ -126,8 +119,8 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem // DeltaV - Made
             _audio.PlayPvs(uid.Comp.ScanningEndSound, uid);
 
         OpenUserInterface(args.User, uid);
-        BeginAnalyzingEntity(uid, args.Target.Value);
         uid.Comp.StationRecordKey = _medicalRecords.GetMedicalRecordsKey(args.Target.Value); // DeltaV - Medical Records
+        BeginAnalyzingEntity(uid, args.Target.Value);
         args.Handled = true;
     }
 
@@ -210,24 +203,6 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem // DeltaV - Made
         healthAnalyzer.Comp.IsAnalyzerActive = false;
     }
 
-    // Begin DeltaV - Medical Records
-    private void OnHealthAnalyzerTriageStatusSelected(Entity<HealthAnalyzerComponent> healthAnalyzer, ref HealthAnalyzerTriageStatusMessage args)
-    {
-        if (healthAnalyzer.Comp.StationRecordKey is not {} key)
-            return;
-
-        _medicalRecords.SetPatientStatus(key, args.TriageStatus);
-    }
-
-    private void OnHealthAnalyzerTriageClaimSelected(Entity<HealthAnalyzerComponent> healthAnalyzer, ref HealthAnalyzerTriageClaimMessage args)
-    {
-        if (healthAnalyzer.Comp.StationRecordKey is not {} key)
-            return;
-
-        _medicalRecords.ClaimPatient(key, args.Actor);
-    }
-    // End DeltaV - Medical Records
-
     /// <summary>
     /// Send an update for the target to the healthAnalyzer
     /// </summary>
@@ -242,6 +217,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem // DeltaV - Made
 
         var uiState = GetHealthAnalyzerUiState(target);
         uiState.ScanMode = scanMode;
+        UpdateTriage(healthAnalyzer, uiState.MedicalRecord); // DeltaV - Medical Records
 
         _uiSystem.ServerSendUiMessage(
             healthAnalyzer,

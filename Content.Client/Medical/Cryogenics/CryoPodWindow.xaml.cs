@@ -1,5 +1,7 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._DV.Stylesheets; // DeltaV
+using Content.Client._DV.UserInterface.Controls; // DeltaV
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.EntitySystems;
@@ -15,7 +17,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.Medical.Cryogenics;
 
 [GenerateTypedNameReferences]
-public sealed partial class CryoPodWindow : FancyWindow
+public sealed partial class CryoPodWindow : DeviceWindow // DeltaV - Was FancyWindow
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -52,16 +54,16 @@ public sealed partial class CryoPodWindow : FancyWindow
         var hasGas = (msg.GasMix.Pressure > Atmospherics.GasMinMoles);
         var showsPressureWarning = !hasCorrectPressure;
         LowPressureWarning.Visible = showsPressureWarning;
-        Pressure.Text = Loc.GetString("gas-analyzer-window-pressure-val-text",
-                                      ("pressure", $"{msg.GasMix.Pressure:0.00}"));
-        Temperature.Text = Loc.GetString("generic-not-available-shorthand");
+        // DeltaV - Start of device readouts
+        var pressureSeverity = hasCorrectPressure ? DeviceSeverity.Nominal : DeviceSeverity.Warning;
+        PressureReadout.SetValue(msg.GasMix.Pressure, Loc.GetString($"patient-monitor-severity-{pressureSeverity}"), pressureSeverity);
+        TemperatureReadout.SetValue(null, Loc.GetString("generic-not-available-shorthand"));
+        // DeltaV - End of device readouts
 
         if (hasGas)
         {
             var celsius = TemperatureHelpers.KelvinToCelsius(msg.GasMix.Temperature);
-            Temperature.Text = Loc.GetString("gas-analyzer-window-temperature-val-text",
-                                             ("tempK", $"{msg.GasMix.Temperature:0.0}"),
-                                             ("tempC", $"{celsius:0.0}"));
+            TemperatureReadout.SetValue(celsius, Loc.GetString("patient-monitor-temperature-kelvin", ("temperature", $"{msg.GasMix.Temperature:0}"))); // DeltaV - Device readouts
         }
 
         // Gas mix segmented bar chart
@@ -199,13 +201,13 @@ public sealed partial class CryoPodWindow : FancyWindow
                             isInjecting ? Loc.GetString("cryo-pod-window-status-injecting") :
                             hasPatient  ? Loc.GetString("cryo-pod-window-status-ready-to-inject") :
                                           Loc.GetString("cryo-pod-window-status-ready-for-patient"));
-        StatusLabel.FontColorOverride = (isReady ? Color.DeepSkyBlue : Color.Orange);
+        StatusLabel.SetSeverity(isReady ? DeviceSeverity.None : DeviceSeverity.Warning); // DeltaV - Use the palette
     }
 
     private void UpdateChecklistItem(Label label, string text, bool isOkay)
     {
         label.Text = (isOkay ? text : Loc.GetString("cryo-pod-window-checklist-fail", ("item", text)));
-        label.FontColorOverride = (isOkay ? null : Color.Orange);
+        label.SetSeverity(isOkay ? DeviceSeverity.Nominal : DeviceSeverity.Warning); // DeltaV - Use the palette
     }
 
     private float? TryFindMaxTemperatureRequirement(ReagentId reagent)

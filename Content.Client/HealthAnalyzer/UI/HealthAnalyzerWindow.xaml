@@ -1,18 +1,13 @@
-<controls:FancyWindow
+<device:DeviceWindow
     xmlns="https://spacestation14.io"
-    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:ui="clr-namespace:Content.Client.HealthAnalyzer.UI"
-    MaxHeight="525"
-    MinWidth="300">
-    <ScrollContainer
-        Margin="5 5 5 5"
-        ReturnMeasure="True"
-        VerticalExpand="True"
-        VScrollBarHidden="True"
-        HScrollBarHidden="True"> <!-- DeltaV - Hide the scroll bars -->
-
-        <ui:HealthAnalyzerControl
-            Name="HealthAnalyzer"
-            Access="Public" /> <!-- DeltaV -->
-    </ScrollContainer>
-</controls:FancyWindow>
+    xmlns:device="clr-namespace:Content.Client._DV.UserInterface.Controls"
+    xmlns:ui="clr-namespace:Content.Client._DV.Medical.UI"
+    Stylesheet="Hologlass"
+    SetSize="460 696"
+    Resizable="False">
+    <!-- DeltaV - Replaced HealthAnalyzerControl with the patient monitor, which does its own scrolling -->
+    <ui:PatientMonitorControl
+        Name="HealthAnalyzer"
+        Access="Public"
+        Margin="10 3 10 6" />
+</device:DeviceWindow>
