@@ -36,21 +36,30 @@ public sealed partial class MedicalRecordsSystem : SharedMedicalRecordsSystem
         _records.Synchronize(key);
     }
 
+    /// <summary>
+    /// Gets a medical record by its key, resetting it first if it has expired.
+    /// </summary>
+    public MedicalRecord? GetMedicalRecord(StationRecordKey key)
+    {
+        if (!_records.TryGetRecord<MedicalRecord>(key, out var record))
+            return null;
+
+        if (record.LastUpdated != null && (_timing.CurTime - record.LastUpdated.Value) >= ExpirationTime)
+        {
+            record = record with { Status = TriageStatus.None, ClaimedName = null, LastUpdated = null };
+            SetStatus(key, record);
+        }
+
+        return record;
+    }
+
     public MedicalRecord? GetMedicalRecords(EntityUid patient)
     {
         _access.FindStationRecordKeys(patient, out var keys);
         foreach (var key in keys)
         {
-            if (_records.TryGetRecord<MedicalRecord>(key, out var record))
-            {
-                // Check if expired when accessed
-                if (record.LastUpdated != null && (_timing.CurTime - record.LastUpdated.Value) >= ExpirationTime)
-                {
-                    record = record with { Status = TriageStatus.None, ClaimedName = null, LastUpdated = null };
-                    SetStatus(key, record);
-                }
+            if (GetMedicalRecord(key) is { } record)
                 return record;
-            }
         }
         foreach (var key in keys)
         {

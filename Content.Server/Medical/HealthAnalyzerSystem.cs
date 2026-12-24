@@ -217,7 +217,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem // DeltaV - Made
 
         var uiState = GetHealthAnalyzerUiState(target);
         uiState.ScanMode = scanMode;
-        UpdateTriage(healthAnalyzer, uiState.MedicalRecord); // DeltaV - Medical Records
+        UpdateTriage(healthAnalyzer); // DeltaV - Medical Records
 
         _uiSystem.ServerSendUiMessage(
             healthAnalyzer,

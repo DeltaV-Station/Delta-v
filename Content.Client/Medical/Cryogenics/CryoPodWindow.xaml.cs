@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._DV.Medical.UI; // DeltaV
 using Content.Client._DV.Stylesheets; // DeltaV
 using Content.Client._DV.UserInterface.Controls; // DeltaV
 using Content.Client.UserInterface.Controls;
@@ -56,7 +57,7 @@ public sealed partial class CryoPodWindow : DeviceWindow // DeltaV - Was FancyWi
         LowPressureWarning.Visible = showsPressureWarning;
         // DeltaV - Start of device readouts
         var pressureSeverity = hasCorrectPressure ? DeviceSeverity.Nominal : DeviceSeverity.Warning;
-        PressureReadout.SetValue(msg.GasMix.Pressure, Loc.GetString($"patient-monitor-severity-{pressureSeverity}"), pressureSeverity);
+        PressureReadout.SetValue(msg.GasMix.Pressure, PatientMonitorControl.GetSeverityText(pressureSeverity), pressureSeverity);
         TemperatureReadout.SetValue(null, Loc.GetString("generic-not-available-shorthand"));
         // DeltaV - End of device readouts
 

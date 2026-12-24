@@ -42,6 +42,14 @@ public sealed partial class ShaderContainer : Container
     private IRenderTexture? _glow;
     private string? _shaderId;
 
+    // lambdas that capture stuff allocate every frame, so these are made once and get their arguments from the fields below
+    private readonly Action _drawChildren;
+    private readonly Action _drawPass;
+    private IRenderHandle? _renderHandle;
+    private Texture? _passSource;
+    private ShaderInstance? _passShader;
+    private Vector2i _passSize;
+
     /// <summary>
     /// ID of the <see cref="ShaderPrototype"/> to use.
     /// </summary>
@@ -69,6 +77,9 @@ public sealed partial class ShaderContainer : Container
 
         _blurHorizontal = _prototype.Index(BlurShader).InstanceUnique();
         _blurVertical = _prototype.Index(BlurShader).InstanceUnique();
+
+        _drawChildren = DrawChildren;
+        _drawPass = DrawPass;
     }
 
     protected override void Draw(IRenderHandle renderHandle)
@@ -81,31 +92,33 @@ public sealed partial class ShaderContainer : Container
 
         var handle = renderHandle.DrawingHandleScreen;
         var modulate = handle.Modulate;
+        _renderHandle = renderHandle;
 
-        renderHandle.RenderInRenderTarget(_target,
-            () =>
-            {
-                handle.SetTransform(Matrix3x2.Identity);
-                handle.Modulate = Color.White;
-                renderHandle.SetScissor(null);
-
-                foreach (var child in Children)
-                {
-                    if (child.Visible)
-                        _ui.RenderControl(renderHandle, child, child.PixelPosition);
-                }
-            },
-            // Color.Transparent is actually transparent WHITE, dont use it here
-            Color.Black.WithAlpha(0f));
+        // Color.Transparent is actually transparent WHITE, dont use it here
+        renderHandle.RenderInRenderTarget(_target, _drawChildren, Color.Black.WithAlpha(0f));
 
         if (Glow)
             DrawGlow(renderHandle, _target.Texture, size);
 
+        _renderHandle = null;
         handle.Modulate = modulate;
         UpdateParameters(size);
         handle.UseShader(_shader);
         handle.DrawTextureRect(_target.Texture, UIBox2.FromDimensions(Vector2.Zero, size));
         handle.UseShader(null);
+    }
+
+    private void DrawChildren()
+    {
+        if (_renderHandle is not { } renderHandle)
+            return;
+
+        ResetHandle(renderHandle);
+        foreach (var child in Children)
+        {
+            if (child.Visible)
+                _ui.RenderControl(renderHandle, child, child.PixelPosition);
+        }
     }
 
     private void DrawGlow(IRenderHandle renderHandle, Texture source, Vector2i size)
@@ -119,25 +132,39 @@ public sealed partial class ShaderContainer : Container
         _blurVertical.SetParameter("direction", new Vector2(0f, UIScale / glowSize.Y));
         _blurVertical.SetParameter("threshold", 0f);
 
-        DrawPass(renderHandle, source, _glowHorizontal, _blurHorizontal);
-        DrawPass(renderHandle, _glowHorizontal.Texture, _glow, _blurVertical);
+        RunPass(renderHandle, source, _glowHorizontal, _blurHorizontal);
+        RunPass(renderHandle, _glowHorizontal.Texture, _glow, _blurVertical);
         _shader?.SetParameter("glowMap", _glow.Texture);
     }
 
-    private static void DrawPass(IRenderHandle renderHandle, Texture source, IRenderTexture target, ShaderInstance shader)
+    private void RunPass(IRenderHandle renderHandle, Texture source, IRenderTexture target, ShaderInstance shader)
+    {
+        _passSource = source;
+        _passShader = shader;
+        _passSize = target.Size;
+        renderHandle.RenderInRenderTarget(target, _drawPass, Color.Black);
+        _passSource = null;
+        _passShader = null;
+    }
+
+    private void DrawPass()
+    {
+        if (_renderHandle is not { } renderHandle || _passSource == null)
+            return;
+
+        ResetHandle(renderHandle);
+        var handle = renderHandle.DrawingHandleScreen;
+        handle.UseShader(_passShader);
+        handle.DrawTextureRect(_passSource, UIBox2.FromDimensions(Vector2.Zero, _passSize));
+        handle.UseShader(null);
+    }
+
+    private static void ResetHandle(IRenderHandle renderHandle)
     {
         var handle = renderHandle.DrawingHandleScreen;
-        renderHandle.RenderInRenderTarget(target,
-            () =>
-            {
-                handle.SetTransform(Matrix3x2.Identity);
-                handle.Modulate = Color.White;
-                renderHandle.SetScissor(null);
-                handle.UseShader(shader);
-                handle.DrawTextureRect(source, UIBox2.FromDimensions(Vector2.Zero, target.Size));
-                handle.UseShader(null);
-            },
-            Color.Black);
+        handle.SetTransform(Matrix3x2.Identity);
+        handle.Modulate = Color.White;
+        renderHandle.SetScissor(null);
     }
 
     private void EnsureTarget([NotNull] ref IRenderTexture? target, Vector2i size)

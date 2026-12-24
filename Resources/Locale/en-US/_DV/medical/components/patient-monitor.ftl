@@ -1,7 +1,7 @@
 patient-monitor-badge = NANOTRASEN  BIOSCAN MK3
 patient-monitor-no-signal = NO SIGNAL
 
-patient-monitor-readout-no-value = ---
+patient-monitor-readout-no-value = ----
 patient-monitor-temperature = TEMP °C
 patient-monitor-temperature-kelvin = {$temperature}K
 patient-monitor-blood = BLOOD %
@@ -10,9 +10,9 @@ patient-monitor-injuries = INJURIES
 patient-monitor-bloodstream = BLOODSTREAM
 patient-monitor-print = PRINT REPORT
 
-patient-monitor-severity-Nominal = OK
-patient-monitor-severity-Warning = WARN
-patient-monitor-severity-Critical = CRIT
+patient-monitor-severity-nominal = OK
+patient-monitor-severity-warning = WARN
+patient-monitor-severity-critical = CRIT
 
 patient-monitor-less-than-one = <1
 patient-monitor-reagent-amount = {$amount}u

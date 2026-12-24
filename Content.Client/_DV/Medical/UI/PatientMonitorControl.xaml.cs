@@ -318,6 +318,8 @@ public sealed partial class PatientMonitorControl : BoxContainer
                 if (ownBlood.Contains(reagent))
                     continue;
 
+                total += quantity;
+
                 var prototype = _prototype.Index<ReagentPrototype>(reagent.Prototype);
                 if (prototype.Group != MedicineGroup)
                 {
@@ -325,7 +327,6 @@ public sealed partial class PatientMonitorControl : BoxContainer
                     continue;
                 }
 
-                total += quantity;
                 ReagentContainer.AddChild(new MonitorReagent(
                     prototype.LocalizedName,
                     quantity,
@@ -373,8 +374,17 @@ public sealed partial class PatientMonitorControl : BoxContainer
             : amount.Int().ToString(CultureInfo.InvariantCulture);
     }
 
-    private static string GetSeverityText(DeviceSeverity severity)
+    /// <summary>
+    /// Gets the short label that goes with a severity, so that it's never shown by color alone.
+    /// </summary>
+    public static string GetSeverityText(DeviceSeverity severity)
     {
-        return Loc.GetString($"patient-monitor-severity-{severity}");
+        return severity switch
+        {
+            DeviceSeverity.Nominal => Loc.GetString("patient-monitor-severity-nominal"),
+            DeviceSeverity.Warning => Loc.GetString("patient-monitor-severity-warning"),
+            DeviceSeverity.Critical => Loc.GetString("patient-monitor-severity-critical"),
+            _ => string.Empty,
+        };
     }
 }
