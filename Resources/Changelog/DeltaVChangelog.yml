@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: JustTNE
-  changes:
-  - message: Fixed end-of-round lag issues by hiding characters in the EOR summary
-    type: Fix
-  id: 2276
-  time: '2026-05-08T08:35:42.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5788
 - author: sowelipililimute
   changes:
   - message: Silicons now have an inbuilt PDA that allows for using NanoChat, viewing
@@ -4430,4 +4423,12 @@
   id: 2775
   time: '2026-12-24T00:31:42.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6918
+- author: QQLazors
+  changes:
+  - message: Trait items should now spawn in your hands instead of on the ground if
+      you spawn with another item.
+    type: Fix
+  id: 2776
+  time: '2026-12-24T02:39:18.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6920
 Order: 1
