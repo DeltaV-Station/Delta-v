@@ -45,12 +45,6 @@
   - type: NanoChatCard
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - NanoChatCartridge
     cartridgeSlot:
       locked: true
       priority: -1
@@ -60,6 +54,10 @@
       whitelist:
         components:
         - Cartridge
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:NestedSelector
+        tableId: BorgPreinstalledCartridges
   - type: ActionGrant
     actions:
     - ActionOpenCartridges

@@ -21,14 +21,6 @@ public sealed partial class ItemCougherSystem : EntitySystem
 
     [Dependency] private EntityQuery<ItemCougherComponent> _query = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ItemCougherComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ItemCougherComponent, CoughItemActionEvent>(OnCoughItemAction);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -50,6 +42,7 @@ public sealed partial class ItemCougherSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<ItemCougherComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.ActionEntity != null)
@@ -58,18 +51,19 @@ public sealed partial class ItemCougherSystem : EntitySystem
         _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action);
     }
 
+    [SubscribeLocalEvent]
     private void OnCoughItemAction(Entity<ItemCougherComponent> ent, ref CoughItemActionEvent args)
     {
         if (_inventory.TryGetSlotEntity(ent, "mask", out var maskUid) &&
             TryComp<MaskComponent>(maskUid, out var mask) &&
             !mask.IsToggled)
         {
-            _popup.PopupClient(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
+            _popup.PopupEntity(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
             return;
         }
 
         var msg = Loc.GetString(ent.Comp.CoughPopup, ("name", Identity.Entity(ent, EntityManager)));
-        _popup.PopupPredicted(msg, ent, ent);
+        _popup.PopupEntity(msg, ent);
         _audio.PlayPredicted(ent.Comp.Sound, ent, ent);
 
         var path = _audio.ResolveSound(ent.Comp.Sound);

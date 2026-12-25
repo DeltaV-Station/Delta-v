@@ -17,7 +17,6 @@ public abstract partial class SharedStationAiFaxSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<StationAiFaxComponent, EntInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<StationAiFaxComponent, FaxPrintedEvent>(OnFaxPrinted);
         Subs.BuiEvents<StationAiFaxComponent>(FaxUiKey.Key,
             subs =>
             {
@@ -71,6 +70,7 @@ public abstract partial class SharedStationAiFaxSystem : EntitySystem
         return entity;
     }
 
+    [SubscribeLocalEvent]
     private void OnFaxPrinted(Entity<StationAiFaxComponent> ent, ref FaxPrintedEvent args)
     {
         var container = _container.EnsureContainer<Container>(ent, StationAiFaxComponent.Container);

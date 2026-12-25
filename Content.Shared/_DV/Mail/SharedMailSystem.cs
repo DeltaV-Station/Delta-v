@@ -60,21 +60,13 @@ public abstract partial class SharedMailSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MailComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<MailComponent, AfterInteractUsingEvent>(OnAfterInteractUsing);
-        SubscribeLocalEvent<MailComponent, BreakageEventArgs>(OnBreak);
-        SubscribeLocalEvent<MailComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<MailComponent, DamageDealtEvent>(OnDamageDealt);
-        SubscribeLocalEvent<MailComponent, DestructionEventArgs>(OnDestruction);
-        SubscribeLocalEvent<MailComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<MailComponent, GotEmaggedEvent>(OnEmagged);
         SubscribeLocalEvent<MailComponent, UseInHandEvent>(OnUseInHand, before: new[] { typeof(IngestionSystem) });
-        SubscribeLocalEvent<MailComponent, MailToolUseDoAfterEvent>(OnOpenWithTool);
     }
 
     /// <summary>
     /// Handle the <see cref="ComponentShutdown"/> and cancel any pending CancellationTokenSources for priority mail.
     /// </summary>
+    [SubscribeLocalEvent]
     private static void OnShutdown(Entity<MailComponent> ent, ref ComponentShutdown args)
     {
         ent.Comp.PriorityCancelToken?.Cancel();
@@ -83,6 +75,7 @@ public abstract partial class SharedMailSystem : EntitySystem
     /// <summary>
     /// Checks if the mail should be opened using a tool
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<MailComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled || !ent.Comp.IsLocked)
@@ -93,7 +86,7 @@ public abstract partial class SharedMailSystem : EntitySystem
             args.User,
             ent.Owner,
             ent.Comp.OpenToolTime,
-            ent.Comp.OpenToolQualities,
+            ent.Comp.OpenToolQualities.Select(q => q.Id),
             toolDoAfter,
             out _);
     }
@@ -101,6 +94,7 @@ public abstract partial class SharedMailSystem : EntitySystem
     /// <summary>
     /// Handle the <see cref="AfterInteractEvent"/> by checking the ID against the mail.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnAfterInteractUsing(Entity<MailComponent> ent, ref AfterInteractUsingEvent args)
     {
         if (!args.CanReach || !ent.Comp.IsLocked)
@@ -128,13 +122,13 @@ public abstract partial class SharedMailSystem : EntitySystem
         {
             if (idCard.FullName != ent.Comp.Recipient || idCard.LocalizedJobTitle != ent.Comp.RecipientJob)
             {
-                _popup.PopupPredicted(Loc.GetString("mail-recipient-mismatch"), ent, args.User);
+                _popup.PopupEntity(Loc.GetString("mail-recipient-mismatch"), ent);
                 return;
             }
 
             if (!Access.IsAllowed(ent, args.User))
             {
-                _popup.PopupPredicted(Loc.GetString("mail-invalid-access"), ent, args.User);
+                _popup.PopupEntity(Loc.GetString("mail-invalid-access"), ent);
                 return;
             }
         }
@@ -152,11 +146,11 @@ public abstract partial class SharedMailSystem : EntitySystem
 
         if (!ent.Comp.IsProfitable)
         {
-            _popup.PopupPredicted(Loc.GetString("mail-unlocked"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("mail-unlocked"), ent);
             return;
         }
 
-        _popup.PopupPredicted(Loc.GetString("mail-unlocked-reward", ("bounty", ent.Comp.Bounty)), ent, args.User);
+        _popup.PopupEntity(Loc.GetString("mail-unlocked-reward", ("bounty", ent.Comp.Bounty)), ent);
         ent.Comp.IsProfitable = false;
 
         var query = EntityQueryEnumerator<StationBankAccountComponent>();
@@ -177,6 +171,7 @@ public abstract partial class SharedMailSystem : EntitySystem
     /// <summary>
     /// Handle the <see cref="DamageDealtEvent"/> and transfer damage to the contents.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnDamageDealt(Entity<MailComponent> ent, ref DamageDealtEvent args)
     {
         if (!_container.TryGetContainer(ent, "contents", out var contents))
@@ -193,6 +188,7 @@ public abstract partial class SharedMailSystem : EntitySystem
     /// <summary>
     /// Handle the <see cref="DestructionEventArgs"/>.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnDestruction(Entity<MailComponent> ent, ref DestructionEventArgs args)
     {
         if (ent.Comp.IsLocked)
@@ -207,6 +203,7 @@ public abstract partial class SharedMailSystem : EntitySystem
     /// <summary>
     /// Handle the <see cref="BreakageEventArgs"/>.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnBreak(Entity<MailComponent> ent, ref BreakageEventArgs args)
     {
         Appearance.SetData(ent, MailVisuals.IsBroken, true);
@@ -228,6 +225,7 @@ public abstract partial class SharedMailSystem : EntitySystem
     /// <summary>
     /// Handle the <see cref="ExaminedEvent"/>.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<MailComponent> ent, ref ExaminedEvent args)
     {
         var mailEntityStrings = ent.Comp.IsLarge ? MailConstants.MailLarge : MailConstants.Mail;
@@ -271,6 +269,7 @@ public abstract partial class SharedMailSystem : EntitySystem
     /// <summary>
     /// Handle the <see cref="GotEmaggedEvent"/> by unlocking the mail without giving cargo money.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnEmagged(Entity<MailComponent> ent, ref GotEmaggedEvent args)
     {
         if (!ent.Comp.IsLocked)
@@ -295,7 +294,7 @@ public abstract partial class SharedMailSystem : EntitySystem
 
         if (ent.Comp.IsLocked)
         {
-            _popup.PopupPredicted(Loc.GetString("mail-locked"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("mail-locked"), ent);
             args.Handled = true;
             return;
         }
@@ -304,6 +303,7 @@ public abstract partial class SharedMailSystem : EntitySystem
         OpenMail(ent.AsNullable(), args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnOpenWithTool(Entity<MailComponent> ent, ref MailToolUseDoAfterEvent args)
     {
         if (args.Cancelled || !ent.Comp.IsLocked)

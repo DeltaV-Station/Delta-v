@@ -1,5 +1,5 @@
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ]
   id: SurveillanceCameraAI
   name: camera
   suffix: AI
@@ -12,7 +12,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ]
   id: SurveillanceCameraJustice
   name: camera
   suffix: Justice

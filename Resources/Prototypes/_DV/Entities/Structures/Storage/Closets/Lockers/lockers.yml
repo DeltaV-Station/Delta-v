@@ -6,7 +6,7 @@
     sprite: _DV/Structures/Storage/closet.rsi
 
 - type: entity
-  parent: [ LockerBaseDeltaV, LockerBaseSecure ]
+  parent: LockerBaseDeltaV # LockerBase is secure since upstream merged LockerBaseSecure into it (#44644)
   id: LockerBaseSecureDeltaV
 
 - type: entity
@@ -159,7 +159,7 @@
 
 # Logistic
 - type: entity
-  parent: LockerBaseSecure
+  parent: LockerBase
   id: LockerLogistics # Wizden has sprites for this but doesn't have an entity that uses them?
   name: logistics locker
   components:

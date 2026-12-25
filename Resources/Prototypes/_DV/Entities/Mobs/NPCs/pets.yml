@@ -141,7 +141,7 @@
 - type: entity
   name: Silvia
   id: MobCobraSilvia
-  parent: [MobSpaceBasic, BaseSlicingRefinable]
+  parent: [MobSpaceBasic, BaseSlicingRefinable, BaseMobDestructible]
   description: With needle-sharp fangs and an alluring gaze, will you let her bite you?
   components:
     - type: HTN

@@ -1,5 +1,5 @@
-using Content.Server.Bible;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Server.Construction;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Ghost.Roles;
@@ -7,7 +7,7 @@ using Content.Server.Ghost.Roles.Components;
 using Content.Server.Kitchen.EntitySystems;
 using Content.Server.Mind;
 using Content.Server.Revenant.Components;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Shared.Alert;
 using Content.Shared.Chat;
 using Content.Shared.DoAfter;
@@ -37,8 +37,7 @@ public sealed partial class RevenantStasisSystem : EntitySystem
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
 
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string RevenantStasisId = "Stasis";
+    private static readonly ProtoId<StatusEffectPrototype> RevenantStasisId = "Stasis";
 
     private ProtoId<TagPrototype> HolyId = "Holy"; // DV - Fix Errors
     private ProtoId<TagPrototype> SaltId = "Salt"; // DV - Fix Errors
@@ -47,18 +46,10 @@ public sealed partial class RevenantStasisSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<RevenantStasisComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<RevenantStasisComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<RevenantStasisComponent, StatusEffectEndedEvent>(OnStatusEnded);
-        SubscribeLocalEvent<RevenantStasisComponent, ChangeDirectionAttemptEvent>(OnAttemptDirection);
-        SubscribeLocalEvent<RevenantStasisComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<RevenantStasisComponent, ConstructionConsumedObjectEvent>(OnCrafted);
-        SubscribeLocalEvent<RevenantStasisComponent, ReagentGrinderSystem.GrindAttemptEvent>(OnGrindAttempt);
-        SubscribeLocalEvent<RevenantStasisComponent, TransformSpeakerNameEvent>(OnTransformName);
         SubscribeLocalEvent<RevenantStasisComponent, AfterInteractUsingEvent>(OnBibleInteract, before: [typeof(BibleSystem)]);
-        SubscribeLocalEvent<RevenantStasisComponent, ExorciseRevenantDoAfterEvent>(OnExorcise);
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, RevenantStasisComponent component, ComponentStartup args)
     {
         EnsureComp<AlertsComponent>(uid);
@@ -78,12 +69,14 @@ public sealed partial class RevenantStasisSystem : EntitySystem
             _ghostRoles.UnregisterGhostRole((uid, ghostRole));
     }
 
+    [SubscribeLocalEvent]
     private void OnTransformName(EntityUid uid, RevenantStasisComponent comp, TransformSpeakerNameEvent args)
     {
         args.VoiceName = Name(comp.Revenant);
         args.SpeechVerb = "Ghost";
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, RevenantStasisComponent component, ComponentShutdown args)
     {
         if (_statusEffects.HasStatusEffect(uid, RevenantStasisId))
@@ -94,6 +87,7 @@ public sealed partial class RevenantStasisSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStatusEnded(EntityUid uid, RevenantStasisComponent component, StatusEffectEndedEvent args)
     {
         if (args.Key == "Stasis")
@@ -107,11 +101,13 @@ public sealed partial class RevenantStasisSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<RevenantStasisComponent> entity, ref ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString("revenant-stasis-regenerating"));
     }
 
+    [SubscribeLocalEvent]
     private void OnCrafted(EntityUid uid, RevenantStasisComponent comp, ConstructionConsumedObjectEvent args)
     {
         // Permanently sealed into revenant plushie
@@ -125,6 +121,7 @@ public sealed partial class RevenantStasisSystem : EntitySystem
             _mind.TransferTo(mindId, args.New);
     }
 
+    [SubscribeLocalEvent]
     private void OnGrindAttempt(EntityUid uid, RevenantStasisComponent comp, ReagentGrinderSystem.GrindAttemptEvent args)
     {
         if (!comp.Revenant.Comp.GrindingRequiresSalt)
@@ -148,6 +145,7 @@ public sealed partial class RevenantStasisSystem : EntitySystem
         args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnAttemptDirection(EntityUid uid, RevenantStasisComponent comp, ChangeDirectionAttemptEvent args)
     {
         args.Cancel();
@@ -195,6 +193,7 @@ public sealed partial class RevenantStasisSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("revenant-exorcise-begin-other", [("bible", bible), ("user", user), ("revenant", revenant.Owner)]), target, Filter.Pvs(target).RemovePlayersByAttachedEntity([user, target]), true);
     }
 
+    [SubscribeLocalEvent]
     private void OnExorcise(EntityUid uid, RevenantStasisComponent comp, ExorciseRevenantDoAfterEvent args)
     {
         if (args.Cancelled)

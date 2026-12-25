@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.IntegrationTests.Tests.Power; // DeltaV
 using Content.IntegrationTests.Utility;
 using YamlDotNet.RepresentationModel;
 using Content.Server.Administration.Systems;
@@ -26,6 +27,8 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Map.Events;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.Markdown.Mapping; // DeltaV
+using Robust.Shared.Serialization.Markdown.Value; // DeltaV
 using Robust.Shared.Utility;
 namespace Content.IntegrationTests.Tests
 {
@@ -169,9 +172,7 @@ namespace Content.IntegrationTests.Tests
             var pair = Pair;
             var server = pair.Server;
 
-            var resourceManager = server.ResolveDependency<IResourceManager>();
-            var protoManager = server.ResolveDependency<IPrototypeManager>();
-            var loader = server.System<MapLoaderSystem>();
+            var loader = server.System<MapLoaderSystem>(); // DeltaV - removed unused resource and prototype managers
 
             var rootedPath = map.ToRootedPath();
 
@@ -183,19 +184,16 @@ namespace Content.IntegrationTests.Tests
                 return; // We just pass immediately.
             }
 
-            if (!resourceManager.TryContentFileRead(rootedPath, out var fileStream))
+            // Begin DeltaV - only parse the map once, IsPreInit used to read the whole file again
+            if (!loader.TryReadFile(rootedPath, out var data))
             {
-                Assert.Fail($"Map not found: {rootedPath}");
+                Assert.Fail($"Failed to read {rootedPath}");
+                return;
             }
 
-            using var reader = new StreamReader(fileStream);
-            var yamlStream = new YamlStream();
-
-            yamlStream.Load(reader);
-
-            var root = yamlStream.Documents[0].RootNode;
-            var meta = root["meta"];
-            var version = meta["format"].AsInt();
+            var meta = data.Get<MappingDataNode>("meta");
+            var version = meta.Get<ValueDataNode>("format").AsInt();
+            // End DeltaV
 
                 // TODO MAP TESTS
                 // Move this to some separate test?
@@ -207,7 +205,7 @@ namespace Content.IntegrationTests.Tests
             }
             else
             {
-                var postMapInit = meta["postmapinit"].AsBool();
+                var postMapInit = meta.Get<ValueDataNode>("postmapinit").AsBool(); // DeltaV
                 Assert.That(postMapInit, Is.False, $"Map {map.Filename} was saved postmapinit");
             }
 
@@ -217,7 +215,7 @@ namespace Content.IntegrationTests.Tests
 
             if (isV7Map)
             {
-                Assert.That(IsPreInit(map, loader, deps, ev.RenamedPrototypes, ev.DeletedPrototypes));
+                Assert.That(IsPreInit(map, data, deps, ev.RenamedPrototypes, ev.DeletedPrototypes)); // DeltaV - reuse the data
             }
 
             // Check that the test actually does manage to catch post-init maps and isn't just blindly passing everything.
@@ -297,6 +295,17 @@ namespace Content.IntegrationTests.Tests
                 return false;
             }
 
+            // Begin DeltaV - split so already parsed data can be passed in
+            return IsPreInit(map, data, deps, renamedPrototypes, deletedPrototypes);
+        }
+
+        private static bool IsPreInit(ResPath map,
+            MappingDataNode data,
+            IDependencyCollection deps,
+            Dictionary<string, string> renamedPrototypes,
+            HashSet<string> deletedPrototypes)
+        {
+            // End DeltaV
             var reader = new EntityDeserializer(deps,
                 data,
                 DeserializationOptions.Default,
@@ -326,7 +335,6 @@ namespace Content.IntegrationTests.Tests
             var pair = Pair;
             var server = pair.Server;
 
-            var mapManager = server.ResolveDependency<IMapManager>();
             var entManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entManager.System<MapLoaderSystem>();
             var mapSystem = entManager.System<SharedMapSystem>();
@@ -335,9 +343,9 @@ namespace Content.IntegrationTests.Tests
             var shuttleSystem = entManager.EntitySysManager.GetEntitySystem<ShuttleSystem>();
             var cfg = server.ResolveDependency<IConfigurationManager>();
 
+            MapId mapId = default; // DeltaV - moved out of the lambda
             await server.WaitPost(() =>
             {
-                MapId mapId;
                 try
                 {
                     var opts = DeserializationOptions.Default with { InitializeMaps = true };
@@ -347,13 +355,25 @@ namespace Content.IntegrationTests.Tests
                 {
                     throw new Exception($"Failed to load map {mapProto}", ex);
                 }
+            // Begin DeltaV - check apcs here so StationPowerTests doesnt have to load every station again
+            });
 
+            if (StationPowerTests.GameMaps.Contains(mapProto))
+            {
+                // long enough for power to ramp up but before anything can trip
+                await pair.RunSeconds(2);
+                await server.WaitAssertion(() => StationPowerTests.AssertApcLoad(entManager, mapProto));
+            }
+
+            await server.WaitPost(() =>
+            {
+            // End DeltaV
                 mapSystem.CreateMap(out var shuttleMap);
                 var largest = 0f;
                 EntityUid? targetGrid = null;
                 var memberQuery = entManager.GetEntityQuery<StationMemberComponent>();
 
-                var grids = mapManager.GetAllGrids(mapId).ToList();
+                var grids = mapSystem.GetAllGrids(mapId).ToList();
                 var gridUids = grids.Select(o => o.Owner).ToList();
                 targetGrid = gridUids.First();
 

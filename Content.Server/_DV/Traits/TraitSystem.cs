@@ -35,12 +35,11 @@ public sealed partial class TraitSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-
         Subs.CVar(_config, DCCVars.MaxTraitCount, value => _maxTraitCount = value, true);
         Subs.CVar(_config, DCCVars.MaxTraitPoints, value => _maxTraitPoints = value, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
         // Check if player's job allows traits

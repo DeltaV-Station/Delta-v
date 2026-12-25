@@ -29,13 +29,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         { StellarInteractionParticleType.Pull, "StellarInteractionParticlePull" },
     };
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeAllEvent<StellarInteractionParticleEvent>(OnInteractionParticle);
-    }
-
+    [EventSubscription]
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
     {
         // DeltaV - accessibility disable

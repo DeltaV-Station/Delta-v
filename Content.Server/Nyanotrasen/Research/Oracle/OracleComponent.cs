@@ -1,6 +1,5 @@
 using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.List;
 
 namespace Content.Server.Research.Oracle;
 
@@ -37,8 +36,8 @@ public sealed partial class OracleComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public EntityPrototype? LastDesiredPrototype = default!;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdListSerializer<ReagentPrototype>))]
-    public IReadOnlyList<string> RewardReagents = new[]
+    [DataField]
+    public IReadOnlyList<ProtoId<ReagentPrototype>> RewardReagents = new ProtoId<ReagentPrototype>[]
     {
         "LotophagoiOil", "LotophagoiOil", "LotophagoiOil", "Ambrosia", "Nectar", "Wine", "Blood", "Ichor",
     };

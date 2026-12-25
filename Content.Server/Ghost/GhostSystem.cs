@@ -16,6 +16,7 @@ using Content.Shared.Database;
 using Content.Shared.Eye;
 using Content.Shared.FixedPoint;
 using Content.Shared.Follower;
+using Content.Shared.Follower.Components;
 using Content.Shared.Ghost;
 using Content.Shared.GhostTypes;
 using Content.Shared.Mind;
@@ -75,6 +76,7 @@ namespace Content.Server.Ghost
         [Dependency] private UnorbitableSystem _unorbitable = default!; // DeltaV - Unorbitable
 
         [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
+        [Dependency] private EntityQuery<FollowerComponent> _followerQuery = default!;
         [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
 
         private static readonly ProtoId<TagPrototype> AllowGhostShownByEventTag = "AllowGhostShownByEvent";
@@ -98,6 +100,8 @@ namespace Content.Server.Ghost
             SubscribeNetworkEvent<GhostReturnToBodyRequest>(OnGhostReturnToBodyRequest);
             SubscribeNetworkEvent<GhostWarpToTargetRequestEvent>(OnGhostWarpToTargetRequest);
             SubscribeNetworkEvent<GhostnadoRequestEvent>(OnGhostnadoRequest);
+            SubscribeNetworkEvent<WarpToRandomFollowedRequestEvent>(OnWarpToRandomFollowedRequest);
+            SubscribeNetworkEvent<WarpToRandomRequestEvent>(OnWarpToRandomRequest);
 
             SubscribeLocalEvent<GhostComponent, BooActionEvent>(OnActionPerform);
             SubscribeLocalEvent<GhostComponent, ToggleGhostHearingActionEvent>(OnGhostHearingAction);
@@ -284,7 +288,7 @@ namespace Content.Server.Ghost
         }
 
         #region Warp
-        // DeltaV Start - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+
         public bool CanGhostWarp(ICommonSession session, out EntityUid entity)
         {
             if (session.AttachedEntity is not { Valid: true } sessionEntity
@@ -297,11 +301,10 @@ namespace Content.Server.Ghost
             entity = sessionEntity;
             return true;
         }
-        // DeltaV End - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
 
         private void OnGhostWarpsRequest(GhostWarpsRequestEvent msg, EntitySessionEventArgs args)
         {
-            if (!CanGhostWarp(args.SenderSession, out var entity)) // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            if (!CanGhostWarp(args.SenderSession, out var entity))
             {
                 Log.Warning($"User {args.SenderSession.Name} sent a {nameof(GhostWarpsRequestEvent)} without being a ghost.");
                 return;
@@ -311,22 +314,21 @@ namespace Content.Server.Ghost
             RaiseNetworkEvent(response, args.SenderSession.Channel);
         }
 
-        public void GhostWarpRequest(ICommonSession player, NetEntity target)  // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+        public void GhostWarpRequest(ICommonSession player, NetEntity target)
         {
-            if (!CanGhostWarp(player, out var attached)) // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            if (!CanGhostWarp(player, out var attached))
             {
-                Log.Warning($"User {player.Name} tried to warp to {target} without being a ghost."); // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+                Log.Warning($"User {player.Name} tried to warp to {target} without being a ghost.");
                 return;
             }
 
-            var realTarget = GetEntity(target); // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            var realTarget = GetEntity(target);
 
-            if (!Exists(realTarget)) // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            if (!Exists(realTarget))
             {
-                Log.Warning($"User {player.Name} tried to warp to an invalid entity id: {target}"); // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+                Log.Warning($"User {player.Name} tried to warp to an invalid entity id: {target}");
                 return;
             }
-            // DeltaV Start - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
             // DeltaV - Unorbitable START
             if (!_unorbitable.CanFollow(attached, realTarget))
                 return;
@@ -338,12 +340,14 @@ namespace Content.Server.Ghost
         private void OnGhostWarpToTargetRequest(GhostWarpToTargetRequestEvent msg, EntitySessionEventArgs args)
         {
             GhostWarpRequest(args.SenderSession, msg.Target);
-            // DeltaV End - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
         }
 
+        /// <summary>
+        /// Request to warp to the player with the most ghost followers.
+        /// </summary>
         private void OnGhostnadoRequest(GhostnadoRequestEvent msg, EntitySessionEventArgs args)
         {
-            if (CanGhostWarp(args.SenderSession, out var uid)) // DeltaV - Cherry-pick. REMOVE COMMENTS WHEN #44284 and #44289 are merged
+            if (!CanGhostWarp(args.SenderSession, out var uid))
             {
                 Log.Warning($"User {args.SenderSession.Name} tried to ghostnado without being a ghost.");
                 return;
@@ -355,6 +359,48 @@ namespace Content.Server.Ghost
             // If there is a ghostnado happening you almost definitely wanna join it, so we automatically follow instead of just warping.
             _followerSystem.StartFollowingEntity(uid, target);
         }
+
+        /// <summary>
+        /// Request to warp to a random player with at least one ghost follower.
+        /// </summary>
+        private void OnWarpToRandomFollowedRequest(WarpToRandomFollowedRequestEvent msg, EntitySessionEventArgs args)
+        {
+            if (!CanGhostWarp(args.SenderSession, out var uid))
+            {
+                Log.Warning($"User {args.SenderSession.Name} tried to warp to a random player with at least one ghost follower without being a ghost.");
+                return;
+            }
+
+            var following = _followerQuery.CompOrNull(uid)?.Following;
+            if (_followerSystem.GetRandomGhostFollowed(except:following) is not {} target)
+                return;
+
+            _followerSystem.StartFollowingEntity(uid, target);
+        }
+
+        /// <summary>
+        /// Request to warp to a random player.
+        /// </summary>
+        private void OnWarpToRandomRequest(WarpToRandomRequestEvent msg, EntitySessionEventArgs args)
+        {
+            if (!CanGhostWarp(args.SenderSession, out var uid))
+            {
+                Log.Warning($"User {args.SenderSession.Name} tried to warp to a random player without being a ghost.");
+                return;
+            }
+
+            var following = _followerQuery.CompOrNull(uid)?.Following;
+            // select player warps cuz no one wants to warp to places.
+            if (GetPlayerWarps(following).ToArray() is not {} warps)
+                return;
+            if (warps.Length == 0)
+                return;
+            var warp = _random.Pick(warps);
+
+            var realTarget = GetEntity(warp.Entity);
+            _followerSystem.StartFollowingEntity(uid, realTarget);
+        }
+
 
         private void WarpTo(EntityUid uid, EntityUid target)
         {
@@ -379,11 +425,11 @@ namespace Content.Server.Ghost
 
             while (allQuery.MoveNext(out var uid, out var warp))
             {
-                yield return new GhostWarp(GetNetEntity(uid), warp.Location ?? Name(uid), true);
+                yield return new GhostWarp(GetNetEntity(uid), warp.Location == null ? Name(uid) : Loc.GetString(warp.Location), true);
             }
         }
 
-        private IEnumerable<GhostWarp> GetPlayerWarps(EntityUid except)
+        private IEnumerable<GhostWarp> GetPlayerWarps(EntityUid? except = null)
         {
             foreach (var player in _player.Sessions)
             {

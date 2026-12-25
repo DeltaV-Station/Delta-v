@@ -29,11 +29,11 @@ namespace Content.Shared.Psionics.Glimmer
         public override void Initialize()
         {
             base.Initialize();
-            SubscribeLocalEvent<RoundRestartCleanupEvent>(Reset);
             _enabled = _cfg.GetCVar(DCCVars.GlimmerEnabled);
             _cfg.OnValueChanged(DCCVars.GlimmerEnabled, value => _enabled = value, true);
         }
 
+        [SubscribeLocalEvent]
         private void Reset(RoundRestartCleanupEvent args)
         {
             Glimmer = 0;

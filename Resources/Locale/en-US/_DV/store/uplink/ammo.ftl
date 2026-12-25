@@ -12,3 +12,7 @@ uplink-caseless-pistol-poison-desc = A magazine with 10 rounds of poisonous ammu
 
 uplink-30-rifle-name = Rifle magazine (.30 rifle)
 uplink-30-rifle-desc = a magazine made to hold .30 rifle rounds, with a 30 round capacity.
+
+# Moved from the upstream uplink catalog in the #44806 split
+uplink-speedloader-magnum-name = Speedloader (.45 magnum AP)
+uplink-speedloader-magnu-desc = Revolver speedloader with 6 armor-piercing cartridges, capable of ignoring armor entirely. Compatible with the Python.

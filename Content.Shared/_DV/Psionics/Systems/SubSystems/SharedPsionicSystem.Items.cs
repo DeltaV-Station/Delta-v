@@ -22,17 +22,12 @@ public abstract partial class SharedPsionicSystem
 
     private void InitializeItems()
     {
-        SubscribeLocalEvent<PsionicallyInsulativeComponent, GotEquippedEvent>(OnInsulativeGearEquipped);
-        SubscribeLocalEvent<PsionicallyInsulativeComponent, GotUnequippedEvent>(OnInsulativeGearUnequipped);
-
 
         SubscribeLocalEvent<PsionicallyInsulativeComponent, InventoryRelayedEvent<PsionicPowerUseAttemptEvent>>(OnPowerUseAttempt);
         SubscribeLocalEvent<PsionicallyInsulativeComponent, InventoryRelayedEvent<TargetedByPsionicPowerEvent>>(OnTargetedByPsionicPower);
-
-        SubscribeLocalEvent<AntiPsionicWeaponComponent, MeleeHitEvent>(OnAntiPsionicMeleeHit);
-        SubscribeLocalEvent<AntiPsionicWeaponComponent, StaminaMeleeHitEvent>(OnAntiPsionicStamHit);
     }
 
+    [SubscribeLocalEvent]
     private void OnInsulativeGearEquipped(Entity<PsionicallyInsulativeComponent> gear, ref GotEquippedEvent args)
     {
         if (_timing.ApplyingState)
@@ -50,6 +45,7 @@ public abstract partial class SharedPsionicSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInsulativeGearUnequipped(Entity<PsionicallyInsulativeComponent> gear, ref GotUnequippedEvent args)
     {
         if (_timing.ApplyingState)
@@ -82,6 +78,7 @@ public abstract partial class SharedPsionicSystem
     #endregion
 
     #region AntiPsionicWeaponry
+    [SubscribeLocalEvent]
     private void OnAntiPsionicMeleeHit(Entity<AntiPsionicWeaponComponent> weapon, ref MeleeHitEvent args)
     {
         foreach (var target in args.HitEntities)
@@ -113,6 +110,7 @@ public abstract partial class SharedPsionicSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAntiPsionicStamHit(Entity<AntiPsionicWeaponComponent> weapon, ref StaminaMeleeHitEvent args)
     {
         if (args.HitList.Any(targetStamina => PsionicQuery.HasComp(targetStamina.Entity)))

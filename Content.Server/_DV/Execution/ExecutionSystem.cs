@@ -55,11 +55,10 @@ public sealed partial class ExecutionSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GunComponent, GetVerbsEvent<UtilityVerb>>(OnGetInteractionVerbsGun);
-
         SubscribeLocalEvent<GunComponent, ExecutionDoAfterEvent>(OnDoafterGun);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetInteractionVerbsGun(
         EntityUid uid,
         GunComponent component,
@@ -205,7 +204,7 @@ public sealed partial class ExecutionSystem : EntitySystem
         {
             if (attemptEv.Message != null)
             {
-                _popupSystem.PopupClient(attemptEv.Message, weapon, attacker);
+                _popupSystem.PopupEntity(attemptEv.Message, weapon, attacker);
                 return;
             }
         }
@@ -233,7 +232,7 @@ public sealed partial class ExecutionSystem : EntitySystem
             case CartridgeAmmoComponent cartridge:
                 // Get the damage value
                 var prototype = ProtoMan.Index<EntityPrototype>(cartridge.Prototype);
-                prototype.TryGetComponent<ProjectileComponent>(out var projectileA, _componentFactory); // sloth forgive me
+                prototype.TryComp<ProjectileComponent>(out var projectileA, _componentFactory); // sloth forgive me
                 if (projectileA != null)
                     damage = projectileA.Damage;
 

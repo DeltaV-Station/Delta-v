@@ -7,6 +7,13 @@
   name: species-name-asakim
   roundStart: false # sad...
   prototype: MobAsakim
+  defaultSoundsBySex:
+  - MaleReptilian
+  - FemaleReptilian
+  - MaleReptilian
+  voices:
+  - MaleReptilian
+  - FemaleReptilian
   dollPrototype: AppearanceAsakim
   skinColoration: Hues
   defaultSkinTone: "#444541"

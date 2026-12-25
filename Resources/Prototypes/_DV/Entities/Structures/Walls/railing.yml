@@ -1,5 +1,118 @@
+# Shapes copied from the upstream railings without their Destructible: thresholds push-inherit now (#44644)
+# and the upstream 20 damage threshold would break our railings first.
 - type: entity
-  parent: Railing
+  parent: BaseRailing
+  id: BaseRailingDeltaVSide
+  abstract: true
+  components:
+  - type: Sprite
+    state: side
+  - type: Icon
+    state: side
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,-0.25"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: BaseRailing
+  id: BaseRailingDeltaVCorner
+  abstract: true
+  components:
+  - type: Sprite
+    state: corner
+  - type: Icon
+    state: corner
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,-0.25"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0.25,-0.49,0.49,0.49"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: BaseRailing
+  id: BaseRailingDeltaVCornerSmall
+  abstract: true
+  components:
+  - type: Sprite
+    state: corner_small
+  - type: Icon
+    state: corner_small
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,0.25,-0.25,0.49"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: BaseRailing
+  id: BaseRailingDeltaVRound
+  abstract: true
+  components:
+  - type: Sprite
+    state: round
+  - type: Icon
+    state: round
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,-0.25"
+        density: 1000
+        mask:
+          - TableMask
+        layer:
+          - TableLayer
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,-0.25,0.49"
+        density: 1000
+        mask:
+          - TableMask
+        layer:
+          - TableLayer
+      fix3:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0.25,-0.49,0.49,0.49"
+        density: 1000
+        mask:
+          - TableMask
+        layer:
+          - TableLayer
+
+- type: entity
+  parent: BaseRailingDeltaVSide
   id: RailingDeltaV
   name: reinforced plasteel railing
   description: Plasteel railing meant to protect idiots like you from falling.
@@ -44,7 +157,7 @@
     node: railingDeltaV
 
 - type: entity
-  parent: RailingCorner
+  parent: BaseRailingDeltaVCorner
   id: RailingCornerDeltaV
   name: reinforced plasteel railing
   description: Plasteel railing meant to protect idiots like you from falling.
@@ -89,7 +202,7 @@
     node: railingCornerDeltaV
 
 - type: entity
-  parent: RailingCornerSmall
+  parent: BaseRailingDeltaVCornerSmall
   id: RailingCornerSmallDeltaV
   name: reinforced plasteel railing
   description: Plasteel railing meant to protect idiots like you from falling.
@@ -134,7 +247,7 @@
     node: railingCornerSmallDeltaV
 
 - type: entity
-  parent: RailingRound
+  parent: BaseRailingDeltaVRound
   id: RailingRoundDeltaV
   name: reinforced plasteel railing
   description: Plasteel railing meant to protect idiots like you from falling.
@@ -179,7 +292,7 @@
     node: railingRoundDeltaV
 
 - type: entity
-  parent: Railing
+  parent: BaseRailingDeltaVSide
   id: RailingDeltaVGrey
   name: reinforced steel railing
   description: Steel railing meant to protect idiots like you from falling.
@@ -226,7 +339,7 @@
     node: railingDeltaVGrey
 
 - type: entity
-  parent: RailingCorner
+  parent: BaseRailingDeltaVCorner
   id: RailingCornerDeltaVGrey
   name: reinforced steel railing
   description: Steel railing meant to protect idiots like you from falling.
@@ -273,7 +386,7 @@
     node: railingCornerDeltaVGrey
 
 - type: entity
-  parent: RailingCornerSmall
+  parent: BaseRailingDeltaVCornerSmall
   id: RailingCornerSmallDeltaVGrey
   name: reinforced steel railing
   description: Steel railing meant to protect idiots like you from falling.
@@ -320,7 +433,7 @@
     node: railingCornerSmallDeltaVGrey
 
 - type: entity
-  parent: RailingRound
+  parent: BaseRailingDeltaVRound
   id: RailingRoundDeltaVGrey
   name: reinforced steel railing
   description: Steel railing meant to protect idiots like you from falling.
@@ -367,7 +480,7 @@
     node: railingRoundDeltaVGrey
 
 - type: entity
-  parent: Railing
+  parent: BaseRailingDeltaVSide
   id: RailingDeltaVWood
   name: reinforced wood railing
   description: Wood railing meant to protect idiots like you from falling.
@@ -414,7 +527,7 @@
     node: railingDeltaVWood
 
 - type: entity
-  parent: RailingCorner
+  parent: BaseRailingDeltaVCorner
   id: RailingCornerDeltaVWood
   name: reinforced wood railing
   description: Wood railing meant to protect idiots like you from falling.
@@ -461,7 +574,7 @@
     node: railingCornerDeltaVWood
 
 - type: entity
-  parent: RailingCornerSmall
+  parent: BaseRailingDeltaVCornerSmall
   id: RailingCornerSmallDeltaVWood
   name: reinforced wood railing
   description: Wood railing meant to protect idiots like you from falling.
@@ -508,7 +621,7 @@
     node: railingCornerSmallDeltaVWood
 
 - type: entity
-  parent: RailingRound
+  parent: BaseRailingDeltaVRound
   id: RailingRoundDeltaVWood
   name: reinforced wood railing
   description: Wood railing meant to protect idiots like you from falling.

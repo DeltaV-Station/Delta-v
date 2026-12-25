@@ -11,12 +11,7 @@ public abstract partial class SharedNanoChatSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<NanoChatCardComponent, ExaminedEvent>(OnExamined);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<NanoChatCardComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)

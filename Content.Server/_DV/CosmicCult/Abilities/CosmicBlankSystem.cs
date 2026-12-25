@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 using Content.Server._DV.CosmicCult.Components;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
@@ -33,14 +33,7 @@ public sealed partial class CosmicBlankSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicBlank>(OnCosmicBlank);
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicBlankDoAfter>(OnCosmicBlankDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCosmicBlank(Entity<CosmicCultComponent> uid, ref EventCosmicBlank args)
     {
         if (_cosmicCult.EntityIsCultist(args.Target) || HasComp<CosmicBlankComponent>(args.Target) || HasComp<BibleUserComponent>(args.Target) || HasComp<ActiveNPCComponent>(args.Target))
@@ -85,6 +78,7 @@ public sealed partial class CosmicBlankSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicBlankDoAfter(Entity<CosmicCultComponent> uid, ref EventCosmicBlankDoAfter args)
     {
         if (args.Args.Target is not { } target)

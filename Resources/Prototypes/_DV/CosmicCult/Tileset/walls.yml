@@ -6,9 +6,6 @@
   components:
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-forthecult
-  - type: Tag
-    tags:
-      - Wall
   - type: Sprite
     sprite: _DV/CosmicCult/Tileset/cosmicwall.rsi
   - type: Icon
@@ -55,7 +52,7 @@
   id: WindowCosmicCult
   name: malign pane
   description: An odd-looking window. Something about it unnerves you.
-  parent: [ BaseDeltaPressureReinforcedPlasma, WindowRCDResistant ]  # Plasma Reinforced Window levels, in case a rift appears by the burn chamber.
+  parent: [ BaseDeltaPressureReinforcedPlasma, BaseWindowStructure, BaseRCDResistant ]  # Plasma Reinforced Window levels, in case a rift appears by the burn chamber. Not Window, its thresholds would push-inherit.
   components:
   - type: Sprite
     drawdepth: WallTops
@@ -112,7 +109,7 @@
     base: cosDwindow
 
 - type: entity
-  parent: WallShuttleDiagonal
+  parent: WallDiagonalBase # Not WallShuttleDiagonal, its thresholds would push-inherit; its other components are copied below
   description: An odd-looking window. Something about it unnerves you.
   id: WindowCosmicCultDiagonal
   name: malign pane
@@ -122,6 +119,39 @@
     snap:
     - Wall
   components:
+  - type: Reflect
+    reflectProb: 1
+  - type: Pullable
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection:
+    - South
+    - East
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PolygonShape
+          vertices:
+          - "-0.5,-0.5"
+          - "0.5,0.5"
+          - "0.5,-0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 2000
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Construction
+    graph: Girder
+    node: diagonalshuttleWall
+  - type: RadiationBlocker
+    resistance: 5
+  - type: StaticPrice
+    price: 200
   - type: RCDDeconstructable
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-forthecult

@@ -37,8 +37,6 @@ public sealed partial class RespawnSystem : EntitySystem
     private Dictionary<NetUserId, RespawnData> _respawnInfo = new(); // Frontier: struct for complete respawn info
     public override void Initialize()
     {
-        SubscribeLocalEvent<MindContainerComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<MindContainerComponent, MindRemovedMessage>(OnMindRemoved);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart); // Frontier
 
         _admin.OnPermsChanged += OnAdminPermsChanged; // Frontier
@@ -54,6 +52,7 @@ public sealed partial class RespawnSystem : EntitySystem
     }
     // End Frontier
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(EntityUid entity, MindContainerComponent component, MobStateChangedEvent e)
     {
         if (e.NewMobState != MobState.Dead)
@@ -75,6 +74,7 @@ public sealed partial class RespawnSystem : EntitySystem
         SetRespawnTime(player, ref respawnData, _timing.CurTime + TimeSpan.FromSeconds(_respawnTime));
     }
 
+    [SubscribeLocalEvent]
     private void OnMindRemoved(EntityUid entity, MindContainerComponent _, MindRemovedMessage e)
     {
         if (e.Mind.Comp.UserId is null)

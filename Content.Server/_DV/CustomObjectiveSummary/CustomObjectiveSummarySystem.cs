@@ -13,13 +13,11 @@ public sealed partial class CustomObjectiveSummarySystem : EntitySystem
     [Dependency] private IServerNetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedMindSystem _mind = default!;
-    [Dependency] private TargetSystem _target = default!;
+    [Dependency] private AliveHumanoidTargetSystem _target = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<EvacShuttleLeftEvent>(OnEvacShuttleLeft);
-
         _net.RegisterNetMessage<CustomObjectiveClientSetObjective>(OnCustomObjectiveFeedback);
     }
 
@@ -39,9 +37,10 @@ public sealed partial class CustomObjectiveSummarySystem : EntitySystem
         _adminLog.Add(LogType.ObjectiveSummary, $"{ToPrettyString(mind.Value.Comp.OwnedEntity)} wrote objective summery: {msg.Summary}");
     }
 
+    [SubscribeLocalEvent]
     private void OnEvacShuttleLeft(EvacShuttleLeftEvent args)
     {
-        var allMinds = _target.GetAliveHumans();
+        var allMinds = _target.GetMinds();
 
         foreach (var mind in allMinds)
         {

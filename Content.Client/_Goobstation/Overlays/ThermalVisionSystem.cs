@@ -25,8 +25,6 @@ public sealed partial class ThermalVisionSystem : EquipmentHudSystem<ThermalVisi
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ThermalVisionComponent, SwitchableOverlayToggledEvent>(OnToggle);
-
         _thermalOverlay = new ThermalVisionOverlay();
         _overlay = new BaseSwitchableOverlay<ThermalVisionComponent>();
     }
@@ -45,6 +43,7 @@ public sealed partial class ThermalVisionSystem : EquipmentHudSystem<ThermalVisi
             base.OnRefreshEquipmentHud(ent, ref args);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggle(Entity<ThermalVisionComponent> ent, ref SwitchableOverlayToggledEvent args)
     {
         RefreshOverlay();

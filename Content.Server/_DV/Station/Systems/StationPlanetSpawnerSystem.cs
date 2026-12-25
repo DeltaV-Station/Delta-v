@@ -16,12 +16,10 @@ public sealed partial class StationPlanetSpawnerSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<StationPlanetSpawnerComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<StationPlanetSpawnerComponent, ComponentShutdown>(OnShutdown);
-
         Subs.CVar(_cfg, DCCVars.StationPlanetsEnabled, x => _enabled = x, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<StationPlanetSpawnerComponent> ent, ref MapInitEvent args)
     {
         if (!_enabled || ent.Comp.GridPath is not {} path)
@@ -30,6 +28,7 @@ public sealed partial class StationPlanetSpawnerSystem : EntitySystem
         ent.Comp.Map = _planet.LoadPlanet(ent.Comp.Planet, path);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<StationPlanetSpawnerComponent> ent, ref ComponentShutdown args)
     {
         QueueDel(ent.Comp.Map);

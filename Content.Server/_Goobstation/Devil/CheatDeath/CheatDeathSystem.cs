@@ -33,26 +33,15 @@ public sealed partial class CheatDeathSystem : EntitySystem
     [Dependency] private MobThresholdSystem _thresholdSystem = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CheatDeathComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<CheatDeathComponent, ComponentRemove>(OnRemoval);
-
-        SubscribeLocalEvent<CheatDeathComponent, CheatDeathEvent>(OnDeathCheatAttempt);
-
-        SubscribeLocalEvent<CheatDeathComponent, ExaminedEvent>(OnExamined);
-
-        SubscribeLocalEvent<CheatDeathComponent, DelayedDeathEvent>(OnDelayedDeath);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(Entity<CheatDeathComponent> ent, ref MapInitEvent args) =>
         _actionsSystem.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.ActionCheatDeath);
 
+    [SubscribeLocalEvent]
     private void OnRemoval(Entity<CheatDeathComponent> ent, ref ComponentRemove args) =>
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<CheatDeathComponent> ent, ref ExaminedEvent args)
     {
         if (args.Examined != args.Examiner)
@@ -71,6 +60,7 @@ public sealed partial class CheatDeathSystem : EntitySystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnDelayedDeath(Entity<CheatDeathComponent> ent, ref DelayedDeathEvent args)
     {
         if (args.PreventRevive)
@@ -78,6 +68,7 @@ public sealed partial class CheatDeathSystem : EntitySystem
     }
 
 
+    [SubscribeLocalEvent]
     private void OnDeathCheatAttempt(Entity<CheatDeathComponent> ent, ref CheatDeathEvent args)
     {
         if (args.Handled)

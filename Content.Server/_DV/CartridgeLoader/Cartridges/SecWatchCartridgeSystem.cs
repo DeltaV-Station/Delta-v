@@ -1,10 +1,11 @@
 using Content.Server.Station.Systems;
-using Content.Server.StationRecords;
-using Content.Server.StationRecords.Systems;
+using Content.Shared.StationRecords.Systems;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.CriminalRecords;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
+using Content.Shared.StationRecords.Events;
 
 namespace Content.Server.CartridgeLoader.Cartridges;
 
@@ -14,16 +15,8 @@ public sealed partial class SecWatchCartridgeSystem : EntitySystem
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private StationSystem _station = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RecordModifiedEvent>(OnRecordModified);
-
-        SubscribeLocalEvent<SecWatchCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-    }
-
-    private void OnRecordModified(RecordModifiedEvent args)
+    [SubscribeLocalEvent]
+    private void OnRecordModified(ref RecordModifiedEvent args)
     {
         // when a record is modified update the ui of every loaded cartridge tuned to the same station
         var query = EntityQueryEnumerator<SecWatchCartridgeComponent, CartridgeComponent>();
@@ -36,6 +29,7 @@ public sealed partial class SecWatchCartridgeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUiReady(Entity<SecWatchCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
         UpdateUI(ent, args.Loader);
@@ -54,7 +48,7 @@ public sealed partial class SecWatchCartridgeSystem : EntitySystem
         station = ent.Comp.Station.Value;
 
         var entries = new List<SecWatchEntry>();
-        foreach (var (id, criminal) in _records.GetRecordsOfType<CriminalRecord>(station, records))
+        foreach (var (id, criminal) in _records.GetRecordsOfType<CriminalRecord>((station, records)))
         {
             if (!ent.Comp.Statuses.Contains(criminal.Status))
                 continue;
@@ -63,7 +57,6 @@ public sealed partial class SecWatchCartridgeSystem : EntitySystem
             if (!_records.TryGetRecord<GeneralStationRecord>(key, out var general, records))
                 continue;
 
-            var status = criminal.Status;
             entries.Add(new SecWatchEntry(general.Name, general.JobTitle, criminal.Status, criminal.Reason));
         }
 

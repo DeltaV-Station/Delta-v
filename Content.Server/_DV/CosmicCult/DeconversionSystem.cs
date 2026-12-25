@@ -1,5 +1,4 @@
 using Content.Server._DV.CosmicCult.Components;
-using Content.Server.Bible.Components;
 using Content.Server.EUI;
 using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
@@ -39,15 +38,7 @@ public sealed partial class DeconversionSystem : EntitySystem
     [Dependency] private EuiManager _euiMan = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicCenserComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<CosmicCenserTargetComponent, CleanseOnDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<CleanseCultComponent, ComponentInit>(OnCompInit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCompInit(Entity<CleanseCultComponent> uid, ref ComponentInit args)
     {
         _jittering.DoJitter(uid.Owner, uid.Comp.CleanseDuration, true, 5, 20);
@@ -69,6 +60,7 @@ public sealed partial class DeconversionSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<CosmicCenserComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Handled || args.Target is not {} target || !HasComp<CosmicCenserTargetComponent>(target) || _mobState.IsIncapacitated(target))
@@ -84,6 +76,7 @@ public sealed partial class DeconversionSystem : EntitySystem
             out _);
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<CosmicCenserTargetComponent> uid, ref CleanseOnDoAfterEvent args)
     {
         var target = args.Args.Target;

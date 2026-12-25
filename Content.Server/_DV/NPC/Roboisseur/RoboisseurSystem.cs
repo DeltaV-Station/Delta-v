@@ -25,13 +25,10 @@ namespace Content.Server.Roboisseur.Roboisseur
         {
             base.Initialize();
 
-
-            SubscribeLocalEvent<RoboisseurComponent, ComponentInit>(OnInit);
-            SubscribeLocalEvent<RoboisseurComponent, InteractHandEvent>(OnInteractHand);
-            SubscribeLocalEvent<RoboisseurComponent, InteractUsingEvent>(OnInteractUsing);
         }
 
 
+        [SubscribeLocalEvent]
         private void OnInit(EntityUid uid, RoboisseurComponent component, ComponentInit args)
         {
             NextItem(component);
@@ -42,7 +39,8 @@ namespace Content.Server.Roboisseur.Roboisseur
             base.Update(frameTime);
 
 
-            foreach (var roboisseur in EntityQuery<RoboisseurComponent>())
+            var query = EntityQueryEnumerator<RoboisseurComponent>();
+            while (query.MoveNext(out var uid, out var roboisseur))
             {
                 roboisseur.Accumulator += frameTime;
                 roboisseur.BarkAccumulator += frameTime;
@@ -57,7 +55,7 @@ namespace Content.Server.Roboisseur.Roboisseur
                     }
                     else if (CheckTier(roboisseur.DesiredPrototype.ID, roboisseur) > 2)
                         message = Loc.GetString(_random.Pick(roboisseur.DemandMessagesTier2), ("item", roboisseur.DesiredPrototype.Name));
-                    _chat.TrySendInGameICMessage(roboisseur.Owner, message, InGameICChatType.Speak, true);
+                    _chat.TrySendInGameICMessage(uid, message, InGameICChatType.Speak, true);
                 }
 
                 if (roboisseur.Accumulator >= roboisseur.ResetTime.TotalSeconds)
@@ -85,6 +83,7 @@ namespace Content.Server.Roboisseur.Roboisseur
             return;
         }
 
+        [SubscribeLocalEvent]
         private void OnInteractHand(EntityUid uid, RoboisseurComponent component, InteractHandEvent args)
         {
             if (!TryComp<ActorComponent>(args.User, out var actor))
@@ -99,9 +98,10 @@ namespace Content.Server.Roboisseur.Roboisseur
             if (CheckTier(component.DesiredPrototype.ID, component) > 1)
                 message = Loc.GetString(_random.Pick(component.DemandMessagesTier2), ("item", component.DesiredPrototype.Name));
 
-            _chat.TrySendInGameICMessage(component.Owner, message, InGameICChatType.Speak, true);
+            _chat.TrySendInGameICMessage(uid, message, InGameICChatType.Speak, true);
         }
 
+        [SubscribeLocalEvent]
         private void OnInteractUsing(EntityUid uid, RoboisseurComponent component, InteractUsingEvent args)
         {
             if (HasComp<MobStateComponent>(args.Used) ||

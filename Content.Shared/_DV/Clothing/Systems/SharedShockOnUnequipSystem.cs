@@ -3,15 +3,10 @@ using Content.Shared.Examine;
 
 namespace Content.Shared._DV.Clothing.Systems;
 
-public abstract class SharedShockOnUnequipSystem : EntitySystem
+public abstract partial class SharedShockOnUnequipSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<ShockOnUnequipComponent, ExaminedEvent>(OnExamined);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<ShockOnUnequipComponent> selfUnremovableClothing, ref ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString("shock-on-unequip-examine"));

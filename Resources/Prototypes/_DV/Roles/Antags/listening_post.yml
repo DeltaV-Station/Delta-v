@@ -30,7 +30,9 @@
     keepGender: true
   - type: RandomMetadata
     nameSegments:
-    - NamesDeathCommando
+    - NamesDeathCommandoFirst
+    - NamesDeathCommandoLast
+    nameFormat: name-format-standard
   - type: AutoImplant
     implants:
     - DeathAcidifierImplant

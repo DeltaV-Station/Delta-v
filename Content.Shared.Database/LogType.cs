@@ -488,6 +488,11 @@ public enum LogType
     Connection = 104,
 
     /// <summary>
+    /// Silicon law changes.
+    /// </summary>
+    SiliconLaw = 105,
+
+    /// <summary>
     /// Delta V - RMC Pose port
     /// </summary>
     RMCSetPose= 10000,

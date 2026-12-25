@@ -25,9 +25,6 @@ public sealed partial class DockingConsoleSystem : SharedDockingConsoleSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DockEvent>(OnDock);
-        SubscribeLocalEvent<UndockEvent>(OnUndock);
-
         Subs.BuiEvents<DockingConsoleComponent>(DockingConsoleUiKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>(OnOpened);
@@ -35,11 +32,13 @@ public sealed partial class DockingConsoleSystem : SharedDockingConsoleSystem
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnDock(DockEvent args)
     {
         UpdateConsoles(args.GridAUid, args.GridBUid);
     }
 
+    [SubscribeLocalEvent]
     private void OnUndock(UndockEvent args)
     {
         UpdateConsoles(args.GridAUid, args.GridBUid);

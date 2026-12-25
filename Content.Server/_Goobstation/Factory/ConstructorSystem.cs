@@ -17,13 +17,7 @@ public sealed partial class ConstructorSystem : SharedConstructorSystem
 
     [Dependency] private EntityQuery<ActiveDoAfterComponent> _activeQuery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ConstructorComponent, MachineStartedEvent>(OnStarted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStarted(Entity<ConstructorComponent> ent, ref MachineStartedEvent args)
     {
         // can't start if it's already building something

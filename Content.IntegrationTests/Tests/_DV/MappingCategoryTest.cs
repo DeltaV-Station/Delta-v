@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._DV.Mapping;
 using Robust.Shared.ContentPack;
@@ -5,6 +7,8 @@ using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Log;
+using Robust.Shared.Map.Events;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Serialization.Markdown.Value;
 using Robust.Shared.Utility;
@@ -41,7 +45,6 @@ public sealed class MappingCategoryTest : GameTest
                         path.StartsWith("/Maps/Shuttles/AdminSpawn", StringComparison.Ordinal))
                         continue;
 
-                    // don't parsse this twice and reuse the already parsed YAML for loading
                     if (!mapLoader.TryReadFile(map, out var data))
                     {
                         Assert.Fail($"Failed to read map file {path}");
@@ -61,6 +64,12 @@ public sealed class MappingCategoryTest : GameTest
                         continue;
                     }
 
+                    // loading every single map takes minutes and PostMapInitTest already checks that they load
+                    // so only do it when something in the file could actually break the rules
+                    var allowed = catSys.GetAllowedCategories(path);
+                    if (!CouldBreakRules(data, path, allowed, catSys))
+                        continue;
+
                     // only grids and other non-map files need a destination map
                     EntityUid? destination = null;
                     var opts = new MapLoadOptions();
@@ -70,14 +79,13 @@ public sealed class MappingCategoryTest : GameTest
                         opts.MergeMap = mapId;
                     }
 
-                    if (!mapLoader.TryLoadGeneric(data, path, out var result, opts))
+                    if (!mapLoader.TryLoadGeneric(map, out var result, opts))
                     {
                         SEntMan.DeleteEntity(destination);
                         Assert.Fail($"Failed to load map {path}");
                         continue;
                     }
 
-                    var allowed = catSys.GetAllowedCategories(path);
                     var query = SEntMan.EntityQueryEnumerator<MappingCategoriesComponent>();
                     while (query.MoveNext(out var uid, out var comp))
                     {
@@ -96,5 +104,50 @@ public sealed class MappingCategoryTest : GameTest
         });
 
         await Server.WaitRunTicks(1);
+    }
+
+    /// <summary>
+    /// Checks the entities in a map file without spawning them.
+    /// Can give false positives, since some categories are ignored inside containers and that needs a loaded map.
+    /// </summary>
+    /// <remarks>
+    /// The deserializer strips components out of the data, so it can't be reused for loading after this.
+    /// </remarks>
+    private bool CouldBreakRules(
+        MappingDataNode data,
+        string path,
+        HashSet<ProtoId<MappingCategoryPrototype>> allowed,
+        MappingCategoriesSystem catSys)
+    {
+        // same thing the map loader does, applies prototype migrations
+        var ev = new BeforeEntityReadEvent();
+        SEntMan.EventBus.RaiseEvent(EventSource.Local, ev);
+
+        var reader = new EntityDeserializer(SEntMan.EntitySysManager.DependencyCollection,
+            data,
+            DeserializationOptions.Default,
+            ev.RenamedPrototypes,
+            ev.DeletedPrototypes);
+
+        if (!reader.TryProcessData())
+        {
+            Assert.Fail($"Failed to process map {path}");
+            return false;
+        }
+
+        var compName = SEntMan.ComponentFactory.GetComponentName<MappingCategoriesComponent>();
+        foreach (var (id, ents) in reader.Prototypes)
+        {
+            // someone added or changed the component on the map itself
+            if (ents.Any(ent => ent.Components?.ContainsKey(compName) == true))
+                return true;
+
+            if (SProtoMan.TryIndex<EntityPrototype>(id, out var proto) &&
+                proto.TryComp<MappingCategoriesComponent>(out var comp, SEntMan.ComponentFactory) &&
+                !catSys.AllAllowed(comp, allowed))
+                return true;
+        }
+
+        return false;
     }
 }

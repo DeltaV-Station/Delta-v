@@ -7,13 +7,8 @@ namespace Content.Server._DV.Overlays;
 
 public sealed partial class NightVisionSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<NightVisionComponent, FlashAttemptEvent>(OnFlashAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnFlashAttempt(Entity<NightVisionComponent> ent, ref FlashAttemptEvent args)
     {
         if (!ent.Comp.IsActive)

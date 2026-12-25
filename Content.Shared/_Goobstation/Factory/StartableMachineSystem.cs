@@ -18,14 +18,6 @@ public sealed partial class StartableMachineSystem : EntitySystem
 
     [Dependency] private EntityQuery<StartableMachineComponent> _query = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<StartableMachineComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<StartableMachineComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
-
     public override void Update(float frameTime)
     {
         var query = EntityQueryEnumerator<StartableMachineComponent>();
@@ -39,12 +31,14 @@ public sealed partial class StartableMachineSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<StartableMachineComponent> ent, ref ComponentInit args)
     {
         _device.EnsureSinkPorts(ent, ent.Comp.StartPort, ent.Comp.AutoStartPort);
         _device.EnsureSourcePorts(ent, ent.Comp.StartedPort, ent.Comp.CompletedPort, ent.Comp.FailedPort);
     }
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<StartableMachineComponent> ent, ref SignalReceivedEvent args)
     {
         if (args.Port == ent.Comp.StartPort)

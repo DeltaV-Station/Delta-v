@@ -20,8 +20,6 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<ESScreenshakeComponent, GetEyeOffsetEvent>(OnGetEyeOffset);
-        SubscribeLocalEvent<ESScreenshakeComponent, ESGetEyeRotationEvent>(OnGetEyeRotation);
 
         _config.OnValueChanged(DCCVars.EsScreenshakeDisabled, OnDisabledChanged, true); // DeltaV
     }
@@ -30,6 +28,7 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
         _disabled = obj;
     }
 
+    [SubscribeLocalEvent]
     private void OnGetEyeOffset(Entity<ESScreenshakeComponent> ent, ref GetEyeOffsetEvent args)
     {
         if (!TryComp<EyeComponent>(ent, out var eye) || _disabled) // DeltaV - check if disabled
@@ -66,6 +65,7 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
         args.Offset += accumulatedOffset;
     }
 
+    [SubscribeLocalEvent]
     private void OnGetEyeRotation(Entity<ESScreenshakeComponent> ent, ref ESGetEyeRotationEvent args)
     {
         if (!TryComp<EyeComponent>(ent, out var eye) || _disabled) // DeltaV - check if disabled

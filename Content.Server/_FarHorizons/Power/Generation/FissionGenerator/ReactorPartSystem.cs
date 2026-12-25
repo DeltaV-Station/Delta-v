@@ -65,14 +65,8 @@ public sealed partial class ReactorPartSystem : SharedReactorPartSystem
     private float _accumulator = 0f;
 
     #region Item Methods
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<ReactorPartComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<ReactorPartComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<ReactorPartComponent, IngestedEvent>(OnIngest);
-    }
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, ReactorPartComponent component, ref MapInitEvent args)
     {
         var radvalue = (component.Properties.Radioactivity * 0.1f) + (component.Properties.NeutronRadioactivity * 0.15f) + (component.Properties.FissileIsotopes * 0.125f);
@@ -91,6 +85,7 @@ public sealed partial class ReactorPartSystem : SharedReactorPartSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<ReactorPartComponent> ent, ref ExaminedEvent args)
     {
         var comp = ent.Comp;
@@ -150,6 +145,7 @@ public sealed partial class ReactorPartSystem : SharedReactorPartSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnIngest(Entity<ReactorPartComponent> ent, ref IngestedEvent args)
     {
         var comp = ent.Comp;

@@ -10,12 +10,9 @@ public abstract partial class SharedPsionicSystem
 {
     private void InitializeDetection()
     {
-        SubscribeLocalEvent<PsionicComponent, PsionicPowerUsedEvent>(OnPowerUsed);
-
-        SubscribeLocalEvent<PsionicPowerDetectorComponent, ClothingGotEquippedEvent>(OnGrantingClothingEquipped);
-        SubscribeLocalEvent<PsionicPowerDetectorComponent, ClothingGotUnequippedEvent>(OnGrantingClothingUnequipped);
     }
 
+    [SubscribeLocalEvent]
     private void OnGrantingClothingEquipped(Entity<PsionicPowerDetectorComponent> detector, ref ClothingGotEquippedEvent args)
     {
         if (!PotentialQuery.HasComp(args.Wearer)) // IPCs and non-player organics shouldn't be able to use abilities.
@@ -25,12 +22,14 @@ public abstract partial class SharedPsionicSystem
         Dirty(detector);
     }
 
+    [SubscribeLocalEvent]
     private void OnGrantingClothingUnequipped(Entity<PsionicPowerDetectorComponent> detector, ref ClothingGotUnequippedEvent args)
     {
         detector.Comp.Wearer = null;
         Dirty(detector);
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerUsed(Entity<PsionicComponent> psionic, ref PsionicPowerUsedEvent args)
     {
         var coords = Transform(args.User).Coordinates;

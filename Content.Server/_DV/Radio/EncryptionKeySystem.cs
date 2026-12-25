@@ -10,13 +10,8 @@ public sealed partial class EncryptionKeySystem : EntitySystem
     [Dependency] private CloningSystem _clone = default!;
     [Dependency] private ContainerSystem _container = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<EncryptionKeyHolderComponent, CloningEvent>(OnClone);
-    }
-
     // This is basically just for IPCs
+    [SubscribeLocalEvent]
     public void OnClone(Entity<EncryptionKeyHolderComponent> keyHolder, ref CloningEvent args)
     {
         if (!args.Settings.CopyInternalStorage)

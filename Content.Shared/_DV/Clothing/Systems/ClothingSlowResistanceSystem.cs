@@ -8,22 +8,16 @@ public sealed partial class ClothingSlowResistanceSystem : EntitySystem
 {
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ClothingSlowResistanceComponent, ModifyClothingSlowdownEvent>(OnModifyClothingSlowdown);
-    }
-
     public void SetModifier(Entity<ClothingSlowResistanceComponent?> ent, float modifier)
     {
         ent.Comp ??= EnsureComp<ClothingSlowResistanceComponent>(ent);
         ent.Comp.Modifier = modifier;
         Dirty(ent, ent.Comp);
 
-        _movementSpeed.RefreshMovementSpeedModifiers(ent);
+        _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void OnModifyClothingSlowdown(Entity<ClothingSlowResistanceComponent> ent, ref ModifyClothingSlowdownEvent args)
     {
         var modifier = ent.Comp.Modifier;

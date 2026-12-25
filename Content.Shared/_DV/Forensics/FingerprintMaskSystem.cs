@@ -4,15 +4,10 @@ using Content.Shared.Inventory;
 
 namespace Content.Shared._DV.Forensics;
 
-public sealed class FingerprintMaskSystem : EntitySystem
+public sealed partial class FingerprintMaskSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<FingerprintMaskComponent, InventoryRelayedEvent<TryAccessFingerprintEvent>>(OnTryAccessFingerprint);
-    }
-
+    [SubscribeLocalEvent]
     private void OnTryAccessFingerprint(Entity<FingerprintMaskComponent> ent, ref InventoryRelayedEvent<TryAccessFingerprintEvent> args)
     {
         if (args.Args.Cancelled)

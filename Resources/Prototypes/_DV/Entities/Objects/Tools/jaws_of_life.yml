@@ -18,6 +18,9 @@
       sprite:
         sprite: _DV/Objects/Tools/emergency_jaws_of_life.rsi
         state: jaws_pry
-      useSound: /Audio/Items/jaws_pry.ogg
+      useSound: !type:SoundPathSpecifier
+        path: /Audio/Items/jaws_pry.ogg
+        params:
+          volume: -2
   - type: PryingRequiresPower
     powerCost: 144 # 5 uses from medium power cell

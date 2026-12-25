@@ -2,7 +2,8 @@ using Content.Shared._DV.MedicalRecords;
 using Content.Shared.Access.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.StationRecords;
-using Content.Server.StationRecords.Systems;
+using Content.Shared.StationRecords.Events;
+using Content.Shared.StationRecords.Systems;
 using Content.Server.Access.Systems;
 using Content.Shared.Access.Components;
 using Robust.Shared.Timing;
@@ -17,14 +18,8 @@ public sealed partial class MedicalRecordsSystem : SharedMedicalRecordsSystem
     [Dependency] private IdCardSystem _idCard = default!;
     private static readonly TimeSpan ExpirationTime = TimeSpan.FromMinutes(5);
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AfterGeneralRecordCreatedEvent>(OnGeneralRecordCreated);
-    }
-
-    private void OnGeneralRecordCreated(AfterGeneralRecordCreatedEvent evt)
+    [SubscribeLocalEvent]
+    private void OnGeneralRecordCreated(ref GeneralRecordCreatedEvent evt)
     {
         _records.AddRecordEntry(evt.Key, new MedicalRecord());
         _records.Synchronize(evt.Key);

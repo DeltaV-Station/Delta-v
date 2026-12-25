@@ -3,6 +3,13 @@
   name: species-name-feroxi
   roundStart: true
   prototype: MobFeroxi
+  defaultSoundsBySex:
+  - MaleFeroxi
+  - FemaleFeroxi
+  - MaleFeroxi
+  voices:
+  - MaleFeroxi
+  - FemaleFeroxi
   defaultSkinTone: "#8DB9D6"
   dollPrototype: AppearanceFeroxi
   skinColoration: Hues

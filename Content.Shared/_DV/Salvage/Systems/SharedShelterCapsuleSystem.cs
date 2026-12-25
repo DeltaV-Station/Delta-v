@@ -14,13 +14,6 @@ public abstract partial class SharedShelterCapsuleSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ShelterCapsuleComponent, UseInHandEvent>(OnUse);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -50,6 +43,7 @@ public abstract partial class SharedShelterCapsuleSystem : EntitySystem
         return null;
     }
 
+    [SubscribeLocalEvent]
     private void OnUse(Entity<ShelterCapsuleComponent> ent, ref UseInHandEvent args)
     {
         if (args.Handled || ent.Comp.NextSpawn != null)
@@ -58,7 +52,7 @@ public abstract partial class SharedShelterCapsuleSystem : EntitySystem
         args.Handled = true;
 
         var msg = Loc.GetString("shelter-capsule-warning", ("capsule", ent));
-        _popup.PopupPredicted(msg, ent, args.User, PopupType.LargeCaution);
+        _popup.PopupEntity(msg, ent, PopupType.LargeCaution);
 
         ent.Comp.User = args.User;
         ent.Comp.NextSpawn = _timing.CurTime + ent.Comp.Delay;

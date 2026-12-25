@@ -8,9 +8,9 @@ public abstract partial class SharedRMCEffectSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<EffectAlphaAnimationComponent, MapInitEvent>(OnAlphaAnimationMapInit);
     }
 
+    [SubscribeLocalEvent]
     private void OnAlphaAnimationMapInit(Entity<EffectAlphaAnimationComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.SpawnedAt = _timing.CurTime;

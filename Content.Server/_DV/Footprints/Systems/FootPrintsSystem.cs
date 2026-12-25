@@ -14,7 +14,7 @@ namespace Content.Server._DV.Footprints.Systems;
 // TODO: If upstream ever adds prediction to SharedDecalSystem, move this to Shared and implement footprint prediction
 public sealed partial class FootPrintsSystem : EntitySystem
 {
-    [Dependency] private IMapManager _map = default!;
+    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private DecalSystem _decalSystem = default!;
     [Dependency] private SharedFlightSystem _flight = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -29,13 +29,7 @@ public sealed partial class FootPrintsSystem : EntitySystem
     // CrayonSystem uses a hardcoded offset of [-0.5, -0.5] for clicks
     private static readonly Vector2 BaseDecalOffset = new(-0.5f, -0.5f);
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FootPrintsComponent, MoveEvent>(OnMove);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMove(Entity<FootPrintsComponent> ent, ref MoveEvent args)
     {
         if (ent.Comp.PrintsColor.A <= 0f)

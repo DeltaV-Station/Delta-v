@@ -17,13 +17,6 @@ public sealed partial class PsionicRegenerationPowerSystem : BasePsionicPowerSys
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private SharedBloodstreamSystem _bloodstreamSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PsionicRegenerationPowerComponent, PsionicRegenerationDoAfterEvent>(OnDoAfter);
-    }
-
     protected override void OnPowerUsed(Entity<PsionicRegenerationPowerComponent> psionic, ref PsionicRegenerationPowerActionEvent args)
     {
         var ev = new PsionicRegenerationDoAfterEvent(Timing.CurTime);
@@ -35,8 +28,7 @@ public sealed partial class PsionicRegenerationPowerSystem : BasePsionicPowerSys
 
         psionic.Comp.SaveDoAfterId(doAfterId.Value);
 
-        Popup.PopupPredicted(Loc.GetString("psionic-regeneration-begin", ("entity", performer)),
-            performer,
+        Popup.PopupEntity(Loc.GetString("psionic-regeneration-begin", ("entity", performer)),
             performer,
             PopupType.Medium);
 
@@ -44,6 +36,7 @@ public sealed partial class PsionicRegenerationPowerSystem : BasePsionicPowerSys
         AfterPowerUsed(psionic, args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<PsionicRegenerationPowerComponent> psionic, ref PsionicRegenerationDoAfterEvent args)
     {
         if (args.Handled)

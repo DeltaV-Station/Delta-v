@@ -13,14 +13,6 @@ public sealed partial class UnborgableSystem : EntitySystem
 {
     [Dependency] private BodySystem _body = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<UnborgableComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<UnborgableComponent, ExaminedEvent>(OnExamined);
-    }
-
     /// <summary>
     /// Returns true if a mob's brain has <see cref="UnborgableComponent"/>.
     /// </summary>
@@ -38,6 +30,7 @@ public sealed partial class UnborgableSystem : EntitySystem
         return false;
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<UnborgableComponent> ent, ref MapInitEvent args)
     {
         if (!TryComp<BodyComponent>(ent, out var body))
@@ -47,6 +40,7 @@ public sealed partial class UnborgableSystem : EntitySystem
         _body.RelayEvent((ent, body), ref ev);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<UnborgableComponent> ent, ref ExaminedEvent args)
     {
         // need a health analyzer to see if someone can't be borged, can't just look at them and know

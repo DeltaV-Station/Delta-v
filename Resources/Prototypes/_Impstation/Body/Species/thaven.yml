@@ -167,10 +167,7 @@
   - type: TypingIndicator
     proto: Thaven # DeltaV - unique typing indicator
   - type: Vocal
-    sounds:
-      Male: MaleThaven
-      Female: FemaleThaven
-      Unsexed: UnisexThaven
+    emoteSounds: MaleThaven
   - type: Speech
     speechSounds: Alto
   - type: UserInterface

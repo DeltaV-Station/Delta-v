@@ -9,17 +9,8 @@ namespace Content.Shared._ES.Sparks;
 
 public sealed partial class ESSparksSystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<ESSparkOnHitComponent, DamageChangedEvent>(OnDamaged);
-        SubscribeLocalEvent<ESSparkOnItemToggleComponent, ItemToggledEvent>(OnItemToggled);
-        SubscribeLocalEvent<ESSparkOnProjectileHitComponent, ProjectileHitEvent>(OnProjectileHit);
-        SubscribeLocalEvent<ESSparkOnDespawnComponent, TimedDespawnEvent>(OnDespawn);
-        SubscribeLocalEvent<ESSparkOnTriggerComponent, TriggerEvent>(OnTrigger);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDamaged(Entity<ESSparkOnHitComponent> ent, ref DamageChangedEvent args)
     {
         if (args.DamageDelta is null)
@@ -31,6 +22,7 @@ public sealed partial class ESSparksSystem
         DoSparks(ent, user: args.Origin);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemToggled(Entity<ESSparkOnItemToggleComponent> ent, ref ItemToggledEvent args)
     {
         if (args.Activated != ent.Comp.ActivatedSpark)
@@ -38,16 +30,19 @@ public sealed partial class ESSparksSystem
         DoSparks(ent, user: args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnProjectileHit(Entity<ESSparkOnProjectileHitComponent> ent, ref ProjectileHitEvent args)
     {
         DoSparks(ent, args.Shooter);
     }
 
+    [SubscribeLocalEvent]
     private void OnDespawn(Entity<ESSparkOnDespawnComponent> ent, ref TimedDespawnEvent args)
     {
         DoSparks(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnTrigger(Entity<ESSparkOnTriggerComponent> ent, ref TriggerEvent args)
     {
         DoSparks(ent);

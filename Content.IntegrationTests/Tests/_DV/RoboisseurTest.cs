@@ -34,7 +34,7 @@ public sealed class RoboisseurTest : GameTest
         foreach (var id in protos)
         {
             var proto = SProtoMan.Index(id);
-            var isItem = proto.TryGetComponent<ItemComponent>(out _, SEntMan.ComponentFactory);
+            var isItem = proto.TryComp<ItemComponent>(out _, SEntMan.ComponentFactory);
             Assert.That(isItem, $"Roboisseur can request non-item {id}");
         }
     }

@@ -7,7 +7,7 @@
   suffix: Control, Oxygen Content
   components:
   - type: Label
-    currentLabel: gas-pipe-sensor-control-oxygen
+    localizedLabel: gas-pipe-sensor-control-oxygen
   - type: AtmosMonitor
     temperatureThresholdId: ignore
     pressureThresholdId: ignore
@@ -28,7 +28,7 @@
   suffix: Control, Nitrogen Content
   components:
   - type: Label
-    currentLabel: gas-pipe-sensor-control-nitrogen
+    localizedLabel: gas-pipe-sensor-control-nitrogen
   - type: AtmosMonitor
     temperatureThresholdId: ignore
     pressureThresholdId: ignore
@@ -49,7 +49,7 @@
   suffix: Control, Overpressure
   components:
   - type: Label
-    currentLabel: gas-pipe-sensor-control-overpressure
+    localizedLabel: gas-pipe-sensor-control-overpressure
   - type: AtmosMonitor
     temperatureThresholdId: ignore
     pressureThresholdId: controlOverpressure
@@ -71,7 +71,7 @@
   suffix: Elegance, Snow Exhibit Distro
   components:
   - type: Label
-    currentLabel: gas-pipe-sensor-elegance-snow-distro
+    localizedLabel: gas-pipe-sensor-elegance-snow-distro
 
 - type: entity
   parent: GasPipeSensor
@@ -79,4 +79,4 @@
   suffix: Elegance, Snow Exhibit Waste
   components:
   - type: Label
-    currentLabel: gas-pipe-sensor-elegance-snow-waste
+    localizedLabel: gas-pipe-sensor-elegance-snow-waste

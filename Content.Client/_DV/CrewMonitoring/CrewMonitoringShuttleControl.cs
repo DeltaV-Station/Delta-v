@@ -15,7 +15,7 @@ namespace Content.Client._DV.CrewMonitoring;
 
 public sealed partial class CrewMonitoringShuttleControl : BaseShuttleControl
 {
-    [Dependency] private IMapManager _mapManager = default!;
+    private readonly SharedMapSystem _maps;
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _transform;
 
@@ -26,6 +26,7 @@ public sealed partial class CrewMonitoringShuttleControl : BaseShuttleControl
 
     public CrewMonitoringShuttleControl() : base(64f, 256f, 256f)
     {
+        _maps = EntManager.System<SharedMapSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _transform = EntManager.System<SharedTransformSystem>();
     }
@@ -64,7 +65,7 @@ public sealed partial class CrewMonitoringShuttleControl : BaseShuttleControl
         var viewAABB = viewBounds.CalcBoundingBox();
 
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
+        _maps.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
 
         foreach (var grid in _grids)
         {

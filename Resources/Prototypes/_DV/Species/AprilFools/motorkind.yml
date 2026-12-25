@@ -3,6 +3,13 @@
   name: species-name-motorkind
   roundStart: true
   prototype: MobMotorkind
+  defaultSoundsBySex:
+  - MaleMotorkind
+  - FemaleMotorkind
+  - MaleMotorkind
+  voices:
+  - MaleMotorkind
+  - FemaleMotorkind
   defaultSkinTone: "#cdb369"
   dollPrototype: AppearanceMotorkind
   skinColoration: Hues

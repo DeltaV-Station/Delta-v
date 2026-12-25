@@ -3,17 +3,14 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._ES.Physics.PreventCollide;
 
-public sealed class ESPreventCollideSystem : EntitySystem
+public sealed partial class ESPreventCollideSystem : EntitySystem
 {
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<ESPreventCollideComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<ESPreventCollideMarkerComponent, ComponentShutdown>(OnMarkerShutdown);
-
-        SubscribeLocalEvent<ESPreventCollideComponent, PreventCollideEvent>(OnPreventCollide);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<ESPreventCollideComponent> ent, ref ComponentShutdown args)
     {
         foreach (var uid in ent.Comp.Entities)
@@ -33,6 +30,7 @@ public sealed class ESPreventCollideSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMarkerShutdown(Entity<ESPreventCollideMarkerComponent> ent, ref ComponentShutdown args)
     {
         foreach (var uid in ent.Comp.Entities)
@@ -52,6 +50,7 @@ public sealed class ESPreventCollideSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPreventCollide(Entity<ESPreventCollideComponent> ent, ref PreventCollideEvent args)
     {
         if (args.Cancelled)

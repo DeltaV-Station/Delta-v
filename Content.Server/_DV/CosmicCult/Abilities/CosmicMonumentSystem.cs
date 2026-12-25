@@ -28,14 +28,6 @@ public sealed partial class CosmicMonumentSystem : EntitySystem
     private static readonly EntProtoId MonumentCosmicCultMoveEnd = "MonumentCosmicCultMoveEnd";
     private static readonly EntProtoId MonumentCosmicCultMoveStart = "MonumentCosmicCultMoveStart";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicCultLeadComponent, EventCosmicPlaceMonument>(OnCosmicPlaceMonument);
-        SubscribeLocalEvent<CosmicCultLeadComponent, EventCosmicMoveMonument>(OnCosmicMoveMonument);
-    }
-
     //todo attack this with a debugger at some point, it seems to un-prime before it should sometimes?
     //no idea why, might be something to do with verifying placement inside the action's execution instead of in an attemptEvent beforehand?
     //yeah it is - if the action is primed but fails at this step, then the action becomes un-primed but does not properly go through, requiring it to be primed again
@@ -44,6 +36,7 @@ public sealed partial class CosmicMonumentSystem : EntitySystem
     //I've got the client stuff working well & this works out to making the ghost stay up so long as you consistently try (& fail) to place the monument
     //guess I should ask for specific feedback for this one tiny feature?
     //they never asked for specific feedback for this one tiny feature and I can't be bothered fixing it. If it ain't broke, don't fix it.
+    [SubscribeLocalEvent]
     private void OnCosmicPlaceMonument(Entity<CosmicCultLeadComponent> uid, ref EventCosmicPlaceMonument args)
     {
         if (_cultRule.AssociatedGamerule(uid) is not {} cult)
@@ -65,6 +58,7 @@ public sealed partial class CosmicMonumentSystem : EntitySystem
         _cultRule.TransferCultAssociation(uid, monument);
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicMoveMonument(Entity<CosmicCultLeadComponent> uid, ref EventCosmicMoveMonument args)
     {
         if (_cultRule.AssociatedGamerule(uid) is not {} cult)

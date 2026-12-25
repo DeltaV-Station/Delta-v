@@ -10,13 +10,7 @@ public sealed partial class MailFraudObjectiveSystem : EntitySystem
     [Dependency] private CounterConditionSystem _counterCondition = default!;
     [Dependency] private MindSystem _mind = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MailComponent, MailOpenedEvent>(OnMailOpened);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMailOpened(Entity<MailComponent> ent, ref MailOpenedEvent args)
     {
         if (!args.Fraudulent)

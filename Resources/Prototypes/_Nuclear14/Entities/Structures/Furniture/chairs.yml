@@ -29,6 +29,17 @@
   name: diner chair
   description: A cozy diner chair.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Sprite
     sprite: _Nuclear14/Structures/Furniture/chairs.rsi
     state: diner_chair

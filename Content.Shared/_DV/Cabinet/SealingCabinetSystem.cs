@@ -12,14 +12,7 @@ public sealed partial class SealingCabinetSystem : EntitySystem
     [Dependency] private OpenableSystem _openable = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SealingCabinetComponent, OpenableOpenAttemptEvent>(OnOpenAttempt);
-        SubscribeLocalEvent<SealingCabinetComponent, GotEmaggedEvent>(OnEmagged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnOpenAttempt(Entity<SealingCabinetComponent> ent, ref OpenableOpenAttemptEvent args)
     {
         if (!_cabinet.HasItem(ent.Owner))
@@ -27,9 +20,10 @@ public sealed partial class SealingCabinetSystem : EntitySystem
 
         args.Cancelled = true;
         if (args.User is {} user)
-            _popup.PopupClient(Loc.GetString(ent.Comp.SealedPopup, ("container", ent.Owner)), ent, user);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.SealedPopup, ("container", ent.Owner)), ent, user);
     }
 
+    [SubscribeLocalEvent]
     private void OnEmagged(Entity<SealingCabinetComponent> ent, ref GotEmaggedEvent args)
     {
         if (!ent.Comp.Emaggable)

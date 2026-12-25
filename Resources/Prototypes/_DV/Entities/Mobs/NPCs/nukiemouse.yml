@@ -1,6 +1,6 @@
 - type: entity
   name: nuclear operative mouse
-  parent: [SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionSmall, BaseSlicingRefinable]
+  parent: [SimpleMobBase, MobCombat, DVNodeCrawler, SolutionFood, SolutionSmall, BaseSlicingRefinable, BaseMobDestructible]
   id: MobNukieMouse
   description: A Nuclear Operative... MOUSE?!
   suffix: syndicate
@@ -121,10 +121,7 @@
       types:
         Blunt: 0.1
   - type: Vocal
-    sounds:
-      Male: Mouse
-      Female: Mouse
-      Unsexed: Mouse
+    emoteSounds: Mouse
     wilhelmProbability: 0.01
   - type: MeleeWeapon
     soundHit:

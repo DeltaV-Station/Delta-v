@@ -1,9 +1,12 @@
 - type: entity
-  parent: FireAxeCabinet
+  parent: BaseWallmountCabinetGlass # Not FireAxeCabinet, its 200 threshold would push-inherit (#44644)
   id: SpareIdCabinet
   name: spare id cabinet
   description: There is a small label that reads "For emergency use only".
+  placement:
+    mode: SnapgridCenter
   components:
+  - type: Lock
   - type: Destructible
     thresholds:
     - trigger:

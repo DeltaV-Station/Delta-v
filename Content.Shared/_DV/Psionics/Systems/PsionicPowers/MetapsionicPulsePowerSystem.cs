@@ -31,13 +31,13 @@ public sealed partial class MetapsionicPulsePowerSystem : BasePsionicPowerSystem
             if (!Psionic.CanBeTargeted(target)) // Cannot detect shielded psionics.
                 continue;
 
-            Popup.PopupClient(Loc.GetString("psionic-power-metapsionic-success"), args.Performer, args.Performer, PopupType.LargeCaution);
+            Popup.PopupEntity(Loc.GetString("psionic-power-metapsionic-success"), args.Performer, args.Performer, PopupType.LargeCaution);
             AfterPowerUsed(psionic, args.Performer);
 
             args.Handled = true;
             return;
         }
-        Popup.PopupClient(Loc.GetString("psionic-power-metapsionic-failure"), args.Performer, args.Performer, PopupType.Large);
+        Popup.PopupEntity(Loc.GetString("psionic-power-metapsionic-failure"), args.Performer, args.Performer, PopupType.Large);
         AfterPowerUsed(psionic, args.Performer);
 
         args.Handled = true;

@@ -11,13 +11,7 @@ public sealed partial class MidRoundAntagRule : StationEventSystem<MidRoundAntag
 {
     [Dependency] private SharedTransformSystem _xform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MidRoundAntagRuleComponent, AntagSelectLocationEvent>(OnSelectLocation);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSelectLocation(Entity<MidRoundAntagRuleComponent> ent, ref AntagSelectLocationEvent args)
     {
         if (!TryGetRandomStation(out var station))

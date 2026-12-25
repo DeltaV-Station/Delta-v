@@ -20,9 +20,9 @@ public sealed partial class AnimateArtifactSystem : EntitySystem
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<AnimateArtifactComponent, XenoArtifactActivatedEvent>(OnActivated);
     }
 
+    [SubscribeLocalEvent]
     private void OnActivated(EntityUid uid, AnimateArtifactComponent component, XenoArtifactActivatedEvent args)
     {
         // Get a list of all nearby objects in range

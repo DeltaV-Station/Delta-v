@@ -104,6 +104,7 @@
     minimumPlayers: 25
     maxOccurrences: 1
     duration: null
+    occursDuringRoundEnd: false # no antag ghost roles while an unrecallable evac is inbound, like upstream #42196
   - type: PrecognitionResult
     message: psionic-power-precognition-listening-post-result-message
   - type: RuleGrids
@@ -158,6 +159,7 @@
     reoccurrenceDelay: 5
     minimumPlayers: 15
     earliestStart: 25
+    occursDuringRoundEnd: false # no antag ghost roles while an unrecallable evac is inbound, like upstream #42196
   - type: MidRoundAntagRule
 
 - type: entity
@@ -208,6 +210,7 @@
     reoccurrenceDelay: 30
     duration: null # so it shows up in round end
     maxOccurrences: 1
+    occursDuringRoundEnd: false # no antag ghost roles while an unrecallable evac is inbound, like upstream #42196
   - type: RuleGrids
   - type: LoadMapRule
     gridPath: /Maps/_DV/Shuttles/Event/haibu.yml # was /Maps/_DV/Shuttles/Admin/roboneuroticist_ship.yml

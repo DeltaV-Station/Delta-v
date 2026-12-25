@@ -37,22 +37,19 @@ public abstract partial class SharedInteractorSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<InteractorComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<InteractorComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<InteractorComponent, DoAfterEndedEvent>(OnDoAfterEnded);
         // target entities
-        SubscribeLocalEvent<InteractorComponent, StartCollideEvent>(OnStartCollide);
-        SubscribeLocalEvent<InteractorComponent, EndCollideEvent>(OnEndCollide);
         // hand visuals
         SubscribeLocalEvent<InteractorComponent, EntInsertedIntoContainerMessage>(OnItemModified);
         SubscribeLocalEvent<InteractorComponent, EntRemovedFromContainerMessage>(OnItemModified);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<InteractorComponent> ent, ref ComponentInit args)
     {
         UpdateAppearance(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<InteractorComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -63,6 +60,7 @@ public abstract partial class SharedInteractorSystem : EntitySystem
             : Loc.GetString("robotic-arm-examine-no-filter"));
     }
 
+    [SubscribeLocalEvent]
     private void OnStartCollide(Entity<InteractorComponent> ent, ref StartCollideEvent args)
     {
         // only care about entities in the target area
@@ -86,6 +84,7 @@ public abstract partial class SharedInteractorSystem : EntitySystem
         DirtyField(ent, ent.Comp, nameof(InteractorComponent.TargetEntities));
     }
 
+    [SubscribeLocalEvent]
     private void OnEndCollide(Entity<InteractorComponent> ent, ref EndCollideEvent args)
     {
         // only care about entities leaving the input area
@@ -111,6 +110,7 @@ public abstract partial class SharedInteractorSystem : EntitySystem
         UpdateAppearance(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfterEnded(Entity<InteractorComponent> ent, ref DoAfterEndedEvent args)
     {
         UpdateToolAppearance(ent);

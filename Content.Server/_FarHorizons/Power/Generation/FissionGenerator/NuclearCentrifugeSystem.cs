@@ -25,14 +25,6 @@ public sealed partial class NuclearCentrifugeSystem : EntitySystem
     private float _accumulator = 0f;
     private readonly int _stackSize = 30;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NuclearCentrifugeComponent, InteractUsingEvent>(OnInteract);
-        SubscribeLocalEvent<NuclearCentrifugeComponent, PowerChangedEvent>(OnPowerChange);
-    }
-
     public override void Update(float frameTime)
     {
         _accumulator += frameTime;
@@ -84,6 +76,7 @@ public sealed partial class NuclearCentrifugeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInteract(EntityUid uid, NuclearCentrifugeComponent comp, ref InteractUsingEvent args)
     {
         if (!this.IsPowered(uid, _entityManager))
@@ -116,6 +109,7 @@ public sealed partial class NuclearCentrifugeSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerChange(EntityUid uid, NuclearCentrifugeComponent comp, ref PowerChangedEvent args)
     {
         if(!args.Powered && comp.Processing)

@@ -10,6 +10,12 @@ public sealed partial class CosmicFinaleComponent : Component
     [DataField]
     public FinaleState CurrentState = FinaleState.Unavailable;
 
+    /// <summary>
+    /// When true, the monument's activatable UI can't be opened.
+    /// </summary>
+    [DataField]
+    public bool UiDisabled;
+
     [DataField]
     public bool FinaleDelayStarted = false;
 

@@ -518,6 +518,7 @@
     blacklist:
       components:
       - PowerCell
+      - MobState # DeltaV - arena mob crate can have 6 watchers, those are not laser guns
       # Begin DeltaV Additions - Laser tag gun bounties
       tags:
       - Taser # Stops the bounty from allowing Laser Tag guns

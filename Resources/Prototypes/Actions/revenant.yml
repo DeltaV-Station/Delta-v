@@ -11,9 +11,11 @@
   description: Costs 20 Essence. # DeltaV cost reduced to 20 from 30
   components:
   - type: Action
-    itemIconStyle: NoItem # Imp
-    icon: Interface/Actions/defile.png
     useDelay: 15
+    itemIconStyle: NoItem # Imp
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/defile.png
   - type: InstantAction
     event: !type:RevenantDefileActionEvent
 
@@ -24,9 +26,11 @@
   description: Costs 40 Essence.
   components:
   - type: Action
-    itemIconStyle: NoItem # Imp
-    icon: Interface/Actions/overloadlight.png
     useDelay: 20
+    itemIconStyle: NoItem # Imp
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/overloadlight.png
   - type: InstantAction
     event: !type:RevenantOverloadLightsActionEvent
 
@@ -49,8 +53,10 @@
   description: Costs 60 Essence.
   components:
   - type: Action
-    itemIconStyle: NoItem # Imp
-    icon: Interface/Actions/malfunction.png
     useDelay: 20
+    itemIconStyle: NoItem # Imp
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/malfunction.png
   - type: InstantAction
     event: !type:RevenantMalfunctionActionEvent

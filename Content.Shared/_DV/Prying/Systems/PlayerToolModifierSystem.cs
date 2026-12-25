@@ -5,13 +5,8 @@ namespace Content.Shared._DV.Prying.Systems;
 
 public sealed partial class PlayerToolModifierSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<PlayerToolModifierComponent, GetPryTimeModifierEvent>(OnPry);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPry(Entity<PlayerToolModifierComponent> ent, ref GetPryTimeModifierEvent args)
     {
         args.PryTimeModifier *= ent.Comp.PryTimeMultiplier;

@@ -21,14 +21,7 @@ public sealed partial class CosmicSpireSystem : EntitySystem
     [Dependency] private GasVentScrubberSystem _scrub = default!;
     [Dependency] private TransformSystem _transform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<CosmicSpireComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<CosmicSpireComponent, AtmosDeviceUpdateEvent>(OnDeviceUpdated);
-        SubscribeLocalEvent<CosmicSpireComponent, GasAnalyzerScanEvent>(OnSpireAnalyzed);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(Entity<CosmicSpireComponent> ent, ref AnchorStateChangedEvent args)
     {
         if (args.Anchored)
@@ -47,6 +40,7 @@ public sealed partial class CosmicSpireSystem : EntitySystem
         _lights.SetEnabled(ent, ent.Comp.Enabled);
     }
 
+    [SubscribeLocalEvent]
     private void OnDeviceUpdated(Entity<CosmicSpireComponent> ent, ref AtmosDeviceUpdateEvent args)
     {
         if (!ent.Comp.Enabled)
@@ -88,6 +82,7 @@ public sealed partial class CosmicSpireSystem : EntitySystem
             ent.Comp.Storage);
     }
 
+    [SubscribeLocalEvent]
     private void OnSpireAnalyzed(Entity<CosmicSpireComponent> ent, ref GasAnalyzerScanEvent args)
     {
         args.GasMixtures ??= [];

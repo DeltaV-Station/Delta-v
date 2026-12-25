@@ -24,12 +24,7 @@ public sealed partial class RandomizedCandySystem : EntitySystem
     /// </summary>
     private static readonly string[] MaskedReagents = { "Sugar", "Iron" }; // sugar is obvious and iron is "metallic" :(
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<RandomizedCandyComponent, MapInitEvent>(OnInit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, RandomizedCandyComponent candyComp, MapInitEvent args)
     {
         // pick a random flavor

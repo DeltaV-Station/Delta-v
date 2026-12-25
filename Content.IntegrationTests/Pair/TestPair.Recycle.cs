@@ -34,27 +34,39 @@ public sealed partial class TestPair
 
     protected override async Task Recycle(PairSettings next, TextWriter testOut)
     {
-        // Move to pre-round lobby. Required to toggle dummy ticker on and off
+        // Begin DeltaV Changes - only reset the round once, from wizden #46814 which needs a newer engine for the rest
+        var settings = (PoolSettings) next;
         var gameTicker = Server.System<GameTicker>();
-        if (gameTicker.RunLevel != GameRunLevel.PreRoundLobby)
+        await testOut.WriteLineAsync($"Recycling: {Watch.Elapsed.TotalMilliseconds} ms: Resetting round.");
+
+        if (settings.DummyTicker)
         {
-            await testOut.WriteLineAsync($"Recycling: {Watch.Elapsed.TotalMilliseconds} ms: Restarting round.");
-            Server.CfgMan.SetCVar(CCVars.GameDummyTicker, false);
-            Assert.That(gameTicker.DummyTicker, Is.False);
-            Server.CfgMan.SetCVar(CCVars.GameLobbyEnabled, true);
-            await Server.WaitPost(() => gameTicker.RestartRound());
-            await RunTicksSync(1);
+            await Server.WaitPost(() =>
+            {
+                if (!gameTicker.DummyTicker || gameTicker.RunLevel != GameRunLevel.PreRoundLobby ||
+                    gameTicker.CurrentPreset != null || gameTicker.AllPreviousGameRules.Count != 0)
+                {
+                    // Finish the round before disabling its ticker. Keep the lobby enabled so
+                    // cleanup doesn't start another map that would immediately be dumped and waste time.
+                    Server.CfgMan.SetCVar(CCVars.GameDummyTicker, false);
+                    Server.CfgMan.SetCVar(CCVars.GameLobbyEnabled, true);
+                    gameTicker.RestartRound();
+                }
+                else
+                {
+                    // RestartRound is a NOOP for a dummy ticker.
+                    Server.EntMan.FlushEntities();
+                }
+            });
+            await ApplySettings(next);
         }
+        else
+        {
+            await ApplySettings(next);
+            await Server.WaitPost(gameTicker.RestartRound);
+        }
+        // End DeltaV Changes
 
-        //Apply Cvars
-        await testOut.WriteLineAsync($"Recycling: {Watch.Elapsed.TotalMilliseconds} ms: Setting CVar ");
-        await ApplySettings(next);
-        await RunTicksSync(1);
-
-        // Restart server.
-        await testOut.WriteLineAsync($"Recycling: {Watch.Elapsed.TotalMilliseconds} ms: Restarting server again");
-        await Server.WaitPost(() => Server.EntMan.FlushEntities());
-        await Server.WaitPost(() => gameTicker.RestartRound());
         await RunTicksSync(1);
     }
 

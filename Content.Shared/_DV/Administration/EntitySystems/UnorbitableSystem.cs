@@ -10,12 +10,7 @@ public sealed partial class UnorbitableSystem : EntitySystem
     [Dependency] private FollowerSystem _followerSystem = default!;
     [Dependency] private ISharedAdminManager _admin = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<UnorbitableComponent, ComponentInit>(OnInit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(Entity<UnorbitableComponent> ent, ref ComponentInit args)
     {
         if (!HasComp<FollowedComponent>(ent))

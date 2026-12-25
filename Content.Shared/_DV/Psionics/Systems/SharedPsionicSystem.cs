@@ -21,7 +21,7 @@ public abstract partial class SharedPsionicSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;
-    [Dependency] private SharedStutteringSystem  _stuttering = default!;
+    [Dependency] private StutteringSystem _stuttering = default!;
 
     [Dependency] protected EntityQuery<PotentialPsionicComponent> PotentialQuery = default!;
     [Dependency] protected EntityQuery<PsionicComponent> PsionicQuery = default!;
@@ -67,14 +67,14 @@ public abstract partial class SharedPsionicSystem : EntitySystem
         // If all were removed, remove the psionic component.
         if (!ev.AllRemoved)
         {
-            Popup.PopupClient(Loc.GetString("psionic-partly-mindbrokenpsionic-partly-mindbroken"), psionic, PopupType.Medium);
+            Popup.PopupEntity(Loc.GetString("psionic-partly-mindbroken"), psionic, psionic, PopupType.Medium);
             return;
         }
 
         RemComp<PsionicComponent>(psionic);
         GrantPsionicRoll(psionic.Owner);
 
-        Popup.PopupClient(Loc.GetString("psionic-mindbroken"), psionic, PopupType.Medium);
+        Popup.PopupEntity(Loc.GetString("psionic-mindbroken"), psionic, psionic, PopupType.Medium);
     }
 
     // TODO: Fix prediction issues. When calling from a server side, there is no popups.
@@ -106,7 +106,7 @@ public abstract partial class SharedPsionicSystem : EntitySystem
         if (hasAggressor is { } aggressor)
         {
             var message = Loc.GetString("psionic-cannot-target-shielded");
-            Popup.PopupClient(message, aggressor, aggressor, PopupType.SmallCaution);
+            Popup.PopupEntity(message, aggressor, aggressor, PopupType.SmallCaution);
         }
 
         return !ev.IsShielded;

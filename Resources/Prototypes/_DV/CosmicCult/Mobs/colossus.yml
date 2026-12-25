@@ -1,5 +1,5 @@
 - type: entity
-  parent: [BaseSimpleMob, FlyingMobBase, BaseSlicingRefinable]
+  parent: [BaseSimpleMob, FlyingMobBase, BaseSlicingRefinable, BaseMobDestructible]
   abstract: true
   id: MobCosmicColossusBase
   name: entropic colossus

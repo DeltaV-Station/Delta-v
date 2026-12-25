@@ -1,11 +1,11 @@
 using Content.Server.CriminalRecords.Systems; // DeltaV - i hate this, forward to criminal records console
 using Content.Server.Station.Systems;
-using Content.Server.StationRecords.Systems;
-using Content.Server.StationRecords;
+using Content.Shared.StationRecords.Systems;
 using Content.Shared.CriminalRecords;
 using Content.Shared.CriminalRecords.Components; // DeltaV - i hate this, forward to criminal records console
 using Content.Shared.Security;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
 using Content.Shared._CD.Records;
 using Robust.Server.GameObjects;
 
@@ -167,6 +167,12 @@ public sealed partial class CharacterRecordConsoleSystem : EntitySystem
         {
             StationRecordFilterType.Name =>
                 !nameJob.Contains(filterLowerCaseValue, StringComparison.CurrentCultureIgnoreCase),
+            // Begin DeltaV - job and species filters crashed the server
+            StationRecordFilterType.Job =>
+                !record.JobTitle.Contains(filterLowerCaseValue, StringComparison.CurrentCultureIgnoreCase),
+            StationRecordFilterType.Species =>
+                !record.Species.Contains(filterLowerCaseValue, StringComparison.CurrentCultureIgnoreCase),
+            // End DeltaV - job and species filters crashed the server
             // DeltaV - start of silicon bio filters fix
             StationRecordFilterType.Prints => record.Fingerprint == null
                 || IsFilterWithSomeCodeValue(record.Fingerprint, filterLowerCaseValue),

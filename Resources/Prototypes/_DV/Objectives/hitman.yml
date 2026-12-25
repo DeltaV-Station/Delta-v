@@ -22,11 +22,13 @@
   - type: TargetObjective
     title: objective-condition-teach-person-title
   - type: PickRandomPerson
-    filters:
-    - !type:ObjectiveImmuneFilter
+    conditions:
+    - !type:ObjectiveImmuneCondition
+      inverted: true
     # Can't have multiple objectives to kill the same person.
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
 
@@ -38,15 +40,16 @@
     difficulty: 1.5
     unique: true
   - type: PickRandomPerson
-    filters:
+    conditions:
     #only comand, command cannot be objective immune
-    - !type:BodyMindFilter
+    - !type:BodyWhitelistCondition
       whitelist:
         components:
         - CommandStaff
     # Can't have multiple objectives to kill the same person.
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
 

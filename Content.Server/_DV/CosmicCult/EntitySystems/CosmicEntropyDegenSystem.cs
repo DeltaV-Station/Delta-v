@@ -16,9 +16,9 @@ public sealed partial class CosmicEntropyDegenSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<CosmicEntropyDebuffComponent, ComponentStartup>(OnInit);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, CosmicEntropyDebuffComponent comp, ref ComponentStartup args)
     {
         _damageable.TryChangeDamage(uid, comp.Degen, true, false);

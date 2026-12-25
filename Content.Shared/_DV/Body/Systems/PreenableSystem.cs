@@ -35,24 +35,14 @@ public sealed partial class PreenableSystem : EntitySystem
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PreenableComponent, GetVerbsEvent<Verb>>(AddVerb);
-        SubscribeLocalEvent<PreenableComponent, PreeningEvent>(OnPreened);
-        SubscribeLocalEvent<PreenableComponent, DamageChangedEvent>(OnDamaged);
-        SubscribeLocalEvent<PreenableComponent, DamageModifyEvent>(OnDamageModify);
-        SubscribeLocalEvent<PreenableComponent, ComponentInit>(OnCompInit);
-        SubscribeLocalEvent<PreenableComponent, AppearanceLoadedEvent>(OnProfileLoadFinished);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCompInit(Entity<PreenableComponent> ent, ref ComponentInit args)
     {
         ent.Comp.CurrentFeathers = ent.Comp.MaximumFeathers;
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void AddVerb(Entity<PreenableComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
@@ -82,17 +72,18 @@ public sealed partial class PreenableSystem : EntitySystem
 
         if (userUid == ent.Owner)
         {
-            _popup.PopupClient(Loc.GetString(ent.Comp.SelfPreeningMessage), ent, ent);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.SelfPreeningMessage), ent, ent);
         }
         else
         {
             _popup.PopupEntity(Loc.GetString(ent.Comp.GettingPreenedMessage, ("preener", Identity.Entity(userUid, EntityManager))), ent, ent, PopupType.Medium);
-            _popup.PopupClient(Loc.GetString(ent.Comp.PreeningOtherMessage, ("preenee", Identity.Entity(ent, EntityManager))), userUid, userUid);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.PreeningOtherMessage, ("preenee", Identity.Entity(ent, EntityManager))), userUid, userUid);
         }
 
         _doAfter.TryStartDoAfter(doArgs);
     }
 
+    [SubscribeLocalEvent]
     private void OnPreened(Entity<PreenableComponent> ent, ref PreeningEvent args)
     {
         if (args.Cancelled || args.Handled)
@@ -107,6 +98,7 @@ public sealed partial class PreenableSystem : EntitySystem
         _hands.TryPickupAnyHand(args.User, feather);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamaged(Entity<PreenableComponent> ent, ref DamageChangedEvent args)
     {
         if (args.DamageDelta == null || ent.Comp.ValidDamageTypes == null || !args.DamageIncreased)
@@ -151,13 +143,14 @@ public sealed partial class PreenableSystem : EntitySystem
         Dirty(feather, meta);
 
         // yeeeowch!
-        _popup.PopupClient(Loc.GetString(ent.Comp.DroppedFeatherString), ent, ent, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.DroppedFeatherString), ent, ent, PopupType.MediumCaution);
         _chat.TryEmoteWithoutChat(ent, ent.Comp.ScreamEmote);
 
         // old StatusEffects is obsolete, however Adrenaline has not been moved over to the new system yet
         _statusEffects.TryAddStatusEffect(ent, "Adrenaline", TimeSpan.FromSeconds(3), true);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageModify(Entity<PreenableComponent> ent, ref DamageModifyEvent args)
     {
         if (ent.Comp.VulnerabilityModifier == null)
@@ -204,6 +197,7 @@ public sealed partial class PreenableSystem : EntitySystem
         return feather;
     }
 
+    [SubscribeLocalEvent]
     private void OnProfileLoadFinished(Entity<PreenableComponent> ent, ref AppearanceLoadedEvent args)
     {
         ent.Comp.Color = args.SkinColor;

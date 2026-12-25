@@ -1,10 +1,10 @@
 ﻿using Content.Server.Ghost.Roles.Components;
-using Content.Server.Speech.Components;
 using Content.Shared._DV.Psionics.Components; // DeltaV
 using Content.Shared.EntityEffects;
 using Content.Shared.EntityEffects.Effects;
 using Content.Shared.Mind.Components;
 using Content.Shared.Humanoid; // DeltaV
+using Content.Shared.Speech.Components;
 
 namespace Content.Server.EntityEffects.Effects;
 

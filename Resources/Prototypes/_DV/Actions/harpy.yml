@@ -6,7 +6,9 @@
   components:
   - type: Action
     checkCanInteract: false
-    icon: _DV/Interface/Actions/harpy_sing.png
+  - type: Sprite
+    layers:
+    - texture: _DV/Interface/Actions/harpy_sing.png
   - type: InstantAction
     event: !type:OpenUiActionEvent
       key: enum.InstrumentUiKey.Key
@@ -18,8 +20,10 @@
   description: Change the name others hear to something else.
   components:
   - type: Action
-    icon: _DV/Interface/Actions/harpy_syrinx.png
     itemIconStyle: BigAction
+  - type: Sprite
+    layers:
+    - texture: _DV/Interface/Actions/harpy_syrinx.png
 
 - type: entity
   id: ActionToggleFlight
@@ -28,8 +32,14 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon: { sprite: _EE/Interface/Actions/flight.rsi, state: flight_off }
-    iconOn: { sprite : _EE/Interface/Actions/flight.rsi, state: flight_on }
     checkCanInteract: false
+  - type: Sprite
+    sprite: _EE/Interface/Actions/flight.rsi
+    layers:
+    - state: flight_off
+      map: ["enum.ActionVisuals.Icon"]
+    - state: flight_on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
     event: !type:ToggleFlightEvent

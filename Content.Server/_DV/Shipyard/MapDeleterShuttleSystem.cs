@@ -2,15 +2,10 @@ using Content.Server.Shuttles.Events;
 
 namespace Content.Server.Shipyard;
 
-public sealed class MapDeleterShuttleSystem : EntitySystem
+public sealed partial class MapDeleterShuttleSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<MapDeleterShuttleComponent, FTLStartedEvent>(OnFTLStarted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnFTLStarted(Entity<MapDeleterShuttleComponent> ent, ref FTLStartedEvent args)
     {
         if (ent.Comp.Enabled)

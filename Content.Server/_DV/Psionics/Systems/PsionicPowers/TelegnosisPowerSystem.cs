@@ -8,7 +8,6 @@ using Content.Shared._DV.Psionics.Systems.PsionicPowers;
 using Content.Shared.Atmos;
 using Content.Shared.Body.Components;
 using Content.Shared.Disposal.Unit;
-using Content.Shared.Mech.Components;
 using Content.Shared.Medical.Cryogenics;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
@@ -26,7 +25,7 @@ public sealed partial class TelegnosisPowerSystem : SharedTelegnosisPowerSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TelegnosisPowerComponent, InhaleLocationEvent>(OnInhaleLocation, after: [typeof(InsideCryoPodComponent), typeof(InternalsComponent), typeof(BeingDisposedComponent), typeof(InsideEntityStorageComponent), typeof(MechPilotComponent)]);
+        SubscribeLocalEvent<TelegnosisPowerComponent, InhaleLocationEvent>(OnInhaleLocation, after: [typeof(InsideCryoPodComponent), typeof(InternalsComponent), typeof(BeingDisposedComponent), typeof(InsideEntityStorageComponent)]);
     }
 
     // This needs to be here on serverside, because mindswap CANNOT be predicted.

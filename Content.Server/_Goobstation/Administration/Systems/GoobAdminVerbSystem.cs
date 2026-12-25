@@ -12,13 +12,8 @@ namespace Content.Server._Goobstation.Administration.Systems;
 
 public sealed partial class GoobAdminVerbSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<GetVerbsEvent<Verb>>(GetVerbs);
-    }
-
+    [SubscribeLocalEvent]
     private void GetVerbs(GetVerbsEvent<Verb> args)
     {
         AddAntagVerbs(args);

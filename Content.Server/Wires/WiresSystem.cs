@@ -495,6 +495,8 @@ public sealed partial class WiresSystem : SharedWiresSystem // DeltaV - made par
             {
                 wire.IsCut = false;
             }
+
+            wire.Action?.Update(wire);
         }
 
         // If we don't update the interface wires will be desynced on client.

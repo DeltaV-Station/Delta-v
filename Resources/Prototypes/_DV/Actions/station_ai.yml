@@ -7,9 +7,10 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: store
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: store
   - type: InstantAction
     event: !type:StationAiShopActionEvent
 
@@ -19,11 +20,12 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: rgb_lighting
     checkCanInteract: false
     useDelay: 30
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: rgb_lighting
   - type: TargetAction
     range: -1
     checkCanAccess: false
@@ -39,11 +41,12 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: light_synthesizer
     checkCanInteract: false
     useDelay: 300
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: light_synthesizer
   - type: TargetAction
     range: -1
     checkCanAccess: false
@@ -61,11 +64,12 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: bike_horn
     checkCanInteract: false
     useDelay: 60
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: bike_horn
   - type: TargetAction
     range: -1
     checkCanAccess: false
@@ -85,11 +89,12 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: holopointer
     checkCanInteract: false
     useDelay: 15
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: holopointer
   - type: TargetAction
     range: -1
     checkCanAccess: false
@@ -124,11 +129,12 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: nanites
     checkCanInteract: false
     useDelay: 75
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: nanites
   - type: TargetAction
     range: -1
     checkCanAccess: false
@@ -147,11 +153,12 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: emergency_sealant
     checkCanInteract: false
     useDelay: 300
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: emergency_sealant
   - type: TargetAction
     range: -1
     checkCanAccess: false
@@ -168,9 +175,10 @@
   description: View a fax machine interface.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_ai.rsi
-      state: fax
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_ai.rsi
+    layers:
+    - state: fax
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent
       key: enum.FaxUiKey.Key

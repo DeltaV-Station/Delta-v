@@ -5,6 +5,17 @@
   name: swim ring
   description: Also known as a floatie, or inner tube, or water donut. An inflatable rubber toy for resting on top of the water.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Sprite
     sprite: _DEN/Structures/Furniture/pool_ring.rsi
   - type: Item

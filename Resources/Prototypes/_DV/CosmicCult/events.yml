@@ -8,6 +8,7 @@
     reoccurrenceDelay: 20
     minimumPlayers: 35
     duration: null
+    occursDuringRoundEnd: false # no antag ghost roles while an unrecallable evac is inbound, like upstream #42196
   - type: PrecognitionResult
     message: psionic-power-precognition-colossus-spawn-result-message
   - type: SpaceSpawnRule

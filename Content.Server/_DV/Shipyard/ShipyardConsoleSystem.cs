@@ -25,7 +25,6 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BankBalanceUpdatedEvent>(OnBalanceUpdated);
         Subs.BuiEvents<ShipyardConsoleComponent>(ShipyardConsoleUiKey.Key,
             subs =>
         {
@@ -79,6 +78,7 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
         Audio.PlayPvs(ent.Comp.ConfirmSound, ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnBalanceUpdated(ref BankBalanceUpdatedEvent args)
     {
         var query = EntityQueryEnumerator<ShipyardConsoleComponent>();

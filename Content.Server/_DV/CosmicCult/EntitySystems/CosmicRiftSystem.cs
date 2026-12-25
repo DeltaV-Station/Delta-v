@@ -1,7 +1,7 @@
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.Actions;
 using Content.Server.Atmos.Components;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
@@ -33,14 +33,7 @@ public sealed partial class CosmicRiftSystem : EntitySystem
 
     private readonly HashSet<Entity<MobStateComponent>> _mobs = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<CosmicMalignRiftComponent, InteractHandEvent>(OnInteract);
-        SubscribeLocalEvent<CosmicCultComponent, EventAbsorbRiftDoAfter>(OnAbsorbDoAfter);
-        SubscribeLocalEvent<CosmicMalignRiftComponent, ComponentInit>(OnRiftStarted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnRiftStarted(Entity<CosmicMalignRiftComponent> ent, ref ComponentInit args)
     {
         ent.Comp.NextPulseTime = _timing.CurTime + _random.Next(ent.Comp.MinPulseTime, ent.Comp.MaxPulseTime);
@@ -77,6 +70,7 @@ public sealed partial class CosmicRiftSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInteract(Entity<CosmicMalignRiftComponent> uid, ref InteractHandEvent args)
     {
         if (args.Handled || uid.Comp.Occupied)
@@ -113,6 +107,7 @@ public sealed partial class CosmicRiftSystem : EntitySystem
         _doAfter.TryStartDoAfter(doargs);
     }
 
+    [SubscribeLocalEvent]
     private void OnAbsorbDoAfter(Entity<CosmicCultComponent> uid, ref EventAbsorbRiftDoAfter args)
     {
         var comp = uid.Comp;

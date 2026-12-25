@@ -19,14 +19,7 @@
   - type: Damageable
   - type: Injurable
     damageContainer: Inorganic
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 30
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
+# Destructible is on the children: thresholds push-inherit (#44644), a base one would break stronger holosigns at 30
 
 - type: entity
   parent: BaseHolosign
@@ -34,6 +27,14 @@
   name: engineering caution sign
   description: What's the worst that could lie beyond?
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: Sprite
     sprite: _DV/Structures/Holo/eng.rsi
     state: icon
@@ -51,6 +52,14 @@
   name: holotape
   description: A projection of holographic caution tape. Maybe don't wander past.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: Sprite
     sprite: _DV/Structures/Holo/holotape.rsi
     state: icon
@@ -78,6 +87,14 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: Sprite
     sprite: _DV/Structures/Holo/epistemics.rsi
     state: icon

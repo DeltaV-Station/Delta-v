@@ -16,13 +16,7 @@ public sealed partial class PseudoItemSystem : SharedPseudoItemSystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private HandsSystem _hands = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PseudoItemComponent, GetVerbsEvent<AlternativeVerb>>(AddInsertAltVerb);
-        SubscribeLocalEvent<PseudoItemComponent, TryingToSleepEvent>(OnTrySleeping);
-    }
-
+    [SubscribeLocalEvent]
     private void AddInsertAltVerb(EntityUid uid, PseudoItemComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
@@ -71,6 +65,7 @@ public sealed partial class PseudoItemSystem : SharedPseudoItemSystem
     }
 
     // Show a popup when a pseudo-item falls asleep inside a bag.
+    [SubscribeLocalEvent]
     private void OnTrySleeping(EntityUid uid, PseudoItemComponent component, TryingToSleepEvent args)
     {
         var parent = Transform(uid).ParentUid;

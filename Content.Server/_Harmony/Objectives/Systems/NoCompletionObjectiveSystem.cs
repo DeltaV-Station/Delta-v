@@ -3,15 +3,10 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server._Harmony.Objectives.Systems;
 
-public sealed class NoCompletionObjectiveSystem : EntitySystem
+public sealed partial class NoCompletionObjectiveSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<NoCompletionObjectiveComponent, ObjectiveGetProgressEvent>(OnGetProgress);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetProgress(Entity<NoCompletionObjectiveComponent> entity, ref ObjectiveGetProgressEvent args)
     {
         args.Progress = 0f;

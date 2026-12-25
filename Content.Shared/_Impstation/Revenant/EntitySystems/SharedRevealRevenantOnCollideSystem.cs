@@ -17,20 +17,14 @@ public abstract partial class SharedRevealRevenantOnCollideSystem : EntitySystem
     private static readonly ProtoId<StatusEffectPrototype> CorporealStatusId = "Corporeal";
     private static readonly ProtoId<StatusEffectPrototype> StunStatusId = "Stun";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevealRevenantOnCollideComponent, StartCollideEvent>(OnCollideStart);
-    }
-
+    [SubscribeLocalEvent]
     public void OnCollideStart(EntityUid uid, RevealRevenantOnCollideComponent comp, StartCollideEvent args)
     {
         if (!HasComp<RevenantComponent>(args.OtherEntity))
             return;
 
         if (!string.IsNullOrEmpty(comp.PopupText) && !_status.HasStatusEffect(args.OtherEntity, CorporealStatusId))
-            _popup.PopupClient(
+            _popup.PopupEntity(
                 Loc.GetString(comp.PopupText, ("revealer", uid), ("revenant", args.OtherEntity)),
                 args.OtherEntity,
                 args.OtherEntity

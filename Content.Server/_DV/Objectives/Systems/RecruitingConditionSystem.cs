@@ -7,13 +7,7 @@ public sealed partial class RecruitingConditionSystem : EntitySystem
 {
     [Dependency] private NumberObjectiveSystem _number = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RecruitingConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetProgress(Entity<RecruitingConditionComponent> ent, ref ObjectiveGetProgressEvent args)
     {
         args.Progress = Progress(ent.Comp.Recruited, _number.GetTarget(ent.Owner));

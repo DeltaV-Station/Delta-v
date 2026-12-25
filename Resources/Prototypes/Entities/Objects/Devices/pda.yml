@@ -55,7 +55,8 @@
       PDA-pen: !type:ContainerSlot {}
       PDA-pai: !type:ContainerSlot {}
       Cartridge-Slot: !type:ContainerSlot {}
-      program-container: !type:Container
+      preinstalled-program-container: !type:Container
+      removable-program-container: !type:Container
   - type: ItemSlots
   - type: Clothing
     quickEquip: false
@@ -81,12 +82,6 @@
     range: 500
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - NanoChatCartridge # DeltaV
     cartridgeSlot:
       priority: -1
       name: device-pda-slot-component-slot-name-cartridge
@@ -95,6 +90,15 @@
       whitelist:
         components:
           - Cartridge
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: NanoChatCartridge # DeltaV
   - type: ActivatableUI
     key: enum.PdaUiKey.Key
     singleUser: true
@@ -153,15 +157,17 @@
   id: BaseSecurityPDA
   abstract: true
   components:
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - CrimeAssistCartridge # DeltaV
-    - SecWatchCartridge # DeltaV: SecWatch replaces WantedList
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: CrimeAssistCartridge # DeltaV
+        - id: SecWatchCartridge # DeltaV: SecWatch replaces WantedList
+        - id: NanoChatCartridge # DeltaV
   # Begin DeltaV
   - type: Pager
     autoLinkDepartments: [Security]
@@ -172,15 +178,16 @@
   id: BaseMedicalPDA
   abstract: true
   components:
-  - type: CartridgeLoader
-    uiKey: enum.PdaUiKey.Key
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - MedTekCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MedTekCartridge
+        - id: NanoChatCartridge # DeltaV
   # Begin DeltaV
   - type: Pager
     autoLinkDepartments: [Medical]
@@ -431,9 +438,6 @@
       whitelist:
         components:
         - Cartridge
-    #preinstalled: # DeltaV - Mime can use BasePDA cartridges
-    #- CrewManifestCartridge
-    #- NewsReaderCartridge
   - type: Appearance
     appearanceDataInit:
      enum.PdaVisuals.PdaType:
@@ -444,7 +448,15 @@
     accentHColor: "#333333"
   - type: Icon
     state: pda-mime
-  - type: Muted # for random sentience event
+  #- type: EntityTableContainerFill # DeltaV - Mime can use BasePDA cartridges
+  #  containers:
+  #    preinstalled-program-container: !type:AllSelector
+  #      children:
+  #      - id: CrewManifestCartridge
+  #      - id: NewsReaderCartridge
+  - type: PermanentStatusEffects # for random sentience event
+    statusEffects:
+    - TraitStatusEffectMuted
 
 - type: entity
   name: chaplain PDA
@@ -495,16 +507,18 @@
     accentVColor: "#a23e3e"
   - type: Icon
     state: pda-qm
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - NanoChatCartridge
-    - MailMetricsCartridge
-    - StockTradingCartridge
-    - AstroNavCartridge
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: NanoChatCartridge
+        - id: MailMetricsCartridge
+        - id: StockTradingCartridge
+        - id: AstroNavCartridge
 
 - type: entity
   parent: [BaseLogisticsPDA, BasePDA] # DeltaV
@@ -523,14 +537,16 @@
     borderColor: "#e39751"
   - type: Icon
     state: pda-cargo
-  - type: CartridgeLoader # DeltaV
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - StockTradingCartridge # DeltaV - StockTrading
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # DeltaV
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: StockTradingCartridge # DeltaV - StockTrading
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [BaseLogisticsPDA, BasePDA] # DeltaV
@@ -550,15 +566,16 @@
     accentVColor: "#8900c9"
   - type: Icon
     state: pda-miner
-  - type: CartridgeLoader
-    uiKey: enum.PdaUiKey.Key
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - AstroNavCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: AstroNavCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [BaseServicePDA, BasePDA] # DeltaV
@@ -637,15 +654,17 @@
     borderColor: "#6f6192"
   - type: Icon
     state: pda-lawyer
-  - type: CartridgeLoader # DeltaV - Add CrimeAssist and LogProbe cartridges
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - NanoChatCartridge
-    - CrimeAssistCartridge
-    - LogProbeCartridge
+  - type: EntityTableContainerFill # DeltaV - Add CrimeAssist and LogProbe cartridges
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: NanoChatCartridge
+        - id: CrimeAssistCartridge
+        - id: LogProbeCartridge
 
 - type: entity
   parent: [BaseVisitorPDA, LawyerPDA] # DeltaV
@@ -893,14 +912,16 @@
     accentVColor: "#8900c9"
   - type: Icon
     state: pda-rd
-  - type: CartridgeLoader # Nyanotrasen - Glimmer Monitor
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - GlimmerMonitorCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # Nyanotrasen - Glimmer Monitor
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: GlimmerMonitorCartridge
+        - id: NanoChatCartridge # DeltaV
   # Begin DeltaV
   - type: Pager
     autoLinkDepartments: [Command, Epistemics]
@@ -925,14 +946,16 @@
     accentVColor: "#8900c9"
   - type: Icon
     state: pda-science
-  - type: CartridgeLoader # Nyanotrasen - Glimmer Monitor
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - GlimmerMonitorCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # Nyanotrasen - Glimmer Monitor
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: GlimmerMonitorCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: BaseSecurityPDA
@@ -952,16 +975,18 @@
     accentHColor: "#447987"
   - type: Icon
     state: pda-hos
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - CrimeAssistCartridge # DeltaV
-    - SecWatchCartridge # DeltaV: SecWatch replaces WantedList
-    - LogProbeCartridge
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: CrimeAssistCartridge # DeltaV
+        - id: SecWatchCartridge # DeltaV: SecWatch replaces WantedList
+        - id: LogProbeCartridge
+        - id: NanoChatCartridge # DeltaV
   # Begin DeltaV
   - type: Pager
     autoLinkDepartments: [Command, Security]
@@ -1028,18 +1053,19 @@
     borderColor: "#00842e"
   - type: Icon
     state: pda-centcom
-  - type: CartridgeLoader
-    uiKey: enum.PdaUiKey.Key
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - MedTekCartridge
-      - SecWatchCartridge # DeltaV: SecWatch replaces WantedList
-      - LogProbeCartridge
-      - AstroNavCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MedTekCartridge
+        - id: SecWatchCartridge # DeltaV: SecWatch replaces WantedList
+        - id: LogProbeCartridge
+        - id: AstroNavCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [BaseVisitorPDA, CentcomPDA] # DeltaV
@@ -1055,20 +1081,22 @@
     scanDelay: 0
     silent: true
   - type: CartridgeLoader
-    uiKey: enum.PdaUiKey.Key
     notificationsEnabled: false
     diskSpace: 10 # DeltaV
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - LogProbeCartridge
-      - SecWatchCartridge # DeltaV: SecWatch replaces WantedList
-      - MedTekCartridge
-      - AstroNavCartridge
-      - StockTradingCartridge # Delta-V
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: LogProbeCartridge
+        - id: SecWatchCartridge # DeltaV: SecWatch replaces WantedList
+        - id: MedTekCartridge
+        - id: AstroNavCartridge
+        - id: StockTradingCartridge # Delta-V
+        - id: NanoChatCartridge # DeltaV
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
@@ -1189,12 +1217,13 @@
     borderColor: "#891417"
   - type: Icon
     state: pda-syndi
-  - type: CartridgeLoader
-    uiKey: enum.PdaUiKey.Key
-    preinstalled:
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [ SyndiPDA, BaseSyndicateContraband ]
@@ -1228,13 +1257,14 @@
        pda-syndi-agent # DeltaV
   - type: Icon
     state: pda-syndi-agent # DeltaV
-  - type: CartridgeLoader
-    uiKey: enum.PdaUiKey.Key
-    preinstalled:
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - MedTekCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: MedTekCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1272,18 +1302,19 @@
     accentVColor: "#447987"
   - type: Icon
     state: pda-ert
-  - type: CartridgeLoader
-    uiKey: enum.PdaUiKey.Key
-    preinstalled:
-      - CrewManifestCartridge
-      - NotekeeperCartridge
-      - NanoTaskCartridge
-      - NewsReaderCartridge
-      - MedTekCartridge
-      - SecWatchCartridge # DeltaV: SecWatch replaces WantedList
-      - LogProbeCartridge
-      - AstroNavCartridge
-      - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MedTekCartridge
+        - id: SecWatchCartridge # DeltaV: SecWatch replaces WantedList
+        - id: LogProbeCartridge
+        - id: AstroNavCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: ERTLeaderPDA
@@ -1368,6 +1399,31 @@
     state: pda-medical
 
 - type: entity
+  parent: BasePDA
+  id: TramDriverPDA
+  name: tram driver PDA
+  description: A serious driver will always arrive on time.
+  components:
+  - type: Pda
+    id: TramDriverIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-tramdriver
+  - type: PdaBorderColor
+    borderColor: "#454a50"
+    accentVColor: "#ffc500"
+  # Begin DeltaV - no aPDA resprite for this one yet, use the upstream sprite
+  - type: Sprite
+    sprite: Objects/Devices/pda.rsi
+    scale: 1, 1
+  # End DeltaV
+  - type: Icon
+    sprite: Objects/Devices/pda.rsi # DeltaV
+    state: pda-tramdriver
+
+- type: entity
   parent: [BaseServicePDA, BasePDA] # DeltaV
   id: ReporterPDA
   name: reporter PDA
@@ -1390,14 +1446,16 @@
     borderColor: "#3f3f74"
   - type: Icon
     state: pda-reporter
-  - type: CartridgeLoader # DeltaV
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - StockTradingCartridge # DeltaV - StockTrading
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill # DeltaV
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: StockTradingCartridge # DeltaV - StockTrading
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: [BaseServicePDA, BasePDA] # DeltaV
@@ -1453,16 +1511,18 @@
     borderColor: "#774705"
   - type: Icon
     state: pda-detective
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - CrimeAssistCartridge # DeltaV
-    - SecWatchCartridge # DeltaV: SecWatch replaces WantedList
-    - LogProbeCartridge
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: CrimeAssistCartridge # DeltaV
+        - id: SecWatchCartridge # DeltaV: SecWatch replaces WantedList
+        - id: LogProbeCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: BaseMedicalPDA
@@ -1483,16 +1543,18 @@
     accentVColor: "#d7d7d0"
   - type: Icon
     state: pda-brigmedic
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - CrimeAssistCartridge # DeltaV
-    - SecWatchCartridge # DeltaV: SecWatch replaces WantedList
-    - MedTekCartridge
-    - NanoChatCartridge # DeltaV
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: CrimeAssistCartridge # DeltaV
+        - id: SecWatchCartridge # DeltaV: SecWatch replaces WantedList
+        - id: MedTekCartridge
+        - id: NanoChatCartridge # DeltaV
 
 - type: entity
   parent: ClownPDA
@@ -1606,7 +1668,7 @@
   description: Smells like postage stamps and shuttle fuel.
   components:
   - type: Pda
-    id: CargoIDCard
+    id: SeniorCourierIDCard
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:

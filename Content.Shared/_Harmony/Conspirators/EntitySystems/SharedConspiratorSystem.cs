@@ -6,15 +6,10 @@ using Robust.Shared.Player;
 
 namespace Content.Shared._Harmony.Conspirators.EntitySystems;
 
-public abstract class SharedConspiratorSystem : EntitySystem // looking at blood bound to see how the icons work
+public abstract partial class SharedConspiratorSystem : EntitySystem // looking at blood bound to see how the icons work
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<ConspiratorComponent, ComponentGetStateAttemptEvent>(OnConspiratorAttemptGetState);
-    }
-
+    [SubscribeLocalEvent]
     private void OnConspiratorAttemptGetState(
         Entity<ConspiratorComponent> entity,
         ref ComponentGetStateAttemptEvent args)

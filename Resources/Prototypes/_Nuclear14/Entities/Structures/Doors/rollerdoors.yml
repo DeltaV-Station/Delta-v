@@ -4,6 +4,14 @@
   name: shutter
   description: A lightweight airtight roller shutter door.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
   - type: Door
     bumpOpen: false
     crushDamage:
@@ -25,5 +33,13 @@
   suffix: frameless
   description: A lightweight airtight roller shutter door.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
   - type: Sprite
     sprite: _Nuclear14/Structures/Doors/RollerDoors/garageshutter.rsi

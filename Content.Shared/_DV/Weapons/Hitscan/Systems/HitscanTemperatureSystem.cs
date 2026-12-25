@@ -8,13 +8,7 @@ public sealed partial class HitscanTemperatureSystem : EntitySystem
 {
     [Dependency] private SharedTemperatureSystem _temp = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HitscanTemperatureComponent, HitscanRaycastFiredEvent>(OnHitscanHit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHitscanHit(Entity<HitscanTemperatureComponent> hitscan, ref HitscanRaycastFiredEvent args)
     {
         if (args.Data.HitEntity == null)

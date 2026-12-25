@@ -8,9 +8,10 @@
     itemIconStyle: NoItem
     checkCanInteract: false
     checkConsciousness: false
-    icon:
-      sprite: Interface/Actions/actions_borg.rsi
-      state: state-laws
     useDelay: 0.5
+  - type: Sprite
+    sprite: Interface/Actions/actions_borg.rsi
+    layers:
+    - state: state-laws
   - type: InstantAction
     event: !type:ToggleMoodsScreenEvent

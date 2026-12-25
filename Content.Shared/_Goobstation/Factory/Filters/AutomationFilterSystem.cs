@@ -55,8 +55,6 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         SubscribeLocalEvent<StackFilterComponent, AutomationFilterEvent>(OnStackFilter);
         SubscribeLocalEvent<StackFilterComponent, AutomationFilterSplitEvent>(OnStackSplit);
 
-        SubscribeLocalEvent<CombinedFilterComponent, ComponentInit>(OnCombinedInit);
-        SubscribeLocalEvent<CombinedFilterComponent, UseInHandEvent>(OnCombinedUse);
         SubscribeLocalEvent<CombinedFilterComponent, ExaminedEvent>(OnCombinedExamined);
         SubscribeLocalEvent<CombinedFilterComponent, AutomationFilterEvent>(OnCombinedFilter);
         SubscribeLocalEvent<CombinedFilterComponent, AutomationFilterSplitEvent>(OnCombinedSplit);
@@ -68,8 +66,6 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         });
         SubscribeLocalEvent<PressureFilterComponent, ExaminedEvent>(OnPressureExamined);
         // OnPressureFilter is in server because atmos is serverside
-
-        SubscribeLocalEvent<FilterSlotComponent, ComponentInit>(OnSlotInit);
     }
 
     /* Label filter */
@@ -200,6 +196,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
 
     /* Combined filter */
 
+    [SubscribeLocalEvent]
     private void OnCombinedInit(Entity<CombinedFilterComponent> ent, ref ComponentInit args)
     {
         if (!TryComp<ItemSlotsComponent>(ent, out var slots))
@@ -217,6 +214,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         ent.Comp.FilterB = filterB;
     }
 
+    [SubscribeLocalEvent]
     private void OnCombinedUse(Entity<CombinedFilterComponent> ent, ref UseInHandEvent args)
     {
         if (args.Handled)
@@ -230,7 +228,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         Dirty(ent);
 
         var msg = Loc.GetString("logic-gate-cycle", ("gate", ent.Comp.Gate.ToString().ToUpper()));
-        _popup.PopupClient(msg, ent, args.User);
+        _popup.PopupEntity(msg, ent, args.User);
     }
 
     private void OnCombinedExamined(Entity<CombinedFilterComponent> ent, ref ExaminedEvent args)
@@ -297,6 +295,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
 
     /* Filter slot */
 
+    [SubscribeLocalEvent]
     private void OnSlotInit(Entity<FilterSlotComponent> ent, ref ComponentInit args)
     {
         if (!TryComp<ItemSlotsComponent>(ent, out var slots))

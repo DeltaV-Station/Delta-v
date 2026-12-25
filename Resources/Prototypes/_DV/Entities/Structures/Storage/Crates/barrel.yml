@@ -130,7 +130,7 @@
   id: WoodenKegRootBeer
   components:
   - type: Label
-    currentLabel: reagent-name-root-beer
+    localizedLabel: reagent-name-root-beer
   - type: Solution
     solution:
       reagents:
@@ -144,7 +144,7 @@
   id: WoodenKegBeer
   components:
   - type: Label
-    currentLabel: reagent-name-beer
+    localizedLabel: reagent-name-beer
   - type: Solution
     solution:
       reagents:
@@ -158,7 +158,7 @@
   id: WoodenKegWine
   components:
   - type: Label
-    currentLabel: reagent-name-wine
+    localizedLabel: reagent-name-wine
   - type: Solution
     solution:
       reagents:

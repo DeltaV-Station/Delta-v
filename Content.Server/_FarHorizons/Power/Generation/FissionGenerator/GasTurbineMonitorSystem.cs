@@ -34,21 +34,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
 
     private readonly Dictionary<KeyValuePair<EntityUid, EntityUid>, LogData> _logQueue = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, MapInitEvent>(OnMapInit);
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<GasTurbineMonitorComponent, PortDisconnectedEvent>(OnPortDisconnected);
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, TurbineChangeFlowRateMessage>(OnTurbineFlowRateChanged);
-        SubscribeLocalEvent<GasTurbineMonitorComponent, TurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, GasTurbineMonitorComponent comp, ref MapInitEvent args)
     {
         if (!_entityManager.TryGetComponent<DeviceLinkSinkComponent>(uid, out var sink))
@@ -65,6 +51,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnNewLink(EntityUid uid, GasTurbineMonitorComponent comp, ref NewLinkEvent args)
     {
         if (!HasComp<TurbineComponent>(args.Source))
@@ -74,6 +61,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, GasTurbineMonitorComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port != comp.LinkingPort)
@@ -144,6 +132,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineFlowRateChanged(EntityUid uid, GasTurbineMonitorComponent comp, TurbineChangeFlowRateMessage args)
     {
         if (!TryGetTurbineComp(comp, out var turbine))
@@ -180,6 +169,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineStatorLoadChanged(EntityUid uid, GasTurbineMonitorComponent comp, TurbineChangeStatorLoadMessage args)
     {
         if (!TryGetTurbineComp(comp, out var turbine))
@@ -217,6 +207,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, GasTurbineMonitorComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)

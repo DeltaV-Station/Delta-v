@@ -18,13 +18,6 @@ public abstract partial class SharedSubdermalIdCardSystem : EntitySystem
     /// </summary>
     public const string SubdermalContainerId = "subdermalIdCard";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SubdermalIdCardComponent, ContainerGettingRemovedAttemptEvent>(OnRemoveAttempt);
-    }
-
     /// <summary>
     /// Attempts to find an ID card from within the subdermal card container, if one exists.
     /// </summary>
@@ -61,6 +54,7 @@ public abstract partial class SharedSubdermalIdCardSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity which is being removed.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnRemoveAttempt(Entity<SubdermalIdCardComponent> ent, ref ContainerGettingRemovedAttemptEvent args)
     {
         // Subdermal ID cards are NEVER removable by any means.

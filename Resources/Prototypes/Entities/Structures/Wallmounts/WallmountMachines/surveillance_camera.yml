@@ -77,6 +77,17 @@
         type: WiresBoundUserInterface
   - type: StaticPrice
     price: 200
+  # DeltaV - Destructible moved to SurveillanceCameraDestructible, thresholds push-inherit (#44644) and reinforced cameras need their own
+  placement:
+    mode: SnapgridCenter
+    snap:
+      - Wallmount
+
+# Begin DeltaV - opt-in camera thresholds
+- type: entity
+  abstract: true
+  id: SurveillanceCameraDestructible
+  components:
   - type: Destructible
     thresholds:
     - trigger:
@@ -90,13 +101,10 @@
           collection: MetalBreak
           params:
             volume: -8
-  placement:
-    mode: SnapgridCenter
-    snap:
-      - Wallmount
+# End DeltaV
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraConstructed
   name: camera
   suffix: Constructed
@@ -117,7 +125,7 @@
         - SurveillanceCameraAI #DeltaV
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraEngineering
   name: camera
   suffix: Engineering
@@ -130,7 +138,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraSecurity
   name: camera
   suffix: Security
@@ -143,7 +151,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraScience
   name: camera
   suffix: Epistemics # DeltaV - Epistemics Department replacing Science
@@ -156,7 +164,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraSupply
   name: camera
   suffix: Logistics # DeltaV - Epistemics Department replacing Science
@@ -169,7 +177,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraCommand
   name: camera
   suffix: Command
@@ -182,7 +190,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraService
   name: camera
   suffix: Service
@@ -195,7 +203,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraMedical
   name: camera
   suffix: Medical
@@ -208,7 +216,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraGeneral
   name: camera
   suffix: General

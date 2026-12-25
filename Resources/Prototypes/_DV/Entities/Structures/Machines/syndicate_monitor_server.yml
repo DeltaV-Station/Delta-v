@@ -4,6 +4,10 @@
   name: suspicious crew monitoring server
   description: Receives and relays the status of all active suit sensors.
   components:
+    - type: Damageable
+      damageModifierSet: StructuralMetallic
+    - type: Injurable
+      damageContainer: StructuralInorganic
     - type: Sprite
       sprite: Structures/Machines/server.rsi
       layers:

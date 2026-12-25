@@ -7,6 +7,17 @@
   name: lounge chair
   description: For sitting back, relaxing, and soaking in the solar lamp radiation.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Sprite
     sprite: _DEN/Structures/Furniture/lounge_chair.rsi
   - type: Construction

@@ -38,8 +38,8 @@
     sprite: Clothing/Head/Hats/beret_french.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/beret_french.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: FrenchAccent
+# - type: FrenchAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
   - type: Tag
     tags:
     - PetWearable
@@ -198,6 +198,7 @@
     tags:
     - PetWearable
     - CorgiWearable
+    - WhitelistChameleon
 
 - type: entity
   parent: ClothingHeadBase
@@ -213,6 +214,7 @@
     tags:
     - PetWearable
     - CorgiWearable
+    - WhitelistChameleon
 
 - type: entity
   parent: ClothingHeadBase
@@ -276,6 +278,7 @@
     tags:
     - PetWearable
     - CorgiWearable
+    - WhitelistChameleon
 
 - type: entity
   parent: [ClothingHeadBase, BaseCommandContraband]
@@ -325,6 +328,7 @@
     tags:
     - PetWearable
     - CorgiWearable
+    - WhitelistChameleon
 
 - type: entity
   parent: ClothingHeadBase
@@ -523,11 +527,9 @@
     tags:
     - PetWearable
     - CorgiWearable
-# DeltaV Start - Removal of AccentClothing
-#  - type: AddAccentClothing
-#    accent: ReplacementAccent
-#    replacement: pirate
-# DeltaV End.
+# - type: ReplacementAccent # DeltaV - remove clothing-forced accents
+#   accent: pirate
+#   relayAccent: true
 
 - type: entity
   parent: ClothingHeadBase
@@ -574,7 +576,6 @@
   components:
   - type: Clothing
     sprite: Clothing/Head/Hats/santahat.rsi
-  - type: Appearance
   - type: HideLayerClothing
     layers:
       Hair: HEAD
@@ -611,8 +612,8 @@
     sprite: Clothing/Head/Hats/sombrero.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/sombrero.rsi
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: SpanishAccent
+# - type: SpanishAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
   - type: Tag
     tags:
     - PetWearable
@@ -699,9 +700,8 @@
   components:
   - type: Clothing
     sprite: Clothing/Head/Hats/ushanka.rsi
-  - type: Appearance
-#  - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#    accent: RussianAccent
+# - type: RussianAccent # DeltaV - remove clothing-forced accents
+#   relayAccent: true
   - type: Foldable
     canFoldInsideContainer: true
   - type: FoldableClothing
@@ -786,6 +786,7 @@
     tags:
     - PetWearable
     - CorgiWearable
+    - WhitelistChameleon
 
 - type: entity
   parent: ClothingHeadBase
@@ -826,15 +827,13 @@
 
 - type: entity
   abstract: true
-  parent: [ ClothingHeadBase, BaseMagicalContraband ]
+  parent: [ClothingHeadBase, BaseMagicalContraband, TemperatureProtection]
   id: ClothingHeadHatWizardBase
   components:
   - type: WizardClothes
   - type: PressureProtection # DeltaV - Make real wizard clothes space proof
     highPressureMultiplier: 0.6
     lowPressureMultiplier: 1000
-  - type: TemperatureProtection # DeltaV
-    coolingCoefficient: 0.2
   - type: BreathMask # DeltaV - No more masks needed
 
 - type: entity
@@ -1080,11 +1079,9 @@
     sprite: Clothing/Head/Hats/piratetricord.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/piratetricord.rsi
-# DeltaV Start - Removal of AccentClothing
-#  - type: AddAccentClothing
-#    accent: ReplacementAccent
-#    replacement: pirate
-# DeltaV End.
+# - type: ReplacementAccent # DeltaV - remove clothing-forced accents
+#   accent: pirate
+#   relayAccent: true
 
 - type: entity
   parent: ClothingHeadBase
@@ -1363,9 +1360,9 @@
       sprite: Clothing/Head/Hats/cowboyhatbrown.rsi
     - type: Clothing
       sprite: Clothing/Head/Hats/cowboyhatbrown.rsi
-#    - type: AddAccentClothing # DeltaV - remove clothing-forced accents
-#      accent: ReplacementAccent
-#      replacement: cowboy
+#   - type: ReplacementAccent # DeltaV - remove clothing-forced accents
+#     accent: cowboy
+#     relayAccent: true
     - type: Tag
       tags:
       - PetWearable
@@ -1514,6 +1511,7 @@
     tags:
     - PetWearable
     - CorgiWearable
+    - WhitelistChameleon
 
 - type: entity
   parent: ClothingHeadBase
@@ -1579,3 +1577,19 @@
     sprite: Clothing/Head/Hats/mitre_clown.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/mitre_clown.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatTramDriver
+  name: tram driver hat
+  description: It smells like confidence.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/tramdriver.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/tramdriver.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon

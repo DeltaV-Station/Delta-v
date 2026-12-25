@@ -8,13 +8,7 @@ public sealed partial class XAEModifyGlimmerSystem : EntitySystem
 {
     [Dependency] private GlimmerSystem _glimmer = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<XAEModifyGlimmerComponent, XenoArtifactNodeActivatedEvent>(OnActivated);
-    }
-
+    [SubscribeLocalEvent]
     private void OnActivated(Entity<XAEModifyGlimmerComponent> arti, ref XenoArtifactNodeActivatedEvent args)
     {
         var range = arti.Comp.Range;

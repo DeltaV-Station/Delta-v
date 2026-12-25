@@ -10,19 +10,14 @@ namespace Content.Server._DV.Hologram;
 public sealed partial class HologramSystem : SharedHologramSystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<HologramComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<HologramComponent, DisarmAttemptEvent>(OnDisarmAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamine(EntityUid uid, HologramComponent component, ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString("hologram-on-examine"));
     }
 
+    [SubscribeLocalEvent]
     private void OnDisarmAttempt(EntityUid uid, HologramComponent component, DisarmAttemptEvent args)
     {
         if (!component.PreventDisarm)

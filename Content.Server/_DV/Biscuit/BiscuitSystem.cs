@@ -15,9 +15,9 @@ public sealed partial class BiscuitSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<BiscuitComponent, GetVerbsEvent<AlternativeVerb>>(AddCrackVerb);
     }
 
+    [SubscribeLocalEvent]
     private void AddCrackVerb(EntityUid uid, BiscuitComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess || component.Cracked)
@@ -41,7 +41,7 @@ public sealed partial class BiscuitSystem : EntitySystem
 
         _appearanceSystem.SetData(uid, BiscuitStatus.Cracked, true);
 
-        _audioSystem.PlayPvs("/Audio/_DV/Effects/crack1.ogg", uid,
+        _audioSystem.PlayPvs(new ResolvedPathSpecifier("/Audio/_DV/Effects/crack1.ogg"), uid,
             AudioParams.Default.WithVariation(0.2f).WithVolume(-4f));
 
         _slotSystem.SetLock(uid, "PaperSlip", false);

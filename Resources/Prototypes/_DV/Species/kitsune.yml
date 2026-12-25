@@ -3,6 +3,13 @@
   name: species-name-kitsune
   roundStart: true
   prototype: MobKitsune
+  defaultSoundsBySex:
+  - MaleKitsune
+  - FemaleKitsune
+  - MaleKitsune
+  voices:
+  - MaleKitsune
+  - FemaleKitsune
   dollPrototype: AppearanceKitsune
   skinColoration: HumanToned
   baseScale: 0.9, 0.9

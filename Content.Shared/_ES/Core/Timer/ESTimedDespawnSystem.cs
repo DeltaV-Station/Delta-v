@@ -19,9 +19,9 @@ public sealed partial class ESTimedDespawnSystem : EntitySystem
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<ESTimedDespawnComponent, MapInitEvent>(OnMapInit);
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<ESTimedDespawnComponent> ent, ref MapInitEvent args)
     {
         SetLifetime(ent.AsNullable(), ent.Comp.Lifetime);

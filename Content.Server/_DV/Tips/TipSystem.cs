@@ -46,16 +46,6 @@ public sealed partial class TipSystem : SharedTipSystem
         public EntityUid PlayerEntity;
     }
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
-        SubscribeNetworkEvent<TipDismissedEvent>(OnTipDismissed);
-        SubscribeNetworkEvent<ResetAllSeenTipsRequest>(OnResetAllSeenTipsRequest);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -98,6 +88,7 @@ public sealed partial class TipSystem : SharedTipSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
         if (ev.Player is not { } session)
@@ -106,12 +97,14 @@ public sealed partial class TipSystem : SharedTipSystem
         ScheduleTipsForPlayer(session, ev.Mob);
     }
 
+    [SubscribeLocalEvent]
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
         _scheduledTips.Clear();
         _seenTipsCache.Clear();
     }
 
+    [SubscribeNetworkEvent]
     private void OnTipDismissed(TipDismissedEvent ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession is not { } session)
@@ -124,6 +117,7 @@ public sealed partial class TipSystem : SharedTipSystem
         MarkTipSeen(session.UserId, ev.TipId);
     }
 
+    [SubscribeNetworkEvent]
     private void OnResetAllSeenTipsRequest(ResetAllSeenTipsRequest ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession is not { } session)

@@ -1,7 +1,8 @@
 - type: entity
   name: paladin shield
   parent: BaseItem
-  id: PaladinShield
+  id: BasePaladinShield # DeltaV - threshold-free base, thresholds push-inherit (#44644)
+  abstract: true
   description: A shield for a true paladin! Good at deflecting hits with swords and absorbing the impact from bats, but not much else.
   components:
     - type: Sprite
@@ -43,6 +44,11 @@
     - type: Damageable
     - type: Injurable
       damageContainer: Shield
+
+- type: entity
+  parent: BasePaladinShield
+  id: PaladinShield
+  components:
     - type: Destructible
       thresholds:
         - trigger:
@@ -71,7 +77,7 @@
 
 - type: entity
   name: paladin greatshield
-  parent: PaladinShield
+  parent: BasePaladinShield
   id: PaladinShieldGreat
   description: You're up against the wall and I! AM! THE! FUCKING! WALL!
   components:
@@ -138,8 +144,9 @@
 
 - type: entity
   name: forged buckler shield
-  parent: PaladinShield
-  id: ForgedShieldBuckler
+  parent: BasePaladinShield
+  id: BaseForgedShieldBuckler # DeltaV - threshold-free base, thresholds push-inherit (#44644)
+  abstract: true
   description: Made from the best plasteel the tidersmiths could offer. Decent all-arounder, however being made out of solid metal makes it get hot real fast.
   components:
     - type: Sprite
@@ -169,6 +176,11 @@
     - type: Damageable
     - type: Injurable
       damageContainer: Shield
+
+- type: entity
+  parent: BaseForgedShieldBuckler
+  id: ForgedShieldBuckler
+  components:
     - type: Destructible
       thresholds:
         - trigger:
@@ -197,7 +209,7 @@
 
 - type: entity
   name: forged tower shield
-  parent: ForgedShieldBuckler
+  parent: BaseForgedShieldBuckler
   id: ForgedShieldTower
   description: Tall and menacing. A bit on the heavy side, however.
   components:
@@ -251,7 +263,7 @@
 
 - type: entity
   name: improvised shield
-  parent: PaladinShield
+  parent: BasePaladinShield
   id: ImprovisedShield
   description: Steel welded together in a interlocking pattern to hold up better to various kinds of blows. Don't expect it to do well in a gunfight, however.
   components:

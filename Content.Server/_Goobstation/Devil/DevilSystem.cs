@@ -47,7 +47,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Body.Components; // Delta V - Nubody Merge
 
 namespace Content.Server._Goobstation.Devil;
@@ -77,14 +77,6 @@ public sealed partial class DevilSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<DevilComponent, MapInitEvent>(OnStartup);
-        SubscribeLocalEvent<DevilComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<DevilComponent, ListenEvent>(OnListen);
-        SubscribeLocalEvent<DevilComponent, SoulAmountChangedEvent>(OnSoulAmountChanged);
-        SubscribeLocalEvent<DevilComponent, PowerLevelChangedEvent>(OnPowerLevelChanged);
-        SubscribeLocalEvent<DevilComponent, ExorcismDoAfterEvent>(OnExorcismDoAfter);
-
-        SubscribeLocalEvent<IdentityBlockerComponent, InventoryRelayedEvent<IsEyesCoveredCheckEvent>>(OnEyesCoveredCheckEvent);
 
         InitializeHandshakeSystem();
         SubscribeAbilities();
@@ -92,6 +84,7 @@ public sealed partial class DevilSystem : EntitySystem
 
     #region Startup & Remove
 
+    [SubscribeLocalEvent]
     private void OnStartup(Entity<DevilComponent> devil, ref MapInitEvent args)
     {
         // Remove human components.
@@ -134,6 +127,7 @@ public sealed partial class DevilSystem : EntitySystem
 
     #region Event Listeners
 
+    [SubscribeLocalEvent]
     private void OnSoulAmountChanged(Entity<DevilComponent> devil, ref SoulAmountChangedEvent args)
     {
         if (!_mind.TryGetMind(args.User, out var mindId, out var mind))
@@ -155,6 +149,7 @@ public sealed partial class DevilSystem : EntitySystem
             objectiveComp.ContractsSigned += args.Amount;
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerLevelChanged(Entity<DevilComponent> devil, ref PowerLevelChangedEvent args)
     {
         var popup = Loc.GetString($"devil-power-level-increase-{args.NewLevel.ToString().ToLowerInvariant()}");
@@ -173,6 +168,7 @@ public sealed partial class DevilSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<DevilComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange || ent.Comp.PowerLevel < DevilPowerLevel.Weak)
@@ -187,11 +183,13 @@ public sealed partial class DevilSystem : EntitySystem
         args.PushMarkup(Loc.GetString("devil-component-examined", ("target", Identity.Entity(ent, EntityManager))));
     }
 
+    [SubscribeLocalEvent]
     private void OnEyesCoveredCheckEvent(Entity<IdentityBlockerComponent> ent, ref InventoryRelayedEvent<IsEyesCoveredCheckEvent> args)
     {
         if (ent.Comp.Enabled)
             args.Args.IsEyesProtected = true;
     }
+    [SubscribeLocalEvent]
     private void OnListen(Entity<DevilComponent> devil, ref ListenEvent args)
     {
         // Other Devils and entities without souls have no authority over you.
@@ -232,6 +230,7 @@ public sealed partial class DevilSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExorcismDoAfter(Entity<DevilComponent> devil, ref ExorcismDoAfterEvent args)
     {
         if (args.Target is not { } target

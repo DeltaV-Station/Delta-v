@@ -7,13 +7,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
 {
     [Dependency] private UserInterfaceSystem _userInterface = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVCommunicationsConsoleComponent, AfterAutoHandleStateEvent>(OnHandleState);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHandleState(Entity<DVCommunicationsConsoleComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         if (!_userInterface.TryGetOpenUi<DVCommunicationsConsoleBoundUserInterface>(ent.Owner,

@@ -169,7 +169,7 @@ public sealed partial class RootableSystem : EntitySystem
         ent.Comp.Rooted = !ent.Comp.Rooted;
         if (TryComp<MovedByPressureComponent>(ent, out var moved)) // Delta-V - Prevent spacewind
             moved.Enabled = !ent.Comp.Rooted;
-        _movementSpeedModifier.RefreshMovementSpeedModifiers(ent);
+        _movementSpeedModifier.RefreshMovementSpeedModifiers(ent.Owner);
         _gravity.RefreshWeightless(ent.Owner);
 
         if (ent.Comp.Rooted)
