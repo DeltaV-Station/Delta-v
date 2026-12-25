@@ -1,0 +1,9 @@
+cryo-pod-monitor-title = CRYO POD
+cryo-pod-monitor-badge = NANOTRASEN  CRPX-229
+cryo-pod-monitor-pressure = PRES kPa
+cryo-pod-monitor-gas-mix = GAS MIX
+cryo-pod-monitor-status = STATUS
+cryo-pod-monitor-beaker = BEAKER
+cryo-pod-monitor-inject = INJECT
+cryo-pod-monitor-eject-beaker = EJECT BEAKER
+cryo-pod-monitor-eject-patient = EJECT PATIENT

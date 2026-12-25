@@ -1,0 +1,11 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:controls="clr-namespace:Content.Client._DV.UserInterface.Controls"
+              Orientation="Vertical"
+              Margin="0 1">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+        <Label Name="NameLabel" StyleClasses="DeviceText" MinWidth="84" VerticalAlignment="Center" />
+        <controls:LevelMeter Name="Meter" HorizontalExpand="True" MinHeight="12" VerticalAlignment="Center" />
+        <Label Name="AmountLabel" StyleClasses="DeviceValue" MinWidth="56" Align="Right" VerticalAlignment="Center" />
+    </BoxContainer>
+    <WrapContainer Name="TypesContainer" SeparationOverride="16" CrossSeparationOverride="0" />
+</BoxContainer>

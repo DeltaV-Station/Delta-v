@@ -1,0 +1,8 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                StyleClasses="DeviceBar"
+                HorizontalExpand="True">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+        <Label Text="⚠" StyleClasses="DeviceIcon" VerticalAlignment="Center" />
+        <RichTextLabel Name="MessageLabel" StyleClasses="DeviceInverted" HorizontalExpand="True" VerticalAlignment="Center" />
+    </BoxContainer>
+</PanelContainer>

@@ -1,0 +1,52 @@
+light_mode unshaded;
+
+// dark glass with glowy ui on it. dont make anything in here move, it makes the text really hard to read
+
+uniform sampler2D glowMap;
+uniform highp vec2 screenSize;
+uniform highp float uiScale;
+
+uniform highp vec4 accentColor;
+uniform highp vec4 glassColor;
+
+uniform highp float cornerRadius;
+uniform highp float glowStrength;
+uniform highp float sheenStrength;
+
+highp float roundedBox(highp vec2 p, highp vec2 halfSize, highp float r)
+{
+    highp vec2 q = abs(p) - halfSize + vec2(r);
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+void fragment() {
+    highp vec2 fromCenter = UV - 0.5;
+    // uv goes up in here, this goes down
+    highp float down = 1.0 - UV.y;
+    highp float d = roundedBox(fromCenter * screenSize, screenSize * 0.5, cornerRadius * uiScale) / uiScale;
+
+    // the glass, brighter in the middle
+    highp float falloff = smoothstep(0.0, 0.8, length(fromCenter * vec2(1.1, 1.0)));
+    highp vec3 col = mix(glassColor.rgb * 1.5 + accentColor.rgb * 0.035, glassColor.rgb * 0.3, falloff);
+
+    // the actual ui. colors are already multiplied by alpha and the alpha ends up squared from blending, hence the sqrt
+    highp vec4 ui = zTexture(UV);
+    highp float opacity = sqrt(clamp(ui.a, 0.0, 1.0));
+    col = col * (1.0 - opacity) + ui.rgb * 1.1;
+    // solid stuff blocks most of the glow, otherwise dark text on the bright bars gets washed out
+    col += zTextureSpec(glowMap, UV).rgb * glowStrength * (1.0 - 0.9 * opacity);
+
+    // glare
+    highp float diagonal = UV.x + down * 0.55;
+    highp float sheen = smoothstep(0.30, 0.305, diagonal) * (1.0 - smoothstep(0.58, 0.585, diagonal));
+    sheen += smoothstep(0.62, 0.625, diagonal) * (1.0 - smoothstep(0.67, 0.675, diagonal));
+    col += vec3(0.8, 0.95, 1.0) * sheen * sheenStrength * (1.0 - down * 0.8);
+
+    // light leaking out of the edges
+    highp float corner = 0.35 + 0.65 * smoothstep(0.2, 0.9, abs(fromCenter.x - fromCenter.y));
+    col += accentColor.rgb * exp(d / 1.2) * 0.55 * corner;
+    col += accentColor.rgb * exp(d / 9.0) * 0.07;
+
+    highp float inside = 1.0 - smoothstep(-0.7, 0.3, d);
+    COLOR = vec4(col, inside);
+}

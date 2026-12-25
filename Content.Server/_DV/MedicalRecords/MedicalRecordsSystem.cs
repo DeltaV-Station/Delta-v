@@ -1,10 +1,7 @@
 using Content.Shared._DV.MedicalRecords;
 using Content.Shared.Access.Systems;
-using Content.Shared.IdentityManagement;
 using Content.Shared.StationRecords;
 using Content.Server.StationRecords.Systems;
-using Content.Server.Access.Systems;
-using Content.Shared.Access.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.MedicalRecords;
@@ -14,7 +11,6 @@ public sealed partial class MedicalRecordsSystem : SharedMedicalRecordsSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private AccessReaderSystem _access = default!;
-    [Dependency] private IdCardSystem _idCard = default!;
     private static readonly TimeSpan ExpirationTime = TimeSpan.FromMinutes(5);
 
     public override void Initialize()
@@ -40,21 +36,30 @@ public sealed partial class MedicalRecordsSystem : SharedMedicalRecordsSystem
         _records.Synchronize(key);
     }
 
+    /// <summary>
+    /// Gets a medical record by its key, resetting it first if it has expired.
+    /// </summary>
+    public MedicalRecord? GetMedicalRecord(StationRecordKey key)
+    {
+        if (!_records.TryGetRecord<MedicalRecord>(key, out var record))
+            return null;
+
+        if (record.LastUpdated != null && (_timing.CurTime - record.LastUpdated.Value) >= ExpirationTime)
+        {
+            record = record with { Status = TriageStatus.None, ClaimedName = null, LastUpdated = null };
+            SetStatus(key, record);
+        }
+
+        return record;
+    }
+
     public MedicalRecord? GetMedicalRecords(EntityUid patient)
     {
         _access.FindStationRecordKeys(patient, out var keys);
         foreach (var key in keys)
         {
-            if (_records.TryGetRecord<MedicalRecord>(key, out var record))
-            {
-                // Check if expired when accessed
-                if (record.LastUpdated != null && (_timing.CurTime - record.LastUpdated.Value) >= ExpirationTime)
-                {
-                    record = record with { Status = TriageStatus.None, ClaimedName = null, LastUpdated = null };
-                    SetStatus(key, record);
-                }
+            if (GetMedicalRecord(key) is { } record)
                 return record;
-            }
         }
         foreach (var key in keys)
         {
@@ -79,42 +84,5 @@ public sealed partial class MedicalRecordsSystem : SharedMedicalRecordsSystem
             return key;
         }
         return null;
-    }
-
-    public void SetPatientStatus(StationRecordKey patient, TriageStatus status)
-    {
-        if (_records.TryGetRecord<MedicalRecord>(patient, out var record) && status != TriageStatus.None)
-        {
-            SetStatus(patient, record with { Status = status, LastUpdated = _timing.CurTime });
-        }
-        else
-        {
-            SetStatus(patient, new MedicalRecord());
-        }
-    }
-
-    public void ClaimPatient(StationRecordKey patient, EntityUid claimer)
-    {
-        // Require ID card with medical access to claim patient
-        if (!_idCard.TryFindIdCard(claimer, out var idCard))
-            return;
-
-        // Check if ID card has medical access
-        if (!TryComp<AccessComponent>(idCard.Owner, out var access) ||
-            !access.Tags.Contains("Medical"))
-            return;
-
-        var claimerName = idCard.Comp.FullName;
-        if (string.IsNullOrEmpty(claimerName))
-            return;
-
-        if (!_records.TryGetRecord<MedicalRecord>(patient, out var record))
-            return;
-
-        // Makes claim patient toggleable
-        var newClaim = record.ClaimedName == claimerName ? null : claimerName;
-        var newTime = newClaim != null ? (TimeSpan?)_timing.CurTime : null;
-
-        SetStatus(patient, record with { ClaimedName = newClaim, LastUpdated = newTime });
     }
 }

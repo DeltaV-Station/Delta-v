@@ -1,0 +1,108 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:controls="clr-namespace:Content.Client._DV.UserInterface.Controls"
+              xmlns:ui="clr-namespace:Content.Client._DV.Medical.UI"
+              Orientation="Vertical"
+              SeparationOverride="5"
+              MinWidth="436"
+              VerticalExpand="True">
+
+    <!-- screen -->
+    <PanelContainer StyleClasses="DeviceBezel" VerticalExpand="True">
+        <controls:ShaderContainer Shader="DVHologlassScreen" Glow="True">
+            <BoxContainer Name="NoPatientContainer" Orientation="Vertical" SeparationOverride="16" VerticalAlignment="Center">
+                <TextureRect StyleClasses="DeviceLogo" Stretch="KeepAspectCentered" CanShrink="True" SetSize="160 120" HorizontalAlignment="Center" />
+                <Label Text="{Loc 'health-analyzer-window-no-patient-data-text'}" StyleClasses="DeviceDisplay" HorizontalAlignment="Center" />
+            </BoxContainer>
+
+            <BoxContainer Name="PatientContainer" Orientation="Vertical" SeparationOverride="6" Margin="12 10" Visible="False">
+
+                <!-- patient -->
+                <PanelContainer StyleClasses="DeviceBar">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                        <Label Name="NameLabel" StyleClasses="DeviceInverted" HorizontalExpand="True" ClipText="True" />
+                        <Label Name="SpeciesLabel" StyleClasses="DeviceInverted" />
+                    </BoxContainer>
+                </PanelContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                    <Control SetSize="112 116">
+                        <controls:ShaderContainer Shader="DVHologlassHologram">
+                            <SpriteView Name="PatientView" OverrideDirection="South" Scale="3 3" SetSize="96 96" Margin="0 8 0 0" VerticalAlignment="Top" HorizontalAlignment="Center" />
+                        </controls:ShaderContainer>
+                        <Label Name="NoSignalLabel"
+                               Text="{Loc 'patient-monitor-no-signal'}"
+                               StyleClasses="DeviceCaption"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Visible="False" />
+                    </Control>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                        <Label Name="StatusLabel" StyleClasses="DeviceDisplay" />
+                        <controls:PulseTrace Name="Pulse" MinHeight="60" VerticalExpand="True" />
+                    </BoxContainer>
+                </BoxContainer>
+
+                <!-- vitals -->
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                    <ui:MonitorReadout Name="TemperatureReadout" Title="{Loc 'patient-monitor-temperature'}" />
+                    <ui:MonitorReadout Name="BloodReadout" Title="{Loc 'patient-monitor-blood'}" />
+                    <ui:MonitorReadout Name="DamageReadout" Title="{Loc 'patient-monitor-damage'}" />
+                </BoxContainer>
+
+                <!-- details -->
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False" MinHeight="180">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+                        <BoxContainer Name="AlertsContainer" Orientation="Vertical" SeparationOverride="3" Visible="False" />
+
+                        <PanelContainer StyleClasses="DeviceTile">
+                            <BoxContainer Orientation="Vertical">
+                                <BoxContainer Orientation="Horizontal">
+                                    <Label Text="{Loc 'patient-monitor-injuries'}" StyleClasses="DeviceHeading" HorizontalExpand="True" />
+                                    <Label Name="NoDamageLabel"
+                                           Text="{Loc 'health-analyzer-plus-window-no-damage-text'}"
+                                           StyleClasses="DeviceText" />
+                                </BoxContainer>
+                                <BoxContainer Name="DamageContainer" Orientation="Vertical" />
+                            </BoxContainer>
+                        </PanelContainer>
+
+                        <PanelContainer StyleClasses="DeviceTile">
+                            <BoxContainer Orientation="Vertical">
+                                <BoxContainer Orientation="Horizontal">
+                                    <Label Text="{Loc 'patient-monitor-bloodstream'}" StyleClasses="DeviceHeading" HorizontalExpand="True" />
+                                    <Label Name="NoReagentsLabel"
+                                           Text="{Loc 'health-analyzer-plus-window-no-reagents-text'}"
+                                           StyleClasses="DeviceText" />
+                                    <Label Name="ReagentTotalLabel" StyleClasses="DeviceValue" />
+                                </BoxContainer>
+                                <WrapContainer Name="ReagentContainer" SeparationOverride="18" CrossSeparationOverride="0" />
+                            </BoxContainer>
+                        </PanelContainer>
+
+                        <!-- so it doesnt look empty when theyre healthy -->
+                        <TextureRect Name="HealthyLogo" StyleClasses="DeviceWatermark" Stretch="KeepAspectCentered" CanShrink="True" MaxSize="130 100" VerticalExpand="True" />
+                    </BoxContainer>
+                </ScrollContainer>
+            </BoxContainer>
+        </controls:ShaderContainer>
+    </PanelContainer>
+
+    <!-- buttons -->
+    <BoxContainer Name="TriageKeys" Orientation="Horizontal" SeparationOverride="3" Visible="False" />
+    <BoxContainer Name="ButtonRow" Orientation="Horizontal" SeparationOverride="5">
+        <Button Name="ClaimButton"
+                Text="{Loc 'health-analyzer-window-triage-claim'}"
+                StyleClasses="DeviceKey"
+                HorizontalExpand="True"
+                ClipText="True"
+                Visible="False" />
+        <Button Name="PrintButton" Text="{Loc 'patient-monitor-print'}" StyleClasses="DeviceKey" MinWidth="120" />
+    </BoxContainer>
+    <BoxContainer Name="BadgeRow" Orientation="Horizontal" SeparationOverride="8" Margin="6 0">
+        <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered" CanShrink="True" SetSize="22 18" VerticalAlignment="Center" />
+        <Label Text="{Loc 'patient-monitor-badge'}" StyleClasses="DeviceCaption" HorizontalExpand="True" />
+        <BoxContainer Name="ScanStatus" Orientation="Horizontal" SeparationOverride="6" Visible="False">
+            <PanelContainer Name="ScanLamp" StyleClasses="DeviceLamp" SetSize="8 8" VerticalAlignment="Center" />
+            <Label Name="ScanLabel" StyleClasses="DeviceCaption" />
+        </BoxContainer>
+    </BoxContainer>
+</BoxContainer>
