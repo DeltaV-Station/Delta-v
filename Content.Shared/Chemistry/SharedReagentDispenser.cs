@@ -29,6 +29,7 @@ namespace Content.Shared.Chemistry
         /// </summary>
         public ReagentDispenserSetDispenseAmountMessage(String s)
         {
+            // Begin DeltaV - Classic chem buttons
             switch (s)
             {
                 case "1":
@@ -52,8 +53,14 @@ namespace Content.Shared.Chemistry
                 case "40":
                     ReagentDispenserDispenseAmount = ReagentDispenserDispenseAmount.U40;
                     break;
+                case "50":
+                    ReagentDispenserDispenseAmount = ReagentDispenserDispenseAmount.U50;
+                    break;
                 case "60":
                     ReagentDispenserDispenseAmount = ReagentDispenserDispenseAmount.U60;
+                    break;
+                case "100":
+                    ReagentDispenserDispenseAmount = ReagentDispenserDispenseAmount.U100;
                     break;
                 case "120":
                     ReagentDispenserDispenseAmount = ReagentDispenserDispenseAmount.U120;
@@ -61,6 +68,7 @@ namespace Content.Shared.Chemistry
                 default:
                     throw new Exception($"Cannot convert the string `{s}` into a valid ReagentDispenser DispenseAmount");
             }
+            // End DeltaV - Classic chem buttons
         }
     }
 
@@ -95,6 +103,7 @@ namespace Content.Shared.Chemistry
 
     }
 
+    // Begin DeltaV - Classic chem buttons
     public enum ReagentDispenserDispenseAmount
     {
         U1 = 1,
@@ -104,9 +113,12 @@ namespace Content.Shared.Chemistry
         U20 = 20,
         U30 = 30,
         U40 = 40,
+        U50 = 50,
         U60 = 60,
+        U100 = 100,
         U120 = 120,
     }
+    // End DeltaV - Classic chem buttons
 
     [Serializable, NetSerializable]
     public sealed class ReagentInventoryItem(ItemStorageLocation storageLocation, string reagentLabel, FixedPoint2 quantity, Color reagentColor)
