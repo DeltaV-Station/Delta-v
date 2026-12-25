@@ -71,6 +71,8 @@ namespace Content.Server.PDA
             SubscribeLocalEvent<PdaComponent, InventoryRelayedEvent<ChameleonControllerOutfitSelectedEvent>>(OnRelayedEventToIdCard);
             SubscribeLocalEvent<PdaComponent, InventoryRelayedEvent<VoiceMaskNameUpdatedEvent>>(OnRelayedEventToIdCard);
 
+            InitializeExtras(); // DeltaV
+
             // Begin DeltaV additions
             Subs.CVar(_config,
                 DCCVars.YearOffset,
@@ -255,7 +257,9 @@ namespace Content.Server.PDA
                     JobTitle = job, // DeltaV - silicon PDAs
                     CurrentDate = pda.CurrentDate, // DeltaV - PDA date
                     StationAlertLevel = pda.StationAlertLevel,
-                    StationAlertColor = pda.StationAlertColor
+                    StationAlertColor = pda.StationAlertColor,
+                    EvacArrivalTime = pda.EvacArrivalTime, // DeltaV - PDA Evac Status
+                    EvacDepartureTime = pda.EvacDepartureTime // DeltaV - PDA Evac Status
                 },
                 pda.StationName,
                 showUplink,
