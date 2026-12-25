@@ -777,7 +777,8 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         {
             foreach (var channel in admins)
             {
-                RaiseNetworkEvent(msg, channel);
+                if (channel.IsConnected)
+                    RaiseNetworkEvent(msg, channel);
             }
         }
 
