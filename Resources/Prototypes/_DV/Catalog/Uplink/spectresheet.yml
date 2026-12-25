@@ -1,0 +1,12 @@
+- type: listing
+  id: UplinkSpectreSheet
+  name: uplink-spectre-sheet-name
+  description: uplink-spectre-sheet-desc
+  icon:
+    sprite: Clothing/OuterClothing/Misc/ghostsheet.rsi
+    state: icon
+  productEntity: ClothingOuterSpectreSheet
+  cost:
+    Telecrystal: 7
+  categories:
+  - UplinkDeception
