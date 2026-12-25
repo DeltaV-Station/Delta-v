@@ -42,7 +42,7 @@
     impactEffect: BulletImpactEffectRedDisabler
     damage:
       types:
-        Heat: 24 # these will hurt but not quite a 4 shot
+        Heat: 36 # these will hurt but not quite a 4 shot
     soundHit:
       collection: MeatLaserImpact
 
@@ -101,7 +101,7 @@
   - type: Projectile
     damage:
       types:
-        Heat: 45
+        Heat: 67.5
 
 - type: entity
   parent: BulletEnergyGunLaser
@@ -136,7 +136,7 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 20
+        Piercing: 30
 
 - type: entity
   parent: BaseBullet
@@ -180,7 +180,7 @@
       path: /Audio/_DV/Weapons/shatter.ogg
     damage:
       types:
-        Soul: 20
+        Soul: 30
   - type: TimedDespawn
     lifetime: 0.4 # really short, shouldn't travel far at all
 

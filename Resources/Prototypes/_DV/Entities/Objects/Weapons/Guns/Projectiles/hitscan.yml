@@ -17,8 +17,8 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Soul: 8
-        Shock: 8
+        Soul: 12
+        Shock: 12
 
 - type: entity
   parent: BasicHitscan
@@ -39,7 +39,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Cold: 20
+        Cold: 30
   - type: HitscanTemperature
     heatChange: -50000 # This shoots hitscans that make you cold
 
@@ -83,7 +83,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Heat: 6
+        Heat: 9
         Structural: 10
 
 - type: entity
@@ -118,7 +118,7 @@
   - type: HitscanBasicDamage
     damage:
       types:
-        Heat: 42
+        Heat: 63
 
 - type: entity
   parent: BasicHitscan

@@ -10,16 +10,16 @@
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
-      types:
-        Blunt: 10
+      types: # DeltaV - increase all weapon damage by around 50%
+        Blunt: 15
         Structural: 5
     soundHit:
       collection: MetalThud
   - type: Wieldable
   - type: IncreaseDamageOnWield
     damage:
-      types:
-        Blunt: 5
+      types: # DeltaV - increase all weapon damage by around 50%
+        Blunt: 7.5
         Structural: 10
   - type: Item
     size: Normal

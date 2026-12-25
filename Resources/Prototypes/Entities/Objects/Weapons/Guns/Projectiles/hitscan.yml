@@ -44,8 +44,8 @@
   components:
   - type: HitscanBasicDamage
     damage:
-      types:
-        Heat: 7
+      types: # DeltaV - increase all weapon damage by around 50%
+        Heat: 10.5
 
 - type: entity
   parent: BasicHitscan
@@ -55,8 +55,8 @@
   components:
   - type: HitscanBasicDamage
     damage:
-      types:
-        Heat: 20 # DeltaV - was 14
+      types: # DeltaV - increase all weapon damage by around 50%
+        Heat: 30 # DeltaV - was 14
 
 - type: entity
   parent: BasicHitscan
@@ -66,8 +66,8 @@
   components:
   - type: HitscanBasicDamage
     damage:
-      types:
-        Heat: 17
+      types: # DeltaV - increase all weapon damage by around 50%
+        Heat: 25.5
 
 - type: entity
   parent: BasicHitscan
@@ -77,8 +77,8 @@
   components:
   - type: HitscanBasicDamage
     damage:
-      types:
-        Heat: 32 # DeltaV - was 28
+      types: # DeltaV - increase all weapon damage by around 50%
+        Heat: 48
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
@@ -109,9 +109,9 @@
   components:
   - type: HitscanBasicDamage
     damage:
-      types:
-        Heat: 10
-        Radiation: 10
+      types: # DeltaV - increase all weapon damage by around 50%
+        Heat: 15
+        Radiation: 15
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
@@ -131,8 +131,8 @@
   components:
   - type: HitscanBasicDamage
     damage:
-      types:
-        Heat: 35
+      types: # DeltaV - increase all weapon damage by around 50%
+        Heat: 52.5
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi

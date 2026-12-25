@@ -9,8 +9,8 @@
     state: slug
   - type: Projectile
     damage:
-      types:
-        Piercing: 40
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 60
         Structural: 100 # DeltaV - increase from 15 to 100
 
 
@@ -39,8 +39,8 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Piercing: 10
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 15
         Structural: 15
 
 - type: entity
@@ -61,9 +61,9 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Piercing: 7
-        Heat: 3
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 10.5
+        Heat: 4.5
   - type: IgnitionSource
     ignited: true
 
@@ -111,9 +111,9 @@
       shader: unshaded
   - type: Projectile
     damage:
-      types:
-        Piercing: 3
-        Slash: 3
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 4.5
+        Slash: 4.5
 
 - type: entity
   parent: PelletShotgunImprovised
@@ -195,9 +195,9 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Radiation: 5
-        Piercing: 5
+      types: # DeltaV - increase all weapon damage by around 50%
+        Radiation: 7.5
+        Piercing: 7.5
 
 - type: entity
   parent: PelletShotgunUranium

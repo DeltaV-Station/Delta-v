@@ -36,16 +36,16 @@
     wideAnimationRotation: -135
     damage:
       types:
-        Slash: 8
-        Soul: 10
+        Slash: 12
+        Soul: 15
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
   - type: Wieldable
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Slash: 4
-        Soul: 8
+        Slash: 6
+        Soul: 12
   - type: GunRequiresWield
   - type: DisarmMalus
   - type: Prying

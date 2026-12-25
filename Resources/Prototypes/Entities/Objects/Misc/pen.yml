@@ -83,8 +83,8 @@
   - type: MeleeWeapon
     wideAnimationRotation: -45
     damage:
-      types:
-        Piercing: 15
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 22.5
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
   - type: Tool

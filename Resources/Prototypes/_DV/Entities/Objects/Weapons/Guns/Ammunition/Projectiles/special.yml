@@ -42,8 +42,8 @@
   - type: Projectile
     damage:
       types:
-        Blunt: 3
-        Heat: 27
+        Blunt: 4.5
+        Heat: 40.5
 
 - type: entity
   id: BulletSpecialUranium
@@ -54,8 +54,8 @@
   - type: Projectile
     damage:
       types:
-        Radiation: 12
-        Piercing: 18
+        Radiation: 18
+        Piercing: 27
 
 - type: entity
   id: BulletSpecialHoly
@@ -66,8 +66,8 @@
   - type: Projectile
     damage:
       types:
-        Holy: 6
-        Piercing: 25
+        Holy: 9
+        Piercing: 32.5
 
 - type: entity
   id: BulletSpecialLernaea
