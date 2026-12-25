@@ -167,7 +167,7 @@
           map: ["light"]
           visible: false
     - type: BorgChassis
-      maxModules: 3
+      maxModules: 4 # DeltaV - was 3
       moduleWhitelist:
         tags:
           - BorgModuleGeneric
