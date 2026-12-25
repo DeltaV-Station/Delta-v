@@ -1,7 +1,7 @@
 - type: entity
   name : flamethrower fireball
   id: BulletFlamethrower
-  parent: BaseBulletIncendiary
+  parent: [SolutionVapor, SolutionSmall, BaseBulletIncendiary] # DeltaV - solution refactor
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
