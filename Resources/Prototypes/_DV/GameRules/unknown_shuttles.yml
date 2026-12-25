@@ -95,7 +95,7 @@
       count: 2
 
 
-# Hitman (for the admeme spawn)
+# Hitman
 - type: entity
   parent: BaseUnknownShuttleRule
   id: HitmanShuttle
@@ -114,12 +114,13 @@
   - type: AntagObjectives
     objectives:
     - HitmanSurviveObjective
-    - HitmanTeachLessonRandomPersonObjective
   - type: AntagRandomObjectives
     sets:
-    - groups: HitmanObjectiveGroup
-      maxPicks: 2 # i would rather it be tied to diffculty but if it wont assign a objective if it goes over difficulty this works
-    maxDifficulty: 300
+    - groups: HitmanKillObjectiveGroup
+      maxPicks: 1
+    - groups: HitmanModiferObjectiveGroup
+      maxPicks: 2
+    maxDifficulty: 6
   - type: AntagSelection
     agentName: hitman-round-end-agent-name
     selectionTime: Never
