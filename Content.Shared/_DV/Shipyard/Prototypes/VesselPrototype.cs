@@ -45,4 +45,10 @@ public sealed partial class VesselPrototype : IPrototype
     /// </summary>
     [DataField]
     public EntityWhitelist? Whitelist;
+
+    /// <summary>
+    /// How many tokens the vessel costs to purchase.
+    /// </summary>
+    [DataField]
+    public int TokenPrice;
 }
