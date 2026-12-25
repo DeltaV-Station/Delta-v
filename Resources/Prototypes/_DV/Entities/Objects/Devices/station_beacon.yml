@@ -73,6 +73,14 @@
   - type: NavMapBeacon
     defaultText: station-beacon-forensic-mantis
 
+- type: entity
+  parent: DefaultStationBeaconScience
+  id: DefaultStationBeaconPsionicIsolation
+  suffix: Psionic Isolation
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-psionic-isolation
+
 #Logistics
 - type: entity
   parent: DefaultStationBeaconSupply
