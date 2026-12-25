@@ -3,10 +3,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.Mapping;
 
-public sealed class MappingCategoriesSystem : EntitySystem
+public sealed partial class MappingCategoriesSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     private readonly HashSet<ProtoId<MappingCategoryPrototype>> _ignoreInsideContainers = new();
     private readonly HashSet<ProtoId<MappingCategoryPrototype>> _emptyCategories = new();
@@ -71,7 +70,7 @@ public sealed class MappingCategoriesSystem : EntitySystem
     private void CacheCategories()
     {
         _ignoreInsideContainers.Clear();
-        foreach (var proto in _proto.EnumeratePrototypes<MappingCategoryPrototype>())
+        foreach (var proto in ProtoMan.EnumeratePrototypes<MappingCategoryPrototype>())
         {
             if (proto.IgnoreInsideContainer)
                 _ignoreInsideContainers.Add(proto.ID);
@@ -81,7 +80,7 @@ public sealed class MappingCategoriesSystem : EntitySystem
     private void CacheMaps()
     {
         _maps.Clear();
-        foreach (var proto in _proto.EnumeratePrototypes<MapCategoriesPrototype>())
+        foreach (var proto in ProtoMan.EnumeratePrototypes<MapCategoriesPrototype>())
         {
             _maps.Add(proto.Map, proto);
         }

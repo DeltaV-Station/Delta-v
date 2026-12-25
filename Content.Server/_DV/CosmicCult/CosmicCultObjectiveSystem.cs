@@ -9,13 +9,13 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Objectives.Systems;
 
-public sealed class CosmicCultObjectiveSystem : EntitySystem
+public sealed partial class CosmicCultObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly NumberObjectiveSystem _number = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private NumberObjectiveSystem _number = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {
@@ -44,15 +44,18 @@ public sealed class CosmicCultObjectiveSystem : EntitySystem
         var warps = new List<EntityUid>();
         var query = EntityQueryEnumerator<WarpPointComponent>();
         var effigyBlacklist = comp.Blacklist;
+        var effigyWhitelist = comp.Whitelist;
 
-        // TODO: Add a blacklist comp to this like ninja now has from upstream #40726
+        // Same target selection as ninja bombing (upstream #40758)
         while (query.MoveNext(out var warpUid, out var warp))
         {
-            if (_whitelist.IsWhitelistFail(effigyBlacklist, warpUid)
-                && !string.IsNullOrWhiteSpace(warp?.Location))
-            {
-                warps.Add(warpUid);
-            }
+            if (string.IsNullOrWhiteSpace(warp.Location))
+                continue;
+
+            if (!_whitelist.CheckBoth(warpUid, effigyBlacklist, effigyWhitelist))
+                continue;
+
+            warps.Add(warpUid);
         }
 
         if (warps.Count <= 0)

@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ MobBaseAncestor ]
+  parent: [MobBaseAncestor, BaseSlicingRefinable]
   id: MobGnome
   name: gnome
   description: A cheery fellow. Definitely not a goblin. Or an elf.
@@ -135,8 +135,11 @@
   - type: Inventory
     templateId: pet
     speciesId: gnome
-  - type: Butcherable
-    butcheringType: knife
+  - type: ToolRefinable
+    refineResult:
+    - id: Ash
+    - id: ClothingHeadHatGnome
+  - type: Butcherable # overrides the ancestor's monkey meat on spikes
     spawned:
     - id: Ash
     - id: ClothingHeadHatGnome

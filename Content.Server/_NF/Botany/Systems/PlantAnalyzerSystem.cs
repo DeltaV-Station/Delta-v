@@ -5,21 +5,18 @@ using Content.Shared._NF.PlantAnalyzer;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using System.Linq;
-using System.Text;
 using Content.Shared.Atmos;
 using Content.Shared.PowerCell;
 
 namespace Content.Server.Botany.Systems;
 
-public sealed class PlantAnalyzerSystem : EntitySystem
+public sealed partial class PlantAnalyzerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly PowerCellSystem _cell = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private PowerCellSystem _cell = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
 
     public override void Initialize()
     {
@@ -105,7 +102,7 @@ public sealed class PlantAnalyzerSystem : EntitySystem
                 var state = ObtainingGeneDataSeed(seedComp.Seed, target, false, ent.Comp.Settings.AdvancedScan);
                 _uiSystem.ServerSendUiMessage(ent.Owner, PlantAnalyzerUiKey.Key, state);
             }
-            else if (seedComp.SeedId != null && _prototypeManager.TryIndex(seedComp.SeedId, out SeedPrototype? protoSeed))
+            else if (seedComp.SeedId != null && ProtoMan.TryIndex(seedComp.SeedId, out SeedPrototype? protoSeed))
             {
                 var state = ObtainingGeneDataSeed(protoSeed, target, false, ent.Comp.Settings.AdvancedScan);
                 _uiSystem.ServerSendUiMessage(ent.Owner, PlantAnalyzerUiKey.Key, state);
@@ -147,7 +144,7 @@ public sealed class PlantAnalyzerSystem : EntitySystem
         List<string> mutationStrings = new();
         foreach (var mutationProto in mutationProtos)
         {
-            if (_prototypeManager.TryIndex<SeedPrototype>(mutationProto, out var seed))
+            if (ProtoMan.TryIndex(mutationProto, out var seed))
             {
                 mutationStrings.Add(seed.DisplayName);
             }

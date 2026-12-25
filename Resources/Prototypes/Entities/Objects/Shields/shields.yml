@@ -40,12 +40,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 140
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 100 #This is probably enough damage before it breaks
           behaviors:
             - !type:DoActsBehavior
@@ -236,12 +230,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 60
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 30 #Weaker shield
           behaviors:
             - !type:DoActsBehavior
@@ -287,12 +275,6 @@
       node: cardShield
     - type: Destructible
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 25
-        behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 10 #Very very weak shield
@@ -355,12 +337,6 @@
       thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 40
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-        - trigger:
-            !type:DamageTrigger
             damage: 20 #Very weak shield
           behaviors:
             - !type:DoActsBehavior
@@ -408,12 +384,6 @@
       node: shield
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 40
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 20
@@ -668,12 +638,6 @@
     - type: Appearance
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 100
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
         - trigger:
             !type:DamageTrigger
             damage: 70

@@ -1,6 +1,5 @@
 using Content.Server.Roboisseur.Roboisseur;
 using Content.Shared.Item;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
@@ -11,37 +10,31 @@ namespace Content.IntegrationTests.Tests._DV;
 [TestOf(typeof(RoboisseurSystem))]
 public sealed class RoboisseurTest : GameTest
 {
+    public override PoolSettings PoolSettings => PsDisconnected;
+
     [Test]
     public async Task AllRoboisseurRewardsAreItems()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        // Per RobustIntegrationTest.cs, wait until state is settled to access it.
-        await server.WaitIdleAsync();
-
-        var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var factory = server.ResolveDependency<IComponentFactory>();
-
         // TODO: spawn the actual prototype and get the component from it
         var comp = new RoboisseurComponent();
 
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
             Assert.Multiple(() =>
             {
-                Check(comp.Tier2Protos, protoMan, factory);
-                Check(comp.Tier3Protos, protoMan, factory);
-                Check(comp.RobossuierRewards, protoMan, factory);
+                Check(comp.Tier2Protos);
+                Check(comp.Tier3Protos);
+                Check(comp.RobossuierRewards);
             });
         });
     }
 
-    private void Check(List<EntProtoId> protos, IPrototypeManager protoMan, IComponentFactory factory)
+    private void Check(List<EntProtoId> protos)
     {
         foreach (var id in protos)
         {
-            var proto = protoMan.Index(id);
-            var isItem = proto.TryGetComponent<ItemComponent>(out _, factory);
+            var proto = SProtoMan.Index(id);
+            var isItem = proto.TryGetComponent<ItemComponent>(out _, SEntMan.ComponentFactory);
             Assert.That(isItem, $"Roboisseur can request non-item {id}");
         }
     }

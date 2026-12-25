@@ -7,10 +7,10 @@ namespace Content.Server.Nyanotrasen.Laundry;
 
 // I just wanted the sprite to change states when it broke.
 
-public sealed class LaundrySystem : EntitySystem
+public sealed partial class LaundrySystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
 
     public override void Initialize()
     {

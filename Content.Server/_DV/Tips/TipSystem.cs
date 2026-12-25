@@ -19,13 +19,13 @@ namespace Content.Server._DV.Tips;
 /// Server-side system that handles showing tips to players after they spawn alongside validation.
 /// Not to be confused with <see cref="TipsSystem"/>.
 /// </summary>
-public sealed class TipSystem : SharedTipSystem
+public sealed partial class TipSystem : SharedTipSystem
 {
-    [Dependency] private readonly IComponentFactory _component = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly JobSystem _job = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _playtime = default!;
+    [Dependency] private IComponentFactory _component = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private JobSystem _job = default!;
+    [Dependency] private PlayTimeTrackingManager _playtime = default!;
 
     /// <summary>
     /// Tracks scheduled tips for each player session.
@@ -79,7 +79,7 @@ public sealed class TipSystem : SharedTipSystem
                     continue;
 
                 // Re-check conditions at show time in case state changed
-                if (Prototype.TryIndex(scheduled.TipId, out var tipProto) &&
+                if (ProtoMan.TryIndex(scheduled.TipId, out var tipProto) &&
                     CheckConditions(scheduled.PlayerEntity, session, tipProto))
                 {
                     ShowTip(session, tipProto);
@@ -201,7 +201,7 @@ public sealed class TipSystem : SharedTipSystem
         var currentTime = _timing.CurTime;
         var tips = new List<ScheduledTip>();
 
-        foreach (var tipProto in Prototype.EnumeratePrototypes<TipPrototype>())
+        foreach (var tipProto in ProtoMan.EnumeratePrototypes<TipPrototype>())
         {
             // Skip tips the player has already dismissed with "Don't show again"
             if (HasSeenTip(session.UserId, tipProto.ID))
@@ -225,8 +225,8 @@ public sealed class TipSystem : SharedTipSystem
         // Sort by priority then show time
         tips.Sort((a, b) =>
         {
-            var protoA = Prototype.Index(a.TipId);
-            var protoB = Prototype.Index(b.TipId);
+            var protoA = ProtoMan.Index(a.TipId);
+            var protoB = ProtoMan.Index(b.TipId);
             var priorityCompare = protoA.Priority.CompareTo(protoB.Priority);
             return priorityCompare != 0 ? priorityCompare : a.ShowTime.CompareTo(b.ShowTime);
         });

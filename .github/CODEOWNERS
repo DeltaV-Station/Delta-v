@@ -4,22 +4,50 @@
 * @DeltaV-Station/maintainers
 
 # Server config files
-/Resources/ConfigPresets/ @DeltaV-Station/lead-maintainers
+/Resources/ConfigPresets/ @DeltaV-Station/lead-maintainers @DeltaV-Station/hosts
 
 # Github workflows
 /.github/ @DeltaV-Station/lead-maintainers
 
-# Lobby art and music - automatically direction issues since its immediately visible to players
-/Resources/Audio/Lobby/ @DeltaV-Station/direction @DeltaV-Station/maintainers
-/Resources/Textures/LobbyScreens/ @DeltaV-Station/direction @DeltaV-Station/maintainers
-
 # Maps
 /Resources/Maps/ @DeltaV-Station/maptainers
 /Resources/Prototypes/Maps/ @DeltaV-Station/maptainers
+/Resources/Prototypes/_DV/Maps/ @DeltaV-Station/maptainers
 /Content.IntegrationTests/Tests/PostMapInitTest.cs @DeltaV-Station/maptainers @DeltaV-Station/maintainers
 
-# Server rules
-/Resources/ServerInfo/Guidebook/_DV/Rules/ @DeltaV-Station/head-administrators
+# Shipyard shuttles
+/Resources/Prototypes/_DV/Catalog/Shipyard/ @DeltaV-Station/maptainers @DeltaV-Station/maintainers
 
-# Wiki
-/.wiki/ @DeltaV-Station/direction
+# Server rules, space law, SOP
+/Resources/ServerInfo/Guidebook/_DV/Rules/ @DeltaV-Station/head-administrators
+/Resources/ServerInfo/Guidebook/_DV/SpaceLaw/ @DeltaV-Station/head-administrators
+/Resources/ServerInfo/Guidebook/_DV/AlertProcedure.xml @DeltaV-Station/head-administrators
+/Resources/Locale/en-US/_DV/sop/ @DeltaV-Station/head-administrators
+
+# Wiki - space law, SOP, etc.
+/.wiki/ @DeltaV-Station/head-administrators
+
+# Commands available to non-admins
+/Resources/*CommandPerms.yml @DeltaV-Station/lead-maintainers @DeltaV-Station/head-administrators
+
+# Repo policies and licenses
+/CONTRIBUTING.md @DeltaV-Station/lead-maintainers
+/SECURITY.md @DeltaV-Station/lead-maintainers
+/LEGAL.md @DeltaV-Station/lead-maintainers
+/LICENSE* @DeltaV-Station/lead-maintainers
+
+# Individual codeowners, granted by lead maintainers for a specific area
+# See the codeowners section of the maintainer policy
+# Keep these last and include the maintainers team, since the last match replaces earlier ones
+
+# Psionics
+*Psionic* @SirWarock @DeltaV-Station/maintainers
+*psionic* @SirWarock @DeltaV-Station/maintainers
+*Glimmer* @SirWarock @DeltaV-Station/maintainers
+*glimmer* @SirWarock @DeltaV-Station/maintainers
+*Noospheric* @SirWarock @DeltaV-Station/maintainers
+*noospheric* @SirWarock @DeltaV-Station/maintainers
+*MindSwapRule* @SirWarock @DeltaV-Station/maintainers
+*ProberRule* @SirWarock @DeltaV-Station/maintainers
+*ProbersRule* @SirWarock @DeltaV-Station/maintainers
+/Content.Server/Nyanotrasen/Chat/ @SirWarock @DeltaV-Station/maintainers

@@ -34,7 +34,7 @@ namespace Content.Server._DV.Toolshed;
 /// i 5 => $count; self doext:server "somecommand $count"
 /// </code></example>
 [ToolshedCommand(Name = "doext"), AdminCommand(AdminFlags.Debug)]
-public sealed class DoExtCommand : ToolshedCommand
+public sealed partial class DoExtCommand : ToolshedCommand
 {
     /// <summary>
     /// Matches a <c>$name</c> token. Names use the same character set as toolshed variable names, so this
@@ -42,7 +42,7 @@ public sealed class DoExtCommand : ToolshedCommand
     /// </summary>
     private static readonly Regex TokenRegex = new(@"\$(\w+)", RegexOptions.Compiled);
 
-    [Dependency] private readonly IConsoleHost _console = default!;
+    [Dependency] private IConsoleHost _console = default!;
 
     private SharedTransformSystem? _xform;
 

@@ -5,7 +5,7 @@
   components:
   - type: Objective
     difficulty: 1 # unused
-    issuer: objective-issuer-asakim
+    issuer: Asakim
     icon:
       sprite: _Mono/Objects/Weapons/Melee/hfblade.rsi
       state: icon
@@ -20,7 +20,7 @@
   description: Vital signs MUST reach zero in subject. Once.
   components:
   - type: Objective
-    issuer: objective-issuer-asakim
+    issuer: Asakim
     unique: false
     icon:
       sprite: Mobs/Ghosts/ghost_human.rsi

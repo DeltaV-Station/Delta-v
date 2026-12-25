@@ -10,11 +10,11 @@ namespace Content.Server._DV.Objectives.Systems;
 /// <summary>
 ///     Handles the kill fellow traitor objective.
 /// </summary>
-public sealed class KillFellowTraitorObjectiveSystem : EntitySystem
+public sealed partial class KillFellowTraitorObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TargetObjectiveSystem _target = default!;
-    [Dependency] private readonly TraitorRuleSystem _traitorRule = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private TargetObjectiveSystem _target = default!;
+    [Dependency] private TraitorRuleSystem _traitorRule = default!;
 
     public override void Initialize()
     {

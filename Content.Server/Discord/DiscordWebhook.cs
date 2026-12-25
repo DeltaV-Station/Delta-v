@@ -3,23 +3,27 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using Content.Shared._DV.CCVars; // DeltaV
+using Robust.Shared.Configuration; // DeltaV
 
 namespace Content.Server.Discord;
 
-public sealed class DiscordWebhook : IPostInjectInit
+public sealed partial class DiscordWebhook : IPostInjectInit
 {
     private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
         { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
 
-    [Dependency] private readonly ILogManager _log = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // DeltaV
 
-    private const string BaseUrl = "https://discord.com/api/v10/webhooks";
+    // private const string BaseUrl = "https://discord.com/api/v10/webhooks"; // DeltaV - moved to the discord.webhook_api_url cvar so it can point at a proxy
     private readonly HttpClient _http = new();
     private ISawmill _sawmill = default!;
 
     private string GetUrl(WebhookIdentifier identifier)
     {
-        return $"{BaseUrl}/{identifier.Id}/{identifier.Token}";
+        var baseUrl = _cfg.GetCVar(DCCVars.DiscordWebhookApiUrl).TrimEnd('/'); // DeltaV
+        return $"{baseUrl}/{identifier.Id}/{identifier.Token}"; // DeltaV - BaseUrl -> baseUrl
     }
 
     /// <summary>

@@ -16,7 +16,7 @@
     sprite: _White/Clothing/Eyes/Goggles/nightvision.rsi
   - type: Clothing
     sprite: _White/Clothing/Eyes/Goggles/nightvision.rsi
-  - type: NightVision
+  - type: SwitchableNightVision
     flashDurationMultiplier: 2
     isEquipment: true
   - type: IdentityBlocker
@@ -31,7 +31,7 @@
     sprite: _White/Clothing/Eyes/Goggles/snightvision.rsi
   - type: Clothing
     sprite: _White/Clothing/Eyes/Goggles/snightvision.rsi
-  - type: NightVision
+  - type: SwitchableNightVision
     flashDurationMultiplier: 2
     isEquipment: true
   - type: IdentityBlocker

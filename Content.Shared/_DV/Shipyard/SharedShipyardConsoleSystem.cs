@@ -3,7 +3,6 @@ using Content.Shared.Popups;
 using Content.Shared.Shipyard.Prototypes;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Shipyard;
 
@@ -11,13 +10,12 @@ namespace Content.Shared.Shipyard;
 /// Handles shipyard console interaction.
 /// <c>ShipyardSystem</c> does the heavy lifting serverside.
 /// </summary>
-public abstract class SharedShipyardConsoleSystem : EntitySystem
+public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {
@@ -40,7 +38,7 @@ public abstract class SharedShipyardConsoleSystem : EntitySystem
             return;
         }
 
-        if (!_proto.TryIndex(msg.Vessel, out var vessel) || _whitelistSystem.IsWhitelistFail(vessel.Whitelist, ent))
+        if (!ProtoMan.TryIndex(msg.Vessel, out var vessel) || _whitelistSystem.IsWhitelistFail(vessel.Whitelist, ent))
             return;
 
         TryPurchase(ent, user, vessel);

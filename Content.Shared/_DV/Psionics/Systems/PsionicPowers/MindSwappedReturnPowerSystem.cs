@@ -13,12 +13,12 @@ namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 /// That way, we have automatical power inits, dispelled and mindbreaking, as well as checks for if someone can use a power.
 /// This is NOT its own power. It can ONLY exist if someone used a mindswap or a minor mass mind swap happened.
 /// </summary>
-public sealed class MindSwappedReturnPowerSystem : BasePsionicPowerSystem<MindSwappedReturnPowerComponent, MindSwappedReturnPowerActionEvent>
+public sealed partial class MindSwappedReturnPowerSystem : BasePsionicPowerSystem<MindSwappedReturnPowerComponent, MindSwappedReturnPowerActionEvent>
 {
-    [Dependency] private readonly SharedMindSwapPowerSystem _mindSwap = default!;
-    [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
+    [Dependency] private SharedMindSwapPowerSystem _mindSwap = default!;
+    [Dependency] private MetaDataSystem _metaDataSystem = default!;
 
-    [Dependency] private readonly EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery = default!;
+    [Dependency] private EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery = default!;
 
     public override void Initialize()
     {

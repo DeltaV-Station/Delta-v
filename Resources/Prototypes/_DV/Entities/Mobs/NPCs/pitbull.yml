@@ -1,5 +1,5 @@
 - type: entity
-  parent: SimpleMobBase
+  parent: [SimpleMobBase, BaseSlicingRefinable]
   id: MobBasePitbull
   abstract: true
   components:
@@ -51,8 +51,8 @@
         Base: vibble_dead
       Dead:
         Base: vibble_dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 3
   - type: Speech

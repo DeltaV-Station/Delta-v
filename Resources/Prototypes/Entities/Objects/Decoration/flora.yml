@@ -27,12 +27,12 @@
     damageContainer: Inorganic
   - type: Destructible
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 200
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   id: BaseTree
@@ -69,12 +69,6 @@
           variation: 0.05
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 400
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 50
@@ -172,15 +166,15 @@
   components:
   - type: Destructible
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 5
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: GlassBreak
+    - trigger:
+        !type:DamageTrigger
+        damage: 5
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_stalagmite.rsi
     layers:
@@ -343,9 +337,14 @@
       - id: PresentRandomCoal # naughty
         prob: 0.05
         orGroup: present
-      - id: PresentInfinitePresent # Delta V - silly
+      # Start Delta V - Add additional presents.
+      - id: PresentInfinitePresent
         prob: 0.0025
         orGroup: present
+      - id: PresentRandomExpanded
+        prob: 0.1
+        orGroup: present
+      # End Delta V
     receivedPopup: christmas-tree-got-gift
     deniedPopup: christmas-tree-no-gift
     requiredHoliday: FestiveSeason
@@ -375,13 +374,12 @@
           Log:
             min: 2
             max: 8
-      # Delta V - Begin Comment out => Causes test fails since they spawn with weapons which upon removal count against the asserts.
-#      - !type:SpawnEntitiesBehavior
-#        spawn:
-#          MobChristmasKobold:
-#            min: 4
-#            max: 8
-      # End Delta V - End Comment
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MobChristmasKobold:
+            min: 4
+            max: 8
+    # End Delta V
 
 - type: entity
   parent: FloraTreeChristmas02
@@ -443,12 +441,6 @@
         tree06: ""
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 400
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 25

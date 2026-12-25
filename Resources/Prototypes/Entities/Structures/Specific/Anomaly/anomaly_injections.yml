@@ -370,7 +370,7 @@
         maxAmount: 3
         maxRange: 5
       spawns:
-      - PresentRandomUnsafe
+      - PresentRandomExpanded # DeltaV - Mostly safe presents
       - PresentRandom
       - PresentRandomCoal
       - PresentRandomCash

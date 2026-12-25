@@ -5,15 +5,13 @@ namespace Content.IntegrationTests.Tests._DV;
 
 public sealed class FootPrintsTest : GameTest
 {
+    public override PoolSettings PoolSettings => PsDisconnected;
+
     [Test]
     public async Task ValidatePrototypes()
     {
-        var pair = Pair;
-        var server = pair.Server;
-
-        var protos = pair.GetPrototypesWithComponent<FootPrintsComponent>();
-
-        await server.WaitAssertion(() =>
+        var protos = Pair.GetPrototypesWithComponent<FootPrintsComponent>();
+        await Server.WaitAssertion(() =>
         {
             Assert.Multiple(() =>
             {

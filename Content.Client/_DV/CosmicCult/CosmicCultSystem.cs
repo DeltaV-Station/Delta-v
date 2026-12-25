@@ -20,9 +20,8 @@ namespace Content.Client._DV.CosmicCult;
 
 public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
 {
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private readonly ResPath _rsiPath = new("/Textures/_DV/CosmicCult/Effects/ability_siphonvfx.rsi");
 
@@ -163,19 +162,19 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         if (HasComp<CosmicCultLeadComponent>(ent))
             return;
 
-        if (_prototype.Resolve(ent.Comp.StatusIcon, out var iconPrototype))
+        if (ProtoMan.Resolve(ent.Comp.StatusIcon, out var iconPrototype))
             args.StatusIcons.Add(iconPrototype);
     }
 
     private void GetCosmicCultLeadIcon(Entity<CosmicCultLeadComponent> ent, ref GetStatusIconsEvent args)
     {
-        if (_prototype.Resolve(ent.Comp.StatusIcon, out var iconPrototype))
+        if (ProtoMan.Resolve(ent.Comp.StatusIcon, out var iconPrototype))
             args.StatusIcons.Add(iconPrototype);
     }
 
     private void GetCosmicSSDIcon(Entity<CosmicBlankComponent> ent, ref GetStatusIconsEvent args)
     {
-        if (_prototype.Resolve(ent.Comp.StatusIcon, out var iconPrototype))
+        if (ProtoMan.Resolve(ent.Comp.StatusIcon, out var iconPrototype))
             args.StatusIcons.Add(iconPrototype);
     }
     #endregion

@@ -11,7 +11,6 @@ using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Medical;
 using Content.Server.Medical.Components;
-using Content.Server.Nutrition.Components;
 using Content.Shared._Mono.CorticalBorer;
 using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Logs;
@@ -19,7 +18,6 @@ using Content.Shared.Alert;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
-using Content.Shared.Chat; // Einstein Engines - Languages
 using Content.Shared.Database;
 using Content.Shared.Inventory;
 using Content.Shared.MedicalScanner;
@@ -29,7 +27,6 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Nutrition.Components; // DeltaV - IngestionBlocker in shared
 using Content.Shared.Popups;
-using Content.Shared.SSDIndicator;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -39,18 +36,17 @@ namespace Content.Server._Mono.CorticalBorer;
 
 public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
-    [Dependency] private readonly HealthAnalyzerSystem _analyzer = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly ISharedAdminLogManager _admin = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly GhostRoleSystem _ghost  = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
+    [Dependency] private HealthAnalyzerSystem _analyzer = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] private ISharedAdminLogManager _admin = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private GhostRoleSystem _ghost  = default!;
 
     private static readonly EntProtoId<ActionComponent> ActionEndControlHostName = "ActionEndControlHost";
     private static readonly EntProtoId<ActionComponent> ActionLayEggHostName = "ActionLayEggHost";
@@ -197,7 +193,7 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
     private void OnInjectReagentMessage(Entity<CorticalBorerComponent> ent, ref CorticalBorerDispenserInjectMessage message)
     {
         CorticalBorerChemicalPrototype? chemProto = null;
-        foreach (var chem in _proto.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
+        foreach (var chem in ProtoMan.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
         {
             if (chem.Reagent.Equals(message.ChemProtoId))
             {
@@ -221,9 +217,9 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
     private List<CorticalBorerDispenserItem> GetAllBorerChemicals(Entity<CorticalBorerComponent> ent)
     {
         var clones = new List<CorticalBorerDispenserItem>();
-        foreach (var prototype in _proto.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
+        foreach (var prototype in ProtoMan.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
         {
-            if (!_proto.TryIndex(prototype.Reagent, out ReagentPrototype? proto))
+            if (!ProtoMan.TryIndex(prototype.Reagent, out ReagentPrototype? proto))
                 continue;
 
             var reagentName = proto.LocalizedName;

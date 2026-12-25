@@ -106,6 +106,10 @@
         orGroup: GiftPool
       - id: PlushieArachind
         orGroup: GiftPool
+      - id: PlushieSheep
+        orGroup: GiftPool
+      - id: PlushieSpaceSheep
+        orGroup: GiftPool
       - id: ClothingNeckCloakMoth
         orGroup: GiftPool
       - id: TennisBall
@@ -470,7 +474,7 @@
 
 - type: entity
   id: PresentTrash
-  categories: [ HideSpawnMenu ]
+# categories: [ HideSpawnMenu ] Deltav - I like to map these sometimes. Velcroboy
   parent: BaseItem
   name: wrapping paper
   description: Carefully folded, taped, and tied with a bow. Then ceremoniously ripped apart and tossed on the floor.

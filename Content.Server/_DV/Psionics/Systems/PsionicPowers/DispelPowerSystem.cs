@@ -1,13 +1,14 @@
 using Content.Server.Bible.Components;
-using Content.Server.Guardian;
+using Content.Shared.Guardian;
+using Content.Shared.Guardian.Components;
 using Content.Shared._DV.Psionics.Events;
 using Content.Shared._DV.Psionics.Systems.PsionicPowers;
 
 namespace Content.Server._DV.Psionics.Systems.PsionicPowers;
 
-public sealed class DispelPowerSystem : SharedDispelPowerSystem
+public sealed partial class DispelPowerSystem : SharedDispelPowerSystem
 {
-    [Dependency] private readonly GuardianSystem _guardian = default!;
+    [Dependency] private GuardianSystem _guardian = default!;
 
     public override void Initialize()
     {
@@ -20,7 +21,7 @@ public sealed class DispelPowerSystem : SharedDispelPowerSystem
     private void OnGuardianDispelled(Entity<GuardianComponent> guardian, ref DispelledEvent args)
     {
         if (TryComp<GuardianHostComponent>(guardian.Comp.Host, out var host))
-            _guardian.ToggleGuardian(guardian.Comp.Host.Value, host);
+            _guardian.ToggleGuardian((guardian.Comp.Host.Value, host));
 
         DealDispelDamage(guardian, dispeller: args.Dispeller);
         args.Handled = true;

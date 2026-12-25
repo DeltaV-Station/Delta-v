@@ -1,17 +1,5 @@
 # Tier 2
 
-- type: technology
-  id: ParamedicHardsuit
-  name: research-technology-paramedic-eva
-  icon:
-    sprite: Clothing/OuterClothing/Hardsuits/paramed.rsi
-    state: icon
-  discipline: CivilianServices
-  tier: 2
-  cost: 7000
-  recipeUnlocks:
-  - ClothingOuterHardsuitVoidParamed
-
 - type: technology # Adds separate research for Frontier Plant Analyzer
   id: PlantAnalyzerTechnology
   name: research-technology-plant-analyzer

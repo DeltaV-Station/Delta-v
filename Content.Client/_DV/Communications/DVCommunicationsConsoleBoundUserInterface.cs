@@ -3,9 +3,9 @@ using Robust.Client.UserInterface;
 
 namespace Content.Client._DV.Communications;
 
-public sealed class DVCommunicationsConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class DVCommunicationsConsoleBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IEntityManager _entity = default!;
+    [Dependency] private IEntityManager _entity = default!;
 
     private DVCommunicationsConsoleMenu? _menu;
 

@@ -6,8 +6,8 @@
   components:
   - type: InteractionPopup
     successChance: 1
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 3
   - type: Grammar
@@ -35,8 +35,8 @@
   - type: GhostTakeoverAvailable
   - type: InteractionPopup
     successChance: 1
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 2
   - type: Grammar
@@ -141,7 +141,7 @@
 - type: entity
   name: Silvia
   id: MobCobraSilvia
-  parent: MobSpaceBasic
+  parent: [MobSpaceBasic, BaseSlicingRefinable]
   description: With needle-sharp fangs and an alluring gaze, will you let her bite you?
   components:
     - type: HTN
@@ -182,8 +182,8 @@
           BaseUnshaded: glow
         Dead:
           Base: dead_silvia
-    - type: Butcherable
-      spawned:
+    - type: ToolRefinable
+      refineResult:
         - id: FoodMeatSnakeSilvia
           maxAmount: 3
         - id: ClothingShoesSnakeskinBoots #different version? wysi

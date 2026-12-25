@@ -23,18 +23,17 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._DV.Ghost.Roles;
 
-public sealed class DVSpawnableGhostRoleSystem : EntitySystem
+public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
 {
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly RoleSystem _role = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private RoleSystem _role = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
 
     private readonly List<EntityCoordinates> _stationVents = new();
     private readonly List<EntityCoordinates> _allVents = new();
@@ -86,8 +85,8 @@ public sealed class DVSpawnableGhostRoleSystem : EntitySystem
             return;
         }
 
-        if (!_prototype.TryIndex(msg.Prototype, out var role)
-            || !_prototype.TryIndex<EntityPrototype>(role.Entity, out _))
+        if (!ProtoMan.TryIndex(msg.Prototype, out var role)
+            || !ProtoMan.TryIndex<EntityPrototype>(role.Entity, out _))
         {
             _adminLog.Add(LogType.Action, LogImpact.Medium, $"{session:player} tried to spawn as invalid {nameof(DVSpawnableGhostRoleRequestEvent)} prototype {msg.Prototype}.");
             return;

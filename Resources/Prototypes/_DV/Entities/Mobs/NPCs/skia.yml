@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ SimpleSpaceMobBase, MobCombat ]
+  parent: [SimpleSpaceMobBase, MobCombat, BaseSlicingRefinable]
   id: MobSkia
   name: skia
   description: A shadow given form, lashing out at anything that comes too close.
@@ -120,8 +120,8 @@
     energyConsumption: 20000
     disableDuration: 20.0
   - type: Jaunt
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: Ectoplasm
       amount: 1
   - type: Prying

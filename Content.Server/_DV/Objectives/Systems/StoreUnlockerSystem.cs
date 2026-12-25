@@ -6,9 +6,9 @@ namespace Content.Server._DV.Objectives.Systems;
 /// <summary>
 /// Provides api for listings with <c>ObjectiveUnlockRequirement</c> to use.
 /// </summary>
-public sealed class StoreUnlockerSystem : EntitySystem
+public sealed partial class StoreUnlockerSystem : EntitySystem
 {
-    [Dependency] private readonly EntityQuery<StoreUnlockerComponent> _query = default!;
+    [Dependency] private EntityQuery<StoreUnlockerComponent> _query = default!;
 
     /// <summary>
     /// Returns true if a listing id is unlocked by any objectives on a mind.

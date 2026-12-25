@@ -11,10 +11,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._DV.Clothing.Systems;
 
-public sealed class LanyardSystem : EntitySystem
+public sealed partial class LanyardSystem : EntitySystem
 {
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private ExamineSystemShared _examineSystem = default!;
 
     public override void Initialize()
     {

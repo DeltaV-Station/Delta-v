@@ -6,9 +6,9 @@ namespace Content.Client._DV.Abilities;
 /// <summary>
 /// Changes a sprite's draw depth when some appearance data becomes true.
 /// </summary>
-public sealed class DrawDepthVisualizerSystem : EntitySystem
+public sealed partial class DrawDepthVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
     public override void Initialize()
     {
         base.Initialize();

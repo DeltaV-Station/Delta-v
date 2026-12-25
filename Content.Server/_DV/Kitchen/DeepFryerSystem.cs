@@ -19,17 +19,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.Kitchen;
 
-public sealed class DeepFryerSystem : SharedDeepFryerSystem
+public sealed partial class DeepFryerSystem : SharedDeepFryerSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSound = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
-    [Dependency] private readonly TriggerSystem _trigger = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedAmbientSoundSystem _ambientSound = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!;
+    [Dependency] private TriggerSystem _trigger = default!;
 
     /// <summary>
     /// The trigger key used when non-frying oil reagents are added to the fryer
@@ -181,10 +180,10 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
         ProtoId<DeepFryerRecipePrototype>? singleIngredientRecipe = null;
 
         // Look through all deep fryer recipes
-        foreach (var deepFryerRecipe in _prototype.EnumeratePrototypes<DeepFryerRecipePrototype>())
+        foreach (var deepFryerRecipe in ProtoMan.EnumeratePrototypes<DeepFryerRecipePrototype>())
         {
             // Get the base microwave recipe
-            if (!_prototype.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
+            if (!ProtoMan.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
                 continue;
 
             // Count total solid ingredients
@@ -222,10 +221,10 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
         BaseContainer container)
     {
         // Look through all multi-ingredient recipes to see if any are now complete
-        foreach (var deepFryerRecipe in _prototype.EnumeratePrototypes<DeepFryerRecipePrototype>())
+        foreach (var deepFryerRecipe in ProtoMan.EnumeratePrototypes<DeepFryerRecipePrototype>())
         {
             // Get the base microwave recipe
-            if (!_prototype.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
+            if (!ProtoMan.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
                 continue;
 
             // Count total solid ingredients
@@ -282,10 +281,10 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
         ProtoId<DeepFryerRecipePrototype> recipeId,
         BaseContainer container)
     {
-        if (!_prototype.TryIndex(recipeId, out var deepFryerRecipe))
+        if (!ProtoMan.TryIndex(recipeId, out var deepFryerRecipe))
             return null;
 
-        if (!_prototype.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
+        if (!ProtoMan.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
             return null;
 
         var neededIngredients = new Dictionary<string, FixedPoint2>();
@@ -393,7 +392,7 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
                 {
                     if (cookingItem.Recipe is { } burningRecipe)
                     {
-                        if (!_prototype.TryIndex(burningRecipe, out var deepFryerRecipe))
+                        if (!ProtoMan.TryIndex(burningRecipe, out var deepFryerRecipe))
                             continue;
 
                         var burnTime = deepFryerRecipe.BurnTime;
@@ -408,10 +407,10 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
                 // Item is cooking (not burning yet)
                 if (cookingItem.Recipe is { } recipe)
                 {
-                    if (!_prototype.TryIndex(recipe, out var deepFryerRecipe))
+                    if (!ProtoMan.TryIndex(recipe, out var deepFryerRecipe))
                         continue;
 
-                    if (!_prototype.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
+                    if (!ProtoMan.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
                         continue;
 
                     var cookTime = TimeSpan.FromSeconds(microwaveRecipe.CookTime);
@@ -499,11 +498,11 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
         if (cookingItem.Recipe is not { } recipe)
             return;
 
-        if (!_prototype.TryIndex(recipe, out var deepFryerRecipe))
+        if (!ProtoMan.TryIndex(recipe, out var deepFryerRecipe))
             return;
 
         // Get the base microwave recipe for result
-        if (!_prototype.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
+        if (!ProtoMan.Resolve(deepFryerRecipe.BaseRecipe, out var microwaveRecipe))
             return;
 
         // Get all ingredients for this recipe
@@ -592,7 +591,7 @@ public sealed class DeepFryerSystem : SharedDeepFryerSystem
             recipe = foundRecipe;
 
         // Try to get the recipe, if we were given one or if we found one
-        if (_prototype.TryIndex(recipe, out var deepFryerRecipe))
+        if (ProtoMan.TryIndex(recipe, out var deepFryerRecipe))
             burnedEntity = deepFryerRecipe.BurnedResult;
 
         // finally, if we don't have a BurnedResult from a recipe, just default to BaseBurnedResult

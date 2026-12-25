@@ -10,7 +10,6 @@ using Content.Shared.Weapons.Melee;
 using Content.Shared.CombatMode;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
-using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Movement.Components;
 using Content.Shared.Item.ItemToggle;
@@ -36,15 +35,14 @@ namespace Content.Server._Impstation.Revenant.EntitySystems;
 
 public sealed partial class RevenantAnimatedSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly NpcFactionSystem _factionSystem = default!;
-    [Dependency] private readonly ItemToggleSystem _itemToggleSystem = default!;
-    [Dependency] private readonly SharedGunSystem _gunSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _moveSpeed = default!;
-    [Dependency] private readonly MobThresholdSystem _thresholds = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private NpcFactionSystem _factionSystem = default!;
+    [Dependency] private ItemToggleSystem _itemToggleSystem = default!;
+    [Dependency] private SharedGunSystem _gunSystem = default!;
+    [Dependency] private MovementSpeedModifierSystem _moveSpeed = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
+    [Dependency] private PhysicsSystem _physics = default!;
 
     private const string BluntName = "Blunt";
     private const string SimpleHostileName = "SimpleHostile";
@@ -90,7 +88,7 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
 
         // Add melee damage if an item doesn't already have it
         if (EnsureHelper<MeleeWeaponComponent>(ent, out var melee))
-            melee.Damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(BluntName), 5);
+            melee.Damage = new DamageSpecifier(ProtoMan.Index<DamageTypePrototype>(BluntName), 5);
 
         _physics.SetBodyType(ent, BodyType.KinematicController, fixtures, physics);
         EnsureHelper<InputMoverComponent>(ent);

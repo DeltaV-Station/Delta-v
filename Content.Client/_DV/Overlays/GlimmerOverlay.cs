@@ -6,11 +6,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._DV.Overlays;
 
-public sealed class GlimmerOverlay : Overlay
+public sealed partial class GlimmerOverlay : Overlay
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     private readonly ShaderInstance _glimmerShader;

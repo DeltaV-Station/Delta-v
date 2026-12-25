@@ -2,7 +2,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Actions;
 using Content.Server.Chat.Managers;
-using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Dataset;
 using Content.Shared.Emag.Systems;
@@ -23,13 +22,12 @@ namespace Content.Server._Impstation.Thaven;
 
 public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly UserInterfaceSystem _bui = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private UserInterfaceSystem _bui = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public IReadOnlyList<ThavenMood> SharedMoods => _sharedMoods.AsReadOnly();
     private readonly List<ThavenMood> _sharedMoods = new();
@@ -108,7 +106,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 
     private bool TryPick(string datasetProto, [NotNullWhen(true)] out ThavenMoodPrototype? proto, IEnumerable<ThavenMood>? currentMoods = null, HashSet<string>? conflicts = null)
     {
-        var dataset = _proto.Index<DatasetPrototype>(datasetProto);
+        var dataset = ProtoMan.Index<DatasetPrototype>(datasetProto);
         var choices = dataset.Values.ToList();
 
         if (currentMoods == null)
@@ -124,7 +122,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
             if (conflicts.Contains(moodId))
                 continue; // Skip proto if an existing mood conflicts with it
 
-            var moodProto = _proto.Index<ThavenMoodPrototype>(moodId);
+            var moodProto = ProtoMan.Index<ThavenMoodPrototype>(moodId);
             if (moodProto.Conflicts.Overlaps(currentMoodProtos))
                 continue; // Skip proto if it conflicts with an existing mood
 
@@ -189,7 +187,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 
         foreach (var (name, datasetID) in proto.MoodVarDatasets)
         {
-            var dataset = _proto.Index<DatasetPrototype>(datasetID);
+            var dataset = ProtoMan.Index<DatasetPrototype>(datasetID);
 
             if (proto.AllowDuplicateMoodVars)
             {
@@ -214,7 +212,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
             if (!foundChoice)
             {
                 Log.Warning($"Ran out of choices for moodvar \"{name}\" in \"{proto.ID}\"! Picking a duplicate...");
-                mood.MoodVars.Add(name, _random.Pick(_proto.Index<DatasetPrototype>(dataset)));
+                mood.MoodVars.Add(name, _random.Pick(ProtoMan.Index<DatasetPrototype>(dataset)));
             }
         }
 
@@ -256,7 +254,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         if (!Resolve(uid, ref comp))
             return false;
 
-        var datasetProto = _proto.Index<WeightedRandomPrototype>(RandomThavenMoodDataset).Pick();
+        var datasetProto = ProtoMan.Index<WeightedRandomPrototype>(RandomThavenMoodDataset).Pick();
 
         return TryAddRandomMood(uid, datasetProto, comp);
     }

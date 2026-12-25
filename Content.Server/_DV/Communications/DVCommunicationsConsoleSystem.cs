@@ -9,19 +9,17 @@ using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Station;
 using Robust.Shared.Configuration;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.Communications;
 
-public sealed class DVCommunicationsConsoleSystem : SharedDVCommunicationsConsoleSystem
+public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicationsConsoleSystem
 {
-    [Dependency] private readonly SharedStationSystem _station = default!;
-    [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly AlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly StationExfiltrationSystem _stationExfiltration = default!;
+    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private EmergencyShuttleSystem _emergencyShuttle = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private AlertLevelSystem _alertLevel = default!;
+    [Dependency] private StationExfiltrationSystem _stationExfiltration = default!;
 
     public override void Initialize()
     {
@@ -85,7 +83,7 @@ public sealed class DVCommunicationsConsoleSystem : SharedDVCommunicationsConsol
             return;
 
         ent.Comp.CurrentAlertLevel = alertLevel.CurrentLevel;
-        var proto = _prototype.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype);
+        var proto = ProtoMan.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype);
         foreach (var (name, detail) in proto.Levels)
         {
             ent.Comp.AlertLevels.Add(new($"alert-level-{name}", $"alert-level-{name}-announcement", name, !detail.DisableSelection, detail.Color));

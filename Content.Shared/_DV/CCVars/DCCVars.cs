@@ -85,6 +85,16 @@ public sealed partial class DCCVars
         CVarDef.Create("game.spare_id.auto_unlock", true, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /*
+     * Station planets
+     */
+
+    /// <summary>
+    /// Whether stations with a StationPlanetSpawner load their planet (e.g. Lavaland) on mapinit.
+    /// </summary>
+    public static readonly CVarDef<bool> StationPlanetsEnabled =
+        CVarDef.Create("game.station_planets_enabled", true, CVar.SERVERONLY);
+
+    /*
      * Misc.
      */
 

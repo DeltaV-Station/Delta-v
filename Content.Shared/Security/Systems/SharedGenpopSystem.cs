@@ -14,17 +14,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Security.Systems;
 
-public abstract class SharedGenpopSystem : EntitySystem
+public abstract partial class SharedGenpopSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SharedEntityStorageSystem _entityStorage = default!;
-    [Dependency] protected readonly SharedIdCardSystem IdCard = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] protected readonly MetaDataSystem MetaDataSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
+    [Dependency] private IConfigurationManager _cfgManager = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedEntityStorageSystem _entityStorage = default!;
+    [Dependency] protected SharedIdCardSystem IdCard = default!;
+    [Dependency] private LockSystem _lock = default!;
+    [Dependency] protected MetaDataSystem MetaDataSystem = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
 
     // CCvar.
     private int _maxIdJobLength;
@@ -169,7 +169,11 @@ public abstract class SharedGenpopSystem : EntitySystem
             Disabled = !hasAccess,
         });
 
-        var servedTime = 1 - (expire.ExpireTime - Timing.CurTime).TotalSeconds / genpopId.SentenceDuration.TotalSeconds;
+        if (expire.ExpireTime is not { } expireTime)
+            return;
+
+        var remaining = GetRemainingSentenceTime((ent.Comp.LinkedId.Value, expire), expireTime);
+        var servedTime = 1 - remaining.TotalSeconds / genpopId.SentenceDuration.TotalSeconds;
 
         // Can't reset it after its expired.
         if (expire.Expired)
@@ -179,7 +183,8 @@ public abstract class SharedGenpopSystem : EntitySystem
         {
             Act = () =>
             {
-                IdCard.SetExpireTime((ent.Comp.LinkedId.Value, expire), Timing.CurTime + genpopId.SentenceDuration);
+                var pauseTime = MetaDataSystem.GetPauseTime(ent.Comp.LinkedId.Value);
+                IdCard.SetExpireTime((ent.Comp.LinkedId.Value, expire), Timing.CurTime - pauseTime + genpopId.SentenceDuration);
             },
             Priority = 11,
             Text = Loc.GetString("genpop-locker-action-reset-sentence", ("percent", Math.Clamp(servedTime, 0, 1) * 100)),
@@ -228,8 +233,11 @@ public abstract class SharedGenpopSystem : EntitySystem
             }
             else
             {
+                if (expireIdCard.ExpireTime is not { } expireTime)
+                    return;
+
                 var sentence = ent.Comp.SentenceDuration;
-                var served = ent.Comp.SentenceDuration - (expireIdCard.ExpireTime - Timing.CurTime);
+                var served = ent.Comp.SentenceDuration - GetRemainingSentenceTime((ent.Owner, expireIdCard), expireTime);
 
                 args.PushText(Loc.GetString("genpop-prisoner-id-examine-wait",
                     ("minutes", served.Minutes),
@@ -238,6 +246,11 @@ public abstract class SharedGenpopSystem : EntitySystem
                     ("crime", ent.Comp.Crime)));
             }
         }
+    }
+
+    private TimeSpan GetRemainingSentenceTime(Entity<ExpireIdCardComponent> ent, TimeSpan expireTime)
+    {
+        return expireTime + MetaDataSystem.GetPauseTime(ent.Owner) - Timing.CurTime;
     }
 
     protected virtual void CreateId(Entity<GenpopLockerComponent> ent, string name, float sentence, string crime)

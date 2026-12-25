@@ -10,10 +10,9 @@ namespace Content.Server._DV.Silicons.Laws;
 /// Handles adding the slave law for the first time.
 /// Borg chassis switches preserve this on its own.
 /// </summary>
-public sealed class SlavedBorgSystem : SharedSlavedBorgSystem
+public sealed partial class SlavedBorgSystem : SharedSlavedBorgSystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedSiliconLawSystem _siliconLaws = default!;
+    [Dependency] private SharedSiliconLawSystem _siliconLaws = default!;
 
     public override void Initialize()
     {
@@ -38,7 +37,7 @@ public sealed class SlavedBorgSystem : SharedSlavedBorgSystem
     /// </summary>
     public void AddLaw(SiliconLawset lawset, ProtoId<SiliconLawPrototype> law)
     {
-        lawset.Laws.Insert(0, _proto.Index(law).ShallowClone());
+        lawset.Laws.Insert(0, ProtoMan.Index(law).ShallowClone());
     }
 
     /// <summary>
@@ -60,7 +59,7 @@ public sealed class SlavedBorgSystem : SharedSlavedBorgSystem
         }
         else if (ent.Comp.ShouldBeAdded && !active)
         {
-            lawset.Laws.Remove(_proto.Index(ent.Comp.Law));
+            lawset.Laws.Remove(ProtoMan.Index(ent.Comp.Law));
             ent.Comp.HasBeenAdded = false;
             _siliconLaws.NotifyLawsChanged(ent);
         }

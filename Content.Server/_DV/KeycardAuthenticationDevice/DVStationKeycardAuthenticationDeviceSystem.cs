@@ -9,21 +9,19 @@ using Content.Shared._DV.KeycardAuthenticationDevice;
 using Content.Shared.Audio.Jukebox;
 using Content.Shared.Light.Components;
 using Robust.Server.GameObjects;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.KeycardAuthenticationDevice;
 
-public sealed class DVStationKeycardAuthenticationDeviceSystem : SharedDVStationKeycardAuthenticationDeviceSystem
+public sealed partial class DVStationKeycardAuthenticationDeviceSystem : SharedDVStationKeycardAuthenticationDeviceSystem
 {
-    [Dependency] private readonly NukeCodePaperSystem _nukeCodePaper = default!;
-    [Dependency] private readonly AlertLevelSystem _alertLevel = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly PoweredLightSystem _poweredLight = default!;
-    [Dependency] private readonly PointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly JukeboxSystem _jukebox = default!;
-    [Dependency] private readonly EntityQuery<LightBulbComponent> _bulbQuery = default!;
+    [Dependency] private NukeCodePaperSystem _nukeCodePaper = default!;
+    [Dependency] private AlertLevelSystem _alertLevel = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private PoweredLightSystem _poweredLight = default!;
+    [Dependency] private PointLightSystem _pointLight = default!;
+    [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
+    [Dependency] private JukeboxSystem _jukebox = default!;
+    [Dependency] private EntityQuery<LightBulbComponent> _bulbQuery = default!;
 
     protected override void Mayday(Entity<DVStationKeycardAuthenticationDeviceComponent> station)
     {
@@ -31,7 +29,7 @@ public sealed class DVStationKeycardAuthenticationDeviceSystem : SharedDVStation
 
         _alertLevel.SetLevel(station, "zeta", true, true, true, true);
         var alertLevel = Comp<AlertLevelComponent>(station);
-        var level = _prototype.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype).Levels[alertLevel.CurrentLevel];
+        var level = ProtoMan.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype).Levels[alertLevel.CurrentLevel];
         _roundEnd.RequestRoundEnd(level.ShuttleTime, null, null, false, cantRecall: true);
 
         var tubeQuery = EntityQueryEnumerator<PoweredLightComponent>();
