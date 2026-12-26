@@ -11,4 +11,4 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/labeler@v6.1.0 # Delta-V: Use v6.1.0 instead of v5 because it sometimes overwrites size labels.
+    - uses: actions/labeler@v6.1.0
