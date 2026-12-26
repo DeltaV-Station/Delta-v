@@ -1,41 +1,4 @@
 ﻿Entries:
-- author: Sugarcane, ErrorByte
-  changes:
-  - message: A beret for the virology department, obtainable from the Virodrobe!
-    type: Add
-  id: 2273
-  time: '2026-05-04T09:44:02.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5729
-- author: Frontier
-  changes:
-  - message: Ported Rosy Mothroaches and the Cloak from Frontier Station!
-    type: Add
-  id: 2274
-  time: '2026-05-08T01:37:58.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5564
-- author: Cepelinas1
-  changes:
-  - message: NanoTrasen has permitted Warden and HOS veterans to dawn Wizden's sector
-      winter coats.
-    type: Add
-  id: 2275
-  time: '2026-05-08T02:29:47.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5449
-- author: JustTNE
-  changes:
-  - message: Fixed end-of-round lag issues by hiding characters in the EOR summary
-    type: Fix
-  id: 2276
-  time: '2026-05-08T08:35:42.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5788
-- author: sowelipililimute
-  changes:
-  - message: Silicons now have an inbuilt PDA that allows for using NanoChat, viewing
-      the crew manifest, and other things.
-    type: Add
-  id: 2277
-  time: '2026-05-09T22:19:48.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5738
 - author: Cepelinas1
   changes:
   - message: "In an effort to save money on tear gas grenade production, Security\
@@ -4430,4 +4393,41 @@
   id: 2772
   time: '2026-12-20T19:55:33.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6904
+- author: MilonPL
+  changes:
+  - message: Merged upstream content up to the end of June! Check the in-game changelog
+      for more details.
+    type: Tweak
+  id: 2773
+  time: '2026-12-21T19:12:58.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6899
+- author: JustTNE
+  changes:
+  - message: AFK kick time extended from 6 minutes to 15 minutes.
+    type: Tweak
+  id: 2774
+  time: '2026-12-22T16:01:22.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6917
+- author: Menshin, MilonPL
+  changes:
+  - message: Fixed inventory windows overlapping when locked to the hotbar.
+    type: Fix
+  id: 2775
+  time: '2026-12-24T00:31:42.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6918
+- author: QQLazors
+  changes:
+  - message: Trait items should now spawn in your hands instead of on the ground if
+      you spawn with another item.
+    type: Fix
+  id: 2776
+  time: '2026-12-24T02:39:18.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6920
+- author: flexibleqq
+  changes:
+  - message: Increased the reduction of glimmer from sacrifices to 250-300
+    type: Tweak
+  id: 2777
+  time: '2026-12-25T21:42:36.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6862
 Order: 1

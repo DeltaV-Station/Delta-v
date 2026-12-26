@@ -380,5 +380,12 @@ Entries:
   id: 42
   time: '2026-09-09T14:07:35.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6239
+- author: Radezolid
+  changes:
+  - message: Fixed the admin RCD, now it actually regenerates charges.
+    type: Fix
+  id: 43
+  time: '2026-12-24T02:39:55.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6924
 Name: DeltaVAdmin
 Order: 5

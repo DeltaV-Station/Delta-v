@@ -67,6 +67,6 @@
   suffix: Admin
   components:
   - type: LimitedCharges
-    maxCharges: 100
+    maxCharges: 500 # DeltaV - Was 100
   - type: AutoRecharge
-    rechargeDuration: 0
+    rechargeDuration: 0.1 # DeltaV - Was 0
