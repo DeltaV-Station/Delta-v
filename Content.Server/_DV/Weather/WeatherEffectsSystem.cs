@@ -12,25 +12,18 @@ namespace Content.Server._DV.Weather;
 /// </summary>
 public sealed partial class WeatherEffectsSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedWeatherSystem _weather = default!;
 
-    private EntityQuery<MapGridComponent> _gridQuery;
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
 
     /// <summary>
     /// How long to wait between updating weather effects.
     /// </summary>
     [DataField]
     public TimeSpan UpdateDelay = TimeSpan.FromSeconds(1);
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _gridQuery = GetEntityQuery<MapGridComponent>();
-    }
 
     public override void Update(float frameTime)
     {

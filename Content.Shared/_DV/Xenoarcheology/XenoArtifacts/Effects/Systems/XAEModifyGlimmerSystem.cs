@@ -4,9 +4,9 @@ using Content.Shared.Xenoarchaeology.Artifact;
 
 namespace Content.Shared._DV.Xenoarcheology.XenoArtifacts.Effects.Systems;
 
-public sealed class XAEModifyGlimmerSystem : EntitySystem
+public sealed partial class XAEModifyGlimmerSystem : EntitySystem
 {
-    [Dependency] private readonly GlimmerSystem _glimmer = default!;
+    [Dependency] private GlimmerSystem _glimmer = default!;
 
     public override void Initialize()
     {

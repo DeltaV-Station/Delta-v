@@ -1,7 +1,7 @@
 # Kvass
 - type: entity
-  id: KvassTank
   parent: StorageTank
+  id: KvassTank
   suffix: Empty
   components:
     - type: Sprite
@@ -13,17 +13,16 @@
   id: KvassTankFull
   suffix: Full
   components:
-    - type: SolutionContainerManager
-      solutions:
-        tank:
-          reagents:
-            - ReagentId: Kvass
-              Quantity: 1500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Kvass
+        Quantity: 960
 
 # Generic High Capacity
 - type: entity
-  id: GenericTankHighCapacity
   parent: [StorageTankBig, StructureWheeled]
+  id: GenericTankHighCapacity
   name: high-capacity tank
   suffix: Empty
   components:
@@ -42,10 +41,6 @@
     fillBaseName: highcapacitytank-2-
   - type: ExaminableSolution
     solution: tank
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 5000
 
 - type: entity
   id: TankHighCapacityAmmonia
@@ -55,12 +50,10 @@
   components:
   - type: StaticPrice
     price: 2500
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: Ammonia
-          Quantity: 5000
-        maxVol: 5000
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ammonia
+        Quantity: 3840
   - type: Label
     currentLabel: reagent-name-ammonia

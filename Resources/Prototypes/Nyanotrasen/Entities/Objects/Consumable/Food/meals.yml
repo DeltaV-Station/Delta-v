@@ -1,31 +1,30 @@
 - type: entity
   name: big baked rice
-  parent: FoodBakingBase
+  parent: [FoodBakingBase, BaseSlicingRefinableFood]
   id: FoodMothBakedRice
   description: A mothic favourite, baked rice can be filled with a variety of vegetable fillings to make a delicious meal to share.
   components:
   - type: FlavorProfile
     flavors:
-      - potato
+      - potatoes
       - cabbage
       - rice
-  - type: SliceableFood
-    count: 6
-    slice: FoodMothBakedRicePortion
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothBakedRicePortion
+      amount: 6
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: bakedrice
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 16
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 8
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 16
+      - ReagentId: Protein
+        Quantity: 6
+      - ReagentId: Vitamin
+        Quantity: 8
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -38,30 +37,28 @@
   components:
   - type: FlavorProfile
     flavors:
-      - potato
+      - potatoes
       - cabbage
       - rice
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: bakedrice-portion
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2.5
-        - ReagentId: Protein
-          Quantity: 1
-        - ReagentId: Vitamin
-          Quantity: 1.25
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2.5
+      - ReagentId: Protein
+        Quantity: 1
+      - ReagentId: Vitamin
+        Quantity: 1.25
   - type: Tag
     tags:
       - ClothMade # Mothic Food
 
 - type: entity
   name: green lasagne
-  parent: FoodMealBase
+  parent: [FoodMealBase, BaseSlicingRefinableFood]
   id: FoodMothGreenLasagne
   description: A fine lasagne made with pesto and a herby white sauce. Good for multiple servings.
   components:
@@ -69,26 +66,25 @@
     flavors:
       - cheesy
       - pasta
-  - type: SliceableFood
-    count: 6
-    slice: FoodMothGreenLasagneSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothGreenLasagneSlice
+      amount: 6
   - type: Edible
     trash:
     - FoodPlate
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: greenlasagne
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 18
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 6
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 18
+      - ReagentId: Protein
+        Quantity: 6
+      - ReagentId: Vitamin
+        Quantity: 6
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -108,17 +104,15 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: greenlasagne-slice
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 6
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3
-        - ReagentId: Protein
-          Quantity: 1
-        - ReagentId: Vitamin
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 3
+      - ReagentId: Protein
+        Quantity: 1
+      - ReagentId: Vitamin
+        Quantity: 1
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -136,15 +130,13 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: bakedcorn
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 8
-        - ReagentId: Vitamin
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 8
+      - ReagentId: Vitamin
+        Quantity: 2
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -163,15 +155,13 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: butteredbakedcorn
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 16
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Vitamin
-          Quantity: 6
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 6
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -187,19 +177,17 @@
     flavors:
       - cheesy
       - bread
-      - oil
+      - oily
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: mozzarellasticks
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 4
+      - ReagentId: Protein
+        Quantity: 5
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -220,19 +208,17 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/meal.rsi
     state: macballs
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Protein
-          Quantity: 2
-        - ReagentId: Vitamin
-          Quantity: 2
-        - ReagentId: Omnizine
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Protein
+        Quantity: 2
+      - ReagentId: Vitamin
+        Quantity: 2
+      - ReagentId: Omnizine
+        Quantity: 1
   - type: Tag
     tags:
       - ClothMade # Mothic Food
@@ -250,15 +236,13 @@
       - batter
   - type: Sprite
     state: fishandchips
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 4
+      - ReagentId: Protein
+        Quantity: 3
   - type: Tag
     tags:
     - Meat

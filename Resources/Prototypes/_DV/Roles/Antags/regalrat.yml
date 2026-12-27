@@ -1,0 +1,13 @@
+- type: antag
+  id: RatKing
+  name: roles-antag-ratking-name
+  antagonist: true
+  objective: roles-antag-ratking-objective
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: RatKing
+  spawnerPrototype: SpawnPointGhostRatKing
+  pickPlayer: false
+  mindRoles:
+  - MindRoleRatKing

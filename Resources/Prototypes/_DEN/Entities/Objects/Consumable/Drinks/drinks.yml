@@ -3,13 +3,11 @@
   id: DrinkJaegermisterGlass
   suffix: jaegermister
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Jaegermister
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Jaegermister
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/jaegermister.rsi
     state: icon
@@ -19,13 +17,11 @@
   id: DrinkJaegerbombGlass
   suffix: jaegerbomb
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Jaegerbomb
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Jaegerbomb
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/jaegerbomb.rsi
     state: icon
@@ -35,13 +31,11 @@
   id: DrinkJaegeritaGlass
   suffix: jaegerita
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Jaegerita
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Jaegerita
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/jaegerita.rsi
     state: icon
@@ -51,13 +45,11 @@
   id: DrinkSurferGlass
   suffix: surfer
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Surfer
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Surfer
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/surfer.rsi
     state: icon
@@ -67,13 +59,11 @@
   id: DrinkSurferOnAcidGlass
   suffix: surfer on acid
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: SurferOnAcid
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SurferOnAcid
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/surferonacid.rsi
     state: icon
@@ -83,13 +73,11 @@
   id: DrinkFizzballGlass
   suffix: fizzball
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Fizzball
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fizzball
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/fizzball.rsi
     state: icon
@@ -99,13 +87,11 @@
   id: DrinkTuxedoSunsetGlass
   suffix: tuxedo sunset
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: TuxedoSunset
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TuxedoSunset
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/tuxedosunset.rsi
     state: icon
@@ -115,13 +101,11 @@
   id: DrinkInsideScoopGlass
   suffix: inside scoop
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: InsideScoop
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: InsideScoop
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/insidescoop.rsi
     state: icon
@@ -131,13 +115,11 @@
   id: DrinkFizzballFloatGlass
   suffix: fizzball float
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: FizzballFloat
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: FizzballFloat
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/fizzballfloat.rsi
     state: icon
@@ -147,13 +129,11 @@
   id: DrinkChartruseGlass
   suffix: chartruse
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Chartruse
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Chartruse
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/chartruse.rsi
     state: icon
@@ -163,13 +143,11 @@
   id: DrinkDeathFlipGlass
   suffix: death flip
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: DeathFlip
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DeathFlip
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/deathflip.rsi
     state: icon
@@ -179,13 +157,11 @@
   id: DrinkBloodyJaegerGlass
   suffix: bloody jaeger
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BloodyJaeger
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BloodyJaeger
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/bloodyjaeger.rsi
     state: icon
@@ -195,13 +171,11 @@
   id: DrinkPopQuizGlass
   suffix: pop quiz
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: PopQuiz
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PopQuiz
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/popquiz.rsi
     state: icon
@@ -211,13 +185,11 @@
   id: DrinkNaughtyBartenderGlass
   suffix: naughty bartender
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: NaughtyBartender
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NaughtyBartender
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/naughtybartender.rsi
     state: icon
@@ -227,13 +199,11 @@
   id: DrinkCafeCocktailGlass
   suffix: cafe cocktail
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: CafeCocktail
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CafeCocktail
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/cafecocktail.rsi
     state: icon
@@ -243,13 +213,11 @@
   id: DrinkCinnamonCookieGlass
   suffix: cinnamon cookie
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: CinnamonCookie
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CinnamonCookie
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/cinnamoncookie.rsi
     state: icon
@@ -259,13 +227,11 @@
   id: DrinkBloodRedLicoriceGlass
   suffix: blood-red-licorice
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: BloodRedLicorice
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: BloodRedLicorice
+        Quantity: 60
   - type: Icon
     sprite: _DEN/Objects/Consumable/Drinks/blood-redlicorice.rsi
     state: icon

@@ -5,18 +5,16 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._DV.Salvage.Systems;
 
-public sealed class MiningPointsSystem : EntitySystem
+public sealed partial class MiningPointsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
 
-    private EntityQuery<MiningPointsComponent> _query;
+    [Dependency] private EntityQuery<MiningPointsComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<MiningPointsComponent>();
 
         SubscribeLocalEvent<MiningPointsLatheComponent, LatheStartPrintingEvent>(OnStartPrinting);
         Subs.BuiEvents<MiningPointsLatheComponent>(LatheUiKey.Key, subs =>

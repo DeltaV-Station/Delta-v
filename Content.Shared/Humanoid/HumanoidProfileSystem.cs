@@ -9,11 +9,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Humanoid;
 
-public sealed class HumanoidProfileSystem : EntitySystem
+public sealed partial class HumanoidProfileSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly GrammarSystem _grammar = default!;
-    [Dependency] private readonly SharedScaleVisualsSystem _scale = default!; // DeltaV
+    [Dependency] private GrammarSystem _grammar = default!;
+    [Dependency] private SharedScaleVisualsSystem _scale = default!; // DeltaV
 
     public override void Initialize()
     {
@@ -66,7 +65,7 @@ public sealed class HumanoidProfileSystem : EntitySystem
     /// </summary>
     public string GetSpeciesRepresentation(ProtoId<SpeciesPrototype> species)
     {
-        if (_prototype.TryIndex(species, out var speciesPrototype))
+        if (ProtoMan.TryIndex(species, out var speciesPrototype))
             return Loc.GetString(speciesPrototype.Name);
 
         Log.Error("Tried to get representation of unknown species: {speciesId}");
@@ -78,7 +77,7 @@ public sealed class HumanoidProfileSystem : EntitySystem
     /// </summary>
     public string GetAgeRepresentation(ProtoId<SpeciesPrototype> species, int age)
     {
-        if (!_prototype.TryIndex(species, out var speciesPrototype))
+        if (!ProtoMan.TryIndex(species, out var speciesPrototype))
         {
             Log.Error("Tried to get age representation of species that couldn't be indexed: " + species);
             return Loc.GetString("identity-age-young");

@@ -7,21 +7,13 @@ using JetBrains.Annotations;
 
 namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 
-public abstract class SharedMindSwapPowerSystem : BasePsionicPowerSystem<MindSwapPowerComponent, MindSwapPowerActionEvent>
+public abstract partial class SharedMindSwapPowerSystem : BasePsionicPowerSystem<MindSwapPowerComponent, MindSwapPowerActionEvent>
 {
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly MindSwappedReturnPowerSystem _mindSwapped = default!;
+    [Dependency] private SharedMindSystem _mindSystem = default!;
+    [Dependency] private MindSwappedReturnPowerSystem _mindSwapped = default!;
 
-    private EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery;
-    private EntityQuery<MindShieldComponent> _mindshieldQuery;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _mindSwappedQuery = GetEntityQuery<MindSwappedReturnPowerComponent>();
-        _mindshieldQuery = GetEntityQuery<MindShieldComponent>();
-    }
+    [Dependency] private EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery = default!;
+    [Dependency] private EntityQuery<MindShieldComponent> _mindshieldQuery = default!;
 
     protected override void OnPowerUsed(Entity<MindSwapPowerComponent> psionic, ref MindSwapPowerActionEvent args)
     {

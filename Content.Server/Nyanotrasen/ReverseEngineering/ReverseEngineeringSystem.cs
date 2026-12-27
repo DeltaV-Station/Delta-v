@@ -9,11 +9,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Nyanotrasen.ReverseEngineering;
 
-public sealed class ReverseEngineeringSystem : SharedReverseEngineeringSystem
+public sealed partial class ReverseEngineeringSystem : SharedReverseEngineeringSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly NameModifierSystem _nameModifier = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private NameModifierSystem _nameModifier = default!;
 
     public override void Initialize()
     {

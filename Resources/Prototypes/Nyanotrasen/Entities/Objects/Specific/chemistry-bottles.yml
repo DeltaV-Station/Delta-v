@@ -3,13 +3,11 @@
   name: mercury bottle
   parent: BaseChemistryEmptyBottle
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Mercury
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mercury
+        Quantity: 30
   - type: Tag
     tags:
     - Bottle

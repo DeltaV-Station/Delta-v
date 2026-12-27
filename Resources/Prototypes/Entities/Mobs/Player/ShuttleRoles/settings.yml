@@ -503,6 +503,7 @@
   parent: VisitorCivilian
   components:
     - type: MimePowers
+    - type: DiscouragedWriter # DeltaV - Make Mimes Mime
     - type: GhostRole
       name: job-name-mime
     - type: Loadout
@@ -797,6 +798,7 @@
       - MindRoleGhostRoleNeutral # DeltaV - replace free agent with neutral to be in line with its rules
       raffle:
         settings: short
+    - type: AntagImmune # DeltaV - refugees are non-antagonists, don't let them roll traitor
     - type: Loadout
       prototypes: [ SyndicateOperativeGearCivilian ]
       roleLoadout: [ RoleSurvivalSyndicate ]

@@ -1,17 +1,13 @@
+using Content.IntegrationTests.Fixtures;
 using Content.Server._DV.Mapping;
 using Robust.Shared.ContentPack;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Log;
-using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Serialization.Markdown.Value;
 using Robust.Shared.Utility;
-using System.Collections.Generic;
-using System.Linq;
-using Content.IntegrationTests.Fixtures;
 
 namespace Content.IntegrationTests.Tests._DV;
 
@@ -20,86 +16,85 @@ namespace Content.IntegrationTests.Tests._DV;
 /// </summary>
 public sealed class MappingCategoryTest : GameTest
 {
-    private const string MapsPath = "/Maps";
-    // dev map doesn't matter and don't want to change it
-    private readonly List<string> _ignoredMapsPath = ["/Maps/Test/", "/Maps/Shuttles/AdminSpawn"];
+    public override PoolSettings PoolSettings => PsDisconnected;
 
     [Test]
     public async Task NonGameMapsLoadableTest()
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var resMan = server.ResolveDependency<IResourceManager>();
-        var mapLoader = entMan.System<MapLoaderSystem>();
-        var catSys = entMan.System<MappingCategoriesSystem>(); // meow
-        var mapSys = entMan.System<SharedMapSystem>();
-        var sawmill = server.ResolveDependency<ILogManager>().GetSawmill("mapping_categories");
+        var resMan = Server.ResolveDependency<IResourceManager>();
+        var mapLoader = SEntMan.System<MapLoaderSystem>();
+        var catSys = SEntMan.System<MappingCategoriesSystem>();
+        var mapSys = SEntMan.System<SharedMapSystem>();
+        var sawmill = Server.ResolveDependency<ILogManager>().GetSawmill("mapping_categories");
 
-        await server.WaitPost(() =>
+        await Server.WaitAssertion(() =>
         {
             Assert.Multiple(() =>
             {
-                var mapFolder = new ResPath(MapsPath);
-                var allMaps = resMan.ContentFindFiles(mapFolder);
-
-                // Filter out paths we don't care about
-                foreach (var testMapPath in _ignoredMapsPath)
-                {
-                    allMaps = allMaps.Where(x => !x.ToRootedPath().ToString().StartsWith(testMapPath));
-                }
-
-                foreach (var map in allMaps)
+                foreach (var map in resMan.ContentFindFiles(new ResPath("/Maps")))
                 {
                     if (map.Extension != "yml" || map.Filename.StartsWith(".", StringComparison.Ordinal))
                         continue;
 
-                    var rootedPath = map.ToRootedPath().ToString();
-                    if (GetCategory(map, mapLoader) is not {} category)
+                    var path = map.ToRootedPath().ToString();
+                    if (path.StartsWith("/Maps/Test/", StringComparison.Ordinal) ||
+                        path.StartsWith("/Maps/Shuttles/AdminSpawn", StringComparison.Ordinal))
+                        continue;
+
+                    // don't parsse this twice and reuse the already parsed YAML for loading
+                    if (!mapLoader.TryReadFile(map, out var data))
+                    {
+                        Assert.Fail($"Failed to read map file {path}");
+                        continue;
+                    }
+
+                    var meta = data.Get<MappingDataNode>("meta");
+                    if (!meta.TryGet<ValueDataNode>("category", out var node))
                     {
                         sawmill.Warning($"Map {map} is missing a category, skipping it.");
                         continue;
                     }
 
-                    var mapUid = mapSys.CreateMap(out var mapId);
-                    var opts = new MapLoadOptions
+                    if (!Enum.TryParse<FileCategory>(node.Value, out var category))
                     {
-                        MergeMap = category == FileCategory.Map
-                            ? null // don't try to reparent maps
-                            : mapId // needed or else grids will be de-orphaned which is bad
-                    };
-                    Assert.That(mapLoader.TryLoadGeneric(map, out var maps, out _, opts), $"Failed to load map {rootedPath}");
-                    maps.Add(mapUid);
+                        Assert.Fail($"Category for {path} is invalid");
+                        continue;
+                    }
 
-                    var allowed = catSys.GetAllowedCategories(rootedPath);
-                    var query = entMan.EntityQueryEnumerator<MappingCategoriesComponent>();
+                    // only grids and other non-map files need a destination map
+                    EntityUid? destination = null;
+                    var opts = new MapLoadOptions();
+                    if (category != FileCategory.Map)
+                    {
+                        destination = mapSys.CreateMap(out var mapId);
+                        opts.MergeMap = mapId;
+                    }
+
+                    if (!mapLoader.TryLoadGeneric(data, path, out var result, opts))
+                    {
+                        SEntMan.DeleteEntity(destination);
+                        Assert.Fail($"Failed to load map {path}");
+                        continue;
+                    }
+
+                    var allowed = catSys.GetAllowedCategories(path);
+                    var query = SEntMan.EntityQueryEnumerator<MappingCategoriesComponent>();
                     while (query.MoveNext(out var uid, out var comp))
                     {
-                        var ent = (uid, comp);
-                        Assert.That(catSys.CanMap(ent, allowed), $"Entity {entMan.ToPrettyString(uid)} cannot be mapped on {rootedPath}");
+                        if (!catSys.CanMap((uid, comp), allowed))
+                            Assert.Fail($"Entity {SEntMan.ToPrettyString(uid)} cannot be mapped on {path}");
                     }
 
-                    foreach (var uid in maps)
+                    foreach (var uid in result.Maps)
                     {
-                        entMan.DeleteEntity(uid);
+                        SEntMan.DeleteEntity(uid);
                     }
+
+                    SEntMan.DeleteEntity(destination);
                 }
             });
         });
 
-        await server.WaitRunTicks(1);
-    }
-
-    // me when engine doesnt have this
-    private FileCategory? GetCategory(ResPath path, MapLoaderSystem mapLoader)
-    {
-        Assert.That(mapLoader.TryReadFile(path, out var data), $"Failed to read map file {path}");
-        var meta = data.Get<MappingDataNode>("meta");
-        if (!meta.TryGet<ValueDataNode>("category", out var node))
-            return null;
-
-        var valid = Enum.TryParse<FileCategory>(node.Value, out var cat);
-        Assert.That(valid, $"Category for {path} is invalid");
-        return cat;
+        await Server.WaitRunTicks(1);
     }
 }

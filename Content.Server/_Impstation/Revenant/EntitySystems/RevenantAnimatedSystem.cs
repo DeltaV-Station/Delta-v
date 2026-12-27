@@ -10,7 +10,6 @@ using Content.Shared.Weapons.Melee;
 using Content.Shared.CombatMode;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
-using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Movement.Components;
 using Content.Shared.Item.ItemToggle;
@@ -27,20 +26,23 @@ using Content.Shared.Mobs;
 using Robust.Shared.Timing;
 using Content.Shared.Construction.Components;
 using Content.Shared.Trigger.Components;
-using Content.Shared.Zombies; // DeltaV
+using Content.Shared.Zombies;
+using Robust.Server.GameObjects;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components; // DeltaV
 
 namespace Content.Server._Impstation.Revenant.EntitySystems;
 
 public sealed partial class RevenantAnimatedSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly NpcFactionSystem _factionSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ItemToggleSystem _itemToggleSystem = default!;
-    [Dependency] private readonly SharedGunSystem _gunSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _moveSpeed = default!;
-    [Dependency] private readonly MobThresholdSystem _thresholds = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private NpcFactionSystem _factionSystem = default!;
+    [Dependency] private ItemToggleSystem _itemToggleSystem = default!;
+    [Dependency] private SharedGunSystem _gunSystem = default!;
+    [Dependency] private MovementSpeedModifierSystem _moveSpeed = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
+    [Dependency] private PhysicsSystem _physics = default!;
 
     private const string BluntName = "Blunt";
     private const string SimpleHostileName = "SimpleHostile";
@@ -75,6 +77,9 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
         if (ent.Comp.LifeStage != ComponentLifeStage.Starting)
             return;
 
+        if (!TryComp<FixturesComponent>(ent, out var fixtures) || !TryComp<PhysicsComponent>(ent, out var physics))
+            return;
+
         // Turn on welding rods and stun prods
         if (HasComp<ItemToggleMeleeWeaponComponent>(ent.Owner) && TryComp<ItemToggleComponent>(ent.Owner, out var toggle))
             _itemToggleSystem.TryActivate((ent.Owner, toggle));
@@ -83,8 +88,9 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
 
         // Add melee damage if an item doesn't already have it
         if (EnsureHelper<MeleeWeaponComponent>(ent, out var melee))
-            melee.Damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(BluntName), 5);
+            melee.Damage = new DamageSpecifier(ProtoMan.Index<DamageTypePrototype>(BluntName), 5);
 
+        _physics.SetBodyType(ent, BodyType.KinematicController, fixtures, physics);
         EnsureHelper<InputMoverComponent>(ent);
         EnsureHelper<MovementSpeedModifierComponent>(ent, out var moveSpeed);
         if (ent.Comp.Revenant != null)
@@ -149,8 +155,12 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
 
             RemCompDeferred(ent, comp);
         }
-
         _popup.PopupEntity(Loc.GetString("revenant-animate-item-inanimate", ("target", ent)), ent, Filter.Pvs(ent), true);
+
+        if (!TryComp<FixturesComponent>(ent, out var fixtures) || !TryComp<PhysicsComponent>(ent, out var physics))
+            return;
+
+        _physics.SetBodyType(ent, ent.Comp.PreviousBodyType, fixtures, physics);
     }
 
     private void OnMobStateChange(Entity<RevenantAnimatedComponent> ent, ref MobStateChangedEvent args)

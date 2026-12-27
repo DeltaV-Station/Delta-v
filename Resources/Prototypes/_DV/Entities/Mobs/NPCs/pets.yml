@@ -6,8 +6,8 @@
   components:
   - type: InteractionPopup
     successChance: 1
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 3
   - type: Grammar
@@ -35,8 +35,8 @@
   - type: GhostTakeoverAvailable
   - type: InteractionPopup
     successChance: 1
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 2
   - type: Grammar
@@ -141,7 +141,7 @@
 - type: entity
   name: Silvia
   id: MobCobraSilvia
-  parent: MobSpaceBasic
+  parent: [MobSpaceBasic, BaseSlicingRefinable]
   description: With needle-sharp fangs and an alluring gaze, will you let her bite you?
   components:
     - type: HTN
@@ -182,8 +182,8 @@
           BaseUnshaded: glow
         Dead:
           Base: dead_silvia
-    - type: Butcherable
-      spawned:
+    - type: ToolRefinable
+      refineResult:
         - id: FoodMeatSnakeSilvia
           maxAmount: 3
         - id: ClothingShoesSnakeskinBoots #different version? wysi
@@ -215,23 +215,12 @@
       damage:
         types:
           Piercing: 6 #take dmg to heal dmg
-    - type: SolutionContainerManager
+    - type: SolutionManager
       solutions:
-        melee:
-          maxVol: 30
-          reagents:
-          - ReagentId: Omnizine
-            Quantity: 30 #5 bites to heal 90hp/1 min
+      - SolutionSilviaBite
     - type: MeleeChemicalInjector
       solution: melee
       transferAmount: 6 #heals 24 burn/brute/air/toxin in 12seconds/minus 6 brute per bite
-    - type: SolutionRegeneration
-      solution: melee
-      duration: 15 #regen 1u every 15 seconds. 7.5 mins to full
-      generated:
-        reagents:
-        - ReagentId: Omnizine
-          Quantity: 1
     - type: ReplacementAccent
       accent: xeno #Add cool snake accent later. wyci
     - type: PointLight
@@ -310,3 +299,22 @@
     - DoorBumpOpener
     - VimPilot
     - AnomalyHost
+
+- type: entity
+  parent: Solution
+  id: SolutionSilviaBite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 30 # 5 bites to heal 90hp/1 min
+  - type: SolutionRegeneration
+    duration: 15 #regen 1u every 15 seconds. 7.5 mins to full
+    generated:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 1

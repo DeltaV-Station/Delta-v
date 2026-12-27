@@ -1,5 +1,5 @@
 - type: entity
-  parent: ReagentPacketBase
+  parent: ReagentPacket
   id: ReagentContainerSalt
   name: salt container
   description: A big container of salt. Good for cooking!
@@ -7,19 +7,17 @@
   - type: Sprite
     sprite: _DV/Objects/Consumable/Food/ingredients.rsi
     state: salt-big
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: TableSalt
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TableSalt
+        Quantity: 120
   - type: Edible
     edible: Drink
     solution: food
 
 - type: entity
-  parent: ReagentPacketBase
+  parent: ReagentPacket
   id: ReagentContainerPepper
   name: pepper container
   description: A big container of pepper. Good for cooking!
@@ -27,16 +25,14 @@
   - type: Sprite
     sprite: _DV/Objects/Consumable/Food/ingredients.rsi
     state: pepper-big
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: Blackpepper
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Blackpepper
+        Quantity: 120
 
 - type: entity
-  parent: ReagentPacketBase
+  parent: ReagentPacket
   id: ReagentContainerChocolate
   name: cocoa powder bag
   description: A big bag of cocoa powder. Good for cooking!
@@ -44,9 +40,8 @@
   - type: Sprite
     sprite: _DV/Objects/Consumable/Food/ingredients.rsi
     state: cocoa-chip-big
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: CocoaPowder
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CocoaPowder
+        Quantity: 120

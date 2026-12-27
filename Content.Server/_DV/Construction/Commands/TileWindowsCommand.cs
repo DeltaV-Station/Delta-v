@@ -21,6 +21,7 @@ namespace Content.Server.Construction.Commands
         public string Help => $"Usage: {Command} <gridId> | {Command}";
 
         public static readonly ProtoId<ContentTileDefinition> TilePrototypeId = "FloorReinforced";
+
         public static readonly ProtoId<TagPrototype> WindowTag = "Window";
         public static readonly ProtoId<TagPrototype> DirectionalTag = "Directional";
         public static readonly ProtoId<TagPrototype> DiagonalTag = "Diagonal";
@@ -56,24 +57,26 @@ namespace Content.Server.Construction.Commands
                     return;
             }
 
-            if (!entityManager.TryGetComponent<MapGridComponent>(gridId, out var grid))
+            if (!entityManager.EntityExists(gridId))
             {
                 shell.WriteLine($"No grid exists with id {gridId}");
+
                 return;
             }
 
-            if (!entityManager.EntityExists(grid.Owner))
+            if (!entityManager.TryGetComponent<MapGridComponent>(gridId, out var grid))
             {
-                shell.WriteLine($"Grid {gridId} doesn't have an associated grid entity.");
+                shell.WriteLine($"Grid {gridId} doesn't have MapGridComponent.");
                 return;
             }
 
             var tileDefinitionManager = IoCManager.Resolve<ITileDefinitionManager>();
+            var mapSystem = entityManager.EntitySysManager.GetEntitySystem<SharedMapSystem>();
             var tagSystem = entityManager.EntitySysManager.GetEntitySystem<TagSystem>();
             var underplating = tileDefinitionManager[TilePrototypeId];
             var underplatingTile = new Tile(underplating.TileId);
             var changed = 0;
-            var children = entityManager.GetComponent<TransformComponent>(grid.Owner).ChildEnumerator;
+            var children = entityManager.GetComponent<TransformComponent>(gridId.Value).ChildEnumerator;
             while (children.MoveNext(out var child))
             {
                 if (!entityManager.EntityExists(child))
@@ -98,7 +101,7 @@ namespace Content.Server.Construction.Commands
                     continue;
                 }
 
-                var tile = grid.GetTileRef(childTransform.Coordinates);
+                var tile = mapSystem.GetTileRef((gridId.Value, grid), childTransform.Coordinates);
                 var tileDef = (ContentTileDefinition) tileDefinitionManager[tile.Tile.TypeId];
 
                 if (tileDef.ID == TilePrototypeId)
@@ -106,7 +109,7 @@ namespace Content.Server.Construction.Commands
                     continue;
                 }
 
-                grid.SetTile(childTransform.Coordinates, underplatingTile);
+                mapSystem.SetTile((gridId.Value, grid), childTransform.Coordinates, underplatingTile);
                 changed++;
             }
 

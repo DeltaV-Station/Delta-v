@@ -2,7 +2,7 @@ namespace Content.Server._DV.Footprints.Components;
 
 /// <summary>
 /// Component added to entities with PuddleComponent to enable entities leaving footprints after colliding with it.
-/// System requires the following other components: AppearanceComponent, PuddleComponent, SolutionContainerManagerComponent
+/// Requires AppearanceComponent and a PuddleComponent with a resolvable solution.
 /// Colliding entity requires the FootPrintsComponent
 /// </summary>
 [RegisterComponent]

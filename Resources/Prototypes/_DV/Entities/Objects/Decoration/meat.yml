@@ -1,14 +1,15 @@
 - type: entity
-  id: MeatDecorBase
   abstract: true
+  id: MeatDecorBase
   components:
   - type: Sprite
     sprite: _DV/Objects/Decoration/Flesh/meat.rsi
     noRot: false
     state: teeth1
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: MeleeSound
     soundGroups:
       Brute:
@@ -31,6 +32,8 @@
           FoodMeat:
             min: 1
             max: 1
+  - type: StaticPrice
+    price: 50 # To prevent material arbitrage test from failing
 
 - type: entity
   id: FleshTeethBase

@@ -9,7 +9,7 @@ namespace Content.Client._DV.Options.UI.Tabs;
 [GenerateTypedNameReferences]
 public sealed partial class DeltaTab : Control
 {
-    [Dependency] private readonly IEntityNetworkManager _entNet = default!;
+    [Dependency] private IEntityNetworkManager _entNet = default!;
 
     public DeltaTab()
     {
@@ -19,6 +19,7 @@ public sealed partial class DeltaTab : Control
         Control.AddOptionCheckBox(DCCVars.NoVisionFilters, DisableFiltersCheckBox);
         Control.AddOptionCheckBox(DCCVars.DisableGlimmerShader, DisableGlimmerEffectCheckBox);
         Control.AddOptionCheckBox(DCCVars.ShowStunVisuals, EnableStunVisualsCheckBox);
+        Control.AddOptionCheckBox(DCCVars.HideInteractionParticles, HideInteractionParticlesCheckBox);
         Control.AddOptionCheckBox(DCCVars.DisableTips, DisableTipsCheckBox);
 
         ResetTipsButton.OnPressed += _ => OnResetTipsPressed();

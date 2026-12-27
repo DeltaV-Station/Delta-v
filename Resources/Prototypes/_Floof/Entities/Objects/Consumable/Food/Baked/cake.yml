@@ -46,7 +46,7 @@
     state: double-unfrosted
 
 - type: entity
-  parent: FoodCakeTieredBase
+  parent: [FoodCakeTieredBase, BaseSlicingRefinableFood]
   id: FoodCakeTieredDouble
   name: celebration cake
   description: A huge cake for special occasions. Too large to eat without slicing.
@@ -56,20 +56,19 @@
     node: doubleFrosted
   - type: Sprite
     state: double
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 130
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 72
-        - ReagentId: Sugar
-          Quantity: 36
-        - ReagentId: Vitamin
-          Quantity: 12
-  - type: SliceableFood
-    slice: FoodCakeTieredSlice
-    count: 12
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 72
+      - ReagentId: Sugar
+        Quantity: 36
+      - ReagentId: Vitamin
+        Quantity: 12
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodCakeTieredSlice
+      amount: 12
 
 - type: entity
   parent: FoodCakeTieredBase
@@ -83,7 +82,7 @@
     state: triple-unfrosted
 
 - type: entity
-  parent: FoodCakeTieredBase
+  parent: [FoodCakeTieredBase, BaseSlicingRefinableFood]
   id: FoodCakeTieredTriple
   name: wedding cake
   description: A gargantuan decorated cake for weddings. Too large to eat without slicing.
@@ -93,20 +92,19 @@
     node: tripleFrosted
   - type: Sprite
     state: triple
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 200
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 108
-        - ReagentId: Sugar
-          Quantity: 54
-        - ReagentId: Vitamin
-          Quantity: 18
-  - type: SliceableFood
-    slice: FoodCakeTieredSlice
-    count: 18
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 108
+      - ReagentId: Sugar
+        Quantity: 54
+      - ReagentId: Vitamin
+        Quantity: 18
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodCakeTieredSlice
+      amount: 18
 
 - type: entity
   name: slice of cake
@@ -116,14 +114,12 @@
   - type: Sprite
     sprite: _Floof/Objects/Consumable/Food/Baked/cake_tiered.rsi
     state: slice
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Sugar
-          Quantity: 3
-        - ReagentId: Vitamin
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 6
+      - ReagentId: Sugar
+        Quantity: 3
+      - ReagentId: Vitamin
+        Quantity: 1

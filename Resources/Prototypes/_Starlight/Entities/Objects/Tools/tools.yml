@@ -294,18 +294,19 @@
       shader: unshaded
       map: ["enum.ToggleableVisuals.Layer"]
   - type: RefillableSolution
-    solution: Welder
+    solution: welder
   - type: Tool
     useSound:
       collection: Welder
     qualities: Welding
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 50
-        maxVol: 50
+  - type: Solution
+    id: welder
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 50
+      maxVol: 50
+  - type: SolutionManager # Required by the upstream fuel or regeneration update loop.
   - type: Welder
   - type: GenericVisualizer
     visuals:
@@ -456,7 +457,7 @@
         - type: ToggleableLightVisuals
           spriteLayer: flame
         - type: RefillableSolution
-          solution: Welder
+          solution: welder
         - type: Tool
           useSound:
             collection: Welder
@@ -519,18 +520,19 @@
       shader: unshaded
       map: ["enum.ToggleableVisuals.Layer"]
   - type: RefillableSolution
-    solution: Welder
+    solution: welder
   - type: Tool
     useSound:
       collection: Welder
     qualities: Welding
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 50
-        maxVol: 100
+  - type: Solution
+    id: welder
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 50
+      maxVol: 100
+  - type: SolutionManager # Required by the upstream fuel or regeneration update loop.
   - type: Welder
   - type: GenericVisualizer
     visuals:
@@ -672,7 +674,7 @@
         - type: ToggleableLightVisuals
           spriteLayer: flame
         - type: RefillableSolution
-          solution: Welder
+          solution: welder
         - type: Tool
           useSound:
             collection: Welder

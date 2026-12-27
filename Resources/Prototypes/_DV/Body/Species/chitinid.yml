@@ -85,8 +85,9 @@
     sprite: _DV/Mobs/Species/Chitinid/parts.rsi
     state: full
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Chitinid
+  - type: Injurable
+    damageContainer: Biological
   - type: Speech
     speechVerb: Chitinid
     allowedEmotes: ['Chitter', 'Click', 'Hiss']
@@ -100,7 +101,6 @@
   - type: TypingIndicator
     proto: Chitinid
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 5
@@ -178,6 +178,13 @@
         Quantity: 3
       - ReagentId: Blood
         Quantity: 10
+
+- type: entity
+  abstract: true
+  id: OrganChitinidMetabolizer
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Animal ]
 
 - type: entity
   parent: OrganChitinid
@@ -275,31 +282,9 @@
       state: eyes
 
 - type: entity
-  parent: [ OrganAnimalStomach, OrganChitinidInternal ]
+  parent: [ OrganAnimalStomach, OrganChitinidInternal, OrganChitinidMetabolizer ]
   id: OrganChitinidStomach
-  components:
-  - type: Item
-    size: Small
-  - type: SolutionContainerManager
-    solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
-  - type: Metabolizer
-    # mm yummy
-    maxReagents: 3
-    metabolizerTypes: [Animal]
 
 - type: entity
   id: OrganChitinidLiver
-  parent: [ OrganAnimalLiver, OrganChitinidInternal ]
-  components:
-  - type: Metabolizer
-    maxReagents: 1
-    metabolizerTypes: [ Animal ]
-  - type: Item
-    size: Small
+  parent: [ OrganAnimalLiver, OrganChitinidInternal, OrganChitinidMetabolizer ]

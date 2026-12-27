@@ -20,10 +20,10 @@
     - Syndicate # no silly goose
     currency: #currency prototype spawned on signing
       TreatCoin5
-  - type: SolutionContainerManager
-    solutions:
-      blood:
-        maxVol: 35
+  - type: Solution
+    id: blood
+    solution:
+      maxVol: 35
   - type: Appearance
   - type: SolutionContainerVisuals
     solutionName: blood

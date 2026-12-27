@@ -1,8 +1,8 @@
 # Curd cheese, substitute for a lot of things
 - type: entity
-  name: curd cheese
   parent: FoodBakingBase
   id: FoodCurdCheese
+  name: curd cheese
   description: Known by many names throughout cuisine, curd cheese is useful for a wide variety of dishes.
   components:
   - type: FlavorProfile
@@ -12,23 +12,21 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/cheese.rsi
     state: curdcheese
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 4
-        reagents:
-        - ReagentId: Protein
-          Quantity: 3
-        - ReagentId: Cream
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Protein
+        Quantity: 3
+      - ReagentId: Cream
+        Quantity: 1
   - type: Tag
     tags:
       - ClothMade # Mothic Food
 
 - type: entity
-  name: cheese curds
   parent: FoodBakingBase
   id: FoodCheeseCurds
+  name: cheese curds
   description: Not to be mistaken for curd cheese. Tasty deep fried.
   components:
   - type: FlavorProfile
@@ -37,22 +35,20 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/cheese.rsi
     state: cheesecurds
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 3
-        reagents:
-        - ReagentId: Protein
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Protein
+        Quantity: 3
   - type: Tag
     tags:
       - ClothMade # Mothic Food
 
 # Mozzarella
 - type: entity
-  name: mozzarella cheese
   parent: FoodBakingBase
   id: FoodMozzarella
+  name: mozzarella cheese
   description: Delicious, creamy, and cheesy, all in one simple package.
   components:
   - type: FlavorProfile
@@ -61,23 +57,21 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/cheese.rsi
     state: mozzarella
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 4
-        reagents:
-        - ReagentId: Protein
-          Quantity: 3
-        - ReagentId: Cream
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Protein
+        Quantity: 3
+      - ReagentId: Cream
+        Quantity: 1
   - type: Tag
     tags:
       - ClothMade # Mothic Food
 
 - type: entity
-  name: herby cheese
   parent: FoodBakingBase
   id: FoodMothHerbyCheese
+  name: herby cheese
   description: As a staple of mothic cuisine, cheese is often augmented with various flavours to keep variety in their diet.
   components:
   - type: FlavorProfile
@@ -87,26 +81,24 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/ingredients.rsi
     state: herbycheese
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 7
-        - ReagentId: Protein
-          Quantity: 2
-        - ReagentId: Cream
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 7
+      - ReagentId: Protein
+        Quantity: 2
+      - ReagentId: Cream
+        Quantity: 1
   - type: Tag
     tags:
       - ClothMade # Mothic Food
 #Tastes like cheese, herbs
 
 - type: entity
-  name: mothic salad
   parent: FoodBowlBase
   id: FoodMothSaladBase
+  name: mothic salad
   description: A basic salad of cabbage, red onion and tomato.
   components:
   - type: FlavorProfile
@@ -117,17 +109,15 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/ingredients.rsi
     state: mothsaladbase
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 7
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Vitamin
-          Quantity: 2
-        - ReagentId: Allicin
-          Quantity: 0.5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 4
+      - ReagentId: Vitamin
+        Quantity: 2
+      - ReagentId: Allicin
+        Quantity: 0.5
   - type: Tag
     tags:
       - ClothMade # Mothic Food

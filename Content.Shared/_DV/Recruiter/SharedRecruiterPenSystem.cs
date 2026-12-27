@@ -5,7 +5,6 @@ using Content.Shared._DV.Roles;
 using Content.Shared.Hands;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mind;
-using Content.Shared.Mindshield.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
@@ -17,23 +16,19 @@ namespace Content.Shared._DV.Recruiter;
 /// <summary>
 /// Handles finger pricking and signing for the recruiter pen.
 /// </summary>
-public abstract class SharedRecruiterPenSystem : EntitySystem
+public abstract partial class SharedRecruiterPenSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] protected readonly SharedMindSystem Mind = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-
-    private EntityQuery<MindShieldComponent> _shieldQuery;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] protected SharedMindSystem Mind = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] private SharedRoleSystem _role = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _shieldQuery = GetEntityQuery<MindShieldComponent>();
 
         SubscribeLocalEvent<RecruiterPenComponent, HandSelectedEvent>(OnHandSelected);
         SubscribeLocalEvent<RecruiterPenComponent, UseInHandEvent>(OnPrick);

@@ -6,7 +6,6 @@
   name: role-name-laika
   description: role-description-laika
   setPreference: false
-  canBeAntag: false
   playTimeTracker: RoleLaika
   icon: JobIconSecurityK9Officer
   supervisors: job-supervisors-hos
@@ -23,7 +22,6 @@
   name: role-name-shiva
   description: role-description-shiva
   setPreference: false
-  canBeAntag: false
   playTimeTracker: RoleShiva
   requirements:
   - !type:DepartmentTimeRequirement
@@ -35,7 +33,6 @@
   name: role-name-silvia
   description: role-description-silvia
   setPreference: false
-  canBeAntag: false
   playTimeTracker: RoleSilvia
   requirements:
   - !type:DepartmentTimeRequirement
@@ -47,7 +44,6 @@
   name: role-name-ifrit
   description: role-description-ifrit
   setPreference: false
-  canBeAntag: false
   playTimeTracker: RoleIfrit
   requirements:
   - !type:DepartmentTimeRequirement
@@ -61,7 +57,6 @@
   name: role-name-carpy
   description: role-description-carpy
   setPreference: false
-  canBeAntag: false
   playTimeTracker: RoleCarpy
   requirements:
   - !type:DepartmentTimeRequirement
