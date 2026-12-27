@@ -5,6 +5,8 @@ light_mode unshaded;
 uniform sampler2D glowMap;
 uniform highp vec2 screenSize;
 uniform highp float uiScale;
+// player setting, 0 to 1
+uniform highp float glowIntensity;
 
 uniform highp vec4 accentColor;
 uniform highp vec4 glassColor;
@@ -34,7 +36,7 @@ void fragment() {
     highp float opacity = sqrt(clamp(ui.a, 0.0, 1.0));
     col = col * (1.0 - opacity) + ui.rgb * 1.1;
     // solid stuff blocks most of the glow, otherwise dark text on the bright bars gets washed out
-    col += zTextureSpec(glowMap, UV).rgb * glowStrength * (1.0 - 0.9 * opacity);
+    col += zTextureSpec(glowMap, UV).rgb * glowStrength * glowIntensity * (1.0 - 0.9 * opacity);
 
     // glare
     highp float diagonal = UV.x + down * 0.55;

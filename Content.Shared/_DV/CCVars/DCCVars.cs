@@ -111,6 +111,12 @@ public sealed partial class DCCVars
         CVarDef.Create("accessibility.disable_glimmer_shader", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// How strong the glow on the screens of device interfaces is, from 0 to 1.
+    /// </summary>
+    public static readonly CVarDef<float> DeviceGlow =
+        CVarDef.Create("accessibility.device_glow", 0.4f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// Disables all tips for a player.
     /// </summary>
     public static readonly CVarDef<bool> DisableTips =

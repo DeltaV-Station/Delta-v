@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Client._DV.Stylesheets;
+using Content.Shared._DV.CCVars;
 using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -66,6 +67,7 @@ public sealed partial class ShaderContainer : Container
 
     /// <summary>
     /// Whether to give the shader a blurred version of the children, as a texture called glowMap.
+    /// How visible it should be is in glowIntensity, which players can change with <see cref="DCCVars.DeviceGlow"/>.
     /// </summary>
     [ViewVariables]
     public bool Glow { get; set; }
@@ -97,12 +99,14 @@ public sealed partial class ShaderContainer : Container
         // Color.Transparent is actually transparent WHITE, dont use it here
         renderHandle.RenderInRenderTarget(_target, _drawChildren, Color.Black.WithAlpha(0f));
 
-        if (Glow)
+        var glowIntensity = Glow ? Math.Clamp(_config.GetCVar(DCCVars.DeviceGlow), 0f, 1f) : 0f;
+        // blurring isnt free so dont bother if its turned off
+        if (glowIntensity > 0f)
             DrawGlow(renderHandle, _target.Texture, size);
 
         _renderHandle = null;
         handle.Modulate = modulate;
-        UpdateParameters(size);
+        UpdateParameters(size, glowIntensity);
         handle.UseShader(_shader);
         handle.DrawTextureRect(_target.Texture, UIBox2.FromDimensions(Vector2.Zero, size));
         handle.UseShader(null);
@@ -197,7 +201,7 @@ public sealed partial class ShaderContainer : Container
         _glow = null;
     }
 
-    private void UpdateParameters(Vector2i size)
+    private void UpdateParameters(Vector2i size, float glowIntensity)
     {
         if (_shader == null)
             return;
@@ -207,6 +211,7 @@ public sealed partial class ShaderContainer : Container
         _shader.SetParameter("screenSize", (Vector2) size);
         _shader.SetParameter("uiScale", UIScale);
         _shader.SetParameter("motion", reducedMotion ? 0f : 1f);
+        _shader.SetParameter("glowIntensity", glowIntensity);
         _shader.SetParameter("accentColor", StylePropertyDefault(DeviceStyle.PropertyReadoutOn, Color.White));
         _shader.SetParameter("glassColor", StylePropertyDefault(DeviceStyle.PropertyGlass, Color.Black));
     }

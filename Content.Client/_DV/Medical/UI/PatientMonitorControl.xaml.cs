@@ -118,14 +118,16 @@ public sealed partial class PatientMonitorControl : BoxContainer
         NoPatientContainer.Visible = false;
         PatientContainer.Visible = true;
         ScanStatus.Visible = true;
-        PrintButton.Disabled = state.ScanMode == false;
+
+        var scanning = state.ScanMode ?? false;
+        PrintButton.Disabled = !scanning;
 
         var mobState = _entity.TryGetComponent<MobStateComponent>(patient, out var mob)
             ? mob.CurrentState
             : MobState.Invalid;
 
-        UpdatePatient(patient, state.ScanMode);
-        UpdateStatus(mobState, state.ScanMode == true);
+        UpdatePatient(patient, scanning);
+        UpdateStatus(mobState, scanning);
         UpdateTemperature(state.Temperature);
         UpdateBlood(patient, state.BloodLevel);
         UpdateAlerts(patient, mobState, state);
@@ -135,10 +137,8 @@ public sealed partial class PatientMonitorControl : BoxContainer
         HealthyLogo.Visible = !AlertsContainer.Visible && NoDamageLabel.Visible && NoReagentsLabel.Visible;
     }
 
-    private void UpdatePatient(EntityUid patient, bool? scanMode)
+    private void UpdatePatient(EntityUid patient, bool scanning)
     {
-        var scanning = scanMode == true;
-
         PatientView.SetEntity(patient);
         PatientView.Visible = scanning;
         NoSignalLabel.Visible = !scanning;
@@ -149,13 +149,9 @@ public sealed partial class PatientMonitorControl : BoxContainer
             : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
         SpeciesLabel.Text = species.ToUpperInvariant();
 
-        var mode = scanMode switch
-        {
-            true => Loc.GetString("health-analyzer-window-scan-mode-active"),
-            false => Loc.GetString("health-analyzer-window-scan-mode-inactive"),
-            null => Loc.GetString("health-analyzer-window-entity-unknown-text"),
-        };
-
+        var mode = scanning
+            ? Loc.GetString("health-analyzer-window-scan-mode-active")
+            : Loc.GetString("health-analyzer-window-scan-mode-inactive");
         ScanLabel.Text = mode.ToUpperInvariant();
 
         var severity = scanning ? DeviceSeverity.Nominal : DeviceSeverity.Critical;
@@ -258,7 +254,7 @@ public sealed partial class PatientMonitorControl : BoxContainer
         }
         else
         {
-            // cant go crit or die, so theres nothing to compare it to
+            // can't go crit or die, so there's nothing to compare it to
             DamageReadout.SetValue(total.Float(), string.Empty);
         }
 
