@@ -345,6 +345,9 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: EmptyOnMachineDeconstruct # DeltaV - Eject borgs on deconstruction
+    containers:
+    - entity_storage
 
 - type: entity
   parent: BorgCharger
