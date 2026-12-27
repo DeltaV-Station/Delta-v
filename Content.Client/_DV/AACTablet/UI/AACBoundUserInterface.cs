@@ -7,14 +7,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._DV.AACTablet.UI;
 
-public sealed class AACBoundUserInterface : BoundUserInterface
+public sealed partial class AACBoundUserInterface : BoundUserInterface
 {
     [ViewVariables]
     private AACWindow? _window;
 
     private static readonly ProtoId<TypingIndicatorPrototype> AACTypingIndicator = "aac";
 
-    [Dependency] private readonly TypingIndicatorSystem _typing = default!;
+    [Dependency] private TypingIndicatorSystem _typing = default!;
 
     public AACBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {

@@ -10,9 +10,9 @@ using Content.Server.Construction.Components;
 
 namespace Content.Server._Goobstation.Factory;
 
-public sealed class InteractorSystem : SharedInteractorSystem
+public sealed partial class InteractorSystem : SharedInteractorSystem
 {
-    [Dependency] private readonly EntityQuery<ConstructionComponent> _constructionQuery = default!;
+    [Dependency] private EntityQuery<ConstructionComponent> _constructionQuery = default!;
 
     public override void Initialize()
     {

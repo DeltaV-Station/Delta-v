@@ -19,20 +19,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CosmicCult;
 
-public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
+public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly CosmicCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly SharedCosmicCultSystem _cosmicCult = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private CosmicCultRuleSystem _cultRule = default!;
+    [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly HashSet<Entity<CosmicCultComponent>> _cultists = [];
     private readonly HashSet<Entity<HumanoidProfileComponent>> _humanoids = [];
@@ -65,6 +64,13 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
             !TryComp<CosmicGlyphDrawComponent>(args.Action, out var drawComp))
             return;
 
+        // Can't use glyphs if the monument isn't down yet, so let them know.
+        if (!cult.Comp.MonumentPlaced)
+        {
+            _popup.PopupEntity(Loc.GetString("cosmicability-glpyh-no-monument"), ent, Shared.Popups.PopupType.SmallCaution);
+            return;
+        }
+
         args.Handled = true;
 
         var glyphs = GetAvailableGlyphs(cult.Comp.CurrentTier);
@@ -84,7 +90,7 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
     {
         if (ent.Comp.Target is not { } target ||  !TryComp<ActionComponent>(ent, out var action) ||  action.Container != args.Actor
             || !TryComp<CosmicCultComponent>(args.Actor, out _) || _cultRule.AssociatedGamerule(args.Actor) is not { } cult
-            || !_prototype.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
+            || !ProtoMan.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
         {
             ent.Comp.Target = null;
             _ui.CloseUi(ent.Owner, CosmicGlyphDrawUiKey.Key, args.Actor);
@@ -100,7 +106,7 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
     private List<ProtoId<GlyphPrototype>> GetAvailableGlyphs(int currentTier)
     {
-        return _prototype.EnumeratePrototypes<GlyphPrototype>()
+        return ProtoMan.EnumeratePrototypes<GlyphPrototype>()
             .Where(glyph => glyph.Tier <= currentTier)
             .OrderBy(glyph => Loc.GetString(glyph.Name))
             .Select(glyph => new ProtoId<GlyphPrototype>(glyph.ID))

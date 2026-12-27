@@ -17,14 +17,14 @@ namespace Content.Server.Nyanotrasen.StationEvents.Events;
 /// <summary>
 /// Forces a mind swap on all non-insulated potential psionic entities.
 /// </summary>
-internal sealed class MassMindSwapRule : StationEventSystem<MassMindSwapRuleComponent>
+internal sealed partial class MassMindSwapRule : StationEventSystem<MassMindSwapRuleComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedMindSwapPowerSystem _mindSwap = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedPsionicSystem _psionic = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedMindSwapPowerSystem _mindSwap = default!;
+    [Dependency] private MobStateSystem _mobStateSystem = default!;
+    [Dependency] private SharedPsionicSystem _psionic = default!;
 
     private TimeSpan _warningSoundLength;
     private ResolvedSoundSpecifier _resolvedWarningSound = String.Empty;

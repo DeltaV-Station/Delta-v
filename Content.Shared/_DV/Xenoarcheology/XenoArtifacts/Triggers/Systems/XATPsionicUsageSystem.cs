@@ -6,9 +6,9 @@ using Content.Shared.Xenoarchaeology.Artifact.XAT;
 
 namespace Content.Shared._DV.Xenoarcheology.XenoArtifacts.Triggers.Systems;
 
-public sealed class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsageComponent>
+public sealed partial class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsageComponent>
 {
-    [Dependency] private readonly EntityQuery<XenoArtifactComponent> _xenoArtifactQuery = default!;
+    [Dependency] private EntityQuery<XenoArtifactComponent> _xenoArtifactQuery = default!;
 
     public override void Initialize()
     {

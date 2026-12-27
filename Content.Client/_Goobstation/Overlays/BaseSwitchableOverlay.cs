@@ -14,9 +14,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Goobstation.Overlays;
 
-public sealed class BaseSwitchableOverlay<TComp> : Overlay where TComp : SwitchableVisionOverlayComponent
+public sealed partial class BaseSwitchableOverlay<TComp> : Overlay where TComp : SwitchableVisionOverlayComponent
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public override bool RequestScreenTexture => true;
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -27,7 +27,7 @@ public sealed class BaseSwitchableOverlay<TComp> : Overlay where TComp : Switcha
 
     public bool IsActive = true;
 
-    private readonly ProtoId<ShaderPrototype> NightVisionName = "NightVision";
+    private readonly ProtoId<ShaderPrototype> NightVisionName = "SwitchableNightVision"; // DeltaV - Upstream added its own NightVision shader
 
     public BaseSwitchableOverlay()
     {

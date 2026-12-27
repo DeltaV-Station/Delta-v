@@ -15,15 +15,15 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Goobstation.Factory.Filters;
 
-public sealed class AutomationFilterSystem : EntitySystem
+public sealed partial class AutomationFilterSystem : EntitySystem
 {
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
 
-    [Dependency] private readonly EntityQuery<FilterSlotComponent> _slotQuery = default!;
-    [Dependency] private readonly EntityQuery<LabelComponent> _labelQuery = default!;
-    [Dependency] private readonly EntityQuery<StackComponent> _stackQuery = default!;
+    [Dependency] private EntityQuery<FilterSlotComponent> _slotQuery = default!;
+    [Dependency] private EntityQuery<LabelComponent> _labelQuery = default!;
+    [Dependency] private EntityQuery<StackComponent> _stackQuery = default!;
 
     public static readonly int GateCount = Enum.GetValues(typeof(LogicGate)).Length;
 

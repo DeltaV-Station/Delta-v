@@ -76,7 +76,6 @@
   - type: StaminaResistance
     damageCoefficient: 1.25 #takes the disabler/batong hits needed to stun from 4 > 3
   - type: Butcherable
-    butcheringType: Spike
     spawned:
       - id: FoodMeatChicken #this was yesters idea, not mine
         amount: 5

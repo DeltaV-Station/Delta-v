@@ -4,7 +4,6 @@ using Content.Server.Shipyard;
 using Content.Server.Shuttles.Components;
 using Content.Shared.Shipyard.Prototypes;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._DV;
 
@@ -12,80 +11,53 @@ namespace Content.IntegrationTests.Tests._DV;
 [TestOf(typeof(ShipyardSystem))]
 public sealed class ShipyardTest : GameTest
 {
-    [Test]
-    public async Task NoShipyardArbitrage()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-
-        var entities = server.ResolveDependency<IEntityManager>();
-        var proto = server.ResolveDependency<IPrototypeManager>();
-        var shipyard = entities.System<ShipyardSystem>();
-        var pricing = entities.System<PricingSystem>();
-
-        await server.WaitAssertion(() =>
-        {
-            Assert.Multiple(() =>
-            {
-                foreach (var vessel in proto.EnumeratePrototypes<VesselPrototype>())
-                {
-                    var shuttleCreated = shipyard.TryCreateShuttle(vessel.Path, out var shuttle);
-
-                    Assert.That(shuttleCreated, Is.True, $"TryCreateShuttle returned false for {vessel.ID}!");
-                    Assert.That(shuttle, Is.Not.Null, $"Failed to spawn shuttle {vessel.ID}!");
-
-                    var value = pricing.AppraiseGrid(shuttle.Value);
-                    Assert.That(value, Is.AtMost(vessel.Price), $"Found arbitrage on shuttle {vessel.ID}! Price is {vessel.Price} but value is {value}!");
-                    entities.DeleteEntity(shuttle);
-                }
-            });
-        });
-
-    }
+    public override PoolSettings PoolSettings => PsDisconnected;
 
     [Test]
     public async Task AllShuttlesValid()
     {
-        var pair = Pair;
-        var server = pair.Server;
+        var shipyard = SEntMan.System<ShipyardSystem>();
+        var pricing = SEntMan.System<PricingSystem>();
 
-        var entities = server.ResolveDependency<IEntityManager>();
-        var proto = server.ResolveDependency<IPrototypeManager>();
-        var shipyard = entities.System<ShipyardSystem>();
-
-        await server.WaitAssertion(() =>
+        await Server.WaitAssertion(() =>
         {
             Assert.Multiple(() =>
             {
-                foreach (var vessel in proto.EnumeratePrototypes<VesselPrototype>())
+                foreach (var vessel in SProtoMan.EnumeratePrototypes<VesselPrototype>())
                 {
-                    var shuttleCreated = shipyard.TryCreateShuttle(vessel.Path, out var shuttle);
+                    if (!shipyard.TryCreateShuttle(vessel.Path, out var shuttle))
+                    {
+                        Assert.Fail($"Failed to spawn shuttle {vessel.ID}!");
+                        continue;
+                    }
 
-                    Assert.That(shuttleCreated, Is.True, $"TryCreateShuttle returned false for {vessel.ID}!");
-                    Assert.That(shuttle, Is.Not.Null, $"Failed to spawn shuttle {vessel.ID}!");
+                    var grid = shuttle.Value.Owner;
+                    // TryCreateShuttle creates a dedicated map for each one
+                    var map = SEntMan.GetComponent<TransformComponent>(grid).MapUid;
+                    try
+                    {
+                        Assert.That(HasChild<ShuttleConsoleComponent>(grid), Is.True, $"Shuttle {vessel.ID} had no shuttle console!");
+                        Assert.That(HasChild<DockingComponent>(grid), Is.True, $"Shuttle {vessel.ID} had no shuttle dock!");
 
-                    var console = FindComponent<ShuttleConsoleComponent>(entities, shuttle.Value);
-                    Assert.That(console, Is.True, $"Shuttle {vessel.ID} had no shuttle console!");
-
-                    var dock = FindComponent<DockingComponent>(entities, shuttle.Value);
-                    Assert.That(dock, Is.True, $"Shuttle {vessel.ID} had no shuttle dock!");
-
-                    entities.DeleteEntity(shuttle);
+                        var value = pricing.AppraiseGrid(grid);
+                        Assert.That(value, Is.AtMost(vessel.Price), $"Found arbitrage on shuttle {vessel.ID}! Price is {vessel.Price} but value is {value}!");
+                    }
+                    finally
+                    {
+                        SEntMan.DeleteEntity(map);
+                    }
                 }
             });
         });
-
     }
 
-    private bool FindComponent<T>(IEntityManager entities, EntityUid shuttle) where T: Component
+    private bool HasChild<T>(EntityUid shuttle) where T : Component
     {
-        var query = entities.EntityQueryEnumerator<T, TransformComponent>();
+        var query = SEntMan.EntityQueryEnumerator<T, TransformComponent>();
         while (query.MoveNext(out _, out var xform))
         {
-            if (xform.ParentUid != shuttle)
-                continue;
-
-            return true;
+            if (xform.ParentUid == shuttle)
+                return true;
         }
 
         return false;

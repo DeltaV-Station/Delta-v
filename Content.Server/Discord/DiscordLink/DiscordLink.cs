@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using Content.Shared._DV.CCVars; // DeltaV
 using Content.Shared.CCVar;
 using NetCord;
 using NetCord.Gateway;
@@ -40,10 +41,10 @@ public sealed class CommandReceivedEventArgs
 /// <summary>
 /// Handles the connection to Discord and provides methods to interact with it.
 /// </summary>
-public sealed class DiscordLink : IPostInjectInit
+public sealed partial class DiscordLink : IPostInjectInit
 {
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
+    [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
 
     /// <summary>
     ///    The Discord client. This is null if the bot is not connected.
@@ -116,6 +117,13 @@ public sealed class DiscordLink : IPostInjectInit
                              | GatewayIntents.MessageContent
                              | GatewayIntents.DirectMessages,
             Logger = new DiscordSawmillLogger(_sawmillLog),
+            // BEGIN DeltaV - configurable hosts so the bot can go through a proxy
+            Hostname = _configuration.GetCVar(DCCVars.DiscordGatewayHostname),
+            RestClientConfiguration = new RestClientConfiguration
+            {
+                Hostname = _configuration.GetCVar(DCCVars.DiscordRestHostname),
+            },
+            // END DeltaV
         });
         _client.MessageCreate += OnCommandReceivedInternal;
         _client.MessageCreate += OnMessageReceivedInternal;

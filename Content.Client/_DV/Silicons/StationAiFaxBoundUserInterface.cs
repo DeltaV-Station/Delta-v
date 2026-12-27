@@ -8,10 +8,10 @@ using Robust.Shared.Containers;
 namespace Content.Client._DV.Silicons;
 
 [UsedImplicitly]
-public sealed class StationAiFaxBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class StationAiFaxBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly IFileDialogManager _fileDialogManager = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private IFileDialogManager _fileDialogManager = default!;
 
     private StationAiFaxWindow? _window;
     private List<StationAiFaxPageWindow> _windows = new();

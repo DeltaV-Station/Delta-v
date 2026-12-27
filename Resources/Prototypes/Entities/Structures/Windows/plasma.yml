@@ -86,15 +86,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 75
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
         damage: 40 # DeltaV - Increased health by 3 (less than uranium)
       behaviors:
       - !type:PlaySoundBehavior

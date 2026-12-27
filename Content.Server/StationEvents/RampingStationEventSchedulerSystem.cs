@@ -9,16 +9,16 @@ using Robust.Shared.Timing; // DeltaV
 
 namespace Content.Server.StationEvents;
 
-public sealed class RampingStationEventSchedulerSystem : GameRuleSystem<RampingStationEventSchedulerComponent>
+public sealed partial class RampingStationEventSchedulerSystem : GameRuleSystem<RampingStationEventSchedulerComponent>
 {
-    [Dependency] private readonly IChatManager _chatManager = default!; // DeltaV
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EventManagerSystem _event = default!;
+    [Dependency] private IChatManager _chatManager = default!; // DeltaV
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private EventManagerSystem _event = default!;
 #if DEBUG // DeltaV - Only used if built by Debug
-    [Dependency] private readonly GameTicker _gameTicker = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
 #endif
-    [Dependency] private readonly NextEventSystem _next = default!; // DeltaV
-    [Dependency] private readonly IGameTiming _timing = default!; // DeltaV
+    [Dependency] private NextEventSystem _next = default!; // DeltaV
+    [Dependency] private IGameTiming _timing = default!; // DeltaV
  
     /* DeltaV
     /// <summary>

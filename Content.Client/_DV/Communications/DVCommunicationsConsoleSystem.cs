@@ -3,9 +3,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._DV.Communications;
 
-public sealed class DVCommunicationsConsoleSystem : SharedDVCommunicationsConsoleSystem
+public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicationsConsoleSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
 
     public override void Initialize()
     {

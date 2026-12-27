@@ -8,22 +8,18 @@ using System.Linq;
 using Content.Server._DV.StationEvents.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server.StationEvents.Events;
-using Content.Shared.CCVar;
 using Content.Shared.Salvage;
 using Robust.Server.GameObjects;
-using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._DV.StationEvents.GameRules;
 
-public sealed class DebrisSpawnerRule : StationEventSystem<DebrisSpawnerRuleComponent>
+public sealed partial class DebrisSpawnerRule : StationEventSystem<DebrisSpawnerRuleComponent>
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
 
     public override void Initialize()
     {
@@ -44,7 +40,7 @@ public sealed class DebrisSpawnerRule : StationEventSystem<DebrisSpawnerRuleComp
         }
 
         // fetch all the salvage maps that can be picked
-        var salvageMaps = _proto.EnumeratePrototypes<SalvageMapPrototype>().ToList();
+        var salvageMaps = ProtoMan.EnumeratePrototypes<SalvageMapPrototype>().ToList();
 
         // spawn them!
         for (var i = 0; i < ent.Comp.Count; i++)

@@ -1,14 +1,12 @@
 using Content.Server.Ame.Components;
 using Content.Shared.Ame.Components;
 using Content.Server.Radio.EntitySystems;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.Ame.EntitySystems;
 
 public sealed partial class AmeControllerSystem
 {
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private RadioSystem _radio = default!;
 
     private void AlertLowFuel(EntityUid uid, AmeControllerComponent controller, AmeFuelContainerComponent fuelJar)
     {
@@ -29,6 +27,6 @@ public sealed partial class AmeControllerSystem
         _radio.SendRadioMessage(uid,
             Loc.GetString("ame-controller-component-low-fuel-warning",
                 ("percentage", Math.Round(fuelRatio * 100f))),
-            _proto.Index(controller.AlertChannel), uid);
+            ProtoMan.Index(controller.AlertChannel), uid);
     }
 }

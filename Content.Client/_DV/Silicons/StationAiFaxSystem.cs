@@ -5,10 +5,10 @@ using Robust.Shared.Containers;
 
 namespace Content.Client._DV.Silicons;
 
-public sealed class StationAiFaxSystem : SharedStationAiFaxSystem
+public sealed partial class StationAiFaxSystem : SharedStationAiFaxSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

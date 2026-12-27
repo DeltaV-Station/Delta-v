@@ -5,10 +5,10 @@ using Robust.Shared.Player;
 
 namespace Content.Shared._DV.Trigger.Systems;
 
-public sealed class ShowTipOnTriggerSystem : EntitySystem
+public sealed partial class ShowTipOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTipSystem _tips = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] private SharedTipSystem _tips = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
 
     public override void Initialize()
     {

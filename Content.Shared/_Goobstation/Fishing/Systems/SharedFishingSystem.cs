@@ -26,21 +26,21 @@ namespace Content.Shared._Goobstation.Fishing.Systems;
 /// <summary>
 /// This handles... da fish
 /// </summary>
-public abstract class SharedFishingSystem : EntitySystem
+public abstract partial class SharedFishingSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly INetManager Net = default!;
-    [Dependency] protected readonly ThrowingSystem Throwing = default!;
-    [Dependency] protected readonly SharedTransformSystem Xform = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected INetManager Net = default!;
+    [Dependency] protected ThrowingSystem Throwing = default!;
+    [Dependency] protected SharedTransformSystem Xform = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
-    [Dependency] protected readonly EntityQuery<ActiveFisherComponent> FisherQuery = default!;
-    [Dependency] protected readonly EntityQuery<ActiveFishingSpotComponent> ActiveFishSpotQuery = default!;
-    [Dependency] protected readonly EntityQuery<FishingSpotComponent> FishSpotQuery = default!;
-    [Dependency] protected readonly EntityQuery<FishingRodComponent> FishRodQuery = default!;
-    [Dependency] protected readonly EntityQuery<FishingLureComponent> FishLureQuery = default!;
+    [Dependency] protected EntityQuery<ActiveFisherComponent> FisherQuery = default!;
+    [Dependency] protected EntityQuery<ActiveFishingSpotComponent> ActiveFishSpotQuery = default!;
+    [Dependency] protected EntityQuery<FishingSpotComponent> FishSpotQuery = default!;
+    [Dependency] protected EntityQuery<FishingRodComponent> FishRodQuery = default!;
+    [Dependency] protected EntityQuery<FishingLureComponent> FishLureQuery = default!;
 
     public override void Initialize()
     {

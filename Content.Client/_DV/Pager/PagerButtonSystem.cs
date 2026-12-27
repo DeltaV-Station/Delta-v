@@ -4,9 +4,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._DV.Pager;
 
-public sealed class PagerButtonSystem : SharedPagerButtonSystem
+public sealed partial class PagerButtonSystem : SharedPagerButtonSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animationPlayer = default!;
+    [Dependency] private AnimationPlayerSystem _animationPlayer = default!;
 
     private const string AnimateKey = "pager-press";
 
