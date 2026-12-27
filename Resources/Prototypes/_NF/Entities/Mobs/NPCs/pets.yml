@@ -8,7 +8,7 @@
 
 - type: entity
   name: Clippy
-  parent: [NFMobPet, MobCatGhost]
+  parent: [NFMobPet, MobCatGhost, BaseSlicingRefinable]
   id: MobCatClippy
   description: It looks like you’re writing a letter, would you like help?
   components:
@@ -25,8 +25,8 @@
 #    implants:
 #    - MindShieldImplant
 #    - MedicalTrackingImplant
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatCat
       amount: 1
 #    - id: MaterialHideClippy

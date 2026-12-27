@@ -10,11 +10,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._DV.Overlays;
 
-public sealed class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriageIconsComponent>
+public sealed partial class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriageIconsComponent>
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
 
     private static readonly ProtoId<HealthIconPrototype> Minor = "TriageStatusMinor";
     private static readonly ProtoId<HealthIconPrototype> Delayed = "TriageStatusDelayed";
@@ -40,10 +39,10 @@ public sealed class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriageIconsCo
         var triageStatusIcon = ent.Comp.Record.Status switch
         {
             TriageStatus.None => null,
-            TriageStatus.Minor => _prototype.Index(Minor),
-            TriageStatus.Delayed => _prototype.Index(Delayed),
-            TriageStatus.Immediate => _prototype.Index(Immediate),
-            TriageStatus.Expectant => _prototype.Index(Expectant),
+            TriageStatus.Minor => ProtoMan.Index(Minor),
+            TriageStatus.Delayed => ProtoMan.Index(Delayed),
+            TriageStatus.Immediate => ProtoMan.Index(Immediate),
+            TriageStatus.Expectant => ProtoMan.Index(Expectant),
             _ => null,
         };
 
@@ -52,16 +51,16 @@ public sealed class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriageIconsCo
 
         if (ent.Comp.Record.ClaimedName is not { } claimedName)
         {
-            ev.StatusIcons.Add(_prototype.Index(TriageUnclaimedId));
+            ev.StatusIcons.Add(ProtoMan.Index(TriageUnclaimedId));
             return;
         }
 
         if (_player.LocalEntity is { } local && _idCard.TryFindIdCard(local, out var idCard) && idCard.Comp.FullName == claimedName)
         {
-            ev.StatusIcons.Add(_prototype.Index(TriageClaimedYoursId));
+            ev.StatusIcons.Add(ProtoMan.Index(TriageClaimedYoursId));
             return;
         }
 
-        ev.StatusIcons.Add(_prototype.Index(TriageClaimedOthersId));
+        ev.StatusIcons.Add(ProtoMan.Index(TriageClaimedOthersId));
     }
 }

@@ -157,9 +157,6 @@
     unlockOnClick: false
   - type: WarpPoint
     location: Nuclear Reactor
-    blacklist:
-      tags:
-      - GhostOnlyWarp
 
 - type: entity
   id: NuclearReactorNormal
@@ -432,13 +429,13 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: Sprite
-      sprite: Markers/teg_arrow.rsi
+      sprite: Markers/directional_arrow_indicator.rsi # DeltaV - teg_arrow.rsi was moved upstream (#118)
       color: "#FFFFFFBB"
       layers:
-        - state: arrow
+        - state: blue_arrow
           rotation: 90
           offset: 3, 1
-        - state: arrow
+        - state: blue_arrow
           rotation: 90
           offset: -3, -1
     - type: TimedDespawn
@@ -454,10 +451,10 @@
   components:
     - type: Sprite
       layers:
-        - state: arrow
+        - state: blue_arrow
           rotation: 0
           offset: -1, 2
-        - state: arrow
+        - state: blue_arrow
           rotation: 180
           offset: 1, 2
 

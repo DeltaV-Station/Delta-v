@@ -13,6 +13,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Goobstation.Overlays;
 
 [RegisterComponent, NetworkedComponent]
+[ComponentProtoName("SwitchableNightVision")] // DeltaV - Upstream added its own NightVision component (#39403)
 public sealed partial class NightVisionComponent : SwitchableVisionOverlayComponent
 {
     public override EntProtoId? ToggleAction { get; set; } = "ToggleNightVision";

@@ -5,10 +5,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._DV.Tools;
 
-public sealed class PryingRequiresPowerSystem : EntitySystem
+public sealed partial class PryingRequiresPowerSystem : EntitySystem
 {
-    [Dependency] private readonly PowerCellSystem _cell = default!;
-    [Dependency] private readonly BatterySystem _battery = default!;
+    [Dependency] private PowerCellSystem _cell = default!;
+    [Dependency] private BatterySystem _battery = default!;
 
     public override void Initialize()
     {

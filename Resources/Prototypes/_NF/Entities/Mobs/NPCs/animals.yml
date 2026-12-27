@@ -1,6 +1,6 @@
 - type: entity
   name: rosy mothroach
-  parent: MobMothroach
+  parent: [MobMothroach, BaseSlicingRefinable]
   id: MobRosyMothroach
   description: This is the adorable by-product of mult- wait, why's this one pink?
   components:
@@ -13,8 +13,8 @@
     size: Normal
   - type: Clothing
     sprite: _NF/Mobs/Animals/rosy_mothroach.rsi
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatSlime
       amount: 2    
     - id: MaterialHideRosyMothroach

@@ -4,7 +4,7 @@
   id: BaseNTAgentObjective
   components:
   - type: Objective
-    issuer: objective-issuer-NTAgent
+    issuer: NTAgent
     difficulty: 1
   - type: RoleRequirement
     roles:

@@ -9,15 +9,13 @@ using Content.Shared.StationRecords;
 using Content.Shared._CD.Records;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._CD.Records;
 
-public sealed class CharacterRecordsSystem : EntitySystem
+public sealed partial class CharacterRecordsSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly StationRecordsSystem _records = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
 
     public override void Initialize()
     {
@@ -54,7 +52,7 @@ public sealed class CharacterRecordsSystem : EntitySystem
 
         var player = args.Mob;
 
-        if (!_prototype.TryIndex(args.JobId, out JobPrototype? jobPrototype))
+        if (!ProtoMan.TryIndex(args.JobId, out JobPrototype? jobPrototype))
         {
             throw new ArgumentException($"Invalid job prototype ID: {args.JobId}");
         }

@@ -10,10 +10,10 @@ namespace Content.Client._DV.Overlays;
 /// Makes darkness visible, and bright lights painfully visible
 /// Tweakable. Algo is max((light*gain)^exp, lightFloor)
 /// </summary>
-public sealed class DarkVisionOverlay : Overlay
+public sealed partial class DarkVisionOverlay : Overlay
 {
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 

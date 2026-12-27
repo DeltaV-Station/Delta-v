@@ -23,11 +23,10 @@ namespace Content.Client._DV.Mail;
 ///     SecurityOfficer:
 ///     state: SecurityOfficer
 /// </remarks>
-public sealed class MailJobVisualizerSystem : VisualizerSystem<MailComponent>
+public sealed partial class MailJobVisualizerSystem : VisualizerSystem<MailComponent>
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SpriteSystem _spriteSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SpriteSystem _spriteSystem = default!;
 
     private static readonly ProtoId<JobIconPrototype> UnknownJobIcon = "JobIconUnknown";
 
@@ -40,9 +39,9 @@ public sealed class MailJobVisualizerSystem : VisualizerSystem<MailComponent>
 
         ProtoId<JobIconPrototype> jobProtoId = string.IsNullOrEmpty(job) ? UnknownJobIcon : job;
 
-        if (!_prototypeManager.TryIndex(jobProtoId, out var icon))
+        if (!ProtoMan.TryIndex(jobProtoId, out var icon))
         {
-            _spriteSystem.LayerSetTexture((uid, args.Sprite), MailVisualLayers.JobStamp, _spriteSystem.Frame0(_prototypeManager.Index(UnknownJobIcon).Icon));
+            _spriteSystem.LayerSetTexture((uid, args.Sprite), MailVisualLayers.JobStamp, _spriteSystem.Frame0(ProtoMan.Index(UnknownJobIcon).Icon));
             return;
         }
 

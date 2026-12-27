@@ -37,22 +37,24 @@ namespace Content.Server.Administration.Systems
     {
         private const string RateLimitKey = "AdminHelp";
 
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IBanManager _banManager = default!; // Starlight
-        [Dependency] private readonly IConfigurationManager _config = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IPlayerLocator _playerLocator = default!;
-        [Dependency] private readonly GameTicker _gameTicker = default!;
-        [Dependency] private readonly SharedMindSystem _minds = default!;
-        [Dependency] private readonly IAfkManager _afkManager = default!;
-        [Dependency] private readonly IServerDbManager _dbManager = default!;
-        [Dependency] private readonly PlayerRateLimitManager _rateLimit = default!;
-        [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!; // Frontier
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IAdminManager _adminManager = default!;
+        [Dependency] private IBanManager _banManager = default!; // Starlight
+        [Dependency] private IConfigurationManager _config = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private IPlayerLocator _playerLocator = default!;
+        [Dependency] private GameTicker _gameTicker = default!;
+        [Dependency] private SharedMindSystem _minds = default!;
+        [Dependency] private IAfkManager _afkManager = default!;
+        [Dependency] private IServerDbManager _dbManager = default!;
+        [Dependency] private PlayerRateLimitManager _rateLimit = default!;
+        [Dependency] private IServerPreferencesManager _preferencesManager = default!; // Frontier
 
-        [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")] // Frontier: support alt discords
+        // [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")] // Frontier: support alt discords
+        [GeneratedRegex(@"^https?://.+/(\d+)/([^/]+)$")] // DeltaV - match any host ending in /{id}/{token}, so webhooks can go through a proxy
         private static partial Regex DiscordRegex();
 
+        private string _channelLinkUrl = string.Empty; // DeltaV - base for message jump links, see discord.channel_link_url
         private string _webhookUrl = string.Empty;
         private WebhookData? _webhookData;
 
@@ -114,6 +116,7 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, CCVars.DiscordAHelpAvatar, OnAvatarChanged, true);
             Subs.CVar(_config, CVars.GameHostName, OnServerNameChanged, true);
             Subs.CVar(_config, CCVars.AdminAhelpOverrideClientName, OnOverrideChanged, true);
+            Subs.CVar(_config, CCVars.AhelpQuickInfoStartWordSize, v => _startWordMinSize = v, true);
 
             Subs.CVar(_config, DCCVars.UseAdminOOCColorInBwoinks, OnUseAdminOOCColorInBwoinksChanged, true);
             Subs.CVar(_config, DCCVars.UseDiscordRoleColor, OnUseDiscordRoleColorChanged, true);
@@ -121,6 +124,7 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, DCCVars.DiscordReplyPrefix, OnDiscordReplyPrefixChanged, true);
             Subs.CVar(_config, DCCVars.AdminBwoinkColor, OnAdminBwoinkColorChanged, true);
             Subs.CVar(_config, DCCVars.DiscordReplyColor, OnDiscordReplyColorChanged, true);
+            Subs.CVar(_config, DCCVars.DiscordChannelLinkUrl, url => _channelLinkUrl = url.TrimEnd('/'), true); // DeltaV
 
             _sawmill = IoCManager.Resolve<ILogManager>().GetSawmill("AHELP");
 
@@ -490,12 +494,12 @@ namespace Content.Server.Administration.Systems
                     if (tooLong && existingEmbed?.Id != null)
                     {
                         linkToPrevious =
-                            $"**[Go to previous embed of this round](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**\n";
+                            $"**[Go to previous embed of this round]({_channelLinkUrl}/{guildId}/{channelId}/{existingEmbed.Id})**\n"; // DeltaV - link base from cvar
                     }
                     else if (_oldMessageIds.TryGetValue(userId, out var id) && !string.IsNullOrEmpty(id))
                     {
                         linkToPrevious =
-                            $"**[Go to last round's conversation with this player](https://discord.com/channels/{guildId}/{channelId}/{id})**\n";
+                            $"**[Go to last round's conversation with this player]({_channelLinkUrl}/{guildId}/{channelId}/{id})**\n"; // DeltaV - link base from cvar
                     }
                 }
 
@@ -612,7 +616,7 @@ namespace Content.Server.Administration.Systems
                     if (_webhookData is { GuildId: { } guildId, ChannelId: { } channelId })
                     {
                         message.AppendLine(
-                            $"**[Go to ahelp](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**");
+                            $"**[Go to ahelp]({_channelLinkUrl}/{guildId}/{channelId}/{existingEmbed.Id})**"); // DeltaV - link base from cvar
                     }
 
                     payload = GeneratePayload(message.ToString(), existingEmbed.Username, userId, existingEmbed.CharacterName); // Frontier
@@ -751,6 +755,8 @@ namespace Content.Server.Administration.Systems
 
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
+                
+            _afkManager.PlayerDidAction(senderSession);
 
             var bwoinkParams = new BwoinkParams(message,
                 eventArgs.SenderSession.UserId,
@@ -767,7 +773,7 @@ namespace Content.Server.Administration.Systems
         /// Sends a bwoink. Common to both internal messages (sent via the ahelp or admin interface) and webhook messages (sent through the webhook, e.g. via Discord)
         /// </summary>
         /// <param name="bwoinkParams">The parameters of the message being sent.</param>
-        private void OnBwoinkInternal(BwoinkParams bwoinkParams)
+        private async void OnBwoinkInternal(BwoinkParams bwoinkParams) // Upstream - async for quick info name links
         {
             var fromWebhook = bwoinkParams.FromWebhook;
             var message = bwoinkParams.Message;
@@ -824,13 +830,16 @@ namespace Content.Server.Administration.Systems
             if (fromWebhook) // DeltaV
                 bwoinkText = $"{_discordReplyPrefix}{bwoinkText}";
 
-            bwoinkText = $"{(message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: {escapedText}";
+            var statusPrefix = message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !message.PlaySound ? Loc.GetString("bwoink-message-silent") : "";
+            var nameText = bwoinkText;
+            bwoinkText = $"{statusPrefix} {nameText}: {escapedText}";
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.
             var playSound = (senderAdmin == null || message.PlaySound) && !message.AdminOnly;
             var msg = new BwoinkTextMessage(message.UserId, senderId, bwoinkText, playSound: playSound, adminOnly: message.AdminOnly);
 
-            LogBwoink(msg);
+            // Upstream - Bwoink quick info: admins get the message with name links
+            var adminMsg = new BwoinkTextMessage(message.UserId, senderId, $"{statusPrefix} {nameText}: {await GenerateNameLinks(message.Text)}", playSound: playSound, adminOnly: message.AdminOnly);
 
             var admins = GetTargetAdmins();
 
@@ -839,7 +848,7 @@ namespace Content.Server.Administration.Systems
             {
                 foreach (var channel in admins)
                 {
-                    RaiseNetworkEvent(msg, channel);
+                    RaiseNetworkEvent(adminMsg, channel);
                 }
             }
 
@@ -888,8 +897,8 @@ namespace Content.Server.Administration.Systems
             var sendsWebhook = _webhookUrl != string.Empty;
             if (sendsWebhook && sendWebhook)
             {
-                if (!_messageQueues.ContainsKey(msg.UserId))
-                    _messageQueues[msg.UserId] = new Queue<DiscordRelayedData>();
+                if (!_messageQueues.ContainsKey(message.UserId))
+                    _messageQueues[message.UserId] = new Queue<DiscordRelayedData>();
 
                 var str = message.Text;
                 var unameLength = senderName.Length;
