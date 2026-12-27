@@ -2,7 +2,6 @@ using Content.Server.Antag;
 using Content.Server.Objectives;
 using Content.Shared.Mind;
 using Content.Shared.Random.Helpers;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._DV.Antag;
@@ -12,7 +11,6 @@ public sealed partial class NukieOperationSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private ObjectivesSystem _objectives = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -26,7 +24,7 @@ public sealed partial class NukieOperationSystem : EntitySystem
         // Yes this is bad, but I couldn't easily find an event that would work.
         if (ent.Comp.ChosenOperation == null)
         {
-            if (!_proto.TryIndex(ent.Comp.Operations, out var opProto))
+            if (!ProtoMan.TryIndex(ent.Comp.Operations, out var opProto))
                 return;
 
             ent.Comp.ChosenOperation = _random.Pick(opProto.Weights);
@@ -35,7 +33,7 @@ public sealed partial class NukieOperationSystem : EntitySystem
         if (!_mind.TryGetMind(args.Session, out var mindId, out var mind))
             return;
 
-        if (!_proto.TryIndex(ent.Comp.ChosenOperation, out var chosenOp))
+        if (!ProtoMan.TryIndex(ent.Comp.ChosenOperation, out var chosenOp))
             return;
 
         foreach (var objectiveProto in chosenOp.OperationObjectives)
@@ -56,7 +54,7 @@ public sealed partial class NukieOperationSystem : EntitySystem
         var query = EntityQueryEnumerator<NukieOperationComponent>();
         while (query.MoveNext(out _, out var nukieOperation)) // this should only loop once.
         {
-            if (!_proto.TryIndex(nukieOperation.ChosenOperation, out var opProto) || opProto.NukeCodePaperOverride == null)
+            if (!ProtoMan.TryIndex(nukieOperation.ChosenOperation, out var opProto) || opProto.NukeCodePaperOverride == null)
                 continue;
             ev.ToWrite = Loc.GetString(opProto.NukeCodePaperOverride);
         }

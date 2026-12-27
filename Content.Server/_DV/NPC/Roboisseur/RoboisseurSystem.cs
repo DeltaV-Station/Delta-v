@@ -4,9 +4,7 @@ using Content.Shared.Mobs.Components;
 using Content.Server.Chat.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared.Random.Helpers;
 using Content.Shared.Kitchen;
-using Robust.Server.GameObjects;
 using Content.Server.Materials;
 using Content.Shared.Database;
 using Robust.Shared.Player;
@@ -17,7 +15,6 @@ namespace Content.Server.Roboisseur.Roboisseur
 {
     public sealed partial class RoboisseurSystem : EntitySystem
     {
-        [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private ChatSystem _chat = default!;
         [Dependency] private MaterialStorageSystem _material = default!;
@@ -166,7 +163,7 @@ namespace Content.Server.Roboisseur.Roboisseur
             component.BarkAccumulator = 0;
             var protoString = GetDesiredItem(component);
 
-            if (_prototypeManager.TryIndex<EntityPrototype>(protoString, out var proto))
+            if (ProtoMan.TryIndex<EntityPrototype>(protoString, out var proto))
                 component.DesiredPrototype = proto;
             else
                 Log.Error("Roboisseur can't index prototype " + protoString);
@@ -180,7 +177,7 @@ namespace Content.Server.Roboisseur.Roboisseur
         public List<string> GetAllProtos(RoboisseurComponent component)
         {
 
-            var allRecipes = _prototypeManager.EnumeratePrototypes<FoodRecipePrototype>();
+            var allRecipes = ProtoMan.EnumeratePrototypes<FoodRecipePrototype>();
             var allProtos = new List<String>();
 
             foreach (var recipe in allRecipes)

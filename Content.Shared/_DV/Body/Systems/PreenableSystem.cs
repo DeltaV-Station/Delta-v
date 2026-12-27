@@ -16,7 +16,6 @@ using Content.Shared.Random.Helpers;
 using Content.Shared.StatusEffect;
 using Content.Shared.Verbs;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -28,7 +27,6 @@ public sealed partial class PreenableSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedForensicsSystem _forensics = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -201,7 +199,7 @@ public sealed partial class PreenableSystem : EntitySystem
             return feather;
 
         var solution = bloodstream.BloodSolution.Value.Comp.Solution;
-        _appearance.SetData(feather, FeatherVisuals.BloodColor, solution.GetColor(_prototype));
+        _appearance.SetData(feather, FeatherVisuals.BloodColor, solution.GetColor(ProtoMan));
 
         return feather;
     }

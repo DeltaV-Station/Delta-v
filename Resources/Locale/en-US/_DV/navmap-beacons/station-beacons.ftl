@@ -16,6 +16,7 @@ station-beacon-psych = Psych
 
 station-beacon-glimmer-prober = Prober
 station-beacon-forensic-mantis = Mantis
+station-beacon-psionic-isolation = Psionic Isolation
 
 station-beacon-mailroom = Mail
 

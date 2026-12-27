@@ -50,9 +50,11 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
     [Dependency] private PlayerRateLimitManager _rateLimit = default!;
     [Dependency] private IServerPreferencesManager _preferencesManager = default!; // Frontier
 
-    [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")] // Frontier: support alt discords
+    // Matches any host ending in /{id}/{token}, so webhooks can go through a proxy
+    [GeneratedRegex(@"^https?://.+/(\d+)/([^/]+)$")]
     private static partial Regex DiscordRegex();
 
+    private string _channelLinkUrl = string.Empty; // base for message jump links, see discord.channel_link_url
     private string _webhookUrl = string.Empty;
     private WebhookData? _webhookData = null;
 
@@ -110,6 +112,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         Subs.CVar(_config, DCCVars.DiscordCHelpWebhook, OnWebhookChanged, true);
         Subs.CVar(_config, DCCVars.DiscordCHelpFooterIcon, OnFooterIconChanged, true);
         Subs.CVar(_config, DCCVars.DiscordCHelpAvatar, OnAvatarChanged, true);
+        Subs.CVar(_config, DCCVars.DiscordChannelLinkUrl, url => _channelLinkUrl = url.TrimEnd('/'), true);
 
         Subs.CVar(_config, DCCVars.CuratorChelpOverrideClientName, OnOverrideChanged, true);
         Subs.CVar(_config, DCCVars.UseAdminOOCColorInCwoinks, OnUseAdminOOCColorInBwoinksChanged, true);
@@ -493,12 +496,12 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
                 if (tooLong && existingEmbed?.Id != null)
                 {
                     linkToPrevious =
-                        $"**[Go to previous embed of this round](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**\n";
+                        $"**[Go to previous embed of this round]({_channelLinkUrl}/{guildId}/{channelId}/{existingEmbed.Id})**\n";
                 }
                 else if (_oldMessageIds.TryGetValue(userId, out var id) && !string.IsNullOrEmpty(id))
                 {
                     linkToPrevious =
-                        $"**[Go to last round's conversation with this player](https://discord.com/channels/{guildId}/{channelId}/{id})**\n";
+                        $"**[Go to last round's conversation with this player]({_channelLinkUrl}/{guildId}/{channelId}/{id})**\n";
                 }
             }
 

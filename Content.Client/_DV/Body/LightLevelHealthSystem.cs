@@ -10,7 +10,6 @@ public sealed partial class LightLevelHealthSystem : SharedLightLevelHealthSyste
 {
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private LightReactiveSystem _lightReactive = default!;
 
     private ProtoId<AlertPrototype> _lightLevelDarkIcon = "LightLevelDarkIcon";
@@ -41,12 +40,12 @@ public sealed partial class LightLevelHealthSystem : SharedLightLevelHealthSyste
 
         if (currentThreshold != _lastThreshold)
         {
-            var alertCategory = _prototype.Index(_lightAlertCategory);
+            var alertCategory = ProtoMan.Index(_lightAlertCategory);
             _alerts.ClearAlertCategory(ent, alertCategory);
         }
         _lastThreshold = currentThreshold;
 
-        var alertProto = _prototype.Index(alertIcon);
+        var alertProto = ProtoMan.Index(alertIcon);
         _alerts.ShowAlert(ent, alertProto);
     }
 }

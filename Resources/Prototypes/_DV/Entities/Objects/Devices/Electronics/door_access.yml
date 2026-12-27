@@ -192,6 +192,14 @@
 
 - type: entity
   parent: DoorElectronics
+  id: DoorElectronicsPsionicIsolation
+  suffix: Psionic Isolation, Locked
+  components:
+  - type: AccessReader
+    access: [["Mantis"], ["Marshal"], ["Security"]]
+
+- type: entity
+  parent: DoorElectronics
   id: DoorElectronicsERT
   suffix: ERT, Locked
   components:

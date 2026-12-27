@@ -14,7 +14,6 @@ namespace Content.Server._DV.CosmicCult.Abilities;
 public sealed partial class CosmicLapseSystem : EntitySystem
 {
     [Dependency] private CosmicCultSystem _cult = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private PopupSystem _popup = default!;
 
@@ -41,7 +40,7 @@ public sealed partial class CosmicLapseSystem : EntitySystem
         var species = Comp<HumanoidProfileComponent>(action.Target).Species;
         var polymorphId = "CosmicLapseMob" + species;
 
-        if (_prototype.HasIndex<PolymorphPrototype>(polymorphId))
+        if (ProtoMan.HasIndex<PolymorphPrototype>(polymorphId))
             _polymorph.PolymorphEntity(action.Target, polymorphId);
         else
             _polymorph.PolymorphEntity(action.Target, HumanLapse);

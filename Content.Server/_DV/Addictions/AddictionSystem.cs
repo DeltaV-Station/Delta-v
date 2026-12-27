@@ -10,7 +10,6 @@ namespace Content.Server._DV.Addictions;
 public sealed partial class AddictionSystem : SharedAddictionSystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -86,7 +85,7 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
 
     private string GetRandomPopup()
     {
-        return Loc.GetString(_random.Pick(_prototypeManager.Index(_datasetId).Values));
+        return Loc.GetString(_random.Pick(ProtoMan.Index(_datasetId).Values));
     }
 
     private void DoAddictionEffect(EntityUid uid)

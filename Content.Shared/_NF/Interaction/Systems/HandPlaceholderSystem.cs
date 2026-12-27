@@ -23,7 +23,6 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
     // [Dependency] private SharedTransformSystem _transform = default!; // Delta V - Never used
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
 
     public readonly EntProtoId<HandPlaceholderComponent> Placeholder = "HandPlaceholder";
 
@@ -49,7 +48,7 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
         comp.ContainerId = container.ID;
         Dirty(placeholder, comp);
 
-        var name = _proto.Index(id).Name;
+        var name = ProtoMan.Index(id).Name;
         _metadata.SetEntityName(placeholder, name);
         SetPlaceholder(item, placeholder);
 

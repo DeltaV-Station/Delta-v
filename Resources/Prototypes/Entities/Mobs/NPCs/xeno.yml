@@ -2,7 +2,7 @@
 - type: entity
   name: burrower
   id: MobXeno
-  parent: SimpleSpaceMobBase
+  parent: [ SimpleSpaceMobBase, MobNightVision ]
   description: They mostly come at night. Mostly.
   components:
   - type: Insulated
@@ -124,8 +124,6 @@
   - type: Speech
     speechVerb: LargeMob
     speechSounds: Xenonid # DeltaV: Use RMC's speech sounds for sentient xenos
-  - type: NightVision #DeltaV - Added nightvision
-    color: "#808080"
 
 - type: entity
   name: praetorian
@@ -396,7 +394,7 @@
 
 - type: entity
   name: space adder
-  parent: [SimpleSpaceMobBase, BaseSlicingRefinable]
+  parent: [SimpleSpaceMobBase, BaseSlicingRefinable, MobNightVision] # DeltaV - Added nightvision to animals
   id: MobPurpleSnake
   description: A menacing purple snake from Kepler-283c.
   components:
@@ -460,8 +458,6 @@
     tags:
     - DoorBumpOpener
     - FootstepSound
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   parent: [SolutionWeapon, SolutionTiny]

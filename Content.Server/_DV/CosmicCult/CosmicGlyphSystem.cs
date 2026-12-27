@@ -30,7 +30,6 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
     [Dependency] private CosmicCultRuleSystem _cultRule = default!;
     [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -91,7 +90,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
     {
         if (ent.Comp.Target is not { } target ||  !TryComp<ActionComponent>(ent, out var action) ||  action.Container != args.Actor
             || !TryComp<CosmicCultComponent>(args.Actor, out _) || _cultRule.AssociatedGamerule(args.Actor) is not { } cult
-            || !_prototype.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
+            || !ProtoMan.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
         {
             ent.Comp.Target = null;
             _ui.CloseUi(ent.Owner, CosmicGlyphDrawUiKey.Key, args.Actor);
@@ -107,7 +106,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
     private List<ProtoId<GlyphPrototype>> GetAvailableGlyphs(int currentTier)
     {
-        return _prototype.EnumeratePrototypes<GlyphPrototype>()
+        return ProtoMan.EnumeratePrototypes<GlyphPrototype>()
             .Where(glyph => glyph.Tier <= currentTier)
             .OrderBy(glyph => Loc.GetString(glyph.Name))
             .Select(glyph => new ProtoId<GlyphPrototype>(glyph.ID))

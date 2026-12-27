@@ -1,7 +1,6 @@
 using Content.Client._EE.Flight.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Shared.Prototypes;
 
 namespace Content.Client._EE.Flight;
 
@@ -10,7 +9,6 @@ namespace Content.Client._EE.Flight;
 /// </summary>
 public sealed partial class FlyingVisualizerSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _protoMan = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -21,7 +19,7 @@ public sealed partial class FlyingVisualizerSystem : EntitySystem
 
     private void OnStartup(EntityUid uid, FlightVisualsComponent comp, ComponentStartup args)
     {
-        comp.Shader = _protoMan.Index<ShaderPrototype>(comp.AnimationKey).InstanceUnique();
+        comp.Shader = ProtoMan.Index<ShaderPrototype>(comp.AnimationKey).InstanceUnique();
         AddShader(uid, comp.Shader, comp.AnimateLayer, comp.TargetLayer);
         SetValues(comp, comp.Speed, comp.Offset, comp.Multiplier);
     }

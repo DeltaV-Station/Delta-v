@@ -9,7 +9,6 @@ using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Station;
 using Robust.Shared.Configuration;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.Communications;
 
@@ -17,7 +16,6 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
 {
     [Dependency] private SharedStationSystem _station = default!;
     [Dependency] private EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private AlertLevelSystem _alertLevel = default!;
@@ -85,7 +83,7 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
             return;
 
         ent.Comp.CurrentAlertLevel = alertLevel.CurrentLevel;
-        var proto = _prototype.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype);
+        var proto = ProtoMan.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype);
         foreach (var (name, detail) in proto.Levels)
         {
             ent.Comp.AlertLevels.Add(new($"alert-level-{name}", $"alert-level-{name}-announcement", name, !detail.DisableSelection, detail.Color));

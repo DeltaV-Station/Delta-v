@@ -10,7 +10,6 @@ using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Labels.EntitySystems;
 using Content.Shared.Paper;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Medical;
@@ -19,7 +18,6 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 {
     private static readonly Regex TemplateInsert = new(@"\{([\w.]+)\}", RegexOptions.Compiled);
 
-    [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private LabelSystem _label = default!;
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private PaperSystem _paper = default!;
@@ -120,7 +118,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         }
 
         var report = new FormattedMessage();
-        var groupDamages = damages.GetDamagePerGroup(_prototypes);
+        var groupDamages = damages.GetDamagePerGroup(ProtoMan);
 
         var groups = groupDamages.OrderByDescending(entry => entry.Value);
         var damage = damages.DamageDict;
@@ -131,7 +129,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
                 continue;
             }
 
-            var group = _prototypes.Index(groupId);
+            var group = ProtoMan.Index(groupId);
 
             // Group header
             var groupTitleText = Loc.GetString(
@@ -153,7 +151,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
                 report.AddMarkupPermissive(Loc.GetString(
                     "health-analyzer-printout-damage-type-text",
-                    ("damageType", _prototypes.Index(type).LocalizedName),
+                    ("damageType", ProtoMan.Index(type).LocalizedName),
                     ("amount", amount)
                 ));
                 report.PushNewline();
@@ -174,7 +172,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     {
         return Loc.GetString(
             TryComp<HumanoidProfileComponent>(uid, out var appearance)
-                ? _prototypes.Index(appearance.Species).Name
+                ? ProtoMan.Index(appearance.Species).Name
                 : "health-analyzer-window-entity-unknown-species-text"
         );
     }

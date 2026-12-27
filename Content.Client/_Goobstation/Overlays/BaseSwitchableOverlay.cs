@@ -27,7 +27,7 @@ public sealed partial class BaseSwitchableOverlay<TComp> : Overlay where TComp :
 
     public bool IsActive = true;
 
-    private readonly ProtoId<ShaderPrototype> NightVisionName = "NightVision";
+    private readonly ProtoId<ShaderPrototype> NightVisionName = "SwitchableNightVision"; // DeltaV - Upstream added its own NightVision shader
 
     public BaseSwitchableOverlay()
     {

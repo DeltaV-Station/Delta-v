@@ -10,7 +10,6 @@ using Content.Shared.Weapons.Melee;
 using Content.Shared.CombatMode;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
-using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Movement.Components;
 using Content.Shared.Item.ItemToggle;
@@ -37,7 +36,6 @@ namespace Content.Server._Impstation.Revenant.EntitySystems;
 public sealed partial class RevenantAnimatedSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private NpcFactionSystem _factionSystem = default!;
     [Dependency] private ItemToggleSystem _itemToggleSystem = default!;
@@ -90,7 +88,7 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
 
         // Add melee damage if an item doesn't already have it
         if (EnsureHelper<MeleeWeaponComponent>(ent, out var melee))
-            melee.Damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(BluntName), 5);
+            melee.Damage = new DamageSpecifier(ProtoMan.Index<DamageTypePrototype>(BluntName), 5);
 
         _physics.SetBodyType(ent, BodyType.KinematicController, fixtures, physics);
         EnsureHelper<InputMoverComponent>(ent);

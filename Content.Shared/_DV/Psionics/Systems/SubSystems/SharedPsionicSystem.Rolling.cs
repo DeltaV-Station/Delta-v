@@ -9,7 +9,6 @@ namespace Content.Shared._DV.Psionics.Systems;
 
 public abstract partial class SharedPsionicSystem
 {
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
 
     public bool TryRollPsionic(Entity<PotentialPsionicComponent> potPsionic, float multiplier = 1.0f)
@@ -47,10 +46,10 @@ public abstract partial class SharedPsionicSystem
 
     public void AddRandomPsionicPower(Entity<PotentialPsionicComponent> psionic, bool midRound)
     {
-        if (!_prototypeManager.Resolve(psionic.Comp.PsionicPowerTableId, out var powerTable))
+        if (!ProtoMan.Resolve(psionic.Comp.PsionicPowerTableId, out var powerTable))
             return;
 
-        var random = Random.GetRandom(); // This is called in GetSpawns(). We simply call it once to avoid calling it multiple times.
+        var random = Random; // DeltaV - GetSpawns now takes IRobustRandom (upstream System.Random removal)
         var attempts = 0;
         while (attempts < 20) // 20 attempts to get a unique psionic power.
         {
@@ -70,7 +69,7 @@ public abstract partial class SharedPsionicSystem
 
     private bool TryAddPsionicPower(Entity<PotentialPsionicComponent> psionic, bool midRound, EntProtoId entProtoId)
     {
-        if (!_prototypeManager.Resolve(entProtoId, out var powerEntity))
+        if (!ProtoMan.Resolve(entProtoId, out var powerEntity))
             return false;
         // If the psionic already has that power, do not add it again.
         if (powerEntity.Components.Any(psionicComponent =>

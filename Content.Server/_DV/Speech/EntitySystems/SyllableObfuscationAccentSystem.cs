@@ -2,16 +2,13 @@ using System.Linq;
 using System.Text;
 using Content.Server._DV.Speech.Components;
 using Content.Shared._DV.Speech.Prototypes;
-using Content.Server.Speech;
 using Content.Shared.Speech;
 using Content.Shared.GameTicking;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.Speech.EntitySystems;
 
 public sealed partial class SyllableObfuscationAccentSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedGameTicker _ticker = default!;
 
     public override void Initialize()
@@ -27,7 +24,7 @@ public sealed partial class SyllableObfuscationAccentSystem : EntitySystem
     // stolen and slightly modified from EE: Content.Shared/_EinsteinEngines/Language/ObfuscationMethods.cs
     public string ApplyReplacements(string message, string accent)
     {
-        if (!_proto.TryIndex<SyllableObfuscationAccentPrototype>(accent, out var prototype))
+        if (!ProtoMan.TryIndex<SyllableObfuscationAccentPrototype>(accent, out var prototype))
             return message;
 
         StringBuilder builder = new();

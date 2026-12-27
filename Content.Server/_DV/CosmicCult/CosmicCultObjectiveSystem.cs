@@ -44,15 +44,18 @@ public sealed partial class CosmicCultObjectiveSystem : EntitySystem
         var warps = new List<EntityUid>();
         var query = EntityQueryEnumerator<WarpPointComponent>();
         var effigyBlacklist = comp.Blacklist;
+        var effigyWhitelist = comp.Whitelist;
 
-        // TODO: Add a blacklist comp to this like ninja now has from upstream #40726
+        // Same target selection as ninja bombing (upstream #40758)
         while (query.MoveNext(out var warpUid, out var warp))
         {
-            if (_whitelist.IsWhitelistFail(effigyBlacklist, warpUid)
-                && !string.IsNullOrWhiteSpace(warp?.Location))
-            {
-                warps.Add(warpUid);
-            }
+            if (string.IsNullOrWhiteSpace(warp.Location))
+                continue;
+
+            if (!_whitelist.CheckBoth(warpUid, effigyBlacklist, effigyWhitelist))
+                continue;
+
+            warps.Add(warpUid);
         }
 
         if (warps.Count <= 0)

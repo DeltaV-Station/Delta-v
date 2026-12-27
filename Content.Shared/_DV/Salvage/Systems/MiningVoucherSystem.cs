@@ -5,7 +5,6 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Salvage.Systems;
@@ -15,7 +14,6 @@ public sealed partial class MiningVoucherSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
@@ -68,7 +66,7 @@ public sealed partial class MiningVoucherSystem : EntitySystem
             return;
 
         var user = args.Actor;
-        var kit = _proto.Index(ent.Comp.Kits[index]);
+        var kit = ProtoMan.Index(ent.Comp.Kits[index]);
         var name = Loc.GetString(kit.Name);
         _popup.PopupEntity(Loc.GetString("mining-voucher-selected", ("kit", name)), user, user);
 
@@ -81,7 +79,7 @@ public sealed partial class MiningVoucherSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var kit = _proto.Index(ent.Comp.Kits[index]);
+        var kit = ProtoMan.Index(ent.Comp.Kits[index]);
         var xform = Transform(ent);
         foreach (var id in kit.Content)
         {

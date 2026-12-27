@@ -26,7 +26,6 @@ namespace Content.Server._DV.Ghost.Roles;
 public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
 {
     [Dependency] private MindSystem _mind = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -86,8 +85,8 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
             return;
         }
 
-        if (!_prototype.TryIndex(msg.Prototype, out var role)
-            || !_prototype.TryIndex<EntityPrototype>(role.Entity, out _))
+        if (!ProtoMan.TryIndex(msg.Prototype, out var role)
+            || !ProtoMan.TryIndex<EntityPrototype>(role.Entity, out _))
         {
             _adminLog.Add(LogType.Action, LogImpact.Medium, $"{session:player} tried to spawn as invalid {nameof(DVSpawnableGhostRoleRequestEvent)} prototype {msg.Prototype}.");
             return;

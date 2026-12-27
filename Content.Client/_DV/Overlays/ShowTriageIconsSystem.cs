@@ -12,7 +12,6 @@ namespace Content.Client._DV.Overlays;
 
 public sealed partial class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriageIconsComponent>
 {
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
 
@@ -40,10 +39,10 @@ public sealed partial class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriag
         var triageStatusIcon = ent.Comp.Record.Status switch
         {
             TriageStatus.None => null,
-            TriageStatus.Minor => _prototype.Index(Minor),
-            TriageStatus.Delayed => _prototype.Index(Delayed),
-            TriageStatus.Immediate => _prototype.Index(Immediate),
-            TriageStatus.Expectant => _prototype.Index(Expectant),
+            TriageStatus.Minor => ProtoMan.Index(Minor),
+            TriageStatus.Delayed => ProtoMan.Index(Delayed),
+            TriageStatus.Immediate => ProtoMan.Index(Immediate),
+            TriageStatus.Expectant => ProtoMan.Index(Expectant),
             _ => null,
         };
 
@@ -52,16 +51,16 @@ public sealed partial class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriag
 
         if (ent.Comp.Record.ClaimedName is not { } claimedName)
         {
-            ev.StatusIcons.Add(_prototype.Index(TriageUnclaimedId));
+            ev.StatusIcons.Add(ProtoMan.Index(TriageUnclaimedId));
             return;
         }
 
         if (_player.LocalEntity is { } local && _idCard.TryFindIdCard(local, out var idCard) && idCard.Comp.FullName == claimedName)
         {
-            ev.StatusIcons.Add(_prototype.Index(TriageClaimedYoursId));
+            ev.StatusIcons.Add(ProtoMan.Index(TriageClaimedYoursId));
             return;
         }
 
-        ev.StatusIcons.Add(_prototype.Index(TriageClaimedOthersId));
+        ev.StatusIcons.Add(ProtoMan.Index(TriageClaimedOthersId));
     }
 }

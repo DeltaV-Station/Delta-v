@@ -15,7 +15,6 @@ public sealed partial class PlanetSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private BiomeSystem _biome = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -27,10 +26,10 @@ public sealed partial class PlanetSystem : EntitySystem
     /// </summary>
     public EntityUid SpawnPlanet(ProtoId<PlanetPrototype> id, bool runMapInit = true)
     {
-        var planet = _proto.Index(id);
+        var planet = ProtoMan.Index(id);
 
         var map = _map.CreateMap(out _, runMapInit: runMapInit);
-        _biome.EnsurePlanet(map, _proto.Index(planet.Biome), mapLight: planet.MapLight);
+        _biome.EnsurePlanet(map, ProtoMan.Index(planet.Biome), mapLight: planet.MapLight);
 
         // add each marker layer
         var biome = Comp<BiomeComponent>(map);
