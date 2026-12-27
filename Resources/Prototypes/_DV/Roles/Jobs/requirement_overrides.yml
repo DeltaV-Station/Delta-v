@@ -209,6 +209,7 @@
     ERTSecurity:
     - !type:DepartmentTimeRequirement
       department: Security
+      time: 5h
     ERTMedical:
     - !type:DepartmentTimeRequirement
       department: Security
@@ -264,6 +265,14 @@
     - !type:DepartmentTimeRequirement
       department: Security
       time: 2h
+    NukeopsCommander:
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Command
+      time: 10h
+    - !type:WhitelistRequirement
     NukeopsMedic:
     - !type:RoleTimeRequirement # They should be able to make advanced brutes + pyra quickly
       role: JobChemist
