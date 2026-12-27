@@ -5,11 +5,9 @@
   setPreference: false
   playTimeTracker: JobAttorney
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 10h
   - !type:DepartmentTimeRequirement
     department: Security
-    time: 6h
+    time: 2h
   #startingGear: AttorneyGear # Bypass ChameleonJobLoadoutTest
   icon: "JobIconLawyer"
   supervisors: job-supervisors-cj
