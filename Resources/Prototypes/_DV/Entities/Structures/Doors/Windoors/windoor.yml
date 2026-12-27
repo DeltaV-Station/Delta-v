@@ -316,6 +316,15 @@
     containers:
       board: [ DoorElectronicsHydroponics ]
 
+- type: entity
+  parent: WindoorSecureScienceLocked
+  id: WindoorSecurePsionicIsolationLocked
+  suffix: Psionic, Mantis, Marshal, Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsPsionicIsolation ]
+
 #ERT Roles
 - type: entity
   parent: WindoorSecure
