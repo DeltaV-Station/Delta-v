@@ -11,13 +11,7 @@ public sealed partial class NukeStationConditionSystem : EntitySystem
 {
     [Dependency] private CodeConditionSystem _codeCondition = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NukeExplodedEvent>(OnNukeExploded);
-    }
-
+    [SubscribeLocalEvent]
     private void OnNukeExploded(NukeExplodedEvent ev)
     {
         var nukeOpsQuery = EntityQueryEnumerator<NukeopsRuleComponent>();

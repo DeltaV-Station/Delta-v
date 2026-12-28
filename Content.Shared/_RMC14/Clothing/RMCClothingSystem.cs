@@ -17,9 +17,9 @@ public sealed partial class RMCClothingSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<RMCClothingFoldableComponent, GetVerbsEvent<AlternativeVerb>>(AddFoldVerb);
     }
 
+    [SubscribeLocalEvent]
     private void AddFoldVerb(Entity<RMCClothingFoldableComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands == null)
@@ -53,7 +53,7 @@ public sealed partial class RMCClothingSystem : EntitySystem
                 if (type.BlacklistPopup != null && user != null)
                 {
                     var msg = Loc.GetString(type.BlacklistPopup);
-                    _popup.PopupClient(msg, user.Value, user.Value, PopupType.SmallCaution);
+                    _popup.PopupEntity(msg, user.Value, user.Value, PopupType.SmallCaution);
                 }
 
                 return;

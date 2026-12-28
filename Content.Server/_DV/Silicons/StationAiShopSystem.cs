@@ -16,7 +16,6 @@ namespace Content.Server._DV.Silicons;
 public sealed partial class StationAiShopSystem : SharedStationAiShopSystem
 {
     [Dependency] private StoreSystem _store = default!;
-    [Dependency] private IMapManager _mapManager = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SmokeSystem _smoke = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -24,21 +23,13 @@ public sealed partial class StationAiShopSystem : SharedStationAiShopSystem
     [Dependency] private PoweredLightSystem _poweredLight = default!;
     [Dependency] private TurfSystem _turf = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<StationAiShopComponent, StationAiShopActionEvent>(OnShopAction);
-
-        SubscribeLocalEvent<StationAiShopComponent, StationAiLightSynthesizerActionEvent>(OnLightSynthesizer);
-        SubscribeLocalEvent<StationAiShopComponent, StationAiSmokeActionEvent>(OnEmergencySealant);
-    }
-
+    [SubscribeLocalEvent]
     private void OnShopAction(Entity<StationAiShopComponent> ent, ref StationAiShopActionEvent args)
     {
         _store.ToggleUi(args.Performer, ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnLightSynthesizer(Entity<StationAiShopComponent> ent, ref StationAiLightSynthesizerActionEvent args)
     {
         // Grab what light exists on the fixture, delete it. Then add light with respect to fixture.
@@ -64,10 +55,11 @@ public sealed partial class StationAiShopSystem : SharedStationAiShopSystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnEmergencySealant(Entity<StationAiShopComponent> ent, ref StationAiSmokeActionEvent args)
     {
         var mapCoords = _transform.ToMapCoordinates(args.Target);
-        if (!_mapManager.TryFindGridAt(mapCoords, out var gridUid, out var grid) ||
+        if (!_map.TryFindGridAt(mapCoords, out var gridUid, out var grid) ||
             !_map.TryGetTileRef(gridUid, grid, args.Target, out var tileRef) ||
             tileRef.Tile.IsEmpty)
         {

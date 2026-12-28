@@ -15,13 +15,7 @@ public abstract partial class SharedFelinidSystem : EntitySystem
     [Dependency] private HungerSystem _hunger = default!;
     [Dependency] private ItemCougherSystem _cougher = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FelinidFoodComponent, FullyEatenEvent>(OnMouseEaten);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMouseEaten(Entity<FelinidFoodComponent> ent, ref FullyEatenEvent args)
     {
         var user = args.User;

@@ -22,20 +22,6 @@ public sealed partial class NodeCrawlSystem : SharedNodeCrawlSystem
     [Dependency] private IReflectionManager _reflection = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CrawlableNodeComponent, NodeGroupsRebuilt>(OnNodeGroupsRebuilt);
-
-        SubscribeLocalEvent<NodeCrawlerComponent, InhaleLocationEvent>(OnInhaleLocation);
-        SubscribeLocalEvent<NodeCrawlerComponent, ExhaleLocationEvent>(OnExhaleLocation);
-        SubscribeLocalEvent<NodeCrawlerComponent, AtmosExposedGetAirEvent>(OnGetAir);
-        SubscribeLocalEvent<NodeCrawlerComponent, PolymorphActionEvent>(OnPolymorph);
-
-        SubscribeLocalEvent<NodeCrawlerComponent, EntityZombifiedEvent>(OnZombify);
-    }
-
     private GasMixture? GetExistingAir(Entity<NodeCrawlerMovementComponent> movement)
     {
         if (movement.Comp.Node is not { } node)
@@ -152,6 +138,7 @@ public sealed partial class NodeCrawlSystem : SharedNodeCrawlSystem
         return null;
     }
 
+    [SubscribeLocalEvent]
     private void OnInhaleLocation(Entity<NodeCrawlerComponent> ent, ref InhaleLocationEvent args)
     {
         if (GetAir(ent) is not { } air)
@@ -160,6 +147,7 @@ public sealed partial class NodeCrawlSystem : SharedNodeCrawlSystem
         args.Gas = air;
     }
 
+    [SubscribeLocalEvent]
     private void OnExhaleLocation(Entity<NodeCrawlerComponent> ent, ref ExhaleLocationEvent args)
     {
         if (GetAir(ent) is not { } air)
@@ -168,6 +156,7 @@ public sealed partial class NodeCrawlSystem : SharedNodeCrawlSystem
         args.Gas = air;
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAir(Entity<NodeCrawlerComponent> ent, ref AtmosExposedGetAirEvent args)
     {
         if (args.Handled || GetAir(ent) is not { } air)
@@ -177,6 +166,7 @@ public sealed partial class NodeCrawlSystem : SharedNodeCrawlSystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnNodeGroupsRebuilt(Entity<CrawlableNodeComponent> ent, ref NodeGroupsRebuilt args)
     {
         if (!TryComp<NodeContainerComponent>(ent, out var nodeContainer))
@@ -219,6 +209,7 @@ public sealed partial class NodeCrawlSystem : SharedNodeCrawlSystem
     /// </summary>
     /// <param name="ent"></param>
     /// <param name="args"></param>
+    [SubscribeLocalEvent]
     private void OnZombify(Entity<NodeCrawlerComponent> ent, ref EntityZombifiedEvent args)
     {
         ent.Comp.EnterDelay = ent.Comp.ZombieEnterDelay;
@@ -230,6 +221,7 @@ public sealed partial class NodeCrawlSystem : SharedNodeCrawlSystem
     /// </summary>
     /// <param name="ent"></param>
     /// <param name="args"></param>
+    [SubscribeLocalEvent]
     private void OnPolymorph(Entity<NodeCrawlerComponent> ent, ref PolymorphActionEvent args)
     {
         if (ent.Comp.Mover.HasValue)

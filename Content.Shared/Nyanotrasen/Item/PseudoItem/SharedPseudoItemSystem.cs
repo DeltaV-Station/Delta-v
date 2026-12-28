@@ -32,16 +32,11 @@ public abstract partial class SharedPseudoItemSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<PseudoItemComponent, GetVerbsEvent<InnateVerb>>(AddInsertVerb);
-        SubscribeLocalEvent<PseudoItemComponent, EntGotRemovedFromContainerMessage>(OnEntRemoved);
         SubscribeLocalEvent<PseudoItemComponent, GettingPickedUpAttemptEvent>(OnGettingPickedUpAttempt);
-        SubscribeLocalEvent<PseudoItemComponent, DropAttemptEvent>(OnDropAttempt);
-        SubscribeLocalEvent<PseudoItemComponent, ContainerGettingInsertedAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<PseudoItemComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<PseudoItemComponent, PseudoItemInsertDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<PseudoItemComponent, AttackAttemptEvent>(OnAttackAttempt);
     }
 
+    [SubscribeLocalEvent]
     private void AddInsertVerb(EntityUid uid, PseudoItemComponent component, GetVerbsEvent<InnateVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
@@ -102,6 +97,7 @@ public abstract partial class SharedPseudoItemSystem : EntitySystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnEntRemoved(EntityUid uid, PseudoItemComponent component, EntGotRemovedFromContainerMessage args)
     {
         if (!component.Active)
@@ -126,6 +122,7 @@ public abstract partial class SharedPseudoItemSystem : EntitySystem
         // args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnDropAttempt(EntityUid uid, PseudoItemComponent component, DropAttemptEvent args)
     {
         if (!component.Active)
@@ -147,6 +144,7 @@ public abstract partial class SharedPseudoItemSystem : EntitySystem
         args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnInsertAttempt(EntityUid uid, PseudoItemComponent component,
         ContainerGettingInsertedAttemptEvent args)
     {
@@ -157,6 +155,7 @@ public abstract partial class SharedPseudoItemSystem : EntitySystem
     }
 
     // Prevents moving within the bag :)
+    [SubscribeLocalEvent]
     private void OnInteractAttempt(EntityUid uid, PseudoItemComponent component, InteractionAttemptEvent args)
     {
         // Floof - why the fuck.
@@ -192,6 +191,7 @@ public abstract partial class SharedPseudoItemSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAttackAttempt(EntityUid uid, PseudoItemComponent component, AttackAttemptEvent args)
     {
         if (component.Active)

@@ -19,14 +19,6 @@ public sealed partial class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRu
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ConspiratorRoleComponent, GetBriefingEvent>(OnGetBriefing);
-        SubscribeLocalEvent<ConspiratorRuleComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected);
-    }
-
     /* DeltaV - removed custom round end text in favor of individually displayed objective summaries
 
      protected override void AppendRoundEndText(EntityUid uid,
@@ -52,6 +44,7 @@ public sealed partial class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRu
     }
     */
 
+    [SubscribeLocalEvent]
     private void OnGetBriefing(Entity<ConspiratorRoleComponent> ent, ref GetBriefingEvent args)
     {
         args.Append(Loc.GetString("conspirator-identities"));
@@ -65,6 +58,7 @@ public sealed partial class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRu
         args.Append(Loc.GetString("conspirator-radio-implant"));
     }
 
+    [SubscribeLocalEvent]
     private void OnAntagSelected(Entity<ConspiratorRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
         if (!_mind.TryGetMind(args.Session, out var mindId, out var mind))

@@ -139,10 +139,7 @@
   - type: TypingIndicator
     proto: lizard
   - type: Vocal
-    sounds:
-      Male: MaleReptilian
-      Female: FemaleReptilian
-      Unsexed: MaleReptilian
+    emoteSounds: MaleReptilian
   #- type: LanguageKnowledge # DeltaV - ee language port when
   #  speaks:
   #  - Draconic
@@ -177,8 +174,6 @@
     solution: melee
     transferAmount: 1
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage # DeltaV - Update for TemperatureDamage
     heatDamageThreshold: 400
     coldDamageThreshold: 285

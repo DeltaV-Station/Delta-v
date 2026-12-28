@@ -1,7 +1,7 @@
 using Content.Server.Administration.Commands;
 using Content.Server.Clothing.Systems;
 using Content.Server.Ghost.Roles.Components;
-using Content.Server.Ghost.Roles.Events;
+using Content.Shared.Ghost;
 using Content.Server.Preferences.Managers;
 using Content.Server.Station.Systems;
 using Content.Shared.Mind.Components;
@@ -13,6 +13,7 @@ namespace Content.Server.Ghost.Roles
     {
         [Dependency] private IServerPreferencesManager _prefs = default!;
         [Dependency] private OutfitSystem _outfit = default!;
+        [Dependency] private StationSpawningSystem _stationSpawning = default!;
 
         private void OnSpawnerTakeCharacter(Entity<GhostRoleCharacterSpawnerComponent> ent,
             ref TakeGhostRoleEvent args)
@@ -29,12 +30,11 @@ namespace Content.Server.Ghost.Roles
 
             var character = (HumanoidCharacterProfile) _prefs.GetPreferences(args.Player.UserId).SelectedCharacter;
 
-            var mob = _ent.System<StationSpawningSystem>()
-                .SpawnPlayerMob(Transform(uid).Coordinates, null, character, null);
+            var mob = _stationSpawning.SpawnPlayerMob(Transform(uid).Coordinates, null, character, null);
             _transform.AttachToGridOrMap(mob);
 
             var spawnedEvent = new GhostRoleSpawnerUsedEvent(uid, mob);
-            RaiseLocalEvent(mob, spawnedEvent);
+            RaiseLocalEvent(mob, ref spawnedEvent);
 
             EnsureComp<MindContainerComponent>(mob);
 

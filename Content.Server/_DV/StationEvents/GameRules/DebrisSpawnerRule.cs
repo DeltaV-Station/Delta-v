@@ -21,13 +21,7 @@ public sealed partial class DebrisSpawnerRule : StationEventSystem<DebrisSpawner
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DebrisSpawnerRuleComponent, RuleLoadedGridsEvent>(OnLoadedGrids);
-    }
-
+    [SubscribeLocalEvent]
     private void OnLoadedGrids(Entity<DebrisSpawnerRuleComponent> ent, ref RuleLoadedGridsEvent args)
     {
         // get world AABBs of every grid that was loaded, probably just 1 anyway

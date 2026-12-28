@@ -323,6 +323,14 @@
     state: Zookeeper
   jobName: job-name-zookeeper
 
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTramDriver
+  icon:
+    sprite: *icon-rsi
+    state: TramDriver
+  jobName: job-name-tramdriver
+
 # Entertainer (like service, but not actually service)
 
 - type: jobIcon
@@ -559,7 +567,6 @@
   icon:
     sprite: *icon-rsi
     state: Admin
-  allowSelection: false
 
 - type: jobIcon
   parent: JobIcon
@@ -567,7 +574,6 @@
   icon:
     sprite: *icon-rsi
     state: SeniorPhysician
-  allowSelection: true # DeltaV - Selectable, was false
   jobName: job-name-senior-physician # DeltaV - Agent ID localization
 
 - type: jobIcon
@@ -576,7 +582,6 @@
   icon:
     sprite: *icon-rsi-dv # DeltaV - resprite sec icons
     state: SeniorOfficer
-  allowSelection: true # DeltaV - Selectable, was false
   jobName: job-name-senior-officer # DeltaV - Agent ID localization
 
 - type: jobIcon
@@ -585,7 +590,6 @@
   icon:
     sprite: *icon-rsi
     state: SeniorEngineer
-  allowSelection: true # DeltaV - Selectable, was false
   jobName: job-name-senior-engineer # DeltaV - Agent ID localization
 
 - type: jobIcon
@@ -594,7 +598,6 @@
   icon:
     sprite: *icon-rsi
     state: SeniorResearcher
-  allowSelection: true # DeltaV - Selectable, was false
   jobName: job-name-senior-researcher # DeltaV - Agent ID localization
 
 # Other
@@ -616,3 +619,11 @@
     state: Unknown
   jobName: job-name-unknown
   isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconSus
+  icon:
+    sprite: *icon-rsi
+    state: Sus
+  jobName: job-name-sus

@@ -23,7 +23,7 @@ internal sealed partial class NoosphericZapRule : StationEventSystem<NoosphericZ
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private PsionicSystem _psionic = default!;
     [Dependency] private SharedStunSystem _stun = default!;
-    [Dependency] private SharedStutteringSystem _stuttering = default!;
+    [Dependency] private StutteringSystem _stuttering = default!;
 
     protected override void Started(EntityUid uid, NoosphericZapRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

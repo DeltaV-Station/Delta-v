@@ -21,7 +21,6 @@ public abstract partial class SharedToolSystem : EntitySystem
 {
     [Dependency] private EntityWhitelistSystem _whitelist = default!; //imp
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IMapManager _mapManager = default!;
     [Dependency] protected ISharedAdminLogManager AdminLogger = default!;
     [Dependency] private ITileDefinitionManager _tileDefManager = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;

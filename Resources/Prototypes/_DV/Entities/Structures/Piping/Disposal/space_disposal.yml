@@ -4,6 +4,10 @@
   name: space disposal unit
   description: A pneumatic waste disposal unit with warning signs telling you that it leads to space and that NT is not responsible for any injury.
   components:
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Sprite
     layers: # mirrors DisposalUnitBase, plus the space overlay
     - map: [ "enum.DisposalUnitVisualLayers.Base" ]

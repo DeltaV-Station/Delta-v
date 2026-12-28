@@ -32,12 +32,8 @@ public sealed partial class CosmicFragmentationSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AILawUpdatedEvent>(OnLawInserted);
-
         SubscribeLocalEvent<BorgChassisComponent, MalignFragmentationEvent>(OnFragmentBorg);
         SubscribeLocalEvent<SiliconLawUpdaterComponent, MalignFragmentationEvent>(OnFragmentAi);
-
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicFragmentation>(OnCosmicFragmentation);
     }
 
     private void UnEmpower(Entity<CosmicCultComponent> ent)
@@ -55,6 +51,7 @@ public sealed partial class CosmicFragmentationSystem : EntitySystem
         comp.CosmicFragmentationActionEntity = null;
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicFragmentation(Entity<CosmicCultComponent> ent, ref EventCosmicFragmentation args)
     {
         if (args.Handled || HasComp<ActiveNPCComponent>(args.Target) || _mobStateSystem.IsIncapacitated(args.Target))
@@ -100,6 +97,7 @@ public sealed partial class CosmicFragmentationSystem : EntitySystem
         _container.Insert(lawboard, container, Transform(args.Target), true);
     }
 
+    [SubscribeLocalEvent]
     private void OnLawInserted(AILawUpdatedEvent args)
     {
         if (!TryComp<IntrinsicRadioTransmitterComponent>(args.Target, out var radio) || !TryComp<ActiveRadioComponent>(args.Target, out var transmitter))

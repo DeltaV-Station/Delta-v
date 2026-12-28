@@ -21,7 +21,6 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ChronicPainComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ChronicPainComponent, ComponentInit>(OnChronicPainInit);
         SubscribeLocalEvent<ChronicPainComponent, ComponentShutdown>(OnChronicPainShutdown);
         SubscribeLocalEvent<ChronicPainComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
@@ -51,6 +50,7 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
         return StatusEffects.TryAddStatusEffectDuration(entity.Owner, ChronicPainStatusEffect, duration.Value);
     }
 
+    [SubscribeLocalEvent]
     protected void OnMapInit(Entity<ChronicPainComponent> entity, ref MapInitEvent args)
     {
         entity.Comp.NextUpdateTime = _timing.CurTime;
@@ -93,7 +93,7 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
             return;
 
         var effect = RobustRandom.Pick(effects);
-        Popup.PopupClient(Loc.GetString(effect), entity, entity);
+        Popup.PopupEntity(Loc.GetString(effect), entity, entity);
 
         // Set next popup time
         var delay = RobustRandom.Next(entity.Comp.MinimumPopupDelay, entity.Comp.MaximumPopupDelay);

@@ -3,6 +3,7 @@ using Content.Shared.Physics;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Linq;
 using System.Numerics;
@@ -11,6 +12,9 @@ namespace Content.Shared._DV.Light;
 
 public abstract partial class SharedLightReactiveSystem : EntitySystem
 {
+    private static readonly ProtoId<LightMaskPrototype> ConeSingle = "ConeSingle";
+    private static readonly ProtoId<LightMaskPrototype> ConeDouble = "ConeDouble";
+
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -123,12 +127,12 @@ public abstract partial class SharedLightReactiveSystem : EntitySystem
                 continue;
 
             // Manual hack for cones.
-            if (lightComp.MaskPath == "/Textures/Effects/LightMasks/cone.png")
+            if (lightComp.LightMask == ConeSingle)
             {
                 var forward = _transform.GetWorldRotation(lightUid).RotateVec(new Vector2(0.0f, -1.0f));
                 energy *= MathF.Max(0f, Vector2.Dot((pos - lightPos).Normalized(), forward));
             }
-            else if (lightComp.MaskPath == "/Textures/Effects/LightMasks/double_cone.png")
+            else if (lightComp.LightMask == ConeDouble)
             {
                 var forward = _transform.GetWorldRotation(lightUid).RotateVec(new Vector2(0.0f, -1.0f));
                 energy *= MathF.Abs(Vector2.Dot((pos - lightPos).Normalized(), forward));

@@ -50,9 +50,11 @@ namespace Content.Server.Administration.Systems
         [Dependency] private PlayerRateLimitManager _rateLimit = default!;
         [Dependency] private IServerPreferencesManager _preferencesManager = default!; // Frontier
 
-        [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")] // Frontier: support alt discords
+        // [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")] // Frontier: support alt discords
+        [GeneratedRegex(@"^https?://.+/(\d+)/([^/]+)$")] // DeltaV - match any host ending in /{id}/{token}, so webhooks can go through a proxy
         private static partial Regex DiscordRegex();
 
+        private string _channelLinkUrl = string.Empty; // DeltaV - base for message jump links, see discord.channel_link_url
         private string _webhookUrl = string.Empty;
         private WebhookData? _webhookData;
 
@@ -122,8 +124,9 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, DCCVars.DiscordReplyPrefix, OnDiscordReplyPrefixChanged, true);
             Subs.CVar(_config, DCCVars.AdminBwoinkColor, OnAdminBwoinkColorChanged, true);
             Subs.CVar(_config, DCCVars.DiscordReplyColor, OnDiscordReplyColorChanged, true);
+            Subs.CVar(_config, DCCVars.DiscordChannelLinkUrl, url => _channelLinkUrl = url.TrimEnd('/'), true); // DeltaV
 
-            _sawmill = IoCManager.Resolve<ILogManager>().GetSawmill("AHELP");
+            _sawmill = LogManager.GetSawmill("AHELP");
 
             var defaultParams = new AHelpMessageParams(
                 string.Empty,
@@ -491,12 +494,12 @@ namespace Content.Server.Administration.Systems
                     if (tooLong && existingEmbed?.Id != null)
                     {
                         linkToPrevious =
-                            $"**[Go to previous embed of this round](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**\n";
+                            $"**[Go to previous embed of this round]({_channelLinkUrl}/{guildId}/{channelId}/{existingEmbed.Id})**\n"; // DeltaV - link base from cvar
                     }
                     else if (_oldMessageIds.TryGetValue(userId, out var id) && !string.IsNullOrEmpty(id))
                     {
                         linkToPrevious =
-                            $"**[Go to last round's conversation with this player](https://discord.com/channels/{guildId}/{channelId}/{id})**\n";
+                            $"**[Go to last round's conversation with this player]({_channelLinkUrl}/{guildId}/{channelId}/{id})**\n"; // DeltaV - link base from cvar
                     }
                 }
 
@@ -613,7 +616,7 @@ namespace Content.Server.Administration.Systems
                     if (_webhookData is { GuildId: { } guildId, ChannelId: { } channelId })
                     {
                         message.AppendLine(
-                            $"**[Go to ahelp](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**");
+                            $"**[Go to ahelp]({_channelLinkUrl}/{guildId}/{channelId}/{existingEmbed.Id})**"); // DeltaV - link base from cvar
                     }
 
                     payload = GeneratePayload(message.ToString(), existingEmbed.Username, userId, existingEmbed.CharacterName); // Frontier
@@ -752,7 +755,7 @@ namespace Content.Server.Administration.Systems
 
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
-                
+
             _afkManager.PlayerDidAction(senderSession);
 
             var bwoinkParams = new BwoinkParams(message,

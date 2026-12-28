@@ -7,14 +7,7 @@ public sealed partial class InstrumentVisualsSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<InstrumentVisualsComponent, BoundUIClosedEvent>(OnUIClosed);
-        SubscribeLocalEvent<InstrumentVisualsComponent, BoundUIOpenedEvent>(OnUIOpened);
-    }
-
+    [SubscribeLocalEvent]
     private void OnUIClosed(Entity<InstrumentVisualsComponent> ent, ref BoundUIClosedEvent args)
     {
         if (args.UiKey is not InstrumentUiKey)
@@ -23,6 +16,7 @@ public sealed partial class InstrumentVisualsSystem : EntitySystem
         _appearance.SetData(ent, InstrumentVisuals.Playing, false);
     }
 
+    [SubscribeLocalEvent]
     private void OnUIOpened(Entity<InstrumentVisualsComponent> ent, ref BoundUIOpenedEvent args)
     {
         if (args.UiKey is not InstrumentUiKey)

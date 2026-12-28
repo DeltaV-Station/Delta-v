@@ -24,12 +24,8 @@ public abstract partial class SharedMouthStorageSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MouthStorageComponent, MapInitEvent>(OnMouthStorageInit);
         SubscribeLocalEvent<MouthStorageComponent, DownedEvent>(DropAllContents);
         SubscribeLocalEvent<MouthStorageComponent, DisarmedEvent>(DropAllContents);
-        SubscribeLocalEvent<MouthStorageComponent, DamageChangedEvent>(OnDamageModified);
-        SubscribeLocalEvent<MouthStorageComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<MouthStorageComponent, IngestionAttemptEvent>(OnIngestAttempt);
     }
 
     protected bool IsMouthBlocked(MouthStorageComponent component)
@@ -40,6 +36,7 @@ public abstract partial class SharedMouthStorageSystem : EntitySystem
         return storage.Container.ContainedEntities.Count > 0;
     }
 
+    [SubscribeLocalEvent]
     private void OnMouthStorageInit(EntityUid uid, MouthStorageComponent component, MapInitEvent args)
     {
         if (string.IsNullOrWhiteSpace(component.MouthProto))
@@ -65,6 +62,7 @@ public abstract partial class SharedMouthStorageSystem : EntitySystem
         _dumpableSystem.DumpContents(component.MouthId.Value, uid, uid);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageModified(EntityUid uid, MouthStorageComponent component, DamageChangedEvent args)
     {
         if (args.DamageDelta == null
@@ -76,6 +74,7 @@ public abstract partial class SharedMouthStorageSystem : EntitySystem
     }
 
     // Other people can see if this person has items in their mouth.
+    [SubscribeLocalEvent]
     private void OnExamined(EntityUid uid, MouthStorageComponent component, ExaminedEvent args)
     {
         if (IsMouthBlocked(component))
@@ -86,6 +85,7 @@ public abstract partial class SharedMouthStorageSystem : EntitySystem
     }
 
     // Attempting to eat or drink anything with items in your mouth won't work
+    [SubscribeLocalEvent]
     private void OnIngestAttempt(EntityUid uid, MouthStorageComponent component, IngestionAttemptEvent args)
     {
         if (!IsMouthBlocked(component))

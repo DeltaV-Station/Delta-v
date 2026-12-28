@@ -3,7 +3,6 @@
                xmlns:health="clr-namespace:Content.Client._DV.Medical.UI"
                xmlns:device="clr-namespace:Content.Client._DV.UserInterface.Controls"
                xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-               xmlns:cryogenics="clr-namespace:Content.Client.Medical.Cryogenics"
                MinSize="250 300"
                Stylesheet="Hologlass"
                Resizable="False">
@@ -43,7 +42,7 @@
                             <BoxContainer Orientation="Vertical" SeparationOverride="3" Margin="0 0 0 4">
                                 <Label Text="{Loc 'cryo-pod-monitor-gas-mix'}" StyleClasses="DeviceHeading" />
                                 <Control MinHeight="10">
-                                    <controls:SplitBar Name="GasMixChart" MinHeight="10" MaxHeight="10" />
+                                    <controls:SegmentedBarChart Name="GasMixChart" StyleClasses="ClassicSplitBar" MinHeight="10" MaxHeight="10" />
                                 </Control>
                             </BoxContainer>
                         </PanelContainer>
@@ -74,7 +73,13 @@
                                 <Label Text="{Loc 'cryo-pod-monitor-beaker'}" StyleClasses="DeviceHeading" />
                                 <Control MinHeight="30">
                                     <Label Name="NoBeakerText" Text="{Loc 'cryo-pod-window-chems-no-beaker'}" StyleClasses="DeviceText" VAlign="Center" />
-                                    <cryogenics:BeakerBarChart Name="ChemicalsChart" HorizontalExpand="True" VerticalExpand="True" />
+                                    <controls:SegmentedBarChart
+                                        Name="ChemicalsChart"
+                                        HorizontalExpand="True"
+                                        VerticalExpand="True"
+                                        Capacity="50"
+                                        ShowRuler="True"
+                                        ShowBackground="True" />
                                 </Control>
                             </BoxContainer>
                         </PanelContainer>

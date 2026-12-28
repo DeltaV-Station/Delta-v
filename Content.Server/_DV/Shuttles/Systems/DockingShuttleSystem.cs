@@ -16,17 +16,7 @@ public sealed partial class DockingShuttleSystem : SharedDockingShuttleSystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private StationSystem _station = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DockingShuttleComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<DockingShuttleComponent, FTLStartedEvent>(OnFTLStarted);
-        SubscribeLocalEvent<DockingShuttleComponent, FTLCompletedEvent>(OnFTLCompleted);
-
-        SubscribeLocalEvent<StationGridAddedEvent>(OnStationGridAdded);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<DockingShuttleComponent> ent, ref MapInitEvent args)
     {
         // add any whitelisted destinations that it can FTL to
@@ -45,16 +35,19 @@ public sealed partial class DockingShuttleSystem : SharedDockingShuttleSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnFTLStarted(Entity<DockingShuttleComponent> ent, ref FTLStartedEvent args)
     {
         _console.UpdateConsolesUsing(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnFTLCompleted(Entity<DockingShuttleComponent> ent, ref FTLCompletedEvent args)
     {
         _console.UpdateConsolesUsing(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnStationGridAdded(StationGridAddedEvent args)
     {
         var uid = args.GridId;

@@ -256,7 +256,7 @@ public sealed partial class ToggleableClothingSystem : EntitySystem // DeltaV - 
             if (_inventorySystem.TryGetSlotEntity(parent, component.Slot, out var existing)
                 && !TryStoreUnderClothing(existing.Value, component))
             {
-                _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-remove-first", ("entity", existing)),
+                _popupSystem.PopupEntity(Loc.GetString("toggleable-clothing-remove-first", ("entity", existing)),
                     user, user);
                 return;
             }

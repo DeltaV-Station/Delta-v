@@ -9,21 +9,16 @@ namespace Content.Client.Nyanotrasen.Chat
         [Dependency] private IChatManager _chatManager = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
 
-        public override void Initialize()
-        {
-            base.Initialize();
-            SubscribeLocalEvent<PsionicComponent, ComponentInit>(OnInit);
-            SubscribeLocalEvent<PsionicComponent, ComponentRemove>(OnRemove);
-        }
-
-        public PsionicComponent? Player => CompOrNull<PsionicComponent>(_playerManager.LocalPlayer?.ControlledEntity);
+        public PsionicComponent? Player => CompOrNull<PsionicComponent>(_playerManager.LocalEntity);
         public bool IsPsionic => Player != null;
 
+        [SubscribeLocalEvent]
         private void OnInit(EntityUid uid, PsionicComponent component, ComponentInit args)
         {
             _chatManager.UpdatePermissions();
         }
 
+        [SubscribeLocalEvent]
         private void OnRemove(EntityUid uid, PsionicComponent component, ComponentRemove args)
         {
             _chatManager.UpdatePermissions();

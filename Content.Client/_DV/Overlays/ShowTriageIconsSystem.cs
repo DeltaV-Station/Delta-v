@@ -24,13 +24,7 @@ public sealed partial class ShowTriageIconsSystem : EquipmentHudSystem<ShowTriag
     private static readonly ProtoId<HealthIconPrototype> TriageClaimedOthersId = "TriageClaimedOthers";
     private static readonly ProtoId<HealthIconPrototype> TriageUnclaimedId = "TriageUnclaimed";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MedicalRecordComponent, GetStatusIconsEvent>(OnGetStatusIconsEvent);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetStatusIconsEvent(Entity<MedicalRecordComponent> ent, ref GetStatusIconsEvent ev)
     {
         if (!IsActive)

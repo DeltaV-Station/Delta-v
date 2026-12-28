@@ -101,10 +101,7 @@
   name: Urist McRaptor
   components:
   - type: Vocal
-    sounds:
-      Male: RMCMaleAvali
-      Unsexed: RMCMaleAvali
-      Female: RMCFemaleAvali
+    emoteSounds: RMCMaleAvali
   - type: Speech
     speechVerb: Parrot # Didn't come with one
     speechSounds: MaleAvali
@@ -152,8 +149,8 @@
   - type: Damageable
     damageModifierSet: Avali
   - type: Temperature # thrives in the cold, similar to moths
-    currentTemperature: 296.15 # lower natural body temp
-    specificHeat: 25 # makes temp more lethal
+    temperature: 296.15 # lower natural body temp
+    specificHeat: 1790 # makes temp more lethal, 25/42 of the default
   - type: TemperatureDamage # DeltaV - Update for TemperatureDamage
     heatDamageThreshold: 310
     coldDamageThreshold: 223

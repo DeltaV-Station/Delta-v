@@ -14,13 +14,6 @@ public sealed partial class SharedResurrectWhenAbleSystem : EntitySystem
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ResurrectWhenAbleComponent, ExaminedEvent>(OnExamined);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -66,6 +59,7 @@ public sealed partial class SharedResurrectWhenAbleSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<ResurrectWhenAbleComponent> entity, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)

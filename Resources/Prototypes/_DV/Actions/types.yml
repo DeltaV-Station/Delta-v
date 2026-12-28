@@ -7,9 +7,10 @@
   - type: Action
     itemIconStyle: BigAction
     priority: -20
-    icon:
-      sprite: Clothing/Ears/Headsets/base.rsi
-      state: icon
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/base.rsi
+    layers:
+    - state: icon
   - type: InstantAction
     event: !type:OpenStorageImplantEvent
 
@@ -22,7 +23,9 @@
   - type: Action
     itemIconStyle: BigAction
     priority: -10
-    icon: _DV/Interface/Actions/mouthStorageOpen.png
+  - type: Sprite
+    layers:
+    - texture: _DV/Interface/Actions/mouthStorageOpen.png
   - type: InstantAction
     event: !type:OpenStorageImplantEvent
 
@@ -36,13 +39,15 @@
     itemIconStyle: BigAction
     useDelay: 3
     # L5 - toggle icon
-    icon:
-      sprite: _L5/Actions/sneak.rsi
-      state: sneak
-    iconOn:
-      sprite: _L5/Actions/sneak.rsi
-      state: stand
     # end L5 - toggle icon
+  - type: Sprite
+    sprite: _L5/Actions/sneak.rsi
+    layers:
+    - state: sneak
+      map: ["enum.ActionVisuals.Icon"]
+    - state: stand
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
     event: !type:ToggleCrawlingStateEvent
 
@@ -54,8 +59,11 @@
   components:
   - type: Action
     enabled: false
-    icon: { sprite: _DV/Objects/Specific/Species/chitinid.rsi, state: chitzite }
     useDelay: 300
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Species/chitinid.rsi
+    layers:
+    - state: chitzite
   - type: InstantAction
     event: !type:CoughItemActionEvent
 
@@ -65,10 +73,11 @@
   description: Purge some of your chemstream, and gain a cool hairball to throw at people.
   components:
   - type: Action
-    icon:
-      sprite: Nyanotrasen/Objects/Specific/Species/felinid.rsi
-      state: icon
     useDelay: 30
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Specific/Species/felinid.rsi
+    layers:
+    - state: icon
   - type: InstantAction
     event: !type:CoughItemActionEvent
 
@@ -79,8 +88,14 @@
   description: Increase the accuracy and fire rate of your firearm.
   components:
   - type: Action
-    icon: { sprite: _DV/Objects/Weapons/Guns/LMGs/NT-3.rsi, state: bipod-off }
-    iconOn: { sprite: _DV/Objects/Weapons/Guns/LMGs/NT-3.rsi, state: bipod-on }
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Guns/LMGs/NT-3.rsi
+    layers:
+    - state: bipod-off
+      map: ["enum.ActionVisuals.Icon"]
+    - state: bipod-on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
 
 - type: entity
   parent: BaseImplantAction
@@ -93,6 +108,7 @@
     useDelay: 120
     itemIconStyle: BigAction
     priority: -20
-    icon:
-      sprite: Objects/Misc/bureaucracy.rsi
-      state: hitman_card
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: hitman_card

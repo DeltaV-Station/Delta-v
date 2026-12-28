@@ -23,15 +23,7 @@ public sealed partial class SwitchableEquipModeSystem : EntitySystem
         { EquipMode.Open,   "equipmode-mode-open"   }
     };
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SwitchableEquipModeComponent, InventoryUseSlotEvent>(OnInventoryUseSlot);
-        SubscribeLocalEvent<SwitchableEquipModeComponent, GetVerbsEvent<ActivationVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<SwitchableEquipModeComponent, GotUnequippedEvent>(OnUnequipped);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInventoryUseSlot(EntityUid uid, SwitchableEquipModeComponent switchModeComp, ref InventoryUseSlotEvent args)
     {
         if (!TryComp<StorageComponent>(uid, out var storageComp)) return;
@@ -52,6 +44,7 @@ public sealed partial class SwitchableEquipModeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVerbs(EntityUid uid, SwitchableEquipModeComponent switchModeComp, ref GetVerbsEvent<ActivationVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess) return;
@@ -98,5 +91,6 @@ public sealed partial class SwitchableEquipModeSystem : EntitySystem
         };
     }
 
+    [SubscribeLocalEvent]
     private void OnUnequipped(Entity<SwitchableEquipModeComponent> ent, ref GotUnequippedEvent _) => ent.Comp.Mode = EquipMode.Remove; // revert to default behaviour
 }

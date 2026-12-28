@@ -1,106 +1,4 @@
 ﻿Entries:
-- author: JustTNE
-  changes:
-  - message: Fixed end-of-round lag issues by hiding characters in the EOR summary
-    type: Fix
-  id: 2276
-  time: '2026-05-08T08:35:42.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5788
-- author: sowelipililimute
-  changes:
-  - message: Silicons now have an inbuilt PDA that allows for using NanoChat, viewing
-      the crew manifest, and other things.
-    type: Add
-  id: 2277
-  time: '2026-05-09T22:19:48.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5738
-- author: Cepelinas1
-  changes:
-  - message: "In an effort to save money on tear gas grenade production, Security\
-      \ can now choose up to 4 items for their secbelt in the character loadout under\
-      \ the \u201CUtility\u201D section! Remember to actually choose what you want,\
-      \ unless you want to go in with just a baton and cuffs."
-    type: Add
-  id: 2278
-  time: '2026-05-09T23:04:26.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5701
-- author: Stxcking
-  changes:
-  - message: Added Water Wall Dispenser
-    type: Add
-  id: 2279
-  time: '2026-05-10T11:35:15.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5792
-- author: Radezolid
-  changes:
-  - message: Added Baba, the scurret bartender. It has a equal chance to spawn instead
-      of Pun Pun.
-    type: Add
-  id: 2280
-  time: '2026-05-10T12:53:47.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5791
-- author: Stxcking
-  changes:
-  - message: Removed Deathsquad Items and Organic Space Suit from Chameleon Whitelist
-    type: Remove
-  id: 2281
-  time: '2026-05-10T12:57:41.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5785
-- author: sowelipililimute
-  changes:
-  - message: Added the ability to receive pages from fax machines and holopads when
-      you receive an incoming call or fax.
-    type: Add
-  id: 2282
-  time: '2026-05-10T14:10:23.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5762
-- author: rebe83
-  changes:
-  - message: Syndicate agents may now be tasked with stealing the energy shotgun,
-      CE hardsuit, or HOS emergency orders.
-    type: Add
-  id: 2283
-  time: '2026-05-10T14:15:40.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5705
-- author: Stxcking
-  changes:
-  - message: Rebranded Air Jordans into Gorlex Sneakers to be less LRP
-    type: Tweak
-  id: 2284
-  time: '2026-05-10T15:05:08.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5786
-- author: BarryNorfolk
-  changes:
-  - message: Non-deployable blocking based items (shields) now block blockable damage
-      when wielded for the purposes of blocking. (Normal shields reduce damage again)
-    type: Fix
-  id: 2285
-  time: '2026-05-11T03:21:07.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5697
-- author: rebe83
-  changes:
-  - message: Cybersun stealth suits are slightly slower, and no longer have perfect
-      cloaking after a Spider Clan attack on production facilities.
-    type: Tweak
-  id: 2286
-  time: '2026-05-12T02:51:16.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5739
-- author: SirWarock
-  changes:
-  - message: Melee Resistance values of armor can now be fine tuned!
-    type: Tweak
-  - message: Reduced the web vest's melee stamina resistance from 40 -> 10!
-    type: Tweak
-  id: 2287
-  time: '2026-05-12T02:59:54.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5627
-- author: FieldCommand
-  changes:
-  - message: Can purchase the cargo shuttle for 30000 spesos.
-    type: Add
-  id: 2288
-  time: '2026-05-12T15:04:35.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5789
 - author: Halo3moth
   changes:
   - message: Xenoborg laser cannon nerfed from 2 fire rate to 1 (84 dps to 42) to
@@ -4430,4 +4328,103 @@
   id: 2775
   time: '2026-12-24T00:31:42.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6918
+- author: QQLazors
+  changes:
+  - message: Trait items should now spawn in your hands instead of on the ground if
+      you spawn with another item.
+    type: Fix
+  id: 2776
+  time: '2026-12-24T02:39:18.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6920
+- author: flexibleqq
+  changes:
+  - message: Increased the reduction of glimmer from sacrifices to 250-300
+    type: Tweak
+  id: 2777
+  time: '2026-12-25T21:42:36.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6862
+- author: biddygelson
+  changes:
+  - message: Added shared access doors and beacon for psionic isolation
+    type: Add
+  id: 2778
+  time: '2026-12-27T17:47:16.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6857
+- author: FaintSpeaker
+  changes:
+  - message: Cyborgs are now ejected from cyborg recharging stations on deconstruction.
+    type: Tweak
+  id: 2779
+  time: '2026-12-27T19:17:18.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6930
+- author: keekee38
+  changes:
+  - message: With the introduction of NT's newest training videos, on-the-job experience
+      requirements have been reduced across the board.
+    type: Tweak
+  id: 2780
+  time: '2026-12-27T20:20:59.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6749
+- author: MilonPL
+  changes:
+  - message: Fixed not being able to hear your own speech sounds.
+    type: Fix
+  id: 2781
+  time: '2026-12-28T20:17:00.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6933
+- author: MilonPL
+  changes:
+  - message: Merged upstream content up to the end of July! Check the in-game changelog
+      for more details.
+    type: Tweak
+  id: 2782
+  time: '2026-12-28T19:23:02.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6919
+- author: noahmicho-cyber
+  changes:
+  - message: Security cyborgs now get Tools and prying modules by default.
+    type: Tweak
+  id: 2783
+  time: '2026-12-28T20:21:03.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6914
+- author: MilonPL
+  changes:
+  - message: Fluorescent light tubes look like tubes again instead of light bulbs.
+    type: Fix
+  id: 2784
+  time: '2026-12-28T20:33:43.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6937
+- author: MilonPL
+  changes:
+  - message: Job lizard plushies no longer show an error sprite when worn on your
+      head.
+    type: Fix
+  - message: Job lizard plushies have their own in-hand and on-head sprites.
+    type: Add
+  id: 2785
+  time: '2026-12-28T20:35:23.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6936
+- author: SirWarock
+  changes:
+  - message: Detective's armored coats are no longer available in the TheaterDrobe/ReporterDrobe!
+    type: Fix
+  id: 2786
+  time: '2026-12-28T20:37:27.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6898
+- author: MilonPL
+  changes:
+  - message: Vulpkanin can bark, whine, snarl, howl and yip again.
+    type: Fix
+  - message: Harpies with the neutral voice can quack, squawk, moo and baa.
+    type: Fix
+  id: 2787
+  time: '2026-12-28T20:39:24.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6934
+- author: MilonPL
+  changes:
+  - message: Fixed borgs not being able to move in zero gravity.
+    type: Fix
+  id: 2788
+  time: '2026-12-28T21:28:16.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6947
 Order: 1

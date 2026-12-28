@@ -94,9 +94,9 @@
         Blunt: 30
         Slash: 40
         Structural: 60
-  - type: ActionGun
-    action: ActionDragonsBreath
-    gunProto: DragonsBreathGunMatriarch
+  - type: ActionGrant
+    actions:
+    - ActionDragonsBreathMatriarch
   - type: Devourer
     foodPreferenceWhitelist:
       components:
@@ -110,7 +110,6 @@
       components:
       - MobState
       - Door
-      tags:
       - Wall
   - type: Prying
     pryPowered: true
@@ -120,21 +119,10 @@
       path: /Audio/Items/crowbar.ogg
 
 - type: entity
-  categories: [ HideSpawnMenu ]
-  id: DragonsBreathGunMatriarch
-  name: dragon's lung
-  description: For dragon's breathing.
+  parent: ActionDragonsBreath
+  id: ActionDragonsBreathMatriarch
   components:
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 5
-    rechargeSound:
-      path: /Audio/Animals/space_dragon_roar.ogg
-  - type: BasicEntityAmmoProvider
-    proto: ProjectileDragonsBreathMatriarch
-    capacity: 1
-    count: 1
-  - type: Gun
-    soundGunshot:
-      path: /Audio/Animals/space_dragon_roar.ogg
-    soundEmpty: null
-    projectileSpeed: 10
+  - type: WorldTargetAction
+    event: !type:ProjectileSpellEvent
+      prototype: ProjectileDragonsBreathMatriarch
+      projectileSpeed: 10

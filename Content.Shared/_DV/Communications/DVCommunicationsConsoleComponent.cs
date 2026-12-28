@@ -1,7 +1,9 @@
 using Content.Shared._DV.KeycardAuthenticationDevice;
 using Content.Shared._DV.Screens;
+using Content.Shared.AlertLevel;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._DV.Communications;
@@ -47,10 +49,13 @@ public sealed partial class DVCommunicationsConsoleComponent : Component
     public TimeSpan InitialAnnouncementDelay = TimeSpan.FromSeconds(30f);
 
     [DataField, AutoNetworkedField]
-    public string CurrentAlertLevel = string.Empty;
+    public ProtoId<AlertLevelPrototype>? CurrentAlertLevel;
 
+    /// <summary>
+    /// Alert levels available on the station, selectable or not.
+    /// </summary>
     [DataField, AutoNetworkedField]
-    public List<DVCommunicationsConsoleAlertLevel> AlertLevels = new();
+    public List<ProtoId<AlertLevelPrototype>> AlertLevels = new();
 
     [DataField, AutoNetworkedField]
     public TimeSpan? CanSetAlertAt = TimeSpan.Zero;
@@ -81,9 +86,6 @@ public sealed partial class DVCommunicationsConsoleComponent : Component
 }
 
 [Serializable, NetSerializable]
-public readonly record struct DVCommunicationsConsoleAlertLevel(LocId AlertLevel, LocId Description, string Id, bool CanSet, Color Color);
-
-[Serializable, NetSerializable]
 public sealed class DVCommunicationsConsoleEvacuationShuttleMessage(bool call) : BoundUserInterfaceMessage
 {
     public readonly bool Call = call;
@@ -108,9 +110,9 @@ public sealed class DVCommunicationsConsoleAnnouncementMessage(string announceme
 }
 
 [Serializable, NetSerializable]
-public sealed class DVCommunicationsConsoleAlertLevelMessage(string alertLevel) : BoundUserInterfaceMessage
+public sealed class DVCommunicationsConsoleAlertLevelMessage(ProtoId<AlertLevelPrototype> alertLevel) : BoundUserInterfaceMessage
 {
-    public readonly string AlertLevel = alertLevel;
+    public readonly ProtoId<AlertLevelPrototype> AlertLevel = alertLevel;
 }
 
 [Serializable, NetSerializable]

@@ -7,13 +7,8 @@ namespace Content.Shared._DV.Implants.AddFactions;
 public sealed partial class AddFactionsImplantSystem : EntitySystem
 {
     [Dependency] private NpcFactionSystem _npc = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<AddFactionsImplantComponent, ImplantImplantedEvent>(OnImplantImplantedEvent);
-        SubscribeLocalEvent<AddFactionsImplantComponent, EntGotRemovedFromContainerMessage>(OnRemove);
-    }
 
+    [SubscribeLocalEvent]
     private void OnImplantImplantedEvent(Entity<AddFactionsImplantComponent> ent, ref ImplantImplantedEvent args)
     {
         var target = args.Implanted;
@@ -28,6 +23,7 @@ public sealed partial class AddFactionsImplantSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRemove(Entity<AddFactionsImplantComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         foreach (var faction in ent.Comp.AddedFactions)

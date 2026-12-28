@@ -8,6 +8,10 @@ on:
     types: [ opened, reopened, synchronize, ready_for_review ]
     branches: [ master ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
+
 jobs:
   build:
     if: github.actor != 'PJBot' && github.event.pull_request.draft == false && github.actor != 'DeltaV-Bot'
@@ -54,6 +58,10 @@ jobs:
       shell: pwsh
       run: |
         $env:DOTNET_gcServer=1
+        # Begin DeltaV - keep 4 test workers inside the 16gb runner
+        $env:DOTNET_GCHeapHardLimit="0x300000000" # 12gb, running out fails a test instead of killing the runner
+        $env:DOTNET_TieredPGO=0 # tests are too short for pgo to pay off, halves the time spent in jit
+        # End DeltaV
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
 
     - name: Archive NUnit3 test results.
