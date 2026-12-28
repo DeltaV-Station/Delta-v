@@ -37,9 +37,6 @@ public abstract partial class SharedShopVendorSystem : EntitySystem
         SubscribeLocalEvent<FishingPointsVendorComponent, ShopVendorBalanceEvent>(OnFishingPointsBalance);
         SubscribeLocalEvent<FishingPointsVendorComponent, ShopVendorPurchaseEvent>(OnFishingPointsPurchase);
 
-        SubscribeLocalEvent<ShopVendorComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<ShopVendorComponent, BreakageEventArgs>(OnBreak);
-        SubscribeLocalEvent<ShopVendorComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
         Subs.BuiEvents<ShopVendorComponent>(VendingMachineUiKey.Key, subs =>
         {
             subs.Event<ShopVendorPurchaseMessage>(OnPurchase);
@@ -83,17 +80,20 @@ public abstract partial class SharedShopVendorSystem : EntitySystem
 
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnPowerChanged(Entity<ShopVendorComponent> ent, ref PowerChangedEvent args)
     {
         UpdateVisuals(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnBreak(Entity<ShopVendorComponent> ent, ref BreakageEventArgs args)
     {
         ent.Comp.Broken = true;
         UpdateVisuals(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnOpenAttempt(Entity<ShopVendorComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
         if (ent.Comp.Broken)
@@ -140,7 +140,7 @@ public abstract partial class SharedShopVendorSystem : EntitySystem
 
     private void Deny(Entity<ShopVendorComponent> ent, EntityUid user)
     {
-        _popup.PopupClient(Loc.GetString("vending-machine-component-try-eject-access-denied"), ent, user);
+        _popup.PopupEntity(Loc.GetString("vending-machine-component-try-eject-access-denied"), ent, user);
         if (ent.Comp.Denying)
             return;
 

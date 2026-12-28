@@ -15,7 +15,6 @@ public sealed partial class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsag
         base.Initialize();
 
         XATSubscribeDirectEvent<PsionicPowerDetectedEvent>(OnPowerDetected);
-        SubscribeLocalEvent<GlimmerEventEndedEvent>(OnGlimmerEventEnded);
     }
 
     private void OnPowerDetected(Entity<XenoArtifactComponent> artifact, Entity<XATPsionicUsageComponent, XenoArtifactNodeComponent> node, ref PsionicPowerDetectedEvent args)
@@ -23,6 +22,7 @@ public sealed partial class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsag
         Trigger(artifact, node);
     }
 
+    [SubscribeLocalEvent]
     private void OnGlimmerEventEnded(ref GlimmerEventEndedEvent args)
     {
         var query = EntityQueryEnumerator<XATPsionicUsageComponent, XenoArtifactNodeComponent>();

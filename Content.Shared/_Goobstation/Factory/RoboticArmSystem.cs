@@ -46,19 +46,11 @@ public sealed partial class RoboticArmSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<RoboticArmComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<RoboticArmComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<RoboticArmComponent, AfterAutoHandleStateEvent>(OnHandleState);
         // input items
-        SubscribeLocalEvent<RoboticArmComponent, StartCollideEvent>(OnStartCollide);
-        SubscribeLocalEvent<RoboticArmComponent, EndCollideEvent>(OnEndCollide);
         // HasItem visuals
         SubscribeLocalEvent<RoboticArmComponent, EntInsertedIntoContainerMessage>(OnItemModified);
         SubscribeLocalEvent<RoboticArmComponent, EntRemovedFromContainerMessage>(OnItemModified);
         // linking
-        SubscribeLocalEvent<RoboticArmComponent, LinkAttemptEvent>(OnLinkAttempt);
-        SubscribeLocalEvent<RoboticArmComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<RoboticArmComponent, PortDisconnectedEvent>(OnPortDisconnected);
     }
 
     public override void Update(float frameTime)
@@ -98,6 +90,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<RoboticArmComponent> ent, ref ComponentInit args)
     {
         _device.EnsureSinkPorts(ent, ent.Comp.InputPort);
@@ -108,6 +101,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
         UpdateItemSlots(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<RoboticArmComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -124,12 +118,14 @@ public sealed partial class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnHandleState(Entity<RoboticArmComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         // incase client didnt predict linked port changing, update them
         UpdateSlots(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnStartCollide(Entity<RoboticArmComponent> ent, ref StartCollideEvent args)
     {
         // only care about items in the input area
@@ -162,6 +158,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
         DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.InputItems));
     }
 
+    [SubscribeLocalEvent]
     private void OnEndCollide(Entity<RoboticArmComponent> ent, ref EndCollideEvent args)
     {
         // only care about items leaving the input area
@@ -189,6 +186,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
         _appearance.SetData(ent, RoboticArmVisuals.HasItem, ent.Comp.HasItem);
     }
 
+    [SubscribeLocalEvent]
     private void OnLinkAttempt(Entity<RoboticArmComponent> ent, ref LinkAttemptEvent args)
     {
         // only prevent linking machines, don't care about control ports
@@ -231,6 +229,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnNewLink(Entity<RoboticArmComponent> ent, ref NewLinkEvent args)
     {
         if (args.SinkPort == ent.Comp.InputPort)
@@ -251,6 +250,7 @@ public sealed partial class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(Entity<RoboticArmComponent> ent, ref PortDisconnectedEvent args)
     {
         // this event is shit and doesnt have source/sink entity and port just 1 string

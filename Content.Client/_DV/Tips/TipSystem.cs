@@ -34,13 +34,7 @@ public sealed partial class TipSystem : SharedTipSystem
     /// </summary>
     private ProtoId<TipPrototype>? _currentTipId;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeNetworkEvent<ShowTipEvent>(OnShowTip);
-    }
-
+    [SubscribeNetworkEvent]
     private void OnShowTip(ShowTipEvent ev)
     {
         // Return if tips are disabled globally

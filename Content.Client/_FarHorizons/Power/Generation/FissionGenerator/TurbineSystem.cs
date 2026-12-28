@@ -23,29 +23,19 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
     private readonly float _threshold = 1f;
     private float _accumulator = 0;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<TurbineComponent, ClientExaminedEvent>(TurbineExamined);
-
-        SubscribeLocalEvent<TurbineComponent, AnimationCompletedEvent>(OnAnimationCompleted);
-
-        SubscribeLocalEvent<TurbineComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<TurbineComponent, ItemSlotEjectAttemptEvent>(OnEjectAttempt);
-    }
-
     protected override void OnRepairTurbineFinished(EntityUid uid, TurbineComponent comp, ref RepairDoAfterEvent args)
     {
         if (args.Cancelled)
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("turbine-repair", ("target", uid), ("tool", args.Used!)), uid, args.User);
+        _popupSystem.PopupEntity(Loc.GetString("turbine-repair", ("target", uid), ("tool", args.Used!)), uid, args.User);
     }
 
+    [SubscribeLocalEvent]
     private void TurbineExamined(EntityUid uid, TurbineComponent comp, ClientExaminedEvent args) => Spawn(comp.ArrowPrototype, new EntityCoordinates(uid, 0, 0));
 
     #region Animation
+    [SubscribeLocalEvent]
     private void OnAnimationCompleted(EntityUid uid, TurbineComponent comp, ref AnimationCompletedEvent args) => PlayAnimation(uid, comp);
 
     public override void FrameUpdate(float frameTime)
@@ -123,6 +113,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnEjectAttempt(EntityUid uid, TurbineComponent comp, ref ItemSlotEjectAttemptEvent args)
     {
         if (args.Cancelled)
@@ -134,6 +125,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnInsertAttempt(EntityUid uid, TurbineComponent comp, ref ItemSlotInsertAttemptEvent args)
     {
         if (args.Cancelled)

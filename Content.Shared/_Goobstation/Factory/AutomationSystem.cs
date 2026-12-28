@@ -29,17 +29,10 @@ public sealed partial class AutomationSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AutomationSlotsComponent, ComponentInit>(OnInit);
-
-        SubscribeLocalEvent<AutomatedComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<AutomatedComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<PhysicsComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         CacheEntities();
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<AutomationSlotsComponent> ent, ref ComponentInit args)
     {
         foreach (var slot in ent.Comp.Slots)
@@ -49,6 +42,7 @@ public sealed partial class AutomationSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<AutomatedComponent> ent, ref MapInitEvent args)
     {
         if (!_slotsQuery.TryComp(ent, out var comp))
@@ -60,6 +54,7 @@ public sealed partial class AutomationSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<AutomatedComponent> ent, ref ComponentShutdown args)
     {
         if (!_slotsQuery.TryComp(ent, out var comp))
@@ -71,6 +66,7 @@ public sealed partial class AutomationSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(Entity<PhysicsComponent> ent, ref AnchorStateChangedEvent args)
     {
         // force collision events so machines can react to objects getting unanchored
@@ -79,6 +75,7 @@ public sealed partial class AutomationSystem : EntitySystem
             _physics.WakeBody(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (!args.WasModified<EntityPrototype>())
@@ -93,7 +90,7 @@ public sealed partial class AutomationSystem : EntitySystem
         var factory = EntityManager.ComponentFactory;
         foreach (var proto in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
-            if (proto.HasComponent<AutomationSlotsComponent>(factory))
+            if (proto.HasComp<AutomationSlotsComponent>(factory))
                 _automatable.Add(proto.ID);
         }
 

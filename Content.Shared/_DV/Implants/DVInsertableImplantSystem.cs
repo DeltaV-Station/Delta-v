@@ -9,13 +9,7 @@ public sealed partial class DVInsertableImplantSystem : EntitySystem
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVInsertableImplantComponent, AfterInteractEvent>(OnAfterInteract);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<DVInsertableImplantComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Handled || !args.CanReach || !TryComp<ImplanterComponent>(args.Target, out var implanter))

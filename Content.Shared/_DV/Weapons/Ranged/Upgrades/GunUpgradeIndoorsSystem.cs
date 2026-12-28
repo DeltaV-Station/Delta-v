@@ -11,14 +11,7 @@ public sealed partial class GunUpgradeIndoorsSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPressureProjectileSystem _pressure = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<GunUpgradeIndoorsComponent, GunUpgradeAttemptEvent>(OnUpgradeAttempt);
-        SubscribeLocalEvent<GunUpgradeIndoorsComponent, GunShotEvent>(OnGunShot);
-    }
-
+    [SubscribeLocalEvent]
     private void OnUpgradeAttempt(Entity<GunUpgradeIndoorsComponent> ent, ref GunUpgradeAttemptEvent args)
     {
         if (args.Cancelled)
@@ -31,12 +24,13 @@ public sealed partial class GunUpgradeIndoorsSystem : EntitySystem
             if (!HasComp<GunUpgradeIndoorsComponent>(ent) || ++count < 2)
                 continue;
 
-            _popup.PopupClient(Loc.GetString("upgradeable-gun-popup-too-many"), args.Gun, args.User);
+            _popup.PopupEntity(Loc.GetString("upgradeable-gun-popup-too-many"), args.Gun, args.User);
             args.Cancelled = true;
             return;
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGunShot(Entity<GunUpgradeIndoorsComponent> ent, ref GunShotEvent args)
     {
         foreach (var (ammo, _) in args.Ammo)

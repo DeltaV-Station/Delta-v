@@ -8,29 +8,23 @@ using Content.Shared.Mind.Components;
 
 namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 
-public abstract class SharedTelegnosisPowerSystem : BasePsionicPowerSystem<TelegnosisPowerComponent, TelegnosisPowerActionEvent>
+public abstract partial class SharedTelegnosisPowerSystem : BasePsionicPowerSystem<TelegnosisPowerComponent, TelegnosisPowerActionEvent>
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<TelegnosticProjectionComponent, MindRemovedMessage>(OnMindRemoved);
-        SubscribeLocalEvent<TelegnosticProjectionComponent, InteractionAttemptEvent>(OnInteractionAttempt);
-        SubscribeLocalEvent<TelegnosisPowerComponent, ShowSSDIndicatorEvent>(OnShowSSDIndicator);
-        SubscribeLocalEvent<TelegnosisPowerComponent, ExaminedEvent>(OnExamine);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMindRemoved(Entity<TelegnosticProjectionComponent> projection, ref MindRemovedMessage args)
     {
         QueueDel(projection);
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractionAttempt(Entity<TelegnosticProjectionComponent> projection, ref InteractionAttemptEvent args)
     {
         // no astrally stealing someone's shoes
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnShowSSDIndicator(Entity<TelegnosisPowerComponent> psionic, ref ShowSSDIndicatorEvent args)
     {
         if (!TryComp<MindSwappedReturnPowerComponent>(psionic, out var mindSwapped) || !HasComp<TelegnosticProjectionComponent>(mindSwapped.OriginalEntity))
@@ -39,6 +33,7 @@ public abstract class SharedTelegnosisPowerSystem : BasePsionicPowerSystem<Teleg
         args.Hidden = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<TelegnosisPowerComponent> entity, ref ExaminedEvent args)
     {
         if (GetCasterProjection(entity) == default)

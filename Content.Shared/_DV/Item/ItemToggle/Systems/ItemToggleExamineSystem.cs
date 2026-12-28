@@ -8,13 +8,7 @@ public sealed partial class ItemToggleExamineSystem : EntitySystem
 {
     [Dependency] private ItemToggleSystem _toggle = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ItemToggleExamineComponent, ExaminedEvent>(OnExamined);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<ItemToggleExamineComponent> ent, ref ExaminedEvent args)
     {
         var msg = _toggle.IsActivated(ent.Owner) ? ent.Comp.On : ent.Comp.Off;

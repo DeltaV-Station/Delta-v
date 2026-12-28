@@ -4,9 +4,10 @@
   antagonist: true
   setPreference: true
   objective: roles-antag-NT-agent-objective
+  guides: [ NTAgent ]
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 24h
+    time: 4h
 
 - type: antagSpecifier
   parent: RestrictedAntag

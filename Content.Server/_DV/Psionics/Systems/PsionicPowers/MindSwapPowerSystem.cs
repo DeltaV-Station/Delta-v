@@ -4,15 +4,10 @@ using Content.Shared._DV.Psionics.Systems.PsionicPowers;
 
 namespace Content.Server._DV.Psionics.Systems.PsionicPowers;
 
-public sealed class MindSwapPowerSystem : SharedMindSwapPowerSystem
+public sealed partial class MindSwapPowerSystem : SharedMindSwapPowerSystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<GhostAttemptHandleEvent>(OnGhostAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGhostAttempt(GhostAttemptHandleEvent args)
     {
         if (args.Handled)

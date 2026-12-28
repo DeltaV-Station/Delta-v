@@ -9,8 +9,10 @@ using Robust.Shared.Player;
 namespace Content.Server.Chat.Commands
 {
     [AnyCommand]
-    internal sealed class TSayCommand : IConsoleCommand
+    internal sealed partial class TSayCommand : IConsoleCommand
     {
+        [Dependency] private IEntityManager _entMan = default!;
+
         public string Command => "tsay";
         public string Description => "Send chat messages to the telepathic.";
         public string Help => "tsay <text>";
@@ -39,7 +41,7 @@ namespace Content.Server.Chat.Commands
             if (string.IsNullOrEmpty(message))
                 return;
             //Not sure if I should hide the logs from this. Default is false.
-            EntitySystem.Get<ChatSystem>().TrySendInGameICMessage(playerEntity, message, InGameICChatType.Telepathic, ChatTransmitRange.Normal, false, shell, player);
+            _entMan.System<ChatSystem>().TrySendInGameICMessage(playerEntity, message, InGameICChatType.Telepathic, ChatTransmitRange.Normal, false, shell, player);
         }
     }
 }

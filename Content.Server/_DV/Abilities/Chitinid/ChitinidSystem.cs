@@ -17,8 +17,6 @@ public sealed partial class ChitinidSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<ChitinidComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ChitinidComponent, ItemCoughedUpEvent>(OnItemCoughedUp);
     }
 
     public override void Update(float frameTime)
@@ -45,11 +43,13 @@ public sealed partial class ChitinidSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<ChitinidComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextUpdate = _timing.CurTime + ent.Comp.UpdateInterval;
     }
 
+    [SubscribeLocalEvent]
     private void OnItemCoughedUp(Entity<ChitinidComponent> ent, ref ItemCoughedUpEvent args)
     {
         // start healing radiation again

@@ -1,5 +1,4 @@
 using Content.Server.Instruments;
-using Content.Server.Speech.Components;
 using Content.Shared.Instruments;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Bed.Sleep;
@@ -11,6 +10,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Popups;
+using Content.Shared.Speech.Components;
 using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
@@ -30,59 +30,57 @@ namespace Content.Server._DV.Harpy
         {
             base.Initialize();
 
-            SubscribeLocalEvent<InstrumentComponent, MobStateChangedEvent>(OnMobStateChangedEvent);
-            SubscribeLocalEvent<GotEquippedEvent>(OnEquip);
-            SubscribeLocalEvent<EntityZombifiedEvent>(OnZombified);
-            SubscribeLocalEvent<InstrumentComponent, KnockedDownEvent>(OnKnockedDown);
-            SubscribeLocalEvent<InstrumentComponent, StunnedEvent>(OnStunned);
-            SubscribeLocalEvent<InstrumentComponent, SleepStateChangedEvent>(OnSleep);
-            SubscribeLocalEvent<InstrumentComponent, StatusEffectAddedEvent>(OnStatusEffect);
-            SubscribeLocalEvent<InstrumentComponent, DamageChangedEvent>(OnDamageChanged);
-
             // This is intended to intercept the UI event and stop the MIDI UI from opening if the
             // singer is unable to sing. Thus it needs to run before the ActivatableUISystem.
             SubscribeLocalEvent<HarpySingerComponent, OpenUiActionEvent>(OnInstrumentOpen, before: new[] { typeof(ActivatableUISystem) });
         }
 
+        [SubscribeLocalEvent]
         private void OnEquip(GotEquippedEvent args)
         {
             // Check if an item that makes the singer mumble is equipped to their face
             // (not their pockets!). As of writing, this should just be the muzzle.
-            if (TryComp<AddAccentClothingComponent>(args.Equipment, out var accent) &&
-                accent.ReplacementPrototype == "mumble" &&
+            if (TryComp<MumbleAccentComponent>(args.Equipment, out var accent) &&
+                accent.RelayAccent &&
                 args.Slot == "mask")
             {
                 CloseMidiUi(args.EquipTarget);
             }
         }
 
+        [SubscribeLocalEvent]
         private void OnMobStateChangedEvent(EntityUid uid, InstrumentComponent component, MobStateChangedEvent args)
         {
             if (args.NewMobState is MobState.Critical or MobState.Dead)
                 CloseMidiUi(args.Target);
         }
 
+        [SubscribeLocalEvent]
         private void OnZombified(ref EntityZombifiedEvent args)
         {
             CloseMidiUi(args.Target);
         }
 
+        [SubscribeLocalEvent]
         private void OnKnockedDown(EntityUid uid, InstrumentComponent component, ref KnockedDownEvent args)
         {
             CloseMidiUi(uid);
         }
 
+        [SubscribeLocalEvent]
         private void OnStunned(EntityUid uid, InstrumentComponent component, ref StunnedEvent args)
         {
             CloseMidiUi(uid);
         }
 
+        [SubscribeLocalEvent]
         private void OnSleep(EntityUid uid, InstrumentComponent component, ref SleepStateChangedEvent args)
         {
             if (args.FellAsleep)
                 CloseMidiUi(uid);
         }
 
+        [SubscribeLocalEvent]
         private void OnStatusEffect(EntityUid uid, InstrumentComponent component, StatusEffectAddedEvent args)
         {
             if (args.Key == "Muted")
@@ -96,6 +94,7 @@ namespace Content.Server._DV.Harpy
         /// and maintenance overhead. It still reuses the values from DamageForceSayComponent, so
         /// any tweaks to that will keep ForceSay consistent with singing interruptions.
         /// </summary>
+        [SubscribeLocalEvent]
         private void OnDamageChanged(EntityUid uid, InstrumentComponent instrumentComponent, DamageChangedEvent args)
         {
             if (!TryComp<DamageForceSayComponent>(uid, out var component) ||
@@ -140,8 +139,8 @@ namespace Content.Server._DV.Harpy
             var canNotSpeak = !_blocker.CanSpeak(uid);
             var zombified = TryComp<ZombieComponent>(uid, out var _);
             var muzzled = _inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
-                TryComp<AddAccentClothingComponent>(maskUid, out var accent) &&
-                accent.ReplacementPrototype == "mumble";
+                TryComp<MumbleAccentComponent>(maskUid, out var accent) &&
+                accent.RelayAccent;
 
             // Set this event as handled when the singer should be incapable of singing in order
             // to stop the ActivatableUISystem event from opening the MIDI UI.

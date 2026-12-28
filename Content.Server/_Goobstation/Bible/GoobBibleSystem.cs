@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Religion;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Shared._Goobstation.Devil;
 using Content.Shared._Goobstation.Exorcism;
 using Content.Shared.Damage.Systems;
@@ -60,8 +60,8 @@ public sealed partial class GoobBibleSystem : EntitySystem
         if (!_mobStateSystem.IsIncapacitated(target))
         {
             var popup = Loc.GetString("weaktoholy-component-bible-sizzle", ("target", target), ("item", bible));
-            _popupSystem.PopupPredicted(popup, target, performer, PopupType.LargeCaution);
-            _audio.PlayPvs(bibleComp.SizzleSoundPath, target);
+            _popupSystem.PopupEntity(popup, target, PopupType.LargeCaution);
+            _audio.PlayPvs(bibleComp.SizzleSound, target);
             _damageableSystem.TryChangeDamage(target, bibleComp.SmiteDamage * multiplier, true, origin: bible);
             _stun.TryAddParalyzeDuration(target, bibleComp.SmiteStunDuration * multiplier);
             _delay.TryResetDelay((bible, useDelay));

@@ -5,16 +5,10 @@ using Content.Shared.Inventory.Events;
 
 namespace Content.Shared._DV.Waddle;
 
-public sealed class WaddleClothingSystem : EntitySystem
+public sealed partial class WaddleClothingSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<WaddleWhenWornComponent, ClothingGotEquippedEvent>(OnGotEquipped);
-        SubscribeLocalEvent<WaddleWhenWornComponent, ClothingGotUnequippedEvent>(OnGotUnequipped);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGotEquipped(Entity<WaddleWhenWornComponent> ent, ref ClothingGotEquippedEvent args)
     {
         var user = args.Wearer;
@@ -39,6 +33,7 @@ public sealed class WaddleClothingSystem : EntitySystem
         Dirty(user, waddle);
     }
 
+    [SubscribeLocalEvent]
     private void OnGotUnequipped(Entity<WaddleWhenWornComponent> ent, ref ClothingGotUnequippedEvent args)
     {
         if (!ent.Comp.AddedWaddle)

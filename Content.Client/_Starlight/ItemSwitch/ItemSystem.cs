@@ -8,13 +8,7 @@ public sealed partial class ItemSwitchSystem : SharedItemSwitchSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ItemSwitchComponent, AfterAutoHandleStateEvent>(OnChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnChanged(Entity<ItemSwitchComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         UpdateVisuals(ent, ent.Comp.State);

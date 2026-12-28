@@ -86,7 +86,7 @@
         path: /Audio/Nyanotrasen/Ambience/Objects/prober_hum_dangerous.ogg
 
 - type: entity
-  parent: BaseMachinePowered
+  parent: [ BaseMachinePowered, BaseMachineDestructible ]
   id: GlimmerDrain
   name: glimmer drain
   description: Uses electricity to try and sort out the noösphere, reducing its level of entropy.

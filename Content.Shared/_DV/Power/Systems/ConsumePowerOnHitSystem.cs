@@ -15,15 +15,7 @@ public sealed partial class ConsumePowerOnHitSystem : EntitySystem
     [Dependency] private ItemToggleSystem _toggle = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ConsumePowerOnHitComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<ConsumePowerOnHitComponent, ItemToggleActivateAttemptEvent>(OnActivateAttempt);
-        SubscribeLocalEvent<ConsumePowerOnHitComponent, MeleeHitEvent>(OnMeleeHit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<ConsumePowerOnHitComponent> weapon, ref ExaminedEvent args)
     {
         if (TryComp<BatteryComponent>(weapon.Owner, out var battery))
@@ -33,6 +25,7 @@ public sealed partial class ConsumePowerOnHitSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnActivateAttempt(Entity<ConsumePowerOnHitComponent> weapon, ref ItemToggleActivateAttemptEvent args)
     {
         if (_battery.GetCharge(weapon.Owner) >= weapon.Comp.ChargePerHit)
@@ -42,6 +35,7 @@ public sealed partial class ConsumePowerOnHitSystem : EntitySystem
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnMeleeHit(Entity<ConsumePowerOnHitComponent> weapon, ref MeleeHitEvent args)
     {
         if (!args.IsHit || args.HitEntities.Count == 0)
@@ -53,7 +47,7 @@ public sealed partial class ConsumePowerOnHitSystem : EntitySystem
             _toggle.TryDeactivate(weapon.Owner, args.User);
 
             var message = Loc.GetString("comp-consume-power-swing-turned-off", ("weapon", weapon));
-            _popup.PopupPredicted(message, weapon, args.User, PopupType.MediumCaution);
+            _popup.PopupEntity(message, weapon, PopupType.MediumCaution);
         }
     }
 }

@@ -11,16 +11,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NuclearReactorComponent, ComponentInit>(OnInit);
-
-        SubscribeLocalEvent<NuclearReactorComponent, ClientExaminedEvent>(ReactorExamined);
-        SubscribeLocalEvent<NuclearReactorComponent, AppearanceChangeEvent>(OnAppearanceChange);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, NuclearReactorComponent comp, ref ComponentInit args)
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
@@ -55,8 +46,10 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
 
     private static string FormatMap(int x, int y) => "NuclearReactorCap" + x + "/" + y;
 
+    [SubscribeLocalEvent]
     private void ReactorExamined(EntityUid uid, NuclearReactorComponent comp, ClientExaminedEvent args) => Spawn(comp.ArrowPrototype, new EntityCoordinates(uid, 0, 0));
 
+    [SubscribeLocalEvent]
     private void OnAppearanceChange(EntityUid uid, NuclearReactorComponent comp, ref AppearanceChangeEvent args)
     {
         for (var x = 0; x < comp.ReactorGridWidth; x++)

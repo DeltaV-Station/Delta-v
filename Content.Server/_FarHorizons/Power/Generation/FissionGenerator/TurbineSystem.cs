@@ -69,35 +69,10 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
 
     private readonly Dictionary<KeyValuePair<EntityUid, EntityUid>, LogData> _logQueue = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<TurbineComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<TurbineComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<TurbineComponent, DamageChangedEvent>(OnDamaged);
-
-        SubscribeLocalEvent<TurbineComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<TurbineComponent, ItemSlotEjectAttemptEvent>(OnEjectAttempt);
-        SubscribeLocalEvent<TurbineComponent, EntInsertedIntoContainerMessage>(OnPartInserted);
-        SubscribeLocalEvent<TurbineComponent, EntRemovedFromContainerMessage>(OnPartEjected);
-
-        SubscribeLocalEvent<TurbineComponent, AtmosDeviceUpdateEvent>(OnUpdate);
-        SubscribeLocalEvent<TurbineComponent, GasAnalyzerScanEvent>(OnAnalyze);
-
-        SubscribeLocalEvent<TurbineComponent, TurbineChangeFlowRateMessage>(OnTurbineFlowRateChanged);
-        SubscribeLocalEvent<TurbineComponent, TurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
-
-        SubscribeLocalEvent<TurbineComponent, SignalReceivedEvent>(OnSignalReceived);
-        SubscribeLocalEvent<TurbineComponent, PortDisconnectedEvent>(OnPortDisconnected);
-
-        SubscribeLocalEvent<TurbineComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<TurbineComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
-    }
-
     private const string BladeContainer = "blade_slot";
     private const string StatorContainer = "stator_slot";
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, TurbineComponent comp, ref MapInitEvent args)
     {
         _signal.EnsureSourcePorts(uid, comp.SpeedHighPort, comp.SpeedLowPort, comp.TurbineDataPort);
@@ -126,6 +101,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnAnalyze(EntityUid uid, TurbineComponent comp, ref GasAnalyzerScanEvent args)
     {
         if (!comp.InletEnt.HasValue || !comp.OutletEnt.HasValue)
@@ -150,6 +126,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, TurbineComponent comp, ref ComponentShutdown args)
     {
         QueueDel(comp.InletEnt);
@@ -157,6 +134,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
     }
 
     #region Main Loop
+    [SubscribeLocalEvent]
     private void OnUpdate(EntityUid uid, TurbineComponent comp, ref AtmosDeviceUpdateEvent args)
     {
         var supplier = Comp<PowerSupplierComponent>(uid);
@@ -392,6 +370,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
            });
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineFlowRateChanged(EntityUid uid, TurbineComponent turbine, TurbineChangeFlowRateMessage args)
     {
         if(TrySetFlowRate())
@@ -424,6 +403,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineStatorLoadChanged(EntityUid uid, TurbineComponent turbine, TurbineChangeStatorLoadMessage args)
     {
         if (TrySetStatorLoad())
@@ -492,6 +472,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(EntityUid uid, TurbineComponent comp, ref SignalReceivedEvent args)
     {
         var state = SignalState.Momentary;
@@ -511,6 +492,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         _adminLogger.Add(LogType.Action, $"{ToPrettyString(args.Trigger):trigger} set the stator load on {ToPrettyString(uid):target} to {logtext}");
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, TurbineComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port == comp.StatorLoadIncreasePort)
@@ -520,6 +502,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
     }
 
     #region Anchoring
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, TurbineComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)
@@ -529,6 +512,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUnanchorAttempt(EntityUid uid, TurbineComponent comp, ref UnanchorAttemptEvent args)
     {
         if (comp.RPM>1)
@@ -574,6 +558,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         QueueDel(comp.OutletEnt);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamaged(EntityUid uid, TurbineComponent comp, ref DamageChangedEvent args)
     {
         if (comp.Ruined)
@@ -605,6 +590,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         comp.Ruined = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnEjectAttempt(EntityUid uid, TurbineComponent comp, ref ItemSlotEjectAttemptEvent args)
     {
         if (args.Cancelled)
@@ -616,6 +602,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnInsertAttempt(EntityUid uid, TurbineComponent comp, ref ItemSlotInsertAttemptEvent args)
     {
         if (args.Cancelled)
@@ -627,6 +614,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPartInserted(EntityUid uid, TurbineComponent comp, ref EntInsertedIntoContainerMessage args)
     {
         switch (args.Container.ID)
@@ -643,6 +631,7 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         UpdatePartValues(comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPartEjected(EntityUid uid, TurbineComponent comp, ref EntRemovedFromContainerMessage args)
     {
         switch (args.Container.ID)

@@ -10,7 +10,7 @@
 using Content.Shared._Goobstation.Devil;
 using Content.Shared._Goobstation.Religion;
 using Content.Server.Chat.Systems;
-using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
@@ -32,13 +32,7 @@ public sealed partial class DevilGripSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DevilGripComponent, AfterInteractEvent>(OnAfterInteract);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<DevilGripComponent> ent, ref AfterInteractEvent args)
     {
         if (!args.CanReach
@@ -63,7 +57,7 @@ public sealed partial class DevilGripSystem : EntitySystem
         {
             _ = _stun.TryKnockdown(target, ent.Comp.KnockdownTime, true) || _stun.TryAddStunDuration(target, ent.Comp.KnockdownTime);
             _stamina.TakeStaminaDamage(target, ent.Comp.StaminaDamage);
-            _language.DoRatvarian(target, ent.Comp.SpeechTime, true, status);
+            _language.DoRatvarian(target, ent.Comp.SpeechTime, true);
         }
 
         _actions.SetCooldown(devilComp.DevilGrip, ent.Comp.CooldownAfterUse);

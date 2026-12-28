@@ -30,14 +30,7 @@ public sealed partial class LifeDrainerSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<LifeDrainerComponent, GetVerbsEvent<InnateVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<LifeDrainerComponent, LifeDrainDoAfterEvent>(OnDrain);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetVerbs(Entity<LifeDrainerComponent> ent, ref GetVerbsEvent<InnateVerb> args)
     {
         var target = args.Target;
@@ -57,6 +50,7 @@ public sealed partial class LifeDrainerSystem : EntitySystem
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnDrain(Entity<LifeDrainerComponent> ent, ref LifeDrainDoAfterEvent args)
     {
         var (uid, comp) = ent;

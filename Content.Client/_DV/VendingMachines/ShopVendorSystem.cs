@@ -9,21 +9,16 @@ public sealed partial class ShopVendorSystem : SharedShopVendorSystem
 {
     [Dependency] private AnimationPlayerSystem _animationPlayer = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ShopVendorComponent, AppearanceChangeEvent>(OnAppearanceChange);
-        SubscribeLocalEvent<ShopVendorComponent, AnimationCompletedEvent>(OnAnimationCompleted);
-    }
+    [Dependency] private SpriteSystem _sprite = default!;
 
     // copied from vending machines because its not reusable in other systems :)
+    [SubscribeLocalEvent]
     private void OnAnimationCompleted(Entity<ShopVendorComponent> ent, ref AnimationCompletedEvent args)
     {
         UpdateAppearance((ent, ent.Comp));
     }
 
+    [SubscribeLocalEvent]
     private void OnAppearanceChange(Entity<ShopVendorComponent> ent, ref AppearanceChangeEvent args)
     {
         UpdateAppearance((ent, ent.Comp, args.Sprite));
@@ -37,7 +32,7 @@ public sealed partial class ShopVendorSystem : SharedShopVendorSystem
         if (!_appearance.TryGetData<VendingMachineVisualState>(ent, VendingMachineVisuals.VisualState, out var state))
             state = VendingMachineVisualState.Normal;
 
-        var sprite = ent.Comp2;
+        Entity<SpriteComponent> sprite = (ent.Owner, ent.Comp2);
         SetLayerState(VendingMachineVisualLayers.Base, ent.Comp1.OffState, sprite);
         SetLayerState(VendingMachineVisualLayers.Screen, ent.Comp1.ScreenState, sprite);
         switch (state)
@@ -68,23 +63,23 @@ public sealed partial class ShopVendorSystem : SharedShopVendorSystem
         }
     }
 
-    private static void SetLayerState(VendingMachineVisualLayers layer, string? state, SpriteComponent sprite)
+    private void SetLayerState(VendingMachineVisualLayers layer, string? state, Entity<SpriteComponent> sprite)
     {
         if (state == null)
             return;
 
-        sprite.LayerSetVisible(layer, true);
-        sprite.LayerSetAutoAnimated(layer, true);
-        sprite.LayerSetState(layer, state);
+        _sprite.LayerSetVisible(sprite.AsNullable(), layer, true);
+        _sprite.LayerSetAutoAnimated(sprite.AsNullable(), layer, true);
+        _sprite.LayerSetRsiState(sprite.AsNullable(), layer, state);
     }
 
-    private void PlayAnimation(EntityUid uid, VendingMachineVisualLayers layer, string? state, TimeSpan time, SpriteComponent sprite)
+    private void PlayAnimation(EntityUid uid, VendingMachineVisualLayers layer, string? state, TimeSpan time, Entity<SpriteComponent> sprite)
     {
         if (state == null || _animationPlayer.HasRunningAnimation(uid, state))
             return;
 
         var animation = GetAnimation(layer, state, time);
-        sprite.LayerSetVisible(layer, true);
+        _sprite.LayerSetVisible(sprite.AsNullable(), layer, true);
         _animationPlayer.Play(uid, animation, state);
     }
 
@@ -107,17 +102,17 @@ public sealed partial class ShopVendorSystem : SharedShopVendorSystem
         };
     }
 
-    private static void HideLayers(SpriteComponent sprite)
+    private void HideLayers(Entity<SpriteComponent> sprite)
     {
         HideLayer(VendingMachineVisualLayers.BaseUnshaded, sprite);
         HideLayer(VendingMachineVisualLayers.Screen, sprite);
     }
 
-    private static void HideLayer(VendingMachineVisualLayers layer, SpriteComponent sprite)
+    private void HideLayer(VendingMachineVisualLayers layer, Entity<SpriteComponent> sprite)
     {
-        if (!sprite.LayerMapTryGet(layer, out var actualLayer))
+        if (!_sprite.LayerMapTryGet(sprite.AsNullable(), layer, out var actualLayer, false))
             return;
 
-        sprite.LayerSetVisible(actualLayer, false);
+        _sprite.LayerSetVisible(sprite.AsNullable(), actualLayer, false);
     }
 }

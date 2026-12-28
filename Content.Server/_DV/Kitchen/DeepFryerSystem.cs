@@ -39,17 +39,7 @@ public sealed partial class DeepFryerSystem : SharedDeepFryerSystem
     private readonly List<EntityUid> _itemsToBurn = new();
     private readonly HashSet<EntityUid> _processedItems = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DeepFryerComponent, EntInsertedIntoContainerMessage>(OnItemInserted);
-        SubscribeLocalEvent<DeepFryerComponent, EntRemovedFromContainerMessage>(OnItemRemoved);
-        SubscribeLocalEvent<DeepFryerComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<DeepFryerComponent, SolutionTransferredEvent>(OnSolutionTransferred);
-        SubscribeLocalEvent<DeepFryerComponent, ThrowHitByEvent>(OnThrowHitBy);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSolutionTransferred(Entity<DeepFryerComponent> ent, ref SolutionTransferredEvent args)
     {
         // Only restore quality when oil is being added TO the fryer (not removed from it)
@@ -86,12 +76,14 @@ public sealed partial class DeepFryerSystem : SharedDeepFryerSystem
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerChanged(Entity<DeepFryerComponent> ent, ref PowerChangedEvent args)
     {
         UpdateAppearance(ent);
         ResetCookingItemsStartTime(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnThrowHitBy(Entity<DeepFryerComponent> ent, ref ThrowHitByEvent args)
     {
         if (args.Component.Thrower is not { } thrower || !CanInsertItem(ent, args.Thrown, out _))
@@ -109,6 +101,7 @@ public sealed partial class DeepFryerSystem : SharedDeepFryerSystem
             Popup.PopupEntity(Loc.GetString("deep-fryer-throw-success", ("item", args.Thrown)), ent, thrower);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemInserted(Entity<DeepFryerComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ContainerName)
@@ -130,6 +123,7 @@ public sealed partial class DeepFryerSystem : SharedDeepFryerSystem
         UpdateAppearance(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemRemoved(Entity<DeepFryerComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         // Only process items in the fryer basket

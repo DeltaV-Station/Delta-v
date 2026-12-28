@@ -36,8 +36,9 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Components;
 using Robust.Shared.Player;
 using Content.Shared.StatusEffect;
-using Content.Shared.Flash.Components;
+using Content.Shared.Flash;
 using Robust.Shared.Audio.Systems; // End Imp Changes
+using Content.Shared.IdentityManagement;
 
 namespace Content.Server.Revenant.EntitySystems;
 
@@ -57,15 +58,12 @@ public sealed partial class RevenantSystem
     [Dependency] private RevenantAnimatedSystem _revenantAnimated = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
 
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string RevenantEssenceRegen = "EssenceRegen";
-
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string FlashedId = "Flashed"; // End Imp Changes
+    private readonly ProtoId<StatusEffectPrototype> _revenantEssenceRegen = "EssenceRegen";
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!;
+    // End Imp Changes
 
 
     [Dependency] private EntityQuery<TagComponent> _tagQuery = default!;
-    [Dependency] private EntityQuery<EntityStorageComponent> _entityStorageQuery = default!;
     [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
     [Dependency] private EntityQuery<PoweredLightComponent> _poweredLightQuery = default!;
     [Dependency] private EntityQuery<MobStateComponent> _mobStateQuery = default!;
@@ -131,7 +129,11 @@ public sealed partial class RevenantSystem
         if (!_doAfter.TryStartDoAfter(searchDoAfter))
             return;
 
-        _popup.PopupEntity(Loc.GetString("revenant-soul-searching", ("target", target)), uid, uid, PopupType.Medium);
+        _popup.PopupEntity(
+            Loc.GetString("revenant-soul-searching", ("target", Identity.Entity(target, EntityManager))),
+            uid,
+            uid,
+            PopupType.Medium);
     }
 
     private void OnSoulSearch(EntityUid uid, RevenantComponent component, SoulEvent args)
@@ -156,7 +158,11 @@ public sealed partial class RevenantSystem
                 message = "revenant-soul-yield-average";
                 break;
         }
-        _popup.PopupEntity(Loc.GetString(message, ("target", args.Args.Target)), args.Args.Target.Value, uid, PopupType.Medium);
+        _popup.PopupEntity(
+            Loc.GetString(message, ("target", Identity.Entity(args.Args.Target.Value, EntityManager))),
+            args.Args.Target.Value,
+            uid,
+            PopupType.Medium);
 
         args.Handled = true;
     }
@@ -175,7 +181,7 @@ public sealed partial class RevenantSystem
             return;
         }
 
-        if(_physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
+        if (_physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
         {
             _popup.PopupEntity(Loc.GetString("revenant-in-solid"), uid, uid);
             return;
@@ -194,8 +200,10 @@ public sealed partial class RevenantSystem
 
         _appearance.SetData(uid, RevenantVisuals.Harvesting, true);
 
-        _popup.PopupEntity(Loc.GetString("revenant-soul-begin-harvest", ("target", target)),
-            target, PopupType.Large);
+        _popup.PopupEntity(
+            Loc.GetString("revenant-soul-begin-harvest", ("target", Identity.Entity(target, EntityManager))),
+            target,
+            PopupType.Large);
 
         TryUseAbility(uid, revenant, 0, revenant.HarvestDebuffs);
     }
@@ -216,8 +224,10 @@ public sealed partial class RevenantSystem
         if (!TryComp<EssenceComponent>(args.Args.Target, out var essence))
             return;
 
-        _popup.PopupEntity(Loc.GetString("revenant-soul-finish-harvest", ("target", args.Args.Target)),
-            args.Args.Target.Value, PopupType.LargeCaution);
+        _popup.PopupEntity(
+            Loc.GetString("revenant-soul-finish-harvest", ("target", Identity.Entity(args.Args.Target.Value, EntityManager))),
+            args.Args.Target.Value,
+            PopupType.LargeCaution);
 
         essence.Harvested = true;
         ChangeEssenceAmount(uid, essence.EssenceAmount, component);
@@ -278,17 +288,13 @@ public sealed partial class RevenantSystem
 
         foreach (var witness in witnesses)
         {
-            _statusEffects.TryAddStatusEffect<FlashedComponent>(GetEntity(witness),
-                FlashedId,
-                comp.HauntFlashDuration,
-                false
-            );
+            _statusEffectsNew.TryAddStatusEffectDuration(GetEntity(witness), SharedFlashSystem.FlashedKey, comp.HauntFlashDuration); // Imp
             if (!EnsureComp<HauntedComponent>(GetEntity(witness), out var haunted))
                 newHaunts += 1;
         }
 
         if (newHaunts > 0 && _statusEffects.TryAddStatusEffect(uid,
-            RevenantEssenceRegen,
+            _revenantEssenceRegen,
             comp.HauntEssenceRegenDuration,
             true,
             component: new RevenantRegenModifierComponent(witnesses, newHaunts)
@@ -348,8 +354,7 @@ public sealed partial class RevenantSystem
                 continue;
 
             //randomly opens some lockers and such.
-            if (_entityStorageQuery.TryGetComponent(ent, out var entstorecomp))
-                _entityStorage.OpenStorage(ent, entstorecomp);
+            _entityStorage.OpenStorage(ent, args.Performer);
 
             //chucks shit
             if (_itemQuery.HasComponent(ent) &&

@@ -12,14 +12,7 @@ public sealed partial class CosmicTransmuteSystem : EntitySystem
 
     private readonly HashSet<EntityUid> _entities = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicGlyphTransmuteComponent, TryActivateGlyphEvent>(OnTransmuteGlyph);
-        SubscribeLocalEvent<CosmicGlyphTransmuteComponent, CheckGlyphConditionsEvent>(OnCheckGlyphConditions);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCheckGlyphConditions(Entity<CosmicGlyphTransmuteComponent> uid, ref CheckGlyphConditionsEvent args)
     {
         var possibleTargets = GatherEntities(uid);
@@ -31,6 +24,7 @@ public sealed partial class CosmicTransmuteSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTransmuteGlyph(Entity<CosmicGlyphTransmuteComponent> uid, ref TryActivateGlyphEvent args)
     {
         var ev = new CheckGlyphConditionsEvent(args.User, args.Cultists);

@@ -35,12 +35,11 @@ public sealed partial class TraitSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-
         Subs.CVar(_config, DCCVars.MaxTraitCount, value => _maxTraitCount = value, true);
         Subs.CVar(_config, DCCVars.MaxTraitPoints, value => _maxTraitPoints = value, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
         // Check if player's job allows traits
@@ -312,7 +311,7 @@ public sealed partial class TraitSystem : EntitySystem
         var coords = transform.Coordinates;
         var item = Spawn(effect.Item, coords);
 
-        if (!_hands.TryPickup(player, item, checkActionBlocker: false, handsComp: hands))
+        if (!_hands.TryPickupAnyHand(player, item, checkActionBlocker: false, handsComp: hands))
             Log.Debug($"Could not pick up trait item {effect.Item}, leaving at feet");
     }
 }
