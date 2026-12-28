@@ -1,13 +1,4 @@
 ﻿Entries:
-- author: SirWarock
-  changes:
-  - message: Melee Resistance values of armor can now be fine tuned!
-    type: Tweak
-  - message: Reduced the web vest's melee stamina resistance from 40 -> 10!
-    type: Tweak
-  id: 2287
-  time: '2026-05-12T02:59:54.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5627
 - author: FieldCommand
   changes:
   - message: Can purchase the cargo shuttle for 30000 spesos.
@@ -4427,4 +4418,13 @@
   id: 2786
   time: '2026-12-28T20:37:27.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6898
+- author: MilonPL
+  changes:
+  - message: Vulpkanin can bark, whine, snarl, howl and yip again.
+    type: Fix
+  - message: Harpies with the neutral voice can quack, squawk, moo and baa.
+    type: Fix
+  id: 2787
+  time: '2026-12-28T20:39:24.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6934
 Order: 1
