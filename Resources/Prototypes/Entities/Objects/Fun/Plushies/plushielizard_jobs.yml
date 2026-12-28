@@ -796,3 +796,9 @@
   components:
   - type: Sprite
     sprite: Objects/Fun/plushielizard_jobs/multiweh.rsi
+  - type: Clothing # DeltaV - multiweh.rsi has no equipped-HELMET, use the regular lizard one instead of an error sprite
+    clothingVisuals:
+      head:
+      - sprite: Objects/Fun/Plushies/lizard.rsi
+        state: equipped-HELMET
+        offset: "0, 0.03"
