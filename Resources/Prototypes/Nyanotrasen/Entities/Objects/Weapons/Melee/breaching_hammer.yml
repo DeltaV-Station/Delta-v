@@ -15,8 +15,8 @@
     wideAnimationRotation: -135
     damage:
       types:
-        Blunt: 10
-        Piercing: 3
+        Blunt: 15
+        Piercing: 4.5
         Structural: 10
     soundHit:
       path: /Audio/Nyanotrasen/Weapons/club.ogg
@@ -25,8 +25,8 @@
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 25
-        Piercing: 2
+        Blunt: 37.5
+        Piercing: 3
         Structural: 30
   - type: ThrowingAngle
     angle: 225

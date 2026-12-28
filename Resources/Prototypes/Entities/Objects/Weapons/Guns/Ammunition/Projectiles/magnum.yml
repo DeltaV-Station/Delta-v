@@ -6,8 +6,8 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Piercing: 35
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 52.5
 
 - type: entity
   parent: BaseBulletPractice
@@ -28,9 +28,9 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Piercing: 26
-        Heat: 9
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 39
+        Heat: 13.5
 
 - type: entity
   parent: BaseBulletAP
@@ -40,8 +40,8 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Piercing: 26 # 20% decrease
+      types: # DeltaV - increase all weapon damage by around 50%
+        Piercing: 39 # 20% decrease
     ignoreResistances: true
 
 - type: entity
@@ -52,6 +52,6 @@
   components:
   - type: Projectile
     damage:
-      types:
-        Radiation: 15
-        Piercing: 20
+      types: # DeltaV - increase all weapon damage by around 50%
+        Radiation: 22.5
+        Piercing: 30

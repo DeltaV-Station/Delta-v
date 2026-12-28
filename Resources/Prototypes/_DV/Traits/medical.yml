@@ -82,8 +82,8 @@
     - type: MobThresholds
       thresholds:
         0: Alive
-        99.9: Critical
-        100: Dead
+        84.9: Critical
+        85: Dead
 
 - type: trait
   id: Synthetic
