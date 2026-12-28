@@ -7,17 +7,13 @@ public sealed partial class HealthAnalyzerSystem
 {
     [Dependency] private TriageScannerSystem _triageScanner = default!;
 
-    private void InitializeTriage()
-    {
-        SubscribeLocalEvent<HealthAnalyzerComponent, GetTriageRecordEvent>(OnGetTriageRecord);
-        SubscribeLocalEvent<HealthAnalyzerComponent, TriageRecordChangedEvent>(OnTriageRecordChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetTriageRecord(Entity<HealthAnalyzerComponent> ent, ref GetTriageRecordEvent args)
     {
         args.Record = GetScannedRecord(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnTriageRecordChanged(Entity<HealthAnalyzerComponent> ent, ref TriageRecordChangedEvent args)
     {
         if (ent.Comp.StationRecordKey is not { } key)

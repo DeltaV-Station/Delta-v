@@ -20,7 +20,6 @@ public sealed partial class TriageScannerSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TriageScannerComponent, AfterAutoHandleStateEvent>(OnHandleState);
         Subs.BuiEvents<TriageScannerComponent>(HealthAnalyzerUiKey.Key,
             subs =>
         {
@@ -45,6 +44,7 @@ public sealed partial class TriageScannerSystem : EntitySystem
         UpdateUi(analyzer);
     }
 
+    [SubscribeLocalEvent]
     private void OnHandleState(Entity<TriageScannerComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         UpdateUi(ent);

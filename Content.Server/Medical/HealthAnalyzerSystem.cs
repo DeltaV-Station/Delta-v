@@ -48,7 +48,6 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem // DeltaV - Made
         SubscribeLocalEvent<HealthAnalyzerComponent, EntGotInsertedIntoContainerMessage>(OnInsertedIntoContainer);
         SubscribeLocalEvent<HealthAnalyzerComponent, ItemToggledEvent>(OnToggled);
         SubscribeLocalEvent<HealthAnalyzerComponent, DroppedEvent>(OnDropped);
-        InitializeTriage(); // DeltaV - Medical Records
         InitializeReportPrinting(); // DeltaV - MedTek Reports
     }
 
