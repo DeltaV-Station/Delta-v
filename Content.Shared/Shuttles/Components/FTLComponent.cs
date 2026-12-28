@@ -53,7 +53,7 @@ public sealed partial class FTLComponent : Component
     [ViewVariables(VVAccess.ReadWrite), DataField("soundTravel")]
     public SoundSpecifier? TravelSound = new SoundPathSpecifier("/Audio/_DV/Effects/Shuttle/hyperspace_progress.ogg") // DeltaV - Replace FTL sound
     {
-        Params = AudioParams.Default.WithVolume(-3f).WithLoop(true)
+        Params = AudioParams.Default.AddVolume(-3f).WithLoop(true)
     };
 
     [DataField]

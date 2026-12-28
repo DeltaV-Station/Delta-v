@@ -7,7 +7,6 @@ namespace Content.Client._DV.Hologram;
 
 public sealed partial class HologramSystem : SharedHologramSystem
 {
-    [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private OccluderSystem _occluder = default!;
     [Dependency] private EntityManager _entMan = default!;
 
@@ -18,9 +17,7 @@ public sealed partial class HologramSystem : SharedHologramSystem
     {
         base.Initialize();
 
-        _shader = _protoMan.Index(HologramProto).InstanceUnique();
-        SubscribeLocalEvent<HologramComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<HologramComponent, ComponentStartup>(OnStartup);
+        _shader = ProtoMan.Index(HologramProto).InstanceUnique();
     }
 
     private void SetShader(EntityUid uid, bool enabled, HologramComponent? component = null, SpriteComponent? sprite = null)
@@ -31,6 +28,7 @@ public sealed partial class HologramSystem : SharedHologramSystem
         sprite.PostShader = enabled ? _shader : null;
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, HologramComponent component, ComponentStartup args)
     {
         SetShader(uid, true, component);
@@ -40,6 +38,7 @@ public sealed partial class HologramSystem : SharedHologramSystem
             _occluder.SetEnabled(uid, false);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, HologramComponent component, ComponentShutdown args)
     {
         SetShader(uid, false, component);

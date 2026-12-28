@@ -11,26 +11,21 @@ public sealed partial class GlimmerMonitorCartridgeSystem : EntitySystem
     [Dependency] private CartridgeLoaderSystem _cartridgeLoaderSystem = default!;
     [Dependency] private PassiveGlimmerReductionSystem _glimmerReductionSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<GlimmerMonitorCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<GlimmerMonitorCartridgeComponent, CartridgeMessageEvent>(OnMessage);
-    }
-
     /// <summary>
     /// This gets called when the ui fragment needs to be updated for the first time after activating
     /// </summary>
-    private void OnUiReady(EntityUid uid, GlimmerMonitorCartridgeComponent component, CartridgeUiReadyEvent args)
+    [SubscribeLocalEvent]
+    private void OnUiReady(Entity<GlimmerMonitorCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
-        UpdateUiState(uid, args.Loader, component);
+        UpdateUiState(ent, args.Loader, ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnMessage(EntityUid uid, GlimmerMonitorCartridgeComponent component, CartridgeMessageEvent args)
     {
         if (args is not GlimmerMonitorSyncMessageEvent)
             return;
-        ;
+
         UpdateUiState(uid, GetEntity( args.LoaderUid ), component);
     }
 

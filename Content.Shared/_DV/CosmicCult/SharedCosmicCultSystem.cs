@@ -9,7 +9,6 @@ using Content.Shared.Verbs;
 using Content.Shared._DV.Roles;
 using Robust.Shared.GameStates;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Shared._DV.CosmicCult;
@@ -18,7 +17,6 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
 {
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _role = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
 
     public override void Initialize()
@@ -30,18 +28,18 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
         SubscribeLocalEvent<CosmicCultComponent, ComponentStartup>(DirtyCosmicCultComps);
         SubscribeLocalEvent<CosmicCultLeadComponent, ComponentStartup>(DirtyCosmicCultComps);
 
-        SubscribeLocalEvent<CosmicTransmutableComponent, GetVerbsEvent<ExamineVerb>>(OnTransmutableExamined);
         SubscribeLocalEvent<CosmicCultExamineComponent, ExaminedEvent>(OnCosmicCultExamined);
         SubscribeLocalEvent<CosmicSubtleMarkComponent, ExaminedEvent>(OnSubtleMarkExamined);
     }
 
+    [SubscribeLocalEvent]
     private void OnTransmutableExamined(Entity<CosmicTransmutableComponent> ent, ref GetVerbsEvent<ExamineVerb> args)
     {
         if (ent.Comp.TransmutesTo == "" || ent.Comp.RequiredGlyphType == "") return;
         if (!EntityIsCultist(args.User)) //non-cultists don't need to know this anyway
             return;
-        var result = _proto.Index(ent.Comp.TransmutesTo).Name;
-        var glyph = _proto.Index(ent.Comp.RequiredGlyphType).Name;
+        var result = ProtoMan.Index(ent.Comp.TransmutesTo).Name;
+        var glyph = ProtoMan.Index(ent.Comp.RequiredGlyphType).Name;
         var text = Loc.GetString("cosmic-examine-transmutable", ("result", result), ("glyph", glyph));
         var msg = new FormattedMessage();
         msg.AddMarkupOrThrow(text);

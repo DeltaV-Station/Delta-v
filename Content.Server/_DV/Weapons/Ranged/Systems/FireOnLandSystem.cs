@@ -13,12 +13,7 @@ public sealed partial class FireOnLandSystem : EntitySystem
     [Dependency] private GunSystem _gunSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<FireOnLandComponent, LandEvent>(FireOnLand);
-    }
-
+    [SubscribeLocalEvent]
     private void FireOnLand(Entity<FireOnLandComponent> ent, ref LandEvent args)
     {
         if (!_random.Prob(ent.Comp.Probability) || !TryComp(ent, out GunComponent? gc))

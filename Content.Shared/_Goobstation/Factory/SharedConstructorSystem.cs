@@ -10,46 +10,44 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Examine;
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Goobstation.Factory;
 
 public abstract partial class SharedConstructorSystem : EntitySystem
 {
     [Dependency] protected ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] protected IPrototypeManager Proto = default!;
     [Dependency] protected SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ConstructorComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<ConstructorComponent, ConstructedEvent>(OnConstructed);
         Subs.BuiEvents<ConstructorComponent>(ConstructorUiKey.Key, subs =>
         {
             subs.Event<ConstructorSetProtoMessage>(OnSetProto);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<ConstructorComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
             return;
 
         var msg = ent.Comp.Construction is {} id
-            ? Loc.GetString("constructor-examine", ("name", Proto.Index(id)))
+            ? Loc.GetString("constructor-examine", ("name", ProtoMan.Index(id)))
             : Loc.GetString("constructor-examine-unset");
         args.PushMarkup(msg);
     }
 
+    [SubscribeLocalEvent]
     private void OnConstructed(Entity<ConstructorComponent> ent, ref ConstructedEvent args) =>
         _transform.SetCoordinates(args.Entity, OutputPosition(ent));
 
     private void OnSetProto(Entity<ConstructorComponent> ent, ref ConstructorSetProtoMessage args)
     {
         if (ent.Comp.Construction == args.Id
-            || !Proto.HasIndex(args.Id))
+            || !ProtoMan.HasIndex(args.Id))
             return;
 
         ent.Comp.Construction = args.Id;

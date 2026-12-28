@@ -41,7 +41,6 @@ public sealed partial class ExecutionSystem : EntitySystem
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
@@ -56,11 +55,10 @@ public sealed partial class ExecutionSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GunComponent, GetVerbsEvent<UtilityVerb>>(OnGetInteractionVerbsGun);
-
         SubscribeLocalEvent<GunComponent, ExecutionDoAfterEvent>(OnDoafterGun);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetInteractionVerbsGun(
         EntityUid uid,
         GunComponent component,
@@ -206,7 +204,7 @@ public sealed partial class ExecutionSystem : EntitySystem
         {
             if (attemptEv.Message != null)
             {
-                _popupSystem.PopupClient(attemptEv.Message, weapon, attacker);
+                _popupSystem.PopupEntity(attemptEv.Message, weapon, attacker);
                 return;
             }
         }
@@ -233,8 +231,8 @@ public sealed partial class ExecutionSystem : EntitySystem
         {
             case CartridgeAmmoComponent cartridge:
                 // Get the damage value
-                var prototype = _prototypeManager.Index<EntityPrototype>(cartridge.Prototype);
-                prototype.TryGetComponent<ProjectileComponent>(out var projectileA, _componentFactory); // sloth forgive me
+                var prototype = ProtoMan.Index<EntityPrototype>(cartridge.Prototype);
+                prototype.TryComp<ProjectileComponent>(out var projectileA, _componentFactory); // sloth forgive me
                 if (projectileA != null)
                     damage = projectileA.Damage;
 

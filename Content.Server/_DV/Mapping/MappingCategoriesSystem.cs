@@ -5,7 +5,6 @@ namespace Content.Server._DV.Mapping;
 
 public sealed partial class MappingCategoriesSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedContainerSystem _container = default!;
 
     private readonly HashSet<ProtoId<MappingCategoryPrototype>> _ignoreInsideContainers = new();
@@ -15,8 +14,6 @@ public sealed partial class MappingCategoriesSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         CacheCategories();
         CacheMaps();
@@ -60,6 +57,22 @@ public sealed partial class MappingCategoriesSystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    /// Returns true if every category is allowed by the map, no matter if the entity is inside a container or not.
+    /// Unlike <see cref="CanMap"/> this works for components that are still on a prototype.
+    /// </summary>
+    public bool AllAllowed(MappingCategoriesComponent comp, HashSet<ProtoId<MappingCategoryPrototype>> allowed)
+    {
+        foreach (var id in comp.Categories)
+        {
+            if (!allowed.Contains(id))
+                return false;
+        }
+
+        return true;
+    }
+
+    [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (args.WasModified<MappingCategoryPrototype>())
@@ -71,7 +84,7 @@ public sealed partial class MappingCategoriesSystem : EntitySystem
     private void CacheCategories()
     {
         _ignoreInsideContainers.Clear();
-        foreach (var proto in _proto.EnumeratePrototypes<MappingCategoryPrototype>())
+        foreach (var proto in ProtoMan.EnumeratePrototypes<MappingCategoryPrototype>())
         {
             if (proto.IgnoreInsideContainer)
                 _ignoreInsideContainers.Add(proto.ID);
@@ -81,7 +94,7 @@ public sealed partial class MappingCategoriesSystem : EntitySystem
     private void CacheMaps()
     {
         _maps.Clear();
-        foreach (var proto in _proto.EnumeratePrototypes<MapCategoriesPrototype>())
+        foreach (var proto in ProtoMan.EnumeratePrototypes<MapCategoriesPrototype>())
         {
             _maps.Add(proto.Map, proto);
         }

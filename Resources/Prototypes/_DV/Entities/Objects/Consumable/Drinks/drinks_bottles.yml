@@ -10,7 +10,7 @@
       - ReagentId: Angobitters
         Quantity: 120
   - type: Label
-    currentLabel: reagent-name-angobitters
+    localizedLabel: reagent-name-angobitters
   - type: Sprite
     sprite: _DV/Objects/Consumable/Drinks/angobitters.rsi
   - type: Sealable
@@ -30,4 +30,4 @@
   - type: Sprite
     sprite: _DV/Objects/Consumable/Drinks/frozen_treats/caramel-bottle.rsi
   - type: Label
-    currentLabel: reagent-name-caramel
+    localizedLabel: reagent-name-caramel

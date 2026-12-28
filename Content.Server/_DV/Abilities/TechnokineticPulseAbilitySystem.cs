@@ -11,26 +11,20 @@ public sealed partial class TechnokineticPulseAbilitySystem : EntitySystem
     [Dependency] private EmpSystem _emp = default!;
 
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<TechnokineticPulseAbilityComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<TechnokineticPulseAbilityComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<TechnokineticPulseAbilityComponent, TechnokineticPulseActionEvent>(OnTechnokineticPulseAction);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<TechnokineticPulseAbilityComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent, ref ent.Comp.TechnokineticPulseActionEntity, ent.Comp.TechnokineticPulseActionId);
         _actions.StartUseDelay(ent.Comp.TechnokineticPulseActionEntity);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<TechnokineticPulseAbilityComponent> entity, ref ComponentShutdown args)
     {
         _actions.RemoveAction(entity.Owner, entity.Comp.TechnokineticPulseActionEntity);
     }
 
+    [SubscribeLocalEvent]
     private void OnTechnokineticPulseAction(Entity<TechnokineticPulseAbilityComponent> entity, ref TechnokineticPulseActionEvent args)
     {
         if (args.Handled)

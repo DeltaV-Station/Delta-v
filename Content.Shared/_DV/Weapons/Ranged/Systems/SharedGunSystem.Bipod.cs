@@ -107,7 +107,7 @@ public abstract partial class SharedGunSystem
         var msgUser = Loc.GetString("action-popup-bipod-user", ("gunName", gunName));
         var msgOther = Loc.GetString("action-popup-bipod-other", ("bipodUser", bipodUser), ("gunName", gunName));
 
-        PopupSystem.PopupPredicted(msgUser, msgOther, user, user);
+        PopupSystem.PopupEntity(msgUser, msgOther, user, user);
 
         var doAfterArgs = new DoAfterArgs(EntityManager, user, ent.Comp.SetupDelay, new BipodSetupFinishedEvent(), ent.Owner, target: ent.Owner, used: ent.Owner)
         {
@@ -137,7 +137,7 @@ public abstract partial class SharedGunSystem
         var msgOther = Loc.GetString("action-popup-bipod-finished-other", ("bipodUser", bipodUser), ("gunName", gunName));
 
         Actions.SetToggled(ent.Comp.BipodToggleActionEntity, true);
-        PopupSystem.PopupPredicted(msgUser, msgOther, bipodEvent.User, bipodEvent.User);
+        PopupSystem.PopupEntity(msgUser, msgOther, bipodEvent.User, bipodEvent.User);
 
         ent.Comp.IsSetup = true; // Activate the Bipod.
 
@@ -162,7 +162,7 @@ public abstract partial class SharedGunSystem
         var msgOther = Loc.GetString("action-popup-bipod-disabling-other", ("bipodUser", bipodUser), ("gunName", gunName));
 
         Actions.SetToggled(weapon.Comp.BipodToggleActionEntity, false); // Set the action icon to red.
-        PopupSystem.PopupPredicted(msgUser, msgOther, user, user);
+        PopupSystem.PopupEntity(msgUser, msgOther, user, user);
 
         weapon.Comp.IsSetup = false; // Deactivate the Bipod.
 
@@ -172,7 +172,7 @@ public abstract partial class SharedGunSystem
 
     private void CantSetupError(EntityUid user, string errorMessage)
     {
-        PopupSystem.PopupClient(errorMessage, user, user);
+        PopupSystem.PopupEntity(errorMessage, user, user);
     }
 
     private void OnGunRefreshModifiers(Entity<GunBipodComponent> bonus, ref GunRefreshModifiersEvent args)

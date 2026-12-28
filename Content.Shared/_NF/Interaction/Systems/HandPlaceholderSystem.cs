@@ -23,16 +23,11 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
     // [Dependency] private SharedTransformSystem _transform = default!; // Delta V - Never used
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
 
     public readonly EntProtoId<HandPlaceholderComponent> Placeholder = "HandPlaceholder";
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<HandPlaceholderRemoveableComponent, EntGotRemovedFromContainerMessage>(OnEntityRemovedFromContainer);
-
-        SubscribeLocalEvent<HandPlaceholderComponent, BeforeRangedInteractEvent>(BeforeRangedInteract);
-        SubscribeLocalEvent<HandPlaceholderComponent, ContainerGettingRemovedAttemptEvent>(OnRemoveAttempt);
     }
 
     /// <summary>
@@ -49,7 +44,7 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
         comp.ContainerId = container.ID;
         Dirty(placeholder, comp);
 
-        var name = _proto.Index(id).Name;
+        var name = ProtoMan.Index(id).Name;
         _metadata.SetEntityName(placeholder, name);
         SetPlaceholder(item, placeholder);
 
@@ -103,11 +98,13 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
         SetEnabled(placeholder, true); // prevent dropping it now that it's in hand
     }
 
+    [SubscribeLocalEvent]
     private void OnEntityRemovedFromContainer(Entity<HandPlaceholderRemoveableComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         SwapPlaceholder(ent, args.Container);
     }
 
+    [SubscribeLocalEvent]
     private void BeforeRangedInteract(Entity<HandPlaceholderComponent> ent, ref BeforeRangedInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target is not { } target)
@@ -117,6 +114,7 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
         TryToPickUpTarget(ent, target, args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoveAttempt(Entity<HandPlaceholderComponent> ent, ref ContainerGettingRemovedAttemptEvent args)
     {
         if (ent.Comp.Enabled)

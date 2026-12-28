@@ -38,8 +38,6 @@ public sealed partial class StockMarketSystem : EntitySystem
         base.Initialize();
 
         _sawmill = _log.GetSawmill("admin.stock_market");
-
-        SubscribeLocalEvent<StockTradingCartridgeComponent, CartridgeMessageEvent>(OnStockTradingMessage);
     }
 
     public override void Update(float frameTime)
@@ -57,6 +55,7 @@ public sealed partial class StockMarketSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStockTradingMessage(Entity<StockTradingCartridgeComponent> ent, ref CartridgeMessageEvent args)
     {
         if (args is not StockTradingUiMessageEvent message)

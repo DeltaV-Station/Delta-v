@@ -12,9 +12,9 @@
     table: !type:NestedSelector
       tableId: RandomRockTable
       prob: 0.90
+  - type: Wall
   - type: Tag
     tags:
-    - Wall
     - Natural
 
 - type: entity
@@ -73,9 +73,9 @@
         - id: WallRockBananium
         - id: WallRockArtifactFragment
         - id: WallRockDiamond
+  - type: Wall
   - type: Tag
     tags:
-    - Wall
     - Natural
 
 - type: entity
@@ -111,9 +111,9 @@
         - id: WallRockBasaltArtifactFragment
         - id: WallRockBasaltBananium
         - id: WallRockBasaltDiamond
+  - type: Wall
   - type: Tag
     tags:
-    - Wall
     - Natural
 
 - type: entity

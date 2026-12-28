@@ -1,21 +1,19 @@
 using Content.Server.Forensics;
 using Content.Server.GameTicking;
-using Content.Server.StationRecords.Systems;
-using Content.Server.StationRecords;
+using Content.Shared.StationRecords.Systems;
 using Content.Shared.Inventory;
 using Content.Shared.PDA;
 using Content.Shared.Roles;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
 using Content.Shared._CD.Records;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._CD.Records;
 
 public sealed partial class CharacterRecordsSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private StationRecordsSystem _records = default!;
 
@@ -54,7 +52,7 @@ public sealed partial class CharacterRecordsSystem : EntitySystem
 
         var player = args.Mob;
 
-        if (!_prototype.TryIndex(args.JobId, out JobPrototype? jobPrototype))
+        if (!ProtoMan.TryIndex(args.JobId, out JobPrototype? jobPrototype))
         {
             throw new ArgumentException($"Invalid job prototype ID: {args.JobId}");
         }

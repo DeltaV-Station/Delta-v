@@ -23,17 +23,9 @@ public sealed partial class SynthSystem : EntitySystem
     // End DeltaV
 
     [Dependency] private BloodstreamSystem _bloodstream = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ChatSystem _chat = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SynthComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<SynthComponent, EmoteEvent>(OnEmote);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, SynthComponent component, ComponentStartup args)
     {
         if (TryComp<TypingIndicatorComponent>(uid, out var indicator))
@@ -58,6 +50,7 @@ public sealed partial class SynthSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnEmote(EntityUid uid, SynthComponent component, ref EmoteEvent args)
     {
         if (args.Handled)
@@ -65,7 +58,7 @@ public sealed partial class SynthSystem : EntitySystem
 
         // If we make it this far, its an allowed emote, so just resolve the sound from
         // the SyntheticEmoteSounds prototype and play it.
-        if (_proto.Resolve(SyntheticEmoteSounds, out var emoteSound))
+        if (ProtoMan.Resolve(SyntheticEmoteSounds, out var emoteSound))
             args.Handled = _chat.TryPlayEmoteSound(uid, emoteSound, args.Emote);
     }
 }

@@ -4,6 +4,10 @@
   name: deep fryer
   description: An industrial deep fryer. A big hit at state fairs!
   components:
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Transform
     noRot: false
   - type: Sprite

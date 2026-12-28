@@ -15,7 +15,6 @@ using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Configuration;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CartridgeLoader.Cartridges;
@@ -26,7 +25,6 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedNanoChatSystem _nanoChat = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private RadioSystem _radio = default!;
@@ -48,18 +46,11 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CartridgeLoaderComponent, ActiveProgramChangedEvent>(OnActiveProgramChanged);
-
-        SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIOpenedEvent>(OnUiOpened);
-        SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIClosedEvent>(OnUiClosed);
-
-        SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeMessageEvent>(OnMessage);
-
         Subs.CVar(_cfg, CCVars.MaxNameLength, x => _maxNameLength = x, true);
         Subs.CVar(_cfg, CCVars.MaxIdJobLength, x => _maxIdJobLength = x, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnActiveProgramChanged(Entity<CartridgeLoaderComponent> ent, ref ActiveProgramChangedEvent args)
     {
         if (!GetCardEntity(ent, out var nanoChatCard))
@@ -68,6 +59,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
         _nanoChat.SetClosed(nanoChatCard.Value.AsNullable(), !HasComp<NanoChatCartridgeComponent>(args.NewActiveProgram));
     }
 
+    [SubscribeLocalEvent]
     private void OnUiOpened(Entity<CartridgeLoaderComponent> ent, ref BoundUIOpenedEvent args)
     {
         if (!PdaUiKey.Key.Equals(args.UiKey))
@@ -81,6 +73,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnUiClosed(Entity<CartridgeLoaderComponent> ent, ref BoundUIClosedEvent args)
     {
         if (!PdaUiKey.Key.Equals(args.UiKey))
@@ -129,6 +122,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     /// <summary>
     ///     Handles incoming UI messages from the NanoChat cartridge.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnMessage(Entity<NanoChatCartridgeComponent> ent, ref CartridgeMessageEvent args)
     {
         if (args is not NanoChatUiMessageEvent msg)
@@ -451,7 +445,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
         uint recipientNumber)
     {
         // First verify we can send from this device
-        var channel = _prototype.Index(sender.Comp.RadioChannel);
+        var channel = ProtoMan.Index(sender.Comp.RadioChannel);
         if (!CanSend(sender))
             return (true, new List<Entity<NanoChatCardComponent>>());
 
@@ -511,7 +505,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     /// <param name="sender">The NanoChat cartridge trying to send</param>
     private bool CanSend(Entity<NanoChatCartridgeComponent> sender)
     {
-        var sendAttemptEvent = new RadioSendAttemptEvent(_prototype.Index(sender.Comp.RadioChannel), sender);
+        var sendAttemptEvent = new RadioSendAttemptEvent(ProtoMan.Index(sender.Comp.RadioChannel), sender);
         RaiseLocalEvent(ref sendAttemptEvent);
         return !sendAttemptEvent.Cancelled;
     }
@@ -523,7 +517,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     /// <param name="receiver">The receiver cartridge trying to receive</param>
     private bool CanReceive(Entity<NanoChatCartridgeComponent> sender, EntityUid receiver)
     {
-        var receiveAttemptEv = new RadioReceiveAttemptEvent(_prototype.Index(sender.Comp.RadioChannel), sender, receiver);
+        var receiveAttemptEv = new RadioReceiveAttemptEvent(ProtoMan.Index(sender.Comp.RadioChannel), sender, receiver);
         RaiseLocalEvent(ref receiveAttemptEv);
         return !receiveAttemptEv.Cancelled;
     }
@@ -671,9 +665,9 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
         return null;
     }
 
+    [SubscribeLocalEvent]
     private void OnUiReady(Entity<NanoChatCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
-        _cartridge.RegisterBackgroundProgram(args.Loader, ent);
         UpdateUI(ent, args.Loader);
     }
 

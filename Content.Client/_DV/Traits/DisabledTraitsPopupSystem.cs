@@ -15,13 +15,7 @@ public sealed partial class DisabledTraitsPopupSystem : EntitySystem
 
     private DisabledTraitsPopup? _window;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeNetworkEvent<DisabledTraitsEvent>(OnDisabledTraits);
-    }
-
+    [SubscribeNetworkEvent]
     private void OnDisabledTraits(DisabledTraitsEvent ev)
     {
         // Don't show if user has opted to skip this popup

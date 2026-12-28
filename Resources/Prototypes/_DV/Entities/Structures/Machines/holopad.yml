@@ -72,7 +72,7 @@
   suffix: Chief Justice
   components:
   - type: Label
-    currentLabel: holopad-command-cj
+    localizedLabel: holopad-command-cj
   - type: PageSender
     autoLinkJobs: [ChiefJustice]
 
@@ -82,7 +82,7 @@
   suffix: Command Evac
   components:
   - type: Label
-    currentLabel: holopad-command-evac
+    localizedLabel: holopad-command-evac
 
 - type: entity
   parent: HolopadCommand
@@ -90,7 +90,7 @@
   suffix: Bridge Lobby
   components:
   - type: Label
-    currentLabel: holopad-command-lobby
+    localizedLabel: holopad-command-lobby
 
 - type: entity
   parent: HolopadCommand
@@ -98,7 +98,7 @@
   suffix: Command Bar
   components:
   - type: Label
-    currentLabel: holopad-command-bar
+    localizedLabel: holopad-command-bar
 
 #Justice
 - type: entity
@@ -107,7 +107,7 @@
   suffix: Prosecutor
   components:
   - type: Label
-    currentLabel: holopad-justice-prosecutor
+    localizedLabel: holopad-justice-prosecutor
   - type: PageSender
     autoLinkJobs: [Prosecutor]
 
@@ -117,7 +117,7 @@
   suffix: Attorney
   components:
   - type: Label
-    currentLabel: holopad-justice-attorney
+    localizedLabel: holopad-justice-attorney
   - type: PageSender
     autoLinkJobs: [Attorney]
 
@@ -127,7 +127,7 @@
   suffix: Detective, Justice
   components:
   - type: Label
-    currentLabel: holopad-justice-detective
+    localizedLabel: holopad-justice-detective
   - type: PageSender
     autoLinkJobs: [Detective]
 
@@ -137,7 +137,7 @@
   suffix: Clerk
   components:
   - type: Label
-    currentLabel: holopad-justice-clerk
+    localizedLabel: holopad-justice-clerk
   - type: PageSender
     autoLinkJobs: [Clerk]
 
@@ -147,7 +147,7 @@
   suffix: Justice Warden
   components:
   - type: Label
-    currentLabel: holopad-justice-warden
+    localizedLabel: holopad-justice-warden
   - type: PageSender
     autoLinkJobs: [JusticeWarden]
 
@@ -157,7 +157,7 @@
   suffix: Marshal
   components:
   - type: Label
-    currentLabel: holopad-justice-marshal
+    localizedLabel: holopad-justice-marshal
   - type: PageSender
     autoLinkJobs: [Marshal]
 
@@ -167,7 +167,7 @@
   suffix: Justice Lobby
   components:
   - type: Label
-    currentLabel: holopad-justice-lobby
+    localizedLabel: holopad-justice-lobby
 
 - type: entity
   parent: Holopad
@@ -175,7 +175,7 @@
   suffix: Justice Armory
   components:
   - type: Label
-    currentLabel: holopad-justice-armory
+    localizedLabel: holopad-justice-armory
   - type: PageSender
     autoLinkJobs: [JusticeWarden]
 
@@ -185,7 +185,7 @@
   suffix: Genpop
   components:
   - type: Label
-    currentLabel: holopad-justice-genpop
+    localizedLabel: holopad-justice-genpop
   - type: PageSender
     autoLinkJobs: [Marshal]
 
@@ -195,7 +195,7 @@
   suffix: Holding Cells
   components:
   - type: Label
-    currentLabel: holopad-justice-holding
+    localizedLabel: holopad-justice-holding
   - type: PageSender
     autoLinkJobs: [Marshal, Prosecutor, Detective]
 
@@ -206,7 +206,7 @@
   suffix: Mailroom
   components:
   - type: Label
-    currentLabel: holodpad-logistics-mailroom
+    localizedLabel: holodpad-logistics-mailroom
   - type: PageSender
     autoLinkJobs: [Courier]
 
@@ -216,7 +216,7 @@
   suffix: Mail Front
   components:
   - type: Label
-    currentLabel: holodpad-logistics-mailfront
+    localizedLabel: holodpad-logistics-mailfront
   - type: PageSender
     autoLinkJobs: [Courier]
 
@@ -226,7 +226,7 @@
   suffix: Logistics Lobby
   components:
   - type: Label
-    currentLabel: holopad-logistics-lobby
+    localizedLabel: holopad-logistics-lobby
 
 #Epistemics
 - type: entity
@@ -235,7 +235,7 @@
   suffix: Mantis
   components:
   - type: Label
-    currentLabel: holopad-epistemics-mantis
+    localizedLabel: holopad-epistemics-mantis
   - type: PageSender
     autoLinkJobs: [ForensicMantis]
 
@@ -245,7 +245,7 @@
   suffix: Oracle
   components:
   - type: Label
-    currentLabel: holopad-epistemics-oracle
+    localizedLabel: holopad-epistemics-oracle
 
 - type: entity
   parent: HolopadEpistemics
@@ -253,7 +253,7 @@
   suffix: Epistemics Lobby
   components:
   - type: Label
-    currentLabel: holopad-epistemics-lobby
+    localizedLabel: holopad-epistemics-lobby
 
 #Security
 - type: entity
@@ -262,7 +262,7 @@
   suffix: Corpsman
   components:
   - type: Label
-    currentLabel: holopad-security-corpsman
+    localizedLabel: holopad-security-corpsman
   - type: PageSender
     autoLinkJobs: [Brigmedic]
 
@@ -272,7 +272,7 @@
   suffix: Security Lobby
   components:
   - type: Label
-    currentLabel: holopad-security-lobby
+    localizedLabel: holopad-security-lobby
 
 - type: entity
   parent: Holopad
@@ -280,7 +280,7 @@
   suffix: Armorer
   components:
   - type: Label
-    currentLabel: holopad-security-armorer
+    localizedLabel: holopad-security-armorer
   - type: PageSender
     autoLinkJobs: [Armorer]
 
@@ -291,7 +291,7 @@
   suffix: Perma Kitchen
   components:
   - type: Label
-    currentLabel: holopad-security-perma-kitchen
+    localizedLabel: holopad-security-perma-kitchen
 
 - type: entity
   parent: HolopadPrison
@@ -299,7 +299,7 @@
   suffix: Perma Botany
   components:
   - type: Label
-    currentLabel: holopad-security-perma-botany
+    localizedLabel: holopad-security-perma-botany
 
 - type: entity
   parent: HolopadPrison
@@ -307,7 +307,7 @@
   suffix: Perma Yard One
   components:
   - type: Label
-    currentLabel: holopad-security-perma-yard-one
+    localizedLabel: holopad-security-perma-yard-one
 
 - type: entity
   parent: HolopadPrison
@@ -315,7 +315,7 @@
   suffix: Perma Yard Two
   components:
   - type: Label
-    currentLabel: holopad-security-perma-yard-two
+    localizedLabel: holopad-security-perma-yard-two
 
 - type: entity
   parent: HolopadPrison
@@ -323,7 +323,7 @@
   suffix: Perma Workshop
   components:
   - type: Label
-    currentLabel: holopad-security-perma-workshop
+    localizedLabel: holopad-security-perma-workshop
 
 - type: entity
   parent: HolopadSecurity
@@ -331,7 +331,7 @@
   suffix: Perma Guard Complex
   components:
   - type: Label
-    currentLabel: holopad-security-perma-guard-complex
+    localizedLabel: holopad-security-perma-guard-complex
 
 - type: entity
   parent: HolopadPrison
@@ -339,7 +339,7 @@
   suffix: Perma Mineshaft
   components:
   - type: Label
-    currentLabel: holopad-security-perma-mineshaft
+    localizedLabel: holopad-security-perma-mineshaft
 
 - type: entity
   parent: HolopadPrison
@@ -347,7 +347,7 @@
   suffix: Arena
   components:
   - type: Label
-    currentLabel: holopad-security-perma-arena
+    localizedLabel: holopad-security-perma-arena
 
 - type: entity
   parent: HolopadPrison
@@ -355,7 +355,7 @@
   suffix: Gladiator Lounge
   components:
   - type: Label
-    currentLabel: holopad-security-perma-gladiator-lounge
+    localizedLabel: holopad-security-perma-gladiator-lounge
 
 - type: entity
   parent: HolopadPrison
@@ -363,7 +363,7 @@
   suffix: Solitary Confinement
   components:
   - type: Label
-    currentLabel: holopad-security-solitary
+    localizedLabel: holopad-security-solitary
 
 - type: entity
   parent: HolopadSecurity
@@ -371,7 +371,7 @@
   suffix: Bomb Training Room
   components:
   - type: Label
-    currentLabel: holopad-security-bomb-training
+    localizedLabel: holopad-security-bomb-training
 
 - type: entity
   parent: HolopadSecurity
@@ -379,7 +379,7 @@
   suffix: Security Hallway
   components:
   - type: Label
-    currentLabel: holopad-security-hallway
+    localizedLabel: holopad-security-hallway
 
 - type: entity
   parent: HolopadSecurity
@@ -387,7 +387,7 @@
   suffix: Evidence
   components:
   - type: Label
-    currentLabel: holopad-security-evidence
+    localizedLabel: holopad-security-evidence
 
 #General
 - type: entity
@@ -396,7 +396,7 @@
   suffix: Park
   components:
   - type: Label
-    currentLabel: holopad-general-park
+    localizedLabel: holopad-general-park
 
 - type: entity
   parent: Holopad
@@ -404,7 +404,7 @@
   suffix: Nitrogen Lounge
   components:
   - type: Label
-    currentLabel: holopad-general-nitrogen-lounge
+    localizedLabel: holopad-general-nitrogen-lounge
 
 - type: entity
   parent: Holopad
@@ -412,7 +412,7 @@
   suffix: Shipyard Dock
   components:
   - type: Label
-    currentLabel: holopad-general-shipyard-dock
+    localizedLabel: holopad-general-shipyard-dock
 
 #Station Specific - General
 - type: entity
@@ -421,7 +421,7 @@
   suffix: Spesscar Track
   components:
   - type: Label
-    currentLabel: holopad-general-spesscar-track
+    localizedLabel: holopad-general-spesscar-track
 
 - type: entity
   parent: Holopad
@@ -429,7 +429,7 @@
   suffix: Shooting Range
   components:
   - type: Label
-    currentLabel: holopad-general-shooting-range
+    localizedLabel: holopad-general-shooting-range
 
 - type: entity
   parent: Holopad
@@ -437,7 +437,7 @@
   suffix: Laundromat
   components:
   - type: Label
-    currentLabel: holopad-general-laundromat
+    localizedLabel: holopad-general-laundromat
 
 - type: entity
   parent: Holopad
@@ -445,7 +445,7 @@
   suffix: Pool
   components:
   - type: Label
-    currentLabel: holopad-general-pool
+    localizedLabel: holopad-general-pool
 
 - type: entity
   parent: Holopad
@@ -453,7 +453,7 @@
   suffix: Zoo
   components:
   - type: Label
-    currentLabel: holopad-general-zoo
+    localizedLabel: holopad-general-zoo
   - type: PageSender
     autoLinkJobs: [Zookeeper]
 
@@ -464,7 +464,7 @@
   suffix: Outpost
   components:
   - type: Label
-    currentLabel: holopad-medical-outpost
+    localizedLabel: holopad-medical-outpost
 
 - type: entity
   parent: Holopad
@@ -472,7 +472,7 @@
   suffix: Psychologist
   components:
   - type: Label
-    currentLabel: holopad-medical-psychologist
+    localizedLabel: holopad-medical-psychologist
   - type: PageSender
     autoLinkJobs: [Psychologist]
 
@@ -482,7 +482,7 @@
   suffix: Medical Lobby
   components:
   - type: Label
-    currentLabel: holopad-medical-lobby
+    localizedLabel: holopad-medical-lobby
 
 #Engineering
 - type: entity
@@ -491,7 +491,7 @@
   suffix: PA Control
   components:
   - type: Label
-    currentLabel: holopad-engineering-pa-control
+    localizedLabel: holopad-engineering-pa-control
 
 - type: entity
   parent: HolopadEngineering
@@ -499,7 +499,7 @@
   suffix: Engineering Lobby
   components:
   - type: Label
-    currentLabel: holopad-engineering-lobby
+    localizedLabel: holopad-engineering-lobby
 
 #Service
 - type: entity
@@ -508,7 +508,7 @@
   suffix: Service Toolroom
   components:
   - type: Label
-    currentLabel: holopad-service-toolroom
+    localizedLabel: holopad-service-toolroom
 
 - type: entity
   parent: Holopad
@@ -516,4 +516,4 @@
   suffix: Barber Shop
   components:
   - type: Label
-    currentLabel: holopad-service-barber-shop
+    localizedLabel: holopad-service-barber-shop

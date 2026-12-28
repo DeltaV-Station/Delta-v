@@ -100,10 +100,7 @@
     allowedEmotes: ["Marr", "Wurble", "Hiss", "Growl", "Purr"]
     speechSounds: Shadekin
   - type: Vocal
-    sounds:
-      Male: MaleShadowkin
-      Female: FemaleShadowkin
-      Unsexed: MaleShadowkin
+    emoteSounds: MaleShadowkin
   - type: MeleeWeapon
     soundHit:
       collection: AlienClaw

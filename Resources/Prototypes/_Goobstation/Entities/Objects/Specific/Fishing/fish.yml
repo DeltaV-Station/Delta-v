@@ -7,7 +7,7 @@
 
 - type: entity
   id: BaseFish
-  parent: [SimpleMobBase, BaseItem, BaseSlicingRefinable]
+  parent: [SimpleMobBase, BaseItem, BaseSlicingRefinable, BaseMobDestructible]
   abstract: true
   name: fish
   description: Water-born creature from the infinite sea... Or toilet.

@@ -17,12 +17,11 @@ public sealed partial class ShelterCapsuleSystem : SharedShelterCapsuleSystem
 {
     [Dependency] private DungeonSystem _dungeon = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SmokeSystem _smoke = default!;
 
-    [Dependency] private EntityQuery<FixturesComponent> _fixturesQuery = default!;
+    [Dependency] private EntityQuery<FixturesComponent> _fixturesQuery;
 
     public static readonly EntProtoId SmokePrototype = "Smoke";
 
@@ -35,7 +34,7 @@ public sealed partial class ShelterCapsuleSystem : SharedShelterCapsuleSystem
             return "shelter-capsule-error-space";
 
         var center = _map.LocalToTile(gridUid, grid, xform.Coordinates);
-        var room = _proto.Index(ent.Comp.Room);
+        var room = ProtoMan.Index(ent.Comp.Room);
         var origin = center - room.Size / 2;
 
         // check that every tile it needs isn't blocked

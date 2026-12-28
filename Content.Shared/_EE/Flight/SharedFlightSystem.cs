@@ -35,26 +35,6 @@ public abstract partial class SharedFlightSystem : EntitySystem
     [Dependency] private SharedGravitySystem _gravity = default!;
 
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FlightComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<FlightComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<FlightComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMoveSpeed);
-        SubscribeLocalEvent<FlightComponent, RefreshFrictionModifiersEvent>(OnRefreshFrictionModifiers);
-        SubscribeLocalEvent<FlightComponent, RefreshWeightlessModifiersEvent>(OnRefreshWeightlessModifiers);
-
-        SubscribeLocalEvent<FlightComponent, ToggleFlightEvent>(OnToggleFlight);
-        SubscribeLocalEvent<FlightComponent, FlightDoAfterEvent>(OnFlightDoAfter);
-        SubscribeLocalEvent<FlightComponent, MobStateChangedEvent>(OnMobStateChangedEvent);
-        SubscribeLocalEvent<FlightComponent, EntityZombifiedEvent>(OnZombified);
-        SubscribeLocalEvent<FlightComponent, KnockedDownEvent>(OnKnockedDown);
-        SubscribeLocalEvent<FlightComponent, StunnedEvent>(OnStunned);
-        SubscribeLocalEvent<FlightComponent, SleepStateChangedEvent>(OnSleep);
-        SubscribeLocalEvent<FlightComponent, StepTriggerAttemptEvent>(OnStepTriggerAttempt);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -101,9 +81,9 @@ public abstract partial class SharedFlightSystem : EntitySystem
         _stamina.ToggleStaminaDrain(ent, ent.Comp.StaminaDrainRate, active, false);
 
         _gravity.RefreshWeightless(ent.Owner, active);
-        _movementSpeed.RefreshMovementSpeedModifiers(ent);
-        _movementSpeed.RefreshFrictionModifiers(ent);
-        _movementSpeed.RefreshWeightlessModifiers(ent);
+        _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
+        _movementSpeed.RefreshFrictionModifiers(ent.Owner);
+        _movementSpeed.RefreshWeightlessModifiers(ent.Owner);
 
         Dirty(ent, ent.Comp);
     }
@@ -112,19 +92,19 @@ public abstract partial class SharedFlightSystem : EntitySystem
     {
         if (TryComp<StandingStateComponent>(uid, out var standing) && _standing.IsDown((uid, standing)))
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-while-down"), uid, uid, PopupType.Small);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-while-down"), uid, uid, PopupType.Small);
             return false;
         }
 
         if (TryComp<CuffableComponent>(uid, out var cuffableComp) && !cuffableComp.CanStillInteract)
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Small);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Small);
             return false;
         }
 
         if (HasComp<ZombieComponent>(uid))
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Small);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Small);
             return false;
         }
 
@@ -135,7 +115,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         var hasEnoughStamina = stam.StaminaDamage + component.InitialStaminaCost < stam.CritThreshold || stam.Critical;
         if (!hasEnoughStamina)
         {
-            _popupSystem.PopupClient(Loc.GetString("no-flight-exhausted"), uid, uid, PopupType.MediumCaution);
+            _popupSystem.PopupEntity(Loc.GetString("no-flight-exhausted"), uid, uid, PopupType.MediumCaution);
             return false;
         }
 
@@ -192,15 +172,18 @@ public abstract partial class SharedFlightSystem : EntitySystem
     #endregion
 
     #region Events
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, FlightComponent component, ComponentStartup args)
     {
         _actionsSystem.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, FlightComponent component, ComponentShutdown args)
     {
         _actionsSystem.RemoveAction(uid, component.ToggleActionEntity);
     }
+    [SubscribeLocalEvent]
     private void OnRefreshMoveSpeed(EntityUid uid, FlightComponent component, RefreshMovementSpeedModifiersEvent args)
     {
         if (!component.IsCurrentlyFlying) // If we're not flying, don't apply flying's modifier
@@ -210,6 +193,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
     }
 
     // DeltaV - Since we use the new movement system and EE doesn't, we got to also apply friction modifiers.
+    [SubscribeLocalEvent]
     private void OnRefreshFrictionModifiers(Entity<FlightComponent> ent, ref RefreshFrictionModifiersEvent args)
     {
         if (!ent.Comp.IsCurrentlyFlying) // If we're not flying, don't apply flying's modifier
@@ -219,6 +203,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         args.ModifyAcceleration(ent.Comp.AccelerationModifer);
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshWeightlessModifiers(Entity<FlightComponent> ent, ref RefreshWeightlessModifiersEvent args)
     {
         if (!ent.Comp.IsCurrentlyFlying) // If we're not flying, don't apply flying's modifier
@@ -228,6 +213,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         args.ModifyAcceleration(ent.Comp.AccelerationModifer);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleFlight(EntityUid uid, FlightComponent component, ToggleFlightEvent args)
     {
         // If the user isnt flying, we check for conditionals and initiate a doafter.
@@ -253,6 +239,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
             ToggleActive((uid, component), false);
     }
 
+    [SubscribeLocalEvent]
     private void OnFlightDoAfter(EntityUid uid, FlightComponent component, FlightDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled)
@@ -262,6 +249,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChangedEvent(EntityUid uid, FlightComponent component, MobStateChangedEvent args)
     {
         if (!component.IsCurrentlyFlying || args.NewMobState is MobState.Critical or MobState.Dead)
@@ -270,6 +258,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         ToggleActive((args.Target, component), false);
     }
 
+    [SubscribeLocalEvent]
     private void OnZombified(EntityUid uid, FlightComponent component, ref EntityZombifiedEvent args)
     {
         if (!component.IsCurrentlyFlying)
@@ -283,6 +272,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         Dirty(uid, stamina);
     }
 
+    [SubscribeLocalEvent]
     private void OnKnockedDown(EntityUid uid, FlightComponent component, ref KnockedDownEvent args)
     {
         if (!component.IsCurrentlyFlying)
@@ -291,6 +281,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         ToggleActive((uid, component), false);
     }
 
+    [SubscribeLocalEvent]
     private void OnStunned(EntityUid uid, FlightComponent component, ref StunnedEvent args)
     {
         if (!component.IsCurrentlyFlying)
@@ -299,6 +290,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
         ToggleActive((uid, component), false);
     }
 
+    [SubscribeLocalEvent]
     private void OnSleep(EntityUid uid, FlightComponent component, ref SleepStateChangedEvent args)
     {
         if (!component.IsCurrentlyFlying || !args.FellAsleep)
@@ -310,6 +302,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
 
         Dirty(uid, stamina);
     }
+    [SubscribeLocalEvent]
     private void OnStepTriggerAttempt(Entity<FlightComponent> ent, ref StepTriggerAttemptEvent args)
     {
         if (ent.Comp.IsCurrentlyFlying)

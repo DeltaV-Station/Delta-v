@@ -1,458 +1,480 @@
+# Which warp point to map. Ghosts can warp to all of them.
+# - WarpPointStation: on-station spots, teleport scroll destination, bomb / effigy target
+# - WarpPointNoBomb: on-station spots that must never be a bomb or effigy target, teleport scroll only
+# - WarpPointGhost: off-station, ghosts only
+# Upstream ones are hidden from the spawn menu so they don't get mapped by accident.
+
 - type: entity
   parent: WarpPoint
-  id: WarpPointNoBomb
-  suffix: No Bomb Target
+  id: WarpPointStation
+  suffix: Station
   components:
   - type: Tag
     tags:
-    - NinjaBombingTargetBlocker
+    - TeleportScrollWarp
+    - NinjaBombingTarget
+
+- type: entity
+  parent: WarpPoint
+  id: WarpPointNoBomb
+  suffix: Station, No Bomb Target
+  components:
+  - type: Tag
+    tags:
+    - TeleportScrollWarp
+    - NinjaBombingTargetBlacklist
+
+- type: entity
+  parent: WarpPoint
+  id: WarpPointGhost
+  suffix: Ghost Only
 
 # Off station
 - type: entity
   id: WarpPointEvacShuttle
-  parent: GhostWarpPoint
-  suffix: Evac Shuttle
+  parent: WarpPointGhost
+  suffix: Evac Shuttle, Ghost Only
   components:
   - type: WarpPoint
-    location: Evac Shuttle
+    location: warp-point-evacshuttle
 
 - type: entity
   id: WarpPointShuttle
-  parent: GhostWarpPoint
-  suffix: Shuttle
+  parent: WarpPointGhost
+  suffix: Shuttle, Ghost Only
   components:
   - type: WarpPoint
-    location: Shuttle
+    location: warp-point-shuttle
 
 - type: entity
   id: WarpPointDebris
-  parent: GhostWarpPoint
-  suffix: Space Debris
+  parent: WarpPointGhost
+  suffix: Space Debris, Ghost Only
   components:
   - type: WarpPoint
-    location: Space Debris
+    location: warp-point-debris
 
 - type: entity
   id: WarpPointRuin
-  parent: GhostWarpPoint
-  suffix: Space Ruin
+  parent: WarpPointGhost
+  suffix: Space Ruin, Ghost Only
   components:
   - type: WarpPoint
-    location: Space Ruin
+    location: warp-point-ruin
 
 # Command
 - type: entity
   id: WarpPointBridge
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Bridge
   components:
   - type: WarpPoint
-    location: Bridge
+    location: warp-point-bridge
 
 - type: entity
   id: WarpPointVault
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Vault
   components:
   - type: WarpPoint
-    location: Vault
+    location: warp-point-vault
 
 - type: entity
   id: WarpPointConference
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Conference Room
   components:
   - type: WarpPoint
-    location: Conference Room
+    location: warp-point-conference-room
 
 # Security
 - type: entity
   id: WarpPointSecurity
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Security
   components:
   - type: WarpPoint
-    location: Security
+    location: warp-point-sec
 
 - type: entity
   id: WarpPointPerma
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Perma
   components:
   - type: WarpPoint
-    location: Perma
+    location: warp-point-perma
 
 - type: entity
   id: WarpPointDetective
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Detective
   components:
   - type: WarpPoint
-    location: Detective
+    location: warp-point-detective
 
 - type: entity
   id: WarpPointBrig
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Brig
   components:
   - type: WarpPoint
-    location: Brig
+    location: warp-point-brig
 
 - type: entity
   id: WarpPointSecurityCheckpoint
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Security Checkpoint
   components:
   - type: WarpPoint
-    location: Security Checkpoint
+    location: warp-point-security-checkpoint
 
 - type: entity
   id: WarpPointArmorer
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Armorer
   components:
   - type: WarpPoint
-    location: Armorer
+    location: warp-point-armorer
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointArmory
   suffix: Armory
   components:
   - type: WarpPoint
-    location: Armory
+    location: warp-point-armory
 
 # Justice
 - type: entity
   id: WarpPointCourt
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Courtroom
   components:
   - type: WarpPoint
-    location: Courtroom
+    location: warp-point-court
 
 - type: entity
   id: WarpPointJustice
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Justice
   components:
   - type: WarpPoint
-    location: Justice
+    location: warp-point-justice
 
 - type: entity
   id: WarpPointLawyer
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Attorney
   components:
   - type: WarpPoint
-    location: Attorney
+    location: warp-point-attorney
 
 - type: entity
   id: WarpPointJusticeWarden
-  parent: WarpPoint
-  suffix: JusticeWarden
+  parent: WarpPointStation
+  suffix: Justice Warden
   components:
   - type: WarpPoint
-    location: Warden
+    location: warp-point-warden
 
 - type: entity
   id: WarpPointMarshal
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Marshal
   components:
   - type: WarpPoint
-    location: Marshal
+    location: warp-point-marshal
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointNonLethalArmory
   suffix: Non-lethal Armory
   components:
   - type: WarpPoint
-    location: Non-lethal armory
+    location: warp-point-non-lethal-armory
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointGenPop
   suffix: GenPop
   components:
   - type: WarpPoint
-    location: GenPop
+    location: warp-point-genpop
 
 #Medical
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointMedical
-  suffix: Medical
+  suffix: Medical, No Bomb Target
   components:
   - type: WarpPoint
-    location: Medical
+    location: warp-point-medical
 
 - type: entity
   id: WarpPointMorgue
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Morgue
   components:
   - type: WarpPoint
-    location: Morgue
+    location: warp-point-morgue
 
 - type: entity
   id: WarpPointPsych
-  parent: WarpPoint
+  parent: WarpPointStation
   suffix: Psychologist
   components:
   - type: WarpPoint
-    location: Psychologist
+    location: warp-point-psychologist
 
 #Epistemics
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointEpistemics
-  suffix: Epistemics
+  suffix: Epistemics, No Bomb Target
   components:
   - type: WarpPoint
-    location: Epistemics
+    location: warp-point-epistemics
 
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointXenoarchaeologyLab
-  suffix: Xenoarchaeology Lab
+  suffix: Xenoarchaeology Lab, No Bomb Target
   components:
   - type: WarpPoint
-    location: Xenoarchaeology Lab
+    location: warp-point-xenoarchaeology-lab
 
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointAnomalyLab
-  suffix: Anomaly Lab
+  suffix: Anomaly Lab, No Bomb Target
   components:
   - type: WarpPoint
-    location: Anomaly Lab
+    location: warp-point-anomaly-lab
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointChapel
   suffix: Chapel
   components:
   - type: WarpPoint
-    location: Chapel
+    location: warp-point-chapel
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointLibrary
   suffix: Library
   components:
   - type: WarpPoint
-    location: Library
+    location: warp-point-library
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointRobotics
   suffix: Robotics
   components:
   - type: WarpPoint
-    location: Robotics
+    location: warp-point-robotics
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointMantis
   suffix: Psionic Mantis
   components:
   - type: WarpPoint
-    location: Psionic Mantis
+    location: warp-point-psionic-mantis
 
 #Logistics
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointLogistics
   suffix: Logistics
   components:
   - type: WarpPoint
-    location: Logistics
+    location: warp-point-logistics
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointMail
   suffix: Mail
   components:
   - type: WarpPoint
-    location: Mail
+    location: warp-point-mail
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointSalvage
   suffix: Salvage
   components:
   - type: WarpPoint
-    location: Salvage
+    location: warp-point-salvage
 
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointSalvageDock
-  suffix: Salvage Dock
+  suffix: Salvage Dock, No Bomb Target
   components:
   - type: WarpPoint
-    location: Salvage Dock
+    location: warp-point-salvage-dock
 
 #Engineering
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointEngineering
   suffix: Engineering
   components:
   - type: WarpPoint
-    location: Engineering
+    location: warp-point-engineering
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointSingulo
   suffix: Singularity
   components:
   - type: WarpPoint
-    location: Singularity
+    location: warp-point-singularity
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointAtmos
   suffix: Atmos
   components:
   - type: WarpPoint
-    location: Atmos
+    location: warp-point-atmospherics
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointAME
   suffix: AME
   components:
   - type: WarpPoint
-    location: AME
+    location: warp-point-ame
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointTEG
   suffix: TEG
   components:
   - type: WarpPoint
-    location: TEG
+    location: warp-point-teg
 
 #Service
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointHOP
   suffix: HoP
   components:
   - type: WarpPoint
-    location: HoP
+    location: warp-point-hop
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointKitchen
   suffix: Kitchen
   components:
   - type: WarpPoint
-    location: Kitchen
+    location: warp-point-kitchen
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointBar
   suffix: Bar
   components:
   - type: WarpPoint
-    location: Bar
+    location: warp-point-bar
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointBotany
   suffix: Botany
   components:
   - type: WarpPoint
-    location: Botany
+    location: warp-point-botany
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointJanitor
   suffix: Janitor
   components:
   - type: WarpPoint
-    location: Janitor
+    location: warp-point-janitor
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointReporter
   suffix: Reporter
   components:
   - type: WarpPoint
-    location: Reporter
+    location: warp-point-reporter
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointBoxing
   suffix: Boxing Ring
   components:
   - type: WarpPoint
-    location: Boxing Ring
+    location: warp-point-boxing-ring
 
 #Misc
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointAI
   suffix: AI
   components:
   - type: WarpPoint
-    location: AI
+    location: warp-point-ai
 
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointArrivals
-  suffix: Arrivals
+  suffix: Arrivals, No Bomb Target
   components:
   - type: WarpPoint
-    location: Arrivals
+    location: warp-point-arrivals
 
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointEvac
-  suffix: Evac
+  suffix: Evac, No Bomb Target
   components:
   - type: WarpPoint
-    location: Evac
+    location: warp-point-evac
 
 - type: entity
   parent: WarpPointNoBomb
   id: WarpPointCryo
-  suffix: Cryo
+  suffix: Cryo, No Bomb Target
   components:
   - type: WarpPoint
-    location: Cryo
+    location: warp-point-cryo
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointDorms
   suffix: Dorms
   components:
   - type: WarpPoint
-    location: Dorms
+    location: warp-point-dorms
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointDisposals
   suffix: Disposals
   components:
   - type: WarpPoint
-    location: Disposals
+    location: warp-point-disposals
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointPark
   suffix: Park
   components:
   - type: WarpPoint
-    location: Park
+    location: warp-point-park
 
 - type: entity
-  parent: WarpPoint
+  parent: WarpPointStation
   id: WarpPointArcade
   suffix: Arcade
   components:
   - type: WarpPoint
-    location: Arcade
+    location: warp-point-arcade

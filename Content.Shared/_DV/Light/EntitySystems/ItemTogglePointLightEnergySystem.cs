@@ -6,13 +6,7 @@ namespace Content.Shared._DV.Light.EntitySystems;
 public sealed partial class ItemTogglePointLightEnergySystem : EntitySystem
 {
     [Dependency] private SharedPointLightSystem _light = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ItemTogglePointLightComponent, OnGetLightEnergyEvent>(GetLightEnergy);
-    }
+    [SubscribeLocalEvent]
     private void GetLightEnergy(Entity<ItemTogglePointLightComponent> ent, ref OnGetLightEnergyEvent args)
     {
         if (!_light.TryGetLight(ent.Owner, out var light))

@@ -14,11 +14,10 @@ public sealed partial class PsionicSystem : SharedPsionicSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PotentialPsionicComponent, PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-
         InitializeItems();
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerSpawnComplete(Entity<PotentialPsionicComponent> potPsionic, ref PlayerSpawnCompleteEvent args)
     {
         if (RollChance(potPsionic))

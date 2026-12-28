@@ -18,7 +18,7 @@ using Content.Shared.Inventory;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Timing;
 using Content.Shared.Timing;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Shared.Body;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -40,7 +40,6 @@ public sealed partial class WeakToHolySystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<WeakToHolyComponent, InteractUsingEvent>(AfterBibleUse);
         SubscribeLocalEvent<WeakToHolyComponent, MapInitEvent>(OnInit); // DeltaV - Add damage set
         SubscribeLocalEvent<WeakToHolyComponent, ComponentRemove>(OnRemove); // DeltaV - Clean up on removal
     }
@@ -72,6 +71,7 @@ public sealed partial class WeakToHolySystem : EntitySystem
     }
     // End DeltaV additions
 
+    [SubscribeLocalEvent]
     private void AfterBibleUse(Entity<WeakToHolyComponent> ent, ref InteractUsingEvent args)
     {
         if (!TryComp<BibleComponent>(args.Used, out var bibleComp))

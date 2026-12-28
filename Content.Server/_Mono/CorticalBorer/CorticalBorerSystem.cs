@@ -11,7 +11,6 @@ using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Medical;
 using Content.Server.Medical.Components;
-using Content.Server.Nutrition.Components;
 using Content.Shared._Mono.CorticalBorer;
 using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Logs;
@@ -19,7 +18,6 @@ using Content.Shared.Alert;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
-using Content.Shared.Chat; // Einstein Engines - Languages
 using Content.Shared.Database;
 using Content.Shared.Inventory;
 using Content.Shared.MedicalScanner;
@@ -29,7 +27,6 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Nutrition.Components; // DeltaV - IngestionBlocker in shared
 using Content.Shared.Popups;
-using Content.Shared.SSDIndicator;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -43,7 +40,6 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
     [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private HealthAnalyzerSystem _analyzer = default!;
     [Dependency] private DoAfterSystem _doAfter = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
     [Dependency] private ISharedAdminLogManager _admin = default!;
@@ -58,18 +54,9 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
     public override void Initialize()
     {
         SubscribeAbilities();
-
-        SubscribeLocalEvent<CorticalBorerComponent, ComponentStartup>(OnStartup);
-
-        SubscribeLocalEvent<CorticalBorerComponent, CorticalBorerDispenserInjectMessage>(OnInjectReagentMessage);
-        SubscribeLocalEvent<CorticalBorerComponent, CorticalBorerDispenserSetInjectAmountMessage>(OnSetInjectAmountMessage);
-
-        SubscribeLocalEvent<InventoryComponent, InfestHostAttempt>(OnInfestHostAttempt);
-        SubscribeLocalEvent<CorticalBorerComponent, CheckTargetedSpeechEvent>(OnSpeakEvent);
-
-        SubscribeLocalEvent<CorticalBorerComponent, MindRemovedMessage>(OnMindRemoved);
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(Entity<CorticalBorerComponent> ent, ref ComponentStartup args)
     {
         //add actions
@@ -84,7 +71,8 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
     {
         base.Update(frameTime);
 
-        foreach (var comp in EntityQuery<CorticalBorerComponent>())
+        var borers = EntityQueryEnumerator<CorticalBorerComponent>();
+        while (borers.MoveNext(out var uid, out var comp))
         {
             if (_timing.CurTime < comp.UpdateTimer)
                 continue;
@@ -92,16 +80,18 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
             comp.UpdateTimer = _timing.CurTime + TimeSpan.FromSeconds(comp.UpdateCooldown);
 
             if (comp.Host != null)
-                UpdateChems((comp.Owner, comp), comp.ChemicalGenerationRate);
+                UpdateChems((uid, comp), comp.ChemicalGenerationRate);
         }
 
-        foreach (var comp in EntityQuery<CorticalBorerInfestedComponent>())
+        var infested = EntityQueryEnumerator<CorticalBorerInfestedComponent>();
+        while (infested.MoveNext(out _, out var comp))
         {
             if (_timing.CurTime >= comp.ControlTimeEnd)
                 EndControl(comp.Borer);
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnSpeakEvent(Entity<CorticalBorerComponent> ent, ref CheckTargetedSpeechEvent args)
     {
         //args.ChatTypeIgnore.Add(InGameICChatType.CollectiveMind); // DeltaV - eradicate language code
@@ -132,6 +122,7 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     public void OnInfestHostAttempt(Entity<InventoryComponent> entity, ref InfestHostAttempt args)
     {
         IngestionBlockerComponent? blocker;
@@ -194,10 +185,11 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnInjectReagentMessage(Entity<CorticalBorerComponent> ent, ref CorticalBorerDispenserInjectMessage message)
     {
         CorticalBorerChemicalPrototype? chemProto = null;
-        foreach (var chem in _proto.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
+        foreach (var chem in ProtoMan.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
         {
             if (chem.Reagent.Equals(message.ChemProtoId))
             {
@@ -212,6 +204,7 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
         UpdateUiState(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnSetInjectAmountMessage(Entity<CorticalBorerComponent> ent, ref CorticalBorerDispenserSetInjectAmountMessage message)
     {
         ent.Comp.InjectAmount = message.CorticalBorerDispenserDispenseAmount;
@@ -221,9 +214,9 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
     private List<CorticalBorerDispenserItem> GetAllBorerChemicals(Entity<CorticalBorerComponent> ent)
     {
         var clones = new List<CorticalBorerDispenserItem>();
-        foreach (var prototype in _proto.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
+        foreach (var prototype in ProtoMan.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
         {
-            if (!_proto.TryIndex(prototype.Reagent, out ReagentPrototype? proto))
+            if (!ProtoMan.TryIndex(prototype.Reagent, out ReagentPrototype? proto))
                 continue;
 
             var reagentName = proto.LocalizedName;
@@ -385,6 +378,7 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
         _container.CleanContainer(infestedComp.ControlContainer);
     }
 
+    [SubscribeLocalEvent]
     private void OnMindRemoved(Entity<CorticalBorerComponent> ent, ref MindRemovedMessage args)
     {
         if (!ent.Comp.ControlingHost)

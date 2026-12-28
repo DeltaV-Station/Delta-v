@@ -30,23 +30,13 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
     [Dependency] private CosmicCultRuleSystem _cultRule = default!;
     [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private readonly HashSet<Entity<CosmicCultComponent>> _cultists = [];
     private readonly HashSet<Entity<HumanoidProfileComponent>> _humanoids = [];
 
-    public override void Initialize()
-    {
-        SubscribeLocalEvent<CosmicGlyphComponent, ActivateInWorldEvent>(OnUseGlyph);
-        SubscribeLocalEvent<CosmicGlyphComponent, ComponentStartup>(OnGlyphCreated);
-        SubscribeLocalEvent<CosmicGlyphComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerbs);
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicDrawGlyph>(OnDrawGlyph);
-        SubscribeLocalEvent<CosmicGlyphDrawComponent, CosmicGlyphDrawSelectedMessage>(OnGlyphSelected);
-        base.Initialize();
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetAlternativeVerbs(Entity<CosmicGlyphComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess || !_cosmicCult.EntityIsCultist(args.User) || ent.Comp.State == GlyphStatus.Despawning)
@@ -59,6 +49,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnDrawGlyph(Entity<CosmicCultComponent> ent, ref EventCosmicDrawGlyph args)
     {
         if (_cultRule.AssociatedGamerule(ent) is not { } cult ||
@@ -87,11 +78,12 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
         _ui.SetUiState(args.Action.Owner, CosmicGlyphDrawUiKey.Key, new CosmicGlyphDrawBuiState(glyphs));
     }
 
+    [SubscribeLocalEvent]
     private void OnGlyphSelected(Entity<CosmicGlyphDrawComponent> ent, ref CosmicGlyphDrawSelectedMessage args)
     {
         if (ent.Comp.Target is not { } target ||  !TryComp<ActionComponent>(ent, out var action) ||  action.Container != args.Actor
             || !TryComp<CosmicCultComponent>(args.Actor, out _) || _cultRule.AssociatedGamerule(args.Actor) is not { } cult
-            || !_prototype.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
+            || !ProtoMan.TryIndex(args.GlyphProtoId, out var glyph) || glyph.Tier > cult.Comp.CurrentTier)
         {
             ent.Comp.Target = null;
             _ui.CloseUi(ent.Owner, CosmicGlyphDrawUiKey.Key, args.Actor);
@@ -107,7 +99,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
     private List<ProtoId<GlyphPrototype>> GetAvailableGlyphs(int currentTier)
     {
-        return _prototype.EnumeratePrototypes<GlyphPrototype>()
+        return ProtoMan.EnumeratePrototypes<GlyphPrototype>()
             .Where(glyph => glyph.Tier <= currentTier)
             .OrderBy(glyph => Loc.GetString(glyph.Name))
             .Select(glyph => new ProtoId<GlyphPrototype>(glyph.ID))
@@ -116,6 +108,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
     #region Base trigger
 
+    [SubscribeLocalEvent]
     private void OnGlyphCreated(Entity<CosmicGlyphComponent> ent, ref ComponentStartup args)
     {
         ent.Comp.Timer = _timing.CurTime + ent.Comp.SpawnTime;
@@ -146,6 +139,7 @@ public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUseGlyph(Entity<CosmicGlyphComponent> uid, ref ActivateInWorldEvent args)
     {
         var tgtpos = Transform(uid).Coordinates;
