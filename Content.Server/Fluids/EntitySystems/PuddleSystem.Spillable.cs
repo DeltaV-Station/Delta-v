@@ -9,7 +9,7 @@ namespace Content.Server.Fluids.EntitySystems;
 
 public sealed partial class PuddleSystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!; // DeltaV - Beer Goggles Safe Throw
+    [Dependency] private SharedPhysicsSystem _physics = default!; // DeltaV - Beer Goggles Safe Throw
 
     protected override void InitializeSpillable()
     {

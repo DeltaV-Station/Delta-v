@@ -27,45 +27,30 @@ using Content.Server.Research.Components;
 
 namespace Content.Server.Psionics.Glimmer
 {
-    public sealed class GlimmerReactiveSystem : EntitySystem
+    public sealed partial class GlimmerReactiveSystem : EntitySystem
     {
-        [Dependency] private readonly GlimmerSystem _glimmerSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-        [Dependency] private readonly ElectrocutionSystem _electrocutionSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _sharedAudioSystem = default!;
-        [Dependency] private readonly SharedAmbientSoundSystem _sharedAmbientSoundSystem = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly LightningSystem _lightning = default!;
-        [Dependency] private readonly SharedMapSystem _map = default!;
-        [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-        [Dependency] private readonly EntityLookupSystem _entityLookupSystem = default!;
-        [Dependency] private readonly AnchorableSystem _anchorableSystem = default!;
-        [Dependency] private readonly SharedDestructibleSystem _destructibleSystem = default!;
-        [Dependency] private readonly GhostSystem _ghostSystem = default!;
-        [Dependency] private readonly RevenantSystem _revenantSystem = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly SharedPointLightSystem _pointLightSystem = default!;
+        [Dependency] private GlimmerSystem _glimmerSystem = default!;
+        [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
+        [Dependency] private ElectrocutionSystem _electrocutionSystem = default!;
+        [Dependency] private SharedAudioSystem _sharedAudioSystem = default!;
+        [Dependency] private SharedAmbientSoundSystem _sharedAmbientSoundSystem = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private LightningSystem _lightning = default!;
+        [Dependency] private SharedMapSystem _map = default!;
+        [Dependency] private ExplosionSystem _explosionSystem = default!;
+        [Dependency] private EntityLookupSystem _entityLookupSystem = default!;
+        [Dependency] private AnchorableSystem _anchorableSystem = default!;
+        [Dependency] private SharedDestructibleSystem _destructibleSystem = default!;
+        [Dependency] private GhostSystem _ghostSystem = default!;
+        [Dependency] private RevenantSystem _revenantSystem = default!;
+        [Dependency] private SharedTransformSystem _transform = default!;
+        [Dependency] private SharedPointLightSystem _pointLightSystem = default!;
 
         public float Accumulator = 0;
         public const float UpdateFrequency = 15f;
         public float BeamCooldown = 3;
         public GlimmerTier LastGlimmerTier = GlimmerTier.Minimal;
         public bool GhostsVisible = false;
-        public override void Initialize()
-        {
-            base.Initialize();
-            SubscribeLocalEvent<RoundRestartCleanupEvent>(Reset);
-
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, MapInitEvent>(OnMapInit);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, ComponentRemove>(OnComponentRemove);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, PowerChangedEvent>(OnPowerChanged);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, GetVerbsEvent<AlternativeVerb>>(AddShockVerb);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, DamageChangedEvent>(OnDamageChanged);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, DestructionEventArgs>(OnDestroyed);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
-            SubscribeLocalEvent<SharedGlimmerReactiveComponent, AttemptMeleeThrowOnHitEvent>(OnMeleeThrowOnHitAttempt);
-        }
 
         /// <summary>
         /// Gets the 'maximum' glimmer value for a given tier.
@@ -141,10 +126,11 @@ namespace Content.Server.Psionics.Glimmer
         /// current status of the glimmer tier, if it wasn't around when an
         /// update went out.
         /// </summary>
+        [SubscribeLocalEvent]
         private void OnMapInit(EntityUid uid, SharedGlimmerReactiveComponent component, MapInitEvent args)
         {
             if (component.RequiresApcPower && !HasComp<ApcPowerReceiverComponent>(uid))
-                Logger.Warning($"{ToPrettyString(uid)} had RequiresApcPower set to true but no ApcPowerReceiverComponent was found on init.");
+                Log.Warning($"{ToPrettyString(uid)} had RequiresApcPower set to true but no ApcPowerReceiverComponent was found on init.");
 
             UpdateEntityState(uid, component, LastGlimmerTier, (int) LastGlimmerTier);
         }
@@ -154,6 +140,7 @@ namespace Content.Server.Psionics.Glimmer
         /// just in case some objects can temporarily become reactive to the
         /// glimmer.
         /// </summary>
+        [SubscribeLocalEvent]
         private void OnComponentRemove(EntityUid uid, SharedGlimmerReactiveComponent component, ComponentRemove args)
         {
             UpdateEntityState(uid, component, GlimmerTier.Minimal, -1 * (int) LastGlimmerTier);
@@ -163,12 +150,14 @@ namespace Content.Server.Psionics.Glimmer
         /// If the Entity has RequiresApcPower set to true, this will force an
         /// update to the entity's state.
         /// </summary>
+        [SubscribeLocalEvent]
         private void OnPowerChanged(EntityUid uid, SharedGlimmerReactiveComponent component, ref PowerChangedEvent args)
         {
             if (component.RequiresApcPower)
                 UpdateEntityState(uid, component, LastGlimmerTier, 0);
         }
 
+        [SubscribeLocalEvent]
         private void AddShockVerb(EntityUid uid, SharedGlimmerReactiveComponent component, GetVerbsEvent<AlternativeVerb> args)
         {
             if(!args.CanAccess || !args.CanInteract)
@@ -194,6 +183,7 @@ namespace Content.Server.Psionics.Glimmer
             args.Verbs.Add(verb);
         }
 
+        [SubscribeLocalEvent]
         private void OnDamageChanged(EntityUid uid, SharedGlimmerReactiveComponent component, DamageChangedEvent args)
         {
             if (args.Origin == null)
@@ -208,6 +198,7 @@ namespace Content.Server.Psionics.Glimmer
             Beam(uid, args.Origin.Value, tier);
         }
 
+        [SubscribeLocalEvent]
         private void OnDestroyed(EntityUid uid, SharedGlimmerReactiveComponent component, DestructionEventArgs args)
         {
             var proberCoords = Transform(uid).Coordinates;
@@ -230,6 +221,7 @@ namespace Content.Server.Psionics.Glimmer
             Spawn("MaterialBluespace1", proberCoords); // Congrats on your bluespace!
         }
 
+        [SubscribeLocalEvent]
         private void OnUnanchorAttempt(EntityUid uid, SharedGlimmerReactiveComponent component, UnanchorAttemptEvent args)
         {
             if (component.Locked)
@@ -240,6 +232,7 @@ namespace Content.Server.Psionics.Glimmer
             }
         }
 
+        [SubscribeLocalEvent]
         private void OnAnchorStateChanged(EntityUid uid, SharedGlimmerReactiveComponent component, AnchorStateChangedEvent args)
         {
             // Don't re-anchor if we're trying to delete it
@@ -355,6 +348,7 @@ namespace Content.Server.Psionics.Glimmer
             _destructibleSystem.DestroyEntity(uid);
         }
 
+        [SubscribeLocalEvent]
         private void OnMeleeThrowOnHitAttempt(Entity<SharedGlimmerReactiveComponent> ent, ref AttemptMeleeThrowOnHitEvent args)
         {
             var (uid, _) = ent;
@@ -373,6 +367,7 @@ namespace Content.Server.Psionics.Glimmer
                     ignoreInsulation: true);
         }
 
+        [SubscribeLocalEvent]
         private void Reset(RoundRestartCleanupEvent args)
         {
             Accumulator = 0;
@@ -395,15 +390,15 @@ namespace Content.Server.Psionics.Glimmer
             {
                 var currentGlimmerTier = _glimmerSystem.GetGlimmerTier();
 
-                var reactives = EntityQuery<SharedGlimmerReactiveComponent>();
                 if (currentGlimmerTier != LastGlimmerTier) {
                     var glimmerTierDelta = (int) currentGlimmerTier - (int) LastGlimmerTier;
                     var ev = new GlimmerTierChangedEvent(LastGlimmerTier, currentGlimmerTier, glimmerTierDelta);
 
-                    foreach (var reactive in reactives)
+                    var reactives = EntityQueryEnumerator<SharedGlimmerReactiveComponent>();
+                    while (reactives.MoveNext(out var uid, out var reactive))
                     {
-                        UpdateEntityState(reactive.Owner, reactive, currentGlimmerTier, glimmerTierDelta);
-                        RaiseLocalEvent(reactive.Owner, ev);
+                        UpdateEntityState(uid, reactive, currentGlimmerTier, glimmerTierDelta);
+                        RaiseLocalEvent(uid, ev);
                     }
 
                     LastGlimmerTier = currentGlimmerTier;
@@ -413,9 +408,10 @@ namespace Content.Server.Psionics.Glimmer
                     _ghostSystem.MakeVisible(true);
                     _revenantSystem.MakeVisible(true);
                     GhostsVisible = true;
-                    foreach (var reactive in reactives)
+                    var reactives = EntityQueryEnumerator<SharedGlimmerReactiveComponent>();
+                    while (reactives.MoveNext(out var uid, out _))
                     {
-                        BeamRandomNearProber(reactive.Owner, 1, 12);
+                        BeamRandomNearProber(uid, 1, 12);
                     }
                 } else if (GhostsVisible == true)
                 {

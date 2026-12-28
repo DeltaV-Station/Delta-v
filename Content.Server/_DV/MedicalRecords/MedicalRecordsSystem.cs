@@ -2,29 +2,24 @@ using Content.Shared._DV.MedicalRecords;
 using Content.Shared.Access.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.StationRecords;
-using Content.Server.StationRecords.Systems;
+using Content.Shared.StationRecords.Events;
+using Content.Shared.StationRecords.Systems;
 using Content.Server.Access.Systems;
 using Content.Shared.Access.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.MedicalRecords;
 
-public sealed class MedicalRecordsSystem : SharedMedicalRecordsSystem
+public sealed partial class MedicalRecordsSystem : SharedMedicalRecordsSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly StationRecordsSystem _records = default!;
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly IdCardSystem _idCard = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private IdCardSystem _idCard = default!;
     private static readonly TimeSpan ExpirationTime = TimeSpan.FromMinutes(5);
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AfterGeneralRecordCreatedEvent>(OnGeneralRecordCreated);
-    }
-
-    private void OnGeneralRecordCreated(AfterGeneralRecordCreatedEvent evt)
+    [SubscribeLocalEvent]
+    private void OnGeneralRecordCreated(ref GeneralRecordCreatedEvent evt)
     {
         _records.AddRecordEntry(evt.Key, new MedicalRecord());
         _records.Synchronize(evt.Key);

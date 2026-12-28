@@ -15,39 +15,22 @@ namespace Content.Shared._DV.NodeCrawl;
 /// <summary>
 /// Manages entry & exit of node crawlers into node networks
 /// </summary>
-public abstract class SharedNodeCrawlSystem : EntitySystem
+public abstract partial class SharedNodeCrawlSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly NodeCrawlerMovementSystem _nodeCrawler = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedMoverController _mover = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private NodeCrawlerMovementSystem _nodeCrawler = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
 
     private const string MoverContainer = "mover-container";
     private static readonly EntProtoId MoverProto = "DVNodeCrawlMover";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CrawlableNodeComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<NodeCrawlerComponent, NodeCrawlEnterDoAfterEvent>(OnNodeCrawlEntryDoAfter);
-        SubscribeLocalEvent<NodeCrawlerComponent, NodeCrawlerArrivedAtNodeEvent>(OnArrivedAtNode);
-        SubscribeLocalEvent<NodeCrawlerComponent, GetVisMaskEvent>(OnGetVisMask);
-
-        SubscribeLocalEvent<CrawlableNodeComponent, ComponentShutdown>(OnCrawlableShutdown);
-        SubscribeLocalEvent<NodeCrawlerMovementComponent, ComponentShutdown>(OnMovementShutdown);
-        SubscribeLocalEvent<NodeCrawlerComponent, ComponentShutdown>(OnCrawlerShutdown);
-
-        SubscribeLocalEvent<CrawlableNodeComponent, AnchorStateChangedEvent>(OnCrawlableAnchorChanged);
-
-        SubscribeLocalEvent<RatKingComponent, NodeCrawlerStartedCrawlingEvent>(OnRatKingStartedCrawling);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetVerbs(Entity<CrawlableNodeComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         var user = args.User;
@@ -78,6 +61,7 @@ public abstract class SharedNodeCrawlSystem : EntitySystem
         _doAfter.TryStartDoAfter(doAfterArgs);
     }
 
+    [SubscribeLocalEvent]
     private void OnNodeCrawlEntryDoAfter(Entity<NodeCrawlerComponent> ent, ref NodeCrawlEnterDoAfterEvent args)
     {
         if (args.Cancelled || args.Target is not { } target)
@@ -159,6 +143,7 @@ public abstract class SharedNodeCrawlSystem : EntitySystem
         _eye.RefreshVisibilityMask(ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void OnArrivedAtNode(Entity<NodeCrawlerComponent> ent, ref NodeCrawlerArrivedAtNodeEvent args)
     {
         if (!_entityWhitelist.IsWhitelistPass(ent.Comp.ExitNodes, args.Node))
@@ -167,6 +152,7 @@ public abstract class SharedNodeCrawlSystem : EntitySystem
         ExitNodeCrawl(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVisMask(Entity<NodeCrawlerComponent> ent, ref GetVisMaskEvent args)
     {
         if (ent.Comp.Mover is null)
@@ -175,6 +161,7 @@ public abstract class SharedNodeCrawlSystem : EntitySystem
         args.VisibilityMask |= (int)VisibilityFlags.Subfloor;
     }
 
+    [SubscribeLocalEvent]
     private void OnCrawlableShutdown(Entity<CrawlableNodeComponent> ent, ref ComponentShutdown args)
     {
         foreach (var crawler in ent.Comp.Crawlers)
@@ -188,6 +175,7 @@ public abstract class SharedNodeCrawlSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMovementShutdown(Entity<NodeCrawlerMovementComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Comp.Node is { } node && node.IsValid())
@@ -203,11 +191,13 @@ public abstract class SharedNodeCrawlSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnCrawlerShutdown(Entity<NodeCrawlerComponent> ent, ref ComponentShutdown args)
     {
         ExitNodeCrawl(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnCrawlableAnchorChanged(Entity<CrawlableNodeComponent> ent, ref AnchorStateChangedEvent args)
     {
         if (args.Anchored)
@@ -223,6 +213,7 @@ public abstract class SharedNodeCrawlSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRatKingStartedCrawling(Entity<RatKingComponent> ent, ref NodeCrawlerStartedCrawlingEvent args)
     {
         var entities = new HashSet<Entity<RatKingServantComponent>>();

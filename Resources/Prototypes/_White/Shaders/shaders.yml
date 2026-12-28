@@ -8,6 +8,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: shader
-  id: NightVision
+  id: SwitchableNightVision # DeltaV - Upstream added its own NightVision shader (#39403)
   kind: source
   path: "/Textures/_White/Shaders/nightvision.swsl"

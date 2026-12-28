@@ -1,0 +1,36 @@
+- type: alertLevel
+  id: White
+  name: alert-level-white
+  announcement: alert-level-white-announcement
+  instructions: alert-level-white-instructions
+  sound: /Audio/_DV/Announcements/Alerts/code_white.ogg
+  color: White
+  emergencyLightColor: "#F6CCF6"
+  forceEnableEmergencyLights: true
+  shuttleTime: 600
+
+- type: alertLevel
+  id: Octarine # Cosmic Cult
+  name: alert-level-octarine
+  announcement: alert-level-octarine-announcement
+  instructions: alert-level-octarine-instructions
+  selectable: false
+  disableSelection: true
+  sound: /Audio/_DV/Announcements/Alerts/code_octarine.ogg
+  color: CadetBlue
+  emergencyLightColor: CadetBlue
+  forceEnableEmergencyLights: true
+  shuttleTime: 600
+
+- type: alertLevel
+  id: Zeta
+  name: alert-level-zeta
+  announcement: alert-level-zeta-announcement
+  instructions: alert-level-zeta-instructions
+  selectable: false
+  disableSelection: true
+  sound: /Audio/_DV/Announcements/Alerts/code_zeta.ogg
+  color: "#fe8401"
+  emergencyLightColor: "#fe8401"
+  forceEnableEmergencyLights: true
+  shuttleTime: 480

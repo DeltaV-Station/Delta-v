@@ -5,21 +5,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._DV.Harpy;
 
-public sealed class HarpyVisualsSystem : EntitySystem
+public sealed partial class HarpyVisualsSystem : EntitySystem
 {
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
 
     private readonly ProtoId<TagPrototype> HarpyWingsTag = "HidesHarpyWings";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HarpySingerComponent, DidEquipEvent>(OnDidEquipEvent);
-        SubscribeLocalEvent<HarpySingerComponent, DidUnequipEvent>(OnDidUnequipEvent);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDidEquipEvent(EntityUid uid, HarpySingerComponent component, DidEquipEvent args)
     {
         if (args.Slot == "outerClothing" && _tagSystem.HasTag(args.Equipment, HarpyWingsTag))
@@ -29,6 +22,7 @@ public sealed class HarpyVisualsSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnDidUnequipEvent(EntityUid uid, HarpySingerComponent component, DidUnequipEvent args)
     {
         if (args.Slot == "outerClothing" && _tagSystem.HasTag(args.Equipment, HarpyWingsTag))

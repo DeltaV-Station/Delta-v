@@ -18,11 +18,11 @@ namespace Content.Server._DV.NanoChat;
 /// <summary>
 ///     Handles NanoChat features that are specific to the server but not related to the cartridge itself.
 /// </summary>
-public sealed class NanoChatSystem : SharedNanoChatSystem
+public sealed partial class NanoChatSystem : SharedNanoChatSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly NameIdentifierSystem _name = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private NameIdentifierSystem _name = default!;
 
     private readonly ProtoId<NameIdentifierGroupPrototype> _nameIdentifierGroup = "NanoChat";
 
@@ -30,13 +30,10 @@ public sealed class NanoChatSystem : SharedNanoChatSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<NanoChatCardComponent, EntGotInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<NanoChatCardComponent, EntGotRemovedFromContainerMessage>(OnRemoved);
-
-        SubscribeLocalEvent<NanoChatCardComponent, MapInitEvent>(OnCardInit);
         SubscribeLocalEvent<NanoChatCardComponent, BeingMicrowavedEvent>(OnMicrowaved, after: [typeof(IdCardSystem)]);
     }
 
+    [SubscribeLocalEvent]
     private void OnInserted(Entity<NanoChatCardComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != PdaComponent.PdaIdSlotId)
@@ -46,6 +43,7 @@ public sealed class NanoChatSystem : SharedNanoChatSystem
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoved(Entity<NanoChatCardComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         if (args.Container.ID != PdaComponent.PdaIdSlotId)
@@ -142,6 +140,7 @@ public sealed class NanoChatSystem : SharedNanoChatSystem
         return new string(chars);
     }
 
+    [SubscribeLocalEvent]
     private void OnCardInit(Entity<NanoChatCardComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.Number != null)

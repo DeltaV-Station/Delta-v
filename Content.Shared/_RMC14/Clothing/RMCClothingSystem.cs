@@ -10,16 +10,16 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Clothing;
 
-public sealed class RMCClothingSystem : EntitySystem
+public sealed partial class RMCClothingSystem : EntitySystem
 {
-    [Dependency] private readonly ClothingSystem _clothing = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private ClothingSystem _clothing = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<RMCClothingFoldableComponent, GetVerbsEvent<AlternativeVerb>>(AddFoldVerb);
     }
 
+    [SubscribeLocalEvent]
     private void AddFoldVerb(Entity<RMCClothingFoldableComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands == null)
@@ -53,7 +53,7 @@ public sealed class RMCClothingSystem : EntitySystem
                 if (type.BlacklistPopup != null && user != null)
                 {
                     var msg = Loc.GetString(type.BlacklistPopup);
-                    _popup.PopupClient(msg, user.Value, user.Value, PopupType.SmallCaution);
+                    _popup.PopupEntity(msg, user.Value, user.Value, PopupType.SmallCaution);
                 }
 
                 return;

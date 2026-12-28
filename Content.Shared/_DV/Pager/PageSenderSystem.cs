@@ -5,16 +5,15 @@ using Content.Shared.DeviceNetwork.Systems;
 
 namespace Content.Shared._DV.Pager;
 
-public sealed class PageSenderSystem : EntitySystem
+public sealed partial class PageSenderSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] private SharedDeviceNetworkSystem _deviceNetwork = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<PageSenderComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedDeviceNetworkSystem)]);
-        SubscribeLocalEvent<PageSenderComponent, DeviceNetworkPacketEvent>(OnDeviceNetworkPacket);
     }
 
     private void OnMapInit(Entity<PageSenderComponent> ent, ref MapInitEvent args)
@@ -22,6 +21,7 @@ public sealed class PageSenderSystem : EntitySystem
         AutoLink(ent, null);
     }
 
+    [SubscribeLocalEvent]
     private void OnDeviceNetworkPacket(Entity<PageSenderComponent> ent, ref DeviceNetworkPacketEvent args)
     {
         if (!args.Data.TryGetValue(DeviceNetworkConstants.Command, out string? command) ||

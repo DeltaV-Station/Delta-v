@@ -11,23 +11,16 @@ using Content.Shared.Weapons.Ranged.Systems;
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class DamageOnShootSystem : EntitySystem
+public sealed partial class DamageOnShootSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DamageOnShootComponent, GunShotEvent>(OnGunShot);
-    }
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private SharedAudioSystem _audioSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private InventorySystem _inventorySystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
 
     /// <summary>
     /// Damages the user that fires this weapon. If the user does not have
@@ -35,6 +28,7 @@ public sealed class DamageOnShootSystem : EntitySystem
     /// </summary>
     /// <param name="entity">The entity being interacted with</param>
     /// <param name="args">Contains the user that interacted with the entity</param>
+    [SubscribeLocalEvent]
     private void OnGunShot(Entity<DamageOnShootComponent> entity, ref GunShotEvent args)
     {
         // Stop the interaction if the user attempts to interact with the object before the timer is finished
@@ -74,7 +68,7 @@ public sealed class DamageOnShootSystem : EntitySystem
             _audioSystem.PlayPredicted(entity.Comp.DamageSound, entity, args.User);
 
             if (entity.Comp.PopupText != null)
-                _popupSystem.PopupClient(Loc.GetString(entity.Comp.PopupText), args.User, args.User);
+                _popupSystem.PopupEntity(Loc.GetString(entity.Comp.PopupText), args.User, args.User);
 
             // Attempt to paralyze the user after they have taken damage
             if (_random.Prob(entity.Comp.StunChance))

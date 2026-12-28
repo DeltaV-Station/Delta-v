@@ -1,0 +1,8 @@
+# Same orientation as the upstream ConeSingle mask, the cosmic glow is just wider
+- type: lightMask
+  id: ConeCosmic
+  maskPath: /Textures/_DV/CosmicCult/LightMasks/cosmic.png
+  lightCones:
+  - direction: 0
+    innerWidth: 45
+    outerWidth: 90

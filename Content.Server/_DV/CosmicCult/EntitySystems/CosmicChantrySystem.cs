@@ -15,32 +15,25 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicChantrySystem : EntitySystem
+public sealed partial class CosmicChantrySystem : EntitySystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly ServerGlobalSoundSystem _sound = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private ChatSystem _chatSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private ServerGlobalSoundSystem _sound = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedRoleSystem _role = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
 
     /// <summary>
     /// Mind role to add to colossi.
     /// </summary>
     public static readonly EntProtoId MindRole = "MindRoleCosmicColossus";
     private readonly SoundSpecifier _briefingSound = new SoundPathSpecifier("/Audio/_DV/CosmicCult/antag_cosmic_AI_briefing.ogg");
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicChantryComponent, ComponentInit>(OnChantryStarted);
-        SubscribeLocalEvent<CosmicChantryComponent, ComponentShutdown>(OnChantryDestroyed);
-    }
 
     public override void Update(float frameTime)
     {
@@ -73,6 +66,7 @@ public sealed class CosmicChantrySystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnChantryStarted(Entity<CosmicChantryComponent> ent, ref ComponentInit args)
     {
         var indicatedLocation = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString((ent, Transform(ent))));
@@ -91,6 +85,7 @@ public sealed class CosmicChantrySystem : EntitySystem
             mind.PreventGhosting = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnChantryDestroyed(Entity<CosmicChantryComponent> ent, ref ComponentShutdown args)
     {
         var comp = ent.Comp;

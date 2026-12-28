@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using Content.Shared.Humanoid;
 using Content.Shared.Alert;
 using Robust.Server.GameObjects;
@@ -26,18 +25,18 @@ using Robust.Shared.Random; // Delta V - Remove various comps related to breathi
 
 namespace Content.Server._Starlight;
 
-public sealed class ShadekinSystem : EntitySystem
+public sealed partial class ShadekinSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
-    [Dependency] private readonly SharedFlashSystem _flashSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private ContainerSystem _container = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private SharedFlashSystem _flashSystem = default!;
 
     /// <summary>
     /// How far around a shadekin we look for lights. A light can only matter if its own Radius reaches us,
@@ -46,14 +45,6 @@ public sealed class ShadekinSystem : EntitySystem
     /// so don't leave it bigger than it needs to be.
     /// </summary>
     private const float MaxLightRange = 20f;
-
-    private readonly record struct LightCone(float Direction, float InnerWidth, float OuterWidth);
-
-    private static readonly FrozenDictionary<string, LightCone[]> LightMasks = new Dictionary<string, LightCone[]>
-    {
-        ["/Textures/Effects/LightMasks/cone.png"] = [new(0, 30, 60)],
-        ["/Textures/Effects/LightMasks/double_cone.png"] = [new(0, 30, 60), new(180, 30, 60)],
-    }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>
     /// Reused between calls so we don't allocate a fresh HashSet per shadekin per update.
@@ -64,13 +55,11 @@ public sealed class ShadekinSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<ShadekinComponent, ComponentStartup>(OnInit);
-        SubscribeLocalEvent<ShadekinComponent, EyeColorInitEvent>(OnEyeColorChange);
-        SubscribeLocalEvent<ShadekinComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeedModifiers);
         SubscribeLocalEvent<ShadekinComponent, AfterFlashedEvent>(OnShadekinFlashed); // Delta V - Prevent Chain Flashing
         SubscribeLocalEvent<ShadekinComponent, FlashDurationMultiplierEvent>(GetFlashModifier); // Delta V - Flash Modifier to Shadekin
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, ShadekinComponent component, ComponentStartup args)
     {
         // Spread shadekin across the cooldown window instead of all of them hitting the same tick
@@ -83,6 +72,7 @@ public sealed class ShadekinSystem : EntitySystem
         RemComp<AffectedByCPRComponent>(uid); // No lungs = no CPR
     }
 
+    [SubscribeLocalEvent]
     private void OnEyeColorChange(EntityUid uid, ShadekinComponent component, EyeColorInitEvent args)
     {
         if (!TryComp<HumanoidProfileComponent>(uid, out var humanoid))
@@ -142,7 +132,7 @@ public sealed class ShadekinSystem : EntitySystem
             var attenuation = 1f - ratio * ratio;
             var energy = comp.Energy * attenuation * attenuation;
 
-            if (comp.MaskPath is { } maskPath && LightMasks.TryGetValue(maskPath, out var cones))
+            if (ProtoMan.TryIndex(comp.LightMask, out var mask))
             {
                 var maskPos = originPos + lightRot.RotateVec(comp.Offset);
                 var angleToTarget = (-lightRot).RotateVec(targetPos - maskPos).ToWorldAngle();
@@ -151,7 +141,7 @@ public sealed class ShadekinSystem : EntitySystem
                 if (_transform.ContainsEntity(light.Owner, uid))
                     angleToTarget = Angle.Zero;
 
-                energy = GetMaskedEnergy(cones, angleToTarget, energy);
+                energy = GetMaskedEnergy(mask.LightCones, angleToTarget, energy);
             }
 
             if (energy <= 0f)
@@ -170,22 +160,24 @@ public sealed class ShadekinSystem : EntitySystem
         return illumination;
     }
 
-    private static float GetMaskedEnergy(LightCone[] cones, Angle angleToTarget, float energy)
+    private static float GetMaskedEnergy(List<LightConeData> cones, Angle angleToTarget, float energy)
     {
         var best = 0f;
         var degrees = angleToTarget.Degrees;
 
         foreach (var cone in cones)
         {
-            var diff = degrees - cone.Direction;
+            var innerWidth = (float) cone.InnerWidth.Degrees;
+            var outerWidth = (float) cone.OuterWidth.Degrees;
+            var diff = degrees - cone.Direction.Degrees;
 
-            if (diff > cone.OuterWidth)
+            if (diff > outerWidth)
                 continue;
 
             float coneLight;
-            if (diff > cone.InnerWidth && diff < cone.OuterWidth)
+            if (diff > innerWidth && diff < outerWidth)
             {
-                var angleAttenuation = (float)Math.Min(Math.Max(cone.OuterWidth - angleToTarget.Theta, 0f), cone.InnerWidth) / cone.OuterWidth;
+                var angleAttenuation = (float)Math.Min(Math.Max(outerWidth - angleToTarget.Theta, 0f), innerWidth) / outerWidth;
                 coneLight = energy * angleAttenuation;
             }
             else
@@ -247,6 +239,7 @@ public sealed class ShadekinSystem : EntitySystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshMovementSpeedModifiers(EntityUid uid, ShadekinComponent component, RefreshMovementSpeedModifiersEvent args)
     {
         if (component.CurrentState == ShadekinState.Low || component.CurrentState == ShadekinState.Annoying ||

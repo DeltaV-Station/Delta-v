@@ -7,21 +7,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._DV.Forensics;
 
-public sealed class DVItemSlotVisualsSystem : EntitySystem
+public sealed partial class DVItemSlotVisualsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
 
     private static readonly ResPath TextureRoot = new("/Textures");
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVItemSlotVisualsComponent, EntInsertedIntoContainerMessage>(OnInsertedIntoContainer);
-        SubscribeLocalEvent<DVItemSlotVisualsComponent, EntRemovedFromContainerMessage>(OnRemovedFromContainer);
-    }
 
     private void RefreshVisuals(Entity<DVItemSlotVisualsComponent> ent)
     {
@@ -55,6 +47,7 @@ public sealed class DVItemSlotVisualsSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInsertedIntoContainer(Entity<DVItemSlotVisualsComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot)
@@ -63,6 +56,7 @@ public sealed class DVItemSlotVisualsSystem : EntitySystem
         RefreshVisuals(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemovedFromContainer(Entity<DVItemSlotVisualsComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot)

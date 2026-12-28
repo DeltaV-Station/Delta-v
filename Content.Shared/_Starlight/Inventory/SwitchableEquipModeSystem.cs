@@ -10,28 +10,20 @@ using Content.Shared.Inventory.Events;
 
 namespace Content.Shared._Starlight.Inventory;
 
-public sealed class SwitchableEquipModeSystem : EntitySystem
+public sealed partial class SwitchableEquipModeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private readonly Dictionary<EquipMode, string> _equipModeLocaleMapping = new() {
         { EquipMode.Remove, "equipmode-mode-remove" },
         { EquipMode.Open,   "equipmode-mode-open"   }
     };
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SwitchableEquipModeComponent, InventoryUseSlotEvent>(OnInventoryUseSlot);
-        SubscribeLocalEvent<SwitchableEquipModeComponent, GetVerbsEvent<ActivationVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<SwitchableEquipModeComponent, GotUnequippedEvent>(OnUnequipped);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInventoryUseSlot(EntityUid uid, SwitchableEquipModeComponent switchModeComp, ref InventoryUseSlotEvent args)
     {
         if (!TryComp<StorageComponent>(uid, out var storageComp)) return;
@@ -52,6 +44,7 @@ public sealed class SwitchableEquipModeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVerbs(EntityUid uid, SwitchableEquipModeComponent switchModeComp, ref GetVerbsEvent<ActivationVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess) return;
@@ -98,5 +91,6 @@ public sealed class SwitchableEquipModeSystem : EntitySystem
         };
     }
 
+    [SubscribeLocalEvent]
     private void OnUnequipped(Entity<SwitchableEquipModeComponent> ent, ref GotUnequippedEvent _) => ent.Comp.Mode = EquipMode.Remove; // revert to default behaviour
 }

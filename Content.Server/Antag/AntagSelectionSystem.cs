@@ -26,6 +26,7 @@ using Content.Shared.GameTicking.Components;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
 using Content.Shared.Whitelist;
+using JetBrains.Annotations;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Server.Player;
@@ -55,22 +56,22 @@ namespace Content.Server.Antag;
 /// </remarks>
 public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelectionComponent>
 {
-    [Dependency] private readonly IBanManager _ban = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IServerPreferencesManager _pref = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ArrivalsSystem _arrivals = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly FollowerSystem _follower = default!;
-    [Dependency] private readonly GhostRoleSystem _ghostRole = default!;
-    [Dependency] private readonly JobSystem _jobs = default!;
-    [Dependency] private readonly LoadoutSystem _loadout = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly PlayTimeTrackingSystem _playTime = default!;
-    [Dependency] private readonly RoleSystem _role = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private IBanManager _ban = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IServerPreferencesManager _pref = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private ArrivalsSystem _arrivals = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private FollowerSystem _follower = default!;
+    [Dependency] private GhostRoleSystem _ghostRole = default!;
+    [Dependency] private JobSystem _jobs = default!;
+    [Dependency] private LoadoutSystem _loadout = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private PlayTimeTrackingSystem _playTime = default!;
+    [Dependency] private RoleSystem _role = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     // arbitrary random number to give late joining some mild interest.
     public const float LateJoinRandomChance = 0.5f;
@@ -128,6 +129,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (component.PreSelectionsComplete)
         {
             AssignPreSelectedSessions((uid, component));
+            RefillAntags((uid, component)); // DeltaV - Replace pre-selected antags that dropped out before the rule started
             return;
         }
 
@@ -148,7 +150,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (ent.Comp.Rule is not { } rule || ent.Comp.Definition is not { } proto)
             return;
 
-        if (!Proto.Resolve(proto, out var def))
+        if (!ProtoMan.Resolve(proto, out var def))
             return;
 
         if (!Exists(rule) || !RuleQuery.TryComp(rule, out var select))
@@ -264,9 +266,11 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
             foreach (var antag in comp.Antags)
             {
-                if (!comp.PreSelectedSessions.TryGetValue(antag, out var session))
-                    break;
-                session.Remove(args.Player);
+                // BEGIN DeltaV - Log the removal
+                if (!comp.PreSelectedSessions.TryGetValue(antag, out var session) || !session.Contains(args.Player))
+                    continue;
+                DeSelectSession((uid, comp), antag, args.Player, session);
+                // END DeltaV
             }
         }
     }
@@ -304,7 +308,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
         foreach (var antag in gameRule.Comp.Antags)
         {
-            if (!Proto.Resolve(antag.Proto, out var proto))
+            if (!ProtoMan.Resolve(antag.Proto, out var proto))
                 continue;
 
             // We do it this way in case our resolve fails.
@@ -323,7 +327,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         // This is how the system worked when I got here, and I decided not to change it to avoid fucking with team antag balance
         foreach (var antag in gameRule.Comp.Antags)
         {
-            if (!Proto.Resolve(antag.Proto, out var definition))
+            if (!ProtoMan.Resolve(antag.Proto, out var definition))
                 continue;
 
             // We do it this way in case our resolve fails.
@@ -463,7 +467,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
                     $"Antag prototype {antag.Definition.ID} was set to not pre-select, but it also had no ghost spawner to spawn.");
                 continue;
             }
-            
+
             if (!PrefsContain(prefs, antag.Definition.PrefRoles))
                 continue;
 
@@ -739,7 +743,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         foreach (var (proto, set) in gameRule.Comp.PreSelectedSessions)
         {
             // How did we even get here?
-            if (!Proto.Resolve(proto, out var def))
+            if (!ProtoMan.Resolve(proto, out var def))
                 continue;
 
             foreach (var session in set)
@@ -759,6 +763,41 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
 
         gameRule.Comp.AssignmentHandled = true;
     }
+
+    // BEGIN DeltaV - Replace pre-selected antags that dropped out before the rule started
+    /// <summary>
+    /// Fills the antag slots of a delayed rule that its pre-selected players couldn't take.
+    /// Players can drop out between roundstart pre-selection and the rule starting, by getting no job and going back
+    /// to the lobby, or by failing the checks in <see cref="AssignPreSelectedSessions"/>.
+    /// The old antag selection system topped these up when the rule started, this brings that back.
+    /// Antags with a ghost role spawner are skipped, since their open slots already got spawners.
+    /// </summary>
+    private void RefillAntags(Entity<AntagSelectionComponent> gameRule)
+    {
+        var players = GetActivePlayers().ToArray();
+        var runningCount = 0;
+        var missing = new List<AntagCount>();
+        foreach (var selector in gameRule.Comp.Antags)
+        {
+            if (!ProtoMan.Resolve(selector.Proto, out var def))
+                continue;
+
+            // Every selector is counted, even skipped ones, so the running count stays right for the next ones.
+            var count = GetTargetAntagCount(selector, players.Length, ref runningCount) - GetAssignedAntagCount(gameRule, def.ID);
+            if (count <= 0 || !def.PickPlayer || def.SpawnerPrototype != null)
+                continue;
+
+            Log.Debug($"Refilling {count} {def.ID} slots for {ToPrettyString(gameRule)}");
+            missing.Add((def, count));
+        }
+
+        var pool = GetWeightedPlayerPool(players);
+        while (missing.Count > 0 && RobustRandom.TryPickAndTake(pool, out var session))
+        {
+            AssignAntag(gameRule, session, ref missing);
+        }
+    }
+    // END DeltaV
 
     /// <summary>
     /// Raises an event to the gamerule to check all valid possible spawning points for this rule.
@@ -796,7 +835,7 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             $"Game rule {ToPrettyString(gameRule)}, failed to pre-assign {player.Name} to antag {prototype.ID}");
 
         // The following is where we apply components, equipment, and other changes to our antagonist entity.
-        EntityManager.AddComponents(antag, prototype.Components);
+        AssignAntagComponents(antag, prototype);
 
         // Equip the entity's RoleLoadout and LoadoutGroup
         List<ProtoId<StartingGearPrototype>> gear = new();

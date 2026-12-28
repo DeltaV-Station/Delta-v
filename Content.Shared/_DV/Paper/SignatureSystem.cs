@@ -11,13 +11,13 @@ using Content.Shared._Goobstation.Paper;
 
 namespace Content.Shared._DV.Paper;
 
-public sealed class SignatureSystem : EntitySystem
+public sealed partial class SignatureSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private PaperSystem _paper = default!;
+    [Dependency] private TagSystem _tag = default!;
 
     public static readonly ProtoId<TagPrototype> WriteTag = "Write";
 
@@ -26,9 +26,9 @@ public sealed class SignatureSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<PaperComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAltVerbs(Entity<PaperComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
@@ -92,7 +92,7 @@ public sealed class SignatureSystem : EntitySystem
             _popup.PopupEntity(signedOtherMessage, signer, Filter.PvsExcept(signer, entityManager: EntityManager), true);
 
             var signedSelfMessage = Loc.GetString("paper-signed-self", ("target", paper.Owner));
-            _popup.PopupClient(signedSelfMessage, signer, signer);
+            _popup.PopupEntity(signedSelfMessage, signer, signer);
         }
 
         _audio.PlayPredicted(comp.Sound, signer, signer);

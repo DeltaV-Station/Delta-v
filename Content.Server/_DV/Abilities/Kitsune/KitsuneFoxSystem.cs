@@ -6,17 +6,11 @@ using Content.Shared.Stunnable;
 
 namespace Content.Server._DV.Abilities.Kitsune;
 
-public sealed class KitsuneFoxSystem : EntitySystem
+public sealed partial class KitsuneFoxSystem : EntitySystem
 {
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
+    [Dependency] private PolymorphSystem _polymorph = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<KitsuneFoxComponent, StunnedEvent>(OnStunned);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStunned(Entity<KitsuneFoxComponent> ent, ref StunnedEvent args)
     {
         if (!HasComp<PolymorphedEntityComponent>(ent))

@@ -14,11 +14,12 @@
   description: Dispel summoned entities such as familiars or forcewalls.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: dispel
     useDelay: 45
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: dispel
   - type: TargetAction
     range: 6
     checkCanAccess: false
@@ -33,10 +34,11 @@
   description: Put targets in a small area to sleep.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: mass_sleep
     useDelay: 60
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: mass_sleep
   - type: InstantAction
     event: !type:MassSleepPowerActionEvent
 
@@ -47,11 +49,12 @@
   description: Swap minds with the target. Either can change back after 20 seconds.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: mind_swap
     useDelay: 240
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: mind_swap
   - type: TargetAction
     checkCanAccess: false
     range: 8
@@ -66,11 +69,12 @@
   description: Return to your original body.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: mind_swap_return
     useDelay: 20
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: mind_swap_return
   - type: InstantAction
     event: !type:MindSwappedReturnPowerActionEvent
 
@@ -81,11 +85,12 @@
   description: Shocks the target and leaves them stunned and stuttering.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: noospheric_zap
     useDelay: 100
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: noospheric_zap
   - type: TargetAction
     range: 5
   - type: EntityTargetAction
@@ -98,10 +103,11 @@
   description: Light a flammable target on fire.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: pyrokinesis
     useDelay: 50
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: pyrokinesis
   - type: TargetAction
     range: 6
     checkCanAccess: false
@@ -115,11 +121,12 @@
   description: Send a mental pulse through a specified area to see if there are any psychics.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: metapsionic
     useDelay: 45
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: metapsionic
   - type: TargetAction
     checkCanAccess: false
     range: -1 # You can cast it anywhere on your screen.
@@ -133,11 +140,12 @@
   description: Unleash a powerful psionic eruption destroying you and everything around you.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: eruption
     useDelay: 45
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: eruption
   - type: InstantAction
     event: !type:PsionicEruptionPowerActionEvent
 
@@ -148,11 +156,12 @@
   description: Push your natural metabolism to the limit to power your body's regenerative capability.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: regeneration
     useDelay: 120
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: regeneration
   - type: InstantAction
     event: !type:PsionicRegenerationPowerActionEvent
 
@@ -163,11 +172,12 @@
   description: Create a telegnostic projection to remotely observe things.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: telegnosis
     useDelay: 150
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: telegnosis
   - type: InstantAction
     event: !type:TelegnosisPowerActionEvent
 
@@ -178,11 +188,12 @@
   description: Render yourself invisible to any entity that could potentially be psychic. Borgs, animals, and so on are not affected.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: invisibility
     useDelay: 120
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: invisibility
   - type: InstantAction
     event: !type:PsionicInvisibilityPowerActionEvent
 
@@ -193,12 +204,13 @@
   description: See into the future to get a hint about the next random event.
   components:
   - type: Action
-    icon:
-      sprite: _DV/Interface/Actions/actions_psionics.rsi
-      state: precognition
     useDelay: 240
     checkCanInteract: false
     checkConsciousness: false
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_psionics.rsi
+    layers:
+    - state: precognition
   - type: InstantAction
     event: !type:PrecognitionPowerActionEvent
 
@@ -209,7 +221,10 @@
   description: Emit a blood-curdling scream that shatters all lights in the area.
   components:
   - type: Action
-    icon: { sprite: _DV/Actions/shatterlights.rsi, state: shatter-lights }
     useDelay: 60
+  - type: Sprite
+    sprite: _DV/Actions/shatterlights.rsi
+    layers:
+    - state: shatter-lights
   - type: InstantAction
     event: !type:PsychokineticScreamPowerActionEvent

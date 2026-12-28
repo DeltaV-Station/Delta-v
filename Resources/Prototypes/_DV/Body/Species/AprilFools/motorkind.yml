@@ -144,7 +144,6 @@
 #        sprite: _DV/Mobs/Species/Motorkind/burn_damage.rsi
 #        color: "#888888"
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: SheetSteel10
       amount: 1
@@ -209,10 +208,7 @@
       types:
         Asphyxiation: -1.0
   - type: Vocal
-    sounds:
-      Male: MaleMotorkind
-      Female: FemaleMotorkind
-      Unsexed: MaleMotorkind
+    emoteSounds: MaleMotorkind
   - type: Speech
     speechSounds: Alto
   - type: EncryptionKeyHolder
@@ -371,7 +367,7 @@
 
 - type: entity
   abstract: true
-  parent: OrganBase
+  parent: [ OrganBase, OrganBaseChildExternal ]
   id: OrganBaseInvisibleHand
   name: invisible hand
   components:

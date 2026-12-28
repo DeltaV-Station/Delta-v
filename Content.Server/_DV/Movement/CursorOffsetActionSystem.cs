@@ -5,16 +5,9 @@ using Content.Shared.Movement.Systems;
 
 namespace Content.Server._DV.Movement;
 
-public sealed class CursorOffsetActionSystem : SharedCursorOffsetActionSystem
+public sealed partial class CursorOffsetActionSystem : SharedCursorOffsetActionSystem
 {
-    [Dependency] private readonly SharedContentEyeSystem _eye = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CursorOffsetActionComponent, GetEyePvsScaleEvent>(OnGetEyePvsScale);
-    }
+    [Dependency] private SharedContentEyeSystem _eye = default!;
 
     protected override void OnAction(Entity<CursorOffsetActionComponent> ent, ref CursorOffsetActionEvent args)
     {
@@ -23,6 +16,7 @@ public sealed class CursorOffsetActionSystem : SharedCursorOffsetActionSystem
         _eye.UpdatePvsScale(args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetEyePvsScale(Entity<CursorOffsetActionComponent> entity,
         ref GetEyePvsScaleEvent args)
     {

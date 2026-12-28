@@ -23,21 +23,18 @@ namespace Content.Shared._Floof.OfferItem;
 
 public abstract partial class SharedOfferItemSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly CarryingSystem _carrying = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private AlertsSystem _alertsSystem = default!;
+    [Dependency] private CarryingSystem _carrying = default!;
+    [Dependency] private PullingSystem _pulling = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<OfferItemComponent, AcceptOfferAlertEvent>(OnAcceptOffer);
         SubscribeLocalEvent<OfferItemComponent, InteractUsingEvent>(OnInteractWithReceiver, before: [typeof(IngestionSystem)]);
-        SubscribeLocalEvent<OfferableVirtualItemComponent, BeforeRangedInteractEvent>(OnRangedInteractWithReceiver);
-        SubscribeLocalEvent<OfferItemComponent, MoveEvent>(OnMove);
 
         SubscribeLocalEvent<BeingCarriedComponent, ItemTransferredEvent>(OnCarryTransfer);
         SubscribeLocalEvent<PullableComponent, ItemTransferredEvent>(OnPulledTransfer);
@@ -76,6 +73,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
     }
 
     #region Events
+    [SubscribeLocalEvent]
     private void OnAcceptOffer(Entity<OfferItemComponent> ent, ref AcceptOfferAlertEvent args)
     {
         Receive((ent, ent.Comp));
@@ -92,6 +90,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         args.Handled = CreateOffer(receiver, (args.User, offererComponent));
     }
 
+    [SubscribeLocalEvent]
     private void OnRangedInteractWithReceiver(Entity<OfferableVirtualItemComponent> virtItem, ref BeforeRangedInteractEvent args)
     {
         // If the entity being offered is a virtual item, InteractUsing will not be raised
@@ -127,6 +126,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         args.Handled = CreateOffer((receiver.Value, receiverComponent), (offerer, offererComponent));
     }
 
+    [SubscribeLocalEvent]
     private void OnMove(EntityUid uid, OfferItemComponent component, MoveEvent args)
     {
         if (_net.IsClient) // Client often mispredicts movement, we cant trust it here
@@ -195,7 +195,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
             return false;
 
         // Sender popup (client-side only)
-        _popup.PopupClient(
+        _popup.PopupEntity(
             Loc.GetString("offer-item-try-give",
                 ("item", Identity.Entity(offererComponent.GetRealEntity(EntityManager), EntityManager)),
                 ("target", Identity.Entity(receiver, EntityManager))),
@@ -297,7 +297,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         // Normally this method is called right after a transfer is done, but this part can be called from SetInOfferMode when the player presses F again to cancel an ongoing offer
         if (offererComp.Item != null)
         {
-            _popup.PopupClient(
+            _popup.PopupEntity(
                 Loc.GetString("offer-item-no-give",
                     ("item", Identity.Entity(offererComp.GetRealEntity(EntityManager), EntityManager)), // Floof - resolve virtual items
                     ("target", Identity.Entity(receiver, EntityManager))),
