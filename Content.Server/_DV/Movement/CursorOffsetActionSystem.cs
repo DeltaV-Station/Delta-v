@@ -9,13 +9,6 @@ public sealed partial class CursorOffsetActionSystem : SharedCursorOffsetActionS
 {
     [Dependency] private SharedContentEyeSystem _eye = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CursorOffsetActionComponent, GetEyePvsScaleEvent>(OnGetEyePvsScale);
-    }
-
     protected override void OnAction(Entity<CursorOffsetActionComponent> ent, ref CursorOffsetActionEvent args)
     {
         base.OnAction(ent, ref args);
@@ -23,6 +16,7 @@ public sealed partial class CursorOffsetActionSystem : SharedCursorOffsetActionS
         _eye.UpdatePvsScale(args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetEyePvsScale(Entity<CursorOffsetActionComponent> entity,
         ref GetEyePvsScaleEvent args)
     {

@@ -3,10 +3,11 @@ using Content.Server.Power.EntitySystems;
 using Content.Server.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Station.Components;
-using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Audio;
 using Content.Server._DV.StationEvents.Components;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.StationEvents.Events;
 
@@ -14,6 +15,8 @@ public sealed partial class EpsilonEventRule : StationEventSystem<EpsilonEventRu
 {
     [Dependency] private ApcSystem _apcSystem = default!;
     [Dependency] private AlertLevelSystem _alertLevelSystem = default!;
+
+    private static readonly ProtoId<AlertLevelPrototype> EpsilonAlertLevel = "Epsilon";
     [Dependency] private ServerGlobalSoundSystem _sound = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
@@ -68,6 +71,6 @@ public sealed partial class EpsilonEventRule : StationEventSystem<EpsilonEventRu
         if (!HasComp<AlertLevelComponent>(component.AffectedStation))
             return;
 
-        _alertLevelSystem.SetLevel(component.AffectedStation, "epsilon", true, true, true);
+        _alertLevelSystem.SetLevel(component.AffectedStation, EpsilonAlertLevel, true, true, true);
     }
 }

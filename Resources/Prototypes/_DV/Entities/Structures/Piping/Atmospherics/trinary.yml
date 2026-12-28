@@ -9,9 +9,13 @@
     startOnMapInit: true
 
 - type: entity
-  parent: [GasMixerFlipped, GasMixerEnabled]
+  parent: GasMixerFlipped # Not also GasMixerEnabled, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasMixerEnabledFlipped
   suffix: Enabled, Flipped
+  components:
+  - type: GasMixer
+    targetPressure: 310
+    startOnMapInit: true
 
 # Gas Filters
 - type: entity
@@ -23,9 +27,12 @@
     startOnMapInit: true
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabled]
+  parent: GasFilterFlipped # Not also GasFilterEnabled, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledFlipped
   suffix: Enabled, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
 
 # Oxygen
 - type: entity
@@ -37,9 +44,13 @@
     filteredGas: Oxygen
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledOxygen]
+  parent: GasFilterFlipped # Not also GasFilterEnabledOxygen, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledOxygenFlipped
   suffix: Enabled, Oxygen, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: Oxygen
 
 # Nitrogen
 - type: entity
@@ -51,9 +62,13 @@
     filteredGas: Nitrogen
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledNitrogen]
+  parent: GasFilterFlipped # Not also GasFilterEnabledNitrogen, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledNitrogenFlipped
   suffix: Enabled, Nitrogen, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: Nitrogen
 
 # Plasma
 - type: entity
@@ -65,9 +80,13 @@
     filteredGas: Plasma
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledPlasma]
+  parent: GasFilterFlipped # Not also GasFilterEnabledPlasma, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledPlasmaFlipped
   suffix: Enabled, Plasma, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: Plasma
 
 # Carbon Dioxide
 - type: entity
@@ -79,9 +98,13 @@
     filteredGas: CarbonDioxide
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledCarbonDioxide]
+  parent: GasFilterFlipped # Not also GasFilterEnabledCarbonDioxide, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledCarbonDioxideFlipped
   suffix: Enabled, CarbonDioxide, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: CarbonDioxide
 
 # Tritium
 - type: entity
@@ -93,9 +116,13 @@
     filteredGas: Tritium
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledTritium]
+  parent: GasFilterFlipped # Not also GasFilterEnabledTritium, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledTritiumFlipped
   suffix: Enabled, Tritium, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: Tritium
 
 # Water Vapor
 - type: entity
@@ -107,9 +134,13 @@
     filteredGas: WaterVapor
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledWaterVapor]
+  parent: GasFilterFlipped # Not also GasFilterEnabledWaterVapor, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledWaterVaporFlipped
   suffix: Enabled, Water Vapor, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: WaterVapor
 
 # Miasma
 - type: entity
@@ -121,9 +152,13 @@
     filteredGas: Ammonia
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledMiasma]
+  parent: GasFilterFlipped # Not also GasFilterEnabledMiasma, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledMiasmaFlipped
   suffix: Enabled, Miasma, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: Ammonia
 
 # Nitrous Oxide
 - type: entity
@@ -135,9 +170,13 @@
     filteredGas: NitrousOxide
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledNitrousOxide]
+  parent: GasFilterFlipped # Not also GasFilterEnabledNitrousOxide, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledNitrousOxideFlipped
   suffix: Enabled, Nitrous Oxide, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: NitrousOxide
 
 # Frezon
 - type: entity
@@ -149,6 +188,10 @@
     filteredGas: Frezon
 
 - type: entity
-  parent: [GasFilterFlipped, GasFilterEnabledFrezon]
+  parent: GasFilterFlipped # Not also GasFilterEnabledFrezon, both lead to GasPipeSansLayers and its threshold would push-inherit twice (#44644)
   id: GasFilterEnabledFrezonFlipped
   suffix: Enabled, Frezon, Flipped
+  components:
+  - type: GasFilter
+    startOnMapInit: true
+    filteredGas: Frezon

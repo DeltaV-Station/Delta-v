@@ -8,13 +8,8 @@ namespace Content.Server.Emoting;
 
 public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<AnimatedEmotesComponent, EmoteEvent>(OnEmote);
-    }
-
+    [SubscribeLocalEvent]
     private void OnEmote(EntityUid uid, AnimatedEmotesComponent component, ref EmoteEvent args)
     {
         PlayEmoteAnimation(uid, component, args.Emote.ID);

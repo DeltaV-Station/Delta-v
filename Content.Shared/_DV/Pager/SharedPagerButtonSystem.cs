@@ -9,13 +9,6 @@ public abstract partial class SharedPagerButtonSystem : EntitySystem
     [Dependency] private PageSenderSystem _pageSender = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PagerButtonComponent, ActivateInWorldEvent>(OnActivated);
-    }
-
     protected virtual string Location(Entity<PagerButtonComponent> ent)
     {
         return string.Empty;
@@ -25,6 +18,7 @@ public abstract partial class SharedPagerButtonSystem : EntitySystem
     {
     }
 
+    [SubscribeLocalEvent]
     private void OnActivated(Entity<PagerButtonComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled || !args.Complex)

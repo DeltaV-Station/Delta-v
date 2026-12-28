@@ -4,7 +4,7 @@
   suffix: convermol
   components:
   - type: Label
-    currentLabel: syringe-convermol # DeltaV - Label localisation
+    localizedLabel: syringe-convermol
   - type: Solution
     solution:
       reagents:
@@ -17,7 +17,7 @@
   suffix: revivopine
   components:
   - type: Label
-    currentLabel: syringe-revivopine # DeltaV - Label localisation
+    localizedLabel: syringe-revivopine
   - type: Solution
     solution:
       reagents:
@@ -35,7 +35,7 @@
   - type: Sprite
     state: pill3
   - type: Label
-    currentLabel: pill-granibitulari-20u # DeltaV - Label localisation
+    localizedLabel: pill-granibitulari-20u
   - type: Solution
     solution:
       reagents:
@@ -49,7 +49,7 @@
   suffix: Granibitulari 15u
   components:
   - type: Label
-    currentLabel: pill-granibitulari-15u  # DeltaV - Label localisation
+    localizedLabel: pill-granibitulari-15u
   - type: EntityTableContainerFill
     containers:
       storagebase:

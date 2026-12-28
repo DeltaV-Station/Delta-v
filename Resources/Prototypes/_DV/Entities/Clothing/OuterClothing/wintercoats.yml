@@ -155,7 +155,7 @@
     sprite: _DV/Clothing/OuterClothing/WinterCoats/mimelongcoat.rsi
 
 - type: entity
-  parent: [ClothingOuterArmorCaptainCarapace, BaseCommandContraband]
+  parent: [ClothingOuterArmorCaptainCarapace, BaseCommandContraband, TemperatureProtection]
   id: ClothingOuterWinterCapArmored
   name: captain's armored winter coat
   description: A sturdy, utilitarian winter coat with a built-in carapace designed to protect a captain from any station-bound threats and hypothermic events.
@@ -164,9 +164,6 @@
     sprite: _DV/Clothing/OuterClothing/WinterCoats/cap_armored_winter_coat.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/WinterCoats/cap_armored_winter_coat.rsi
-  - type: TemperatureProtection # Doesn't inherit ClothingOuterWinterCoat because we don't want pockets on this
-    heatingCoefficient: 1.1
-    coolingCoefficient: 0.1
 
 - type: entity
   parent: ClothingOuterWinterCoatLong

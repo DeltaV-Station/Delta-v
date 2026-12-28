@@ -15,9 +15,9 @@ public sealed partial class PsionicSystem
 
     public void InitializeItems()
     {
-        SubscribeLocalEvent<PsionicallyInsulativeComponent, InventoryRelayedEvent<NoosphericFryEvent>>(OnFry);
     }
 
+    [SubscribeLocalEvent]
     private void OnFry(Entity<PsionicallyInsulativeComponent> gear, ref InventoryRelayedEvent<NoosphericFryEvent> args)
     {
         if (gear.Comp.CanBeFried)

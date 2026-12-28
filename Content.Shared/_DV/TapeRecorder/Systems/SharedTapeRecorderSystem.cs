@@ -43,18 +43,9 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TapeRecorderComponent, ItemSlotEjectAttemptEvent>(OnCassetteRemoveAttempt);
-        SubscribeLocalEvent<TapeRecorderComponent, EntRemovedFromContainerMessage>(OnCassetteRemoved);
-        SubscribeLocalEvent<TapeRecorderComponent, EntInsertedIntoContainerMessage>(OnCassetteInserted);
         SubscribeLocalEvent<TapeRecorderComponent, ExaminedEvent>(OnRecorderExamined);
-        SubscribeLocalEvent<TapeRecorderComponent, ChangeModeTapeRecorderMessage>(OnChangeModeMessage);
-        SubscribeLocalEvent<TapeRecorderComponent, AfterActivatableUIOpenEvent>(OnUIOpened);
-        SubscribeLocalEvent<TapeRecorderComponent, SignalReceivedEvent>(OnSignalReceived);
 
         SubscribeLocalEvent<TapeCassetteComponent, ExaminedEvent>(OnTapeExamined);
-        SubscribeLocalEvent<TapeCassetteComponent, DamageChangedEvent>(OnDamagedChanged);
-        SubscribeLocalEvent<TapeCassetteComponent, InteractUsingEvent>(OnInteractingWithCassette);
-        SubscribeLocalEvent<TapeCassetteComponent, TapeCassetteRepairDoAfterEvent>(OnTapeCassetteRepair);
     }
 
     /// <summary>
@@ -90,6 +81,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUIOpened(Entity<TapeRecorderComponent> ent, ref AfterActivatableUIOpenEvent args)
     {
         UpdateUI(ent);
@@ -98,6 +90,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
     /// <summary>
     /// UI message when choosing between recorder modes
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnChangeModeMessage(Entity<TapeRecorderComponent> ent, ref ChangeModeTapeRecorderMessage args)
     {
         SetMode(ent, args.Mode);
@@ -186,6 +179,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
     /// <summary>
     /// Start repairing a damaged tape when using a screwdriver or pen on it
     /// </summary>
+    [SubscribeLocalEvent]
     protected void OnInteractingWithCassette(Entity<TapeCassetteComponent> ent, ref InteractUsingEvent args)
     {
         //Is the tape damaged?
@@ -206,6 +200,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
     /// <summary>
     /// Repair a damaged tape
     /// </summary>
+    [SubscribeLocalEvent]
     protected void OnTapeCassetteRepair(Entity<TapeCassetteComponent> ent, ref TapeCassetteRepairDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled || args.Args.Target == null)
@@ -223,6 +218,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
     /// <summary>
     /// When the cassette has been damaged, corrupt and entry and unspool it
     /// </summary>
+    [SubscribeLocalEvent]
     protected void OnDamagedChanged(Entity<TapeCassetteComponent> ent, ref DamageChangedEvent args)
     {
         if (args.DamageDelta == null || args.DamageDelta.GetTotal() < 5)
@@ -271,6 +267,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
     /// <summary>
     /// Prevent removing the tape cassette while the recorder is active
     /// </summary>
+    [SubscribeLocalEvent]
     protected void OnCassetteRemoveAttempt(Entity<TapeRecorderComponent> ent, ref ItemSlotEjectAttemptEvent args)
     {
         if (!HasComp<ActiveTapeRecorderComponent>(ent))
@@ -279,6 +276,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     protected void OnCassetteRemoved(Entity<TapeRecorderComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         SetMode(ent, TapeRecorderMode.Stopped);
@@ -286,6 +284,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
         UpdateUI(ent);
     }
 
+    [SubscribeLocalEvent]
     protected void OnCassetteInserted(Entity<TapeRecorderComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         UpdateAppearance(ent);
@@ -419,6 +418,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
         _ui.SetUiState(uid, TapeRecorderUIKey.Key, state);
     }
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<TapeRecorderComponent> ent, ref SignalReceivedEvent args)
     {
         if (args.Port == ent.Comp.PausePort)

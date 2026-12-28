@@ -37,16 +37,6 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
 
     private const int MinimumDistanceFromSpace = 3;
 
-    /// <inheritdoc/>
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MonumentPlacementPreviewComponent, ActionAttemptEvent>(OnAttemptMonumentPlacement);
-        SubscribeLocalEvent<CosmicCultLeadComponent, EventCosmicPlaceMonument>(OnCosmicPlaceMonument);
-        SubscribeLocalEvent<CosmicCultLeadComponent, EventCosmicMoveMonument>(OnCosmicMoveMonument);
-    }
-
     private void DoMonumentAnimation(EntityUid performer)
     {
         if (_cachedOverlay == null || _cancellationTokenSource == null)
@@ -70,11 +60,13 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         );
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicMoveMonument(Entity<CosmicCultLeadComponent> ent, ref EventCosmicMoveMonument args)
     {
         DoMonumentAnimation(args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicPlaceMonument(Entity<CosmicCultLeadComponent> ent, ref EventCosmicPlaceMonument args)
     {
         DoMonumentAnimation(args.Performer);
@@ -114,6 +106,7 @@ public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnAttemptMonumentPlacement(Entity<MonumentPlacementPreviewComponent> ent, ref ActionAttemptEvent args)
     {
         if (!TryComp<ConfirmableActionComponent>(ent, out var confirmableAction))

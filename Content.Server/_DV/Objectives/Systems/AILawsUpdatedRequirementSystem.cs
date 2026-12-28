@@ -16,13 +16,7 @@ public sealed partial class AILawsUpdatedRequirementSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedJobSystem _job = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<AILawsUpdatedRequirementComponent, RequirementCheckEvent>(OnRequirementCheck);
-        SubscribeLocalEvent<AILawUpdatedEvent>(OnLawInserted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnRequirementCheck(Entity<AILawsUpdatedRequirementComponent> entity, ref RequirementCheckEvent args)
     {
         // Ensure there is an AI on the station.
@@ -37,6 +31,7 @@ public sealed partial class AILawsUpdatedRequirementSystem : EntitySystem
         args.Cancelled = !found;
     }
 
+    [SubscribeLocalEvent]
     private void OnLawInserted(AILawUpdatedEvent args)
     {
         // We only want the station AI

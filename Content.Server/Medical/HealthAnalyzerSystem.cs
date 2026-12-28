@@ -264,7 +264,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem // DeltaV - Made
         var bodyTemperature = float.NaN;
 
         if (TryComp<TemperatureComponent>(entity, out var temp))
-            bodyTemperature = temp.CurrentTemperature;
+            bodyTemperature = temp.Temperature;
 
         var bloodAmount = float.NaN;
         var bleeding = false;

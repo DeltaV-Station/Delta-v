@@ -10,14 +10,7 @@ public sealed partial class PryingRequiresPowerSystem : EntitySystem
     [Dependency] private PowerCellSystem _cell = default!;
     [Dependency] private BatterySystem _battery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PryingRequiresPowerComponent, BeforePryEvent>(OnBeforePry);
-        SubscribeLocalEvent<PryingRequiresPowerComponent, PriedEvent>(OnPried);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPried(Entity<PryingRequiresPowerComponent> ent, ref PriedEvent args)
     {
         // Entity has a PowerCellSlot, try that first
@@ -31,6 +24,7 @@ public sealed partial class PryingRequiresPowerSystem : EntitySystem
         _battery.TryUseCharge(battery.Value.AsNullable(), ent.Comp.PowerCost);
     }
 
+    [SubscribeLocalEvent]
     private void OnBeforePry(Entity<PryingRequiresPowerComponent> ent, ref BeforePryEvent args)
     {
         if (!_cell.TryGetBatteryFromSlotOrEntity(ent.Owner, out var battery))

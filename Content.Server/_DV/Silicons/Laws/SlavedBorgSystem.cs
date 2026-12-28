@@ -55,13 +55,13 @@ public sealed partial class SlavedBorgSystem : SharedSlavedBorgSystem
         {
             AddLaw(lawset, ent.Comp.Law);
             ent.Comp.HasBeenAdded = true;
-            _siliconLaws.NotifyLawsChanged(ent);
+            _siliconLaws.NotifyLawsChanged((ent, provider));
         }
         else if (ent.Comp.ShouldBeAdded && !active)
         {
             lawset.Laws.Remove(ProtoMan.Index(ent.Comp.Law));
             ent.Comp.HasBeenAdded = false;
-            _siliconLaws.NotifyLawsChanged(ent);
+            _siliconLaws.NotifyLawsChanged((ent, provider));
         }
         ent.Comp.ShouldBeAdded = active;
     }

@@ -8,12 +8,8 @@ namespace Content.Client._EE.Flight;
 public sealed partial class FlightSystem : SharedFlightSystem
 {
     [Dependency] private IEntityManager _entityManager = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeNetworkEvent<FlightEvent>(OnFlight);
-    }
 
+    [SubscribeNetworkEvent]
     private void OnFlight(FlightEvent args)
     {
         var uid = GetEntity(args.Uid);

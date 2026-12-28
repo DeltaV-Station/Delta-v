@@ -1,6 +1,7 @@
 # species
 - type: emoteSounds
   id: SoundsHarpy
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   params:
     variation: 0.125
   sounds:
@@ -77,6 +78,7 @@
 
 - type: emoteSounds
   id: SoundsHarpyMale
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -163,6 +165,7 @@
 
 - type: emoteSounds
   id: SoundsHarpyFemale
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
@@ -363,6 +366,7 @@
 
 - type: emoteSounds
   id: MaleRodentia
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -399,6 +403,7 @@
 
 - type: emoteSounds
   id: FemaleRodentia
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
@@ -435,6 +440,7 @@
 
 - type: emoteSounds
   id: UnisexChitinid
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
   params:
     variation: 0.125
   sounds:
@@ -471,6 +477,7 @@
 
 - type: emoteSounds
   id: MaleFeroxi
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -509,6 +516,7 @@
 
 - type: emoteSounds
   id: FemaleFeroxi
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
@@ -567,6 +575,7 @@
 
 - type: emoteSounds
   id: MaleKitsune
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -605,6 +614,7 @@
 
 - type: emoteSounds
   id: FemaleKitsune
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
@@ -643,6 +653,7 @@
 
 - type: emoteSounds
   id: MaleMotorkind
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
   params:
     variation: 0.125
   sounds:
@@ -687,6 +698,7 @@
 
 - type: emoteSounds
   id: FemaleMotorkind
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
   params:
     variation: 0.125
   sounds:
