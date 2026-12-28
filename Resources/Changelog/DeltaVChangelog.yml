@@ -1,19 +1,4 @@
 ﻿Entries:
-- author: Stxcking
-  changes:
-  - message: Removed Deathsquad Items and Organic Space Suit from Chameleon Whitelist
-    type: Remove
-  id: 2281
-  time: '2026-05-10T12:57:41.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5785
-- author: sowelipililimute
-  changes:
-  - message: Added the ability to receive pages from fax machines and holopads when
-      you receive an incoming call or fax.
-    type: Add
-  id: 2282
-  time: '2026-05-10T14:10:23.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5762
 - author: rebe83
   changes:
   - message: Syndicate agents may now be tasked with stealing the energy shotgun,
@@ -4427,4 +4412,19 @@
   id: 2780
   time: '2026-12-27T20:20:59.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6749
+- author: MilonPL
+  changes:
+  - message: Fixed not being able to hear your own speech sounds.
+    type: Fix
+  id: 2781
+  time: '2026-12-28T20:17:00.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6933
+- author: MilonPL
+  changes:
+  - message: Merged upstream content up to the end of July! Check the in-game changelog
+      for more details.
+    type: Tweak
+  id: 2782
+  time: '2026-12-28T19:23:02.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6919
 Order: 1
