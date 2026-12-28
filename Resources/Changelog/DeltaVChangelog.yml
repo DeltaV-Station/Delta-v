@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: BarryNorfolk
-  changes:
-  - message: Non-deployable blocking based items (shields) now block blockable damage
-      when wielded for the purposes of blocking. (Normal shields reduce damage again)
-    type: Fix
-  id: 2285
-  time: '2026-05-11T03:21:07.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5697
 - author: rebe83
   changes:
   - message: Cybersun stealth suits are slightly slower, and no longer have perfect
@@ -4426,4 +4418,14 @@
   id: 2784
   time: '2026-12-28T20:33:43.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6937
+- author: MilonPL
+  changes:
+  - message: Job lizard plushies no longer show an error sprite when worn on your
+      head.
+    type: Fix
+  - message: Job lizard plushies have their own in-hand and on-head sprites.
+    type: Add
+  id: 2785
+  time: '2026-12-28T20:35:23.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6936
 Order: 1
