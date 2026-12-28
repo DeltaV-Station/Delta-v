@@ -130,6 +130,7 @@
         - borg_brain
         - borg_module
         - cell_slot
+        - head # DeltaV - drop hats on destruction instead of deleting them
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: ContainerFill

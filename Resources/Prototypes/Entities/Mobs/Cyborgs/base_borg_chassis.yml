@@ -290,6 +290,7 @@
         - borg_module
         - cell_slot
         - borg_id_chip # DeltaV
+        - head # DeltaV - drop hats on destruction instead of deleting them
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
