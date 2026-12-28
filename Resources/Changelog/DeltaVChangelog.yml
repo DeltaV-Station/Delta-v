@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: rebe83
-  changes:
-  - message: Cybersun stealth suits are slightly slower, and no longer have perfect
-      cloaking after a Spider Clan attack on production facilities.
-    type: Tweak
-  id: 2286
-  time: '2026-05-12T02:51:16.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5739
 - author: SirWarock
   changes:
   - message: Melee Resistance values of armor can now be fine tuned!
@@ -4428,4 +4420,11 @@
   id: 2785
   time: '2026-12-28T20:35:23.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6936
+- author: SirWarock
+  changes:
+  - message: Detective's armored coats are no longer available in the TheaterDrobe/ReporterDrobe!
+    type: Fix
+  id: 2786
+  time: '2026-12-28T20:37:27.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6898
 Order: 1
