@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: FieldCommand
-  changes:
-  - message: Can purchase the cargo shuttle for 30000 spesos.
-    type: Add
-  id: 2288
-  time: '2026-05-12T15:04:35.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5789
 - author: Halo3moth
   changes:
   - message: Xenoborg laser cannon nerfed from 2 fire rate to 1 (84 dps to 42) to
@@ -4427,4 +4420,11 @@
   id: 2787
   time: '2026-12-28T20:39:24.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6934
+- author: MilonPL
+  changes:
+  - message: Fixed borgs not being able to move in zero gravity.
+    type: Fix
+  id: 2788
+  time: '2026-12-28T21:28:16.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6947
 Order: 1
