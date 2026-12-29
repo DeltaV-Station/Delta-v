@@ -1,15 +1,4 @@
 ﻿Entries:
-- author: rebe83, einknusprigestoast
-  changes:
-  - message: Syndicate agents may now purchase Nocturine and Mute-toxin laced Tranquilizer
-      .25 caseless ammo for covert operations and kidnappings.
-    type: Add
-  - message: Syndicate agents may now purchase toxic .25 caseless ammo, for use in
-      killing heavily armored targets.
-    type: Add
-  id: 2294
-  time: '2026-05-14T17:08:15.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5752
 - author: rebe83
   changes:
   - message: Rat kings are no longer able to talk, and just squeak like normal mice.
@@ -4425,4 +4414,12 @@
   id: 2793
   time: '2026-12-29T11:37:31.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6952
+- author: MilonPL
+  changes:
+  - message: Chest rigs, belts and PDAs are now drawn over plate carriers instead
+      of under them.
+    type: Tweak
+  id: 2794
+  time: '2026-12-29T11:51:36.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6958
 Order: 1
