@@ -99,10 +99,6 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
     private string _adminBwoinkColor = "#9552cc";
     private string _discordReplyColor = string.Empty;
 
-    // CHelp admin cache
-    private readonly HashSet<INetChannel> _activeCurators = [];
-    private readonly HashSet<INetChannel> _nonAfkCurators = [];
-
     public override void Initialize()
     {
         base.Initialize();
@@ -135,59 +131,23 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _activeConversations.Clear());
 
-        _adminManager.OnPermsChanged += OnAdminPermsChanged;
-
         _rateLimit.Register(
             RateLimitKey,
             new RateLimitRegistration(CCVars.AhelpRateLimitPeriod,
                 CCVars.AhelpRateLimitCount,
                 PlayerRateLimitedAction)
         );
-
-        ResetCache();
     }
 
-    private void ResetCache()
+    private IEnumerable<ICommonSession> GetTargetCurators()
     {
-        _activeCurators.Clear();
-        _nonAfkCurators.Clear();
-
-        foreach (var admin in _adminManager.ActiveAdmins)
-        {
-            if (!(_adminManager.GetAdminData(admin)?.HasFlag(AdminFlags.CuratorHelp) ?? false))
-                continue;
-
-            _activeCurators.Add(admin.Channel);
-
-            if (_afkManager.IsAfk(admin))
-                continue;
-
-            _nonAfkCurators.Add(admin.Channel);
-        }
+        return _adminManager.ActiveAdmins
+            .Where(p => _adminManager.GetAdminData(p)?.HasFlag(AdminFlags.CuratorHelp) ?? false);
     }
 
-    [SubscribeLocalEvent]
-    private void OnAFK(ref AFKEvent ev)
+    private bool HasNonAfkCurators()
     {
-        _nonAfkCurators.Remove(ev.Session.Channel);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnUnAFK(ref UnAFKEvent ev)
-    {
-        if (_activeCurators.Contains(ev.Session.Channel))
-            _nonAfkCurators.Add(ev.Session.Channel);
-    }
-
-    private void OnAdminPermsChanged(AdminPermsChangedEventArgs args)
-    {
-        if (((args.Flags ?? 0) & AdminFlags.CuratorHelp) != 0)
-            _activeCurators.Add(args.Player.Channel);
-        else
-        {
-            _activeCurators.Remove(args.Player.Channel);
-            _nonAfkCurators.Remove(args.Player.Channel);
-        }
+        return GetTargetCurators().Any(p => !_afkManager.IsAfk(p));
     }
 
     private void OnDiscordReplyColorChanged(string newValue)
@@ -337,10 +297,9 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
             playSound: false
         );
 
-        var admins = _activeCurators;
-        foreach (var admin in admins)
+        foreach (var admin in GetTargetCurators())
         {
-            RaiseNetworkEvent(cwoinkMessage, admin);
+            RaiseNetworkEvent(cwoinkMessage, admin.Channel);
         }
 
         // Enqueue the message for Discord relay
@@ -397,12 +356,12 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         var channel = isAdmin ? msg.Channel : args.SenderSession.UserId;
         var update = new CwoinkPlayerTypingUpdated(channel, args.SenderSession.Name, msg.Typing);
 
-        foreach (var admin in _activeCurators)
+        foreach (var admin in GetTargetCurators())
         {
             if (admin.UserId == args.SenderSession.UserId)
                 continue;
 
-            RaiseNetworkEvent(update, admin);
+            RaiseNetworkEvent(update, admin.Channel);
         }
     }
 
@@ -605,7 +564,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
             username += $" ({characterName})";
 
         // If no admins are online, set embed color to red. Otherwise green
-        var color = _nonAfkCurators.Count > 0 ? 0x41F097 : 0xFF0000;
+        var color = HasNonAfkCurators() ? 0x41F097 : 0xFF0000;
 
         // Limit server name to 1500 characters, in case someone tries to be a little funny
         var serverName = _serverName[..Math.Min(_serverName.Length, 1500)];
@@ -775,14 +734,14 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
 
         LogCwoink(msg);
 
-        var admins = _activeCurators;
+        var admins = GetTargetCurators().ToArray();
 
         // Notify all admins
         if (!userOnly)
         {
-            foreach (var channel in admins)
+            foreach (var admin in admins)
             {
-                RaiseNetworkEvent(msg, channel);
+                RaiseNetworkEvent(msg, admin.Channel);
             }
         }
 
@@ -796,7 +755,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         // Notify player
         if (_playerManager.TryGetSessionById(message.UserId, out var session) && !message.AdminOnly)
         {
-            if (!admins.Contains(session.Channel))
+            if (!admins.Contains(session))
             {
                 // If _overrideClientName is set, we generate a new message with the override name. The admins name will still be the original name for the webhooks.
                 if (_overrideClientName != string.Empty)
@@ -838,7 +797,6 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
                 str = str[..(DescriptionMax - _maxAdditionalChars - unameLength)];
             }
 
-            var nonAfkAdmins = _nonAfkCurators;
             var messageParams = new CHelpMessageParams(
                 senderName,
                 str,
@@ -848,12 +806,12 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
                 playedSound: playSound,
                 isDiscord: fromWebhook, // DeltaV
                 curatorOnly: message.AdminOnly,
-                noReceivers: nonAfkAdmins.Count == 0
+                noReceivers: !HasNonAfkCurators()
             );
             _messageQueues[msg.UserId].Enqueue(GenerateAHelpMessage(messageParams, _discordReplyPrefix));
         }
 
-        if (admins.Count != 0 || sendsWebhook)
+        if (admins.Length != 0 || sendsWebhook)
             return;
 
         // No admin online, let the player know
