@@ -10,7 +10,8 @@ ghost-respawn-rules-window-rules = Respawning follows our rule B1.3: Follow the 
 
     You MAY NOT respawn as a character who has died this round. If your character has died, you must return as a different character. This applies to variants of that same character.
 
-    If your character left the round via a cryosleep bed, you may come back as the same character.
+    If your character left the round via a cryosleep bed due to IRL circumstances, you may come back as the same character, playing the same job if possible.
+    The respawning mechanic MAY NOT be abused to switch jobs, escape perma, or otherwise gain an in-game advantage or avoid player interaction.
 
 ## COMMMANDS
 ghost-respawn-command-desc = Respawns you if you're an eligible ghost.
