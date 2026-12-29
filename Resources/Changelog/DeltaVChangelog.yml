@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: Halo3moth
-  changes:
-  - message: Xenoborg laser cannon nerfed from 2 fire rate to 1 (84 dps to 42) to
-      be in line with the sec laser cannon changes
-    type: Tweak
-  id: 2289
-  time: '2026-05-12T16:36:30.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5661
 - author: AirlineFood001
   changes:
   - message: Salvage magnet now requires salvage access to use, or an EMAG.
@@ -4427,4 +4419,15 @@
   id: 2788
   time: '2026-12-28T21:28:16.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6947
+- author: MilonPL
+  changes:
+  - message: Buttons, switches, button frames, station maps and pagers no longer show
+      through to the other side of walls.
+    type: Fix
+  - message: Status displays are now visible from every side of the wall they are
+      on.
+    type: Fix
+  id: 2789
+  time: '2026-12-29T04:51:34.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6953
 Order: 1
