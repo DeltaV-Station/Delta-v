@@ -1,21 +1,4 @@
 ﻿Entries:
-- author: Coryler
-  changes:
-  - message: Nubody
-    type: Add
-  - message: Nubody Visual Refactor
-    type: Add
-  - message: Nubody related fixes
-    type: Add
-  - message: Vox can eat trash
-    type: Add
-  - message: IPCs
-    type: Remove
-  - message: _ShitMed
-    type: Remove
-  id: 2292
-  time: '2026-05-12T19:55:30.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5670
 - author: rebe83
   changes:
   - message: Syndicate agents may now purchase a syndicate lawboard for 14tc. Death
@@ -4436,4 +4419,11 @@
   id: 2791
   time: '2026-12-29T07:49:26.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6935
+- author: MilonPL
+  changes:
+  - message: The fire-fighting door remote works on firelocks again.
+    type: Fix
+  id: 2792
+  time: '2026-12-29T11:07:19.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6956
 Order: 1
