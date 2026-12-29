@@ -16,15 +16,15 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicFragmentationSystem : EntitySystem
+public sealed partial class CosmicFragmentationSystem : EntitySystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly CosmicCultSystem _cult = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private CosmicCultSystem _cult = default!;
+    [Dependency] private MobStateSystem _mobStateSystem = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private ActionsSystem _actions = default!;
 
     private ProtoId<RadioChannelPrototype> _cultRadio = "CosmicRadio";
 
@@ -32,12 +32,8 @@ public sealed class CosmicFragmentationSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AILawUpdatedEvent>(OnLawInserted);
-
         SubscribeLocalEvent<BorgChassisComponent, MalignFragmentationEvent>(OnFragmentBorg);
         SubscribeLocalEvent<SiliconLawUpdaterComponent, MalignFragmentationEvent>(OnFragmentAi);
-
-        SubscribeLocalEvent<CosmicCultComponent, EventCosmicFragmentation>(OnCosmicFragmentation);
     }
 
     private void UnEmpower(Entity<CosmicCultComponent> ent)
@@ -55,6 +51,7 @@ public sealed class CosmicFragmentationSystem : EntitySystem
         comp.CosmicFragmentationActionEntity = null;
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicFragmentation(Entity<CosmicCultComponent> ent, ref EventCosmicFragmentation args)
     {
         if (args.Handled || HasComp<ActiveNPCComponent>(args.Target) || _mobStateSystem.IsIncapacitated(args.Target))
@@ -100,6 +97,7 @@ public sealed class CosmicFragmentationSystem : EntitySystem
         _container.Insert(lawboard, container, Transform(args.Target), true);
     }
 
+    [SubscribeLocalEvent]
     private void OnLawInserted(AILawUpdatedEvent args)
     {
         if (!TryComp<IntrinsicRadioTransmitterComponent>(args.Target, out var radio) || !TryComp<ActiveRadioComponent>(args.Target, out var transmitter))

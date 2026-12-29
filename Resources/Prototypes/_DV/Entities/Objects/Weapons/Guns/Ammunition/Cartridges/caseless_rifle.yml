@@ -30,14 +30,14 @@
         map: [ "enum.AmmoVisualLayers.Tip" ]
         color: "#49cece"
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        reagents:
-        - ReagentId: Nocturine
-          Quantity: 2.5
-        - ReagentId: MuteToxin
-          Quantity: 1
+  - type: Solution
+    id: ammo
+    solution:
+      reagents:
+      - ReagentId: Nocturine
+        Quantity: 2.5
+      - ReagentId: MuteToxin
+        Quantity: 1
   - type: SolutionTransfer
     maxTransferAmount: 3.5
 
@@ -57,11 +57,11 @@
         map: [ "enum.AmmoVisualLayers.Tip" ]
         color: "#5f959c"
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        reagents:
-        - ReagentId: Lexorin
-          Quantity: 1.5
+  - type: Solution
+    id: ammo
+    solution:
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 1.5
   - type: SolutionTransfer
     maxTransferAmount: 1.5

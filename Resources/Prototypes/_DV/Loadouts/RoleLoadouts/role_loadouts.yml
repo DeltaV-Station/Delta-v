@@ -1,0 +1,158 @@
+# Logistics
+- type: roleLoadout
+  id: JobCourier
+  groups:
+  - GroupTankHarness
+  - CourierHead
+  - CourierNeck
+  - CourierJumpsuit
+  - CourierOuterClothing
+  - CourierPDA
+  - CourierBackpack
+  - CourierShoes
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - GroupSpeciesBreathTool
+
+- type: roleLoadout
+  id: JobCargoAssistant
+  groups:
+  - GroupTankHarness
+  - CargoAssistantHead
+  - CargoAssistantJumpsuit
+  - CargoAssistantBackpack
+  - CargoAssistantOuterClothing
+  - CargoAssistantShoes
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - GroupSpeciesBreathTool
+
+# Security
+- type: roleLoadout
+  id: JobBrigmedic
+  groups:
+  - BrigMedicHead
+  - BrigMedicNeck
+  - BrigMedicJumpsuit
+  - BrigMedicBack
+  - SecurityShoes
+  - BrigMedicOuterClothing
+  - MedicalGloves
+  - CorpsmanEyewear
+  - SurvivalSecurity
+  - AssistiveItems
+  - Trinkets
+  - GroupSpeciesBreathToolCorpsman
+  - SecurityFirearm
+  - SecurityFirearmAmmo
+
+# Justice
+- type: roleLoadout
+  id: JobChiefJustice
+  groups:
+  - GroupTankHarness
+  - ChiefJusticeHead
+  - ChiefJusticeJumpsuit
+  - ChiefJusticeNeck
+  - ChiefJusticeOuterClothing
+  - CommonBackpack
+  - ChiefJusticeShoes
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - GroupSpeciesBreathTool
+
+- type: roleLoadout
+  id: JobClerk # TODO: Remove for Justice Rework
+  groups:
+  - GroupTankHarness
+  - ClerkJumpsuit
+  - ClerkNeck
+  - ClerkOuterClothing
+  - CommonBackpack
+  - ClerkShoes
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - GroupSpeciesBreathTool
+
+- type: roleLoadout
+  id: JobProsecutor
+  groups:
+  - GroupTankHarness
+  - ProsecutorJumpsuit
+  - ProsecutorNeck
+  - ProsecutorOuterClothing
+  - CommonBackpack
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - GroupSpeciesBreathTool
+
+- type: roleLoadout
+  id: JobAttorney
+  groups:
+  - GroupTankHarness
+  - LawyerNeck
+  - LawyerJumpsuit
+  - CommonBackpack
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  #- LawyerJobTrinkets
+  - GroupSpeciesBreathTool
+
+# Epistemics
+- type: roleLoadout
+  id: JobRoboticist
+  groups:
+  - GroupTankHarness
+  - RoboticistHead
+  - ScientistNeck
+  - RoboticistJumpsuit
+  - ScientistBackpack
+  - RoboticistOuterClothing
+  - RoboticistGloves
+  - RoboticistShoes
+  - RoboticistPDA
+  - RoboticistGlasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - GroupSpeciesBreathTool
+
+# Wildcards
+- type: roleLoadout
+  id: JobZookeeper
+  groups:
+  - GroupTankHarness
+  - CommonBackpack
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - ZookeeperJobTrinkets
+  - GroupSpeciesBreathTool
+
+- type: roleLoadout
+  id: JobBoxer
+  groups:
+  - GroupTankHarness
+  - BoxerJumpsuit
+  - BoxerGloves
+  - BoxerMask
+  - CommonBackpack
+  - Glasses
+  - AssistiveItems
+  - Survival
+  - Trinkets
+  - BoxerJobTrinkets
+  - GroupSpeciesBreathTool

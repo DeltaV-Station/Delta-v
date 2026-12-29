@@ -85,6 +85,16 @@ public sealed partial class DCCVars
         CVarDef.Create("game.spare_id.auto_unlock", true, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /*
+     * Station planets
+     */
+
+    /// <summary>
+    /// Whether stations with a StationPlanetSpawner load their planet (e.g. Lavaland) on mapinit.
+    /// </summary>
+    public static readonly CVarDef<bool> StationPlanetsEnabled =
+        CVarDef.Create("game.station_planets_enabled", true, CVar.SERVERONLY);
+
+    /*
      * Misc.
      */
 
@@ -135,6 +145,12 @@ public sealed partial class DCCVars
     /// </summary>
     public static readonly CVarDef<bool> ShowStunVisuals =
         CVarDef.Create("game.see_stun_visuals", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether you see interaction particles
+    /// </summary>
+    public static readonly CVarDef<bool> HideInteractionParticles =
+        CVarDef.Create("game.see_interaction_particles", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /*
      * Traits

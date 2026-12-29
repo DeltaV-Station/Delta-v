@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
   id: SalvageMagnet
   name: salvage magnet
   description: Pulls in salvage.
@@ -57,11 +57,3 @@
   - type: SalvageMagnet
   - type: ApcPowerReceiver
     powerLoad: 1000
-
-- type: weightedRandomEntity
-  id: RandomAsteroidPool
-  weights:
-    AsteroidSalvageSmall: 0 #Delta V: remove chance for small chunks
-    AsteroidSalvageMedium: 7
-    AsteroidSalvageLarge: 5
-    AsteroidSalvageHuge: 3

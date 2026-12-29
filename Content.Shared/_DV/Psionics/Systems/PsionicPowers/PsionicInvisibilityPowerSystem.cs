@@ -11,20 +11,11 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 
-public sealed class PsionicInvisibilityPowerSystem : BasePsionicPowerSystem<PsionicInvisibilityPowerComponent, PsionicInvisibilityPowerActionEvent>
+public sealed partial class PsionicInvisibilityPowerSystem : BasePsionicPowerSystem<PsionicInvisibilityPowerComponent, PsionicInvisibilityPowerActionEvent>
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedStealthSystem _stealth = default!;
-    [Dependency] private readonly SharedStunSystem _stunSystem = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, DamageChangedEvent>(OnDamageChanged);
-        SubscribeLocalEvent<PsionicInvisibilityUsedComponent, DispelledEvent>(OnDispelled);
-    }
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private SharedStunSystem _stunSystem = default!;
 
     protected override void OnPowerUsed(Entity<PsionicInvisibilityPowerComponent> psionic, ref PsionicInvisibilityPowerActionEvent args)
     {
@@ -32,6 +23,7 @@ public sealed class PsionicInvisibilityPowerSystem : BasePsionicPowerSystem<Psio
         AfterPowerUsed(psionic, args.Performer);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<PsionicInvisibilityUsedComponent> invisible, ref MapInitEvent args)
     {
         EnsureComp<PsionicallyInvisibleComponent>(invisible);
@@ -42,6 +34,7 @@ public sealed class PsionicInvisibilityPowerSystem : BasePsionicPowerSystem<Psio
         Psionic.SetCanSeePsionicInvisiblity(invisible, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<PsionicInvisibilityUsedComponent> invisible, ref ComponentShutdown args)
     {
         if (Terminating(invisible))
@@ -56,6 +49,7 @@ public sealed class PsionicInvisibilityPowerSystem : BasePsionicPowerSystem<Psio
         _stunSystem.TryAddParalyzeDuration(invisible, invisible.Comp.StunDuration);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageChanged(Entity<PsionicInvisibilityUsedComponent> invisible, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased)
@@ -74,6 +68,7 @@ public sealed class PsionicInvisibilityPowerSystem : BasePsionicPowerSystem<Psio
         RemComp<PsionicInvisibilityUsedComponent>(psionic);
     }
 
+    [SubscribeLocalEvent]
     private void OnDispelled(Entity<PsionicInvisibilityUsedComponent> invisible, ref DispelledEvent args)
     {
         ToggleInvisibility(invisible);

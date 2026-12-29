@@ -7,12 +7,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.Addictions;
 
-public sealed class AddictionSystem : SharedAddictionSystem
+public sealed partial class AddictionSystem : SharedAddictionSystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     // Define the numbers, we're not making another DeepFryerSystem.cs
     // Minimum time between popups
@@ -24,17 +23,9 @@ public sealed class AddictionSystem : SharedAddictionSystem
     // The time to add after the last metabolism cycle
     private const int SuppressionDuration = 10;
 
-    private EntityQuery<AddictedComponent> _addicted;
+    [Dependency] private EntityQuery<AddictedComponent> _addicted = default!;
+
     private readonly ProtoId<LocalizedDatasetPrototype> _datasetId = "AddictionEffects";
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AddictedComponent, ComponentStartup>(OnInit);
-
-        _addicted = GetEntityQuery<AddictedComponent>();
-    }
 
     protected override void UpdateAddictionSuppression(Entity<AddictedComponent> ent, float duration)
     {
@@ -74,6 +65,7 @@ public sealed class AddictionSystem : SharedAddictionSystem
     }
 
     // Make sure we don't get a popup on the first update
+    [SubscribeLocalEvent]
     private void OnInit(Entity<AddictedComponent> ent, ref ComponentStartup args)
     {
         var curTime = _timing.CurTime;
@@ -87,7 +79,7 @@ public sealed class AddictionSystem : SharedAddictionSystem
 
     private string GetRandomPopup()
     {
-        return Loc.GetString(_random.Pick(_prototypeManager.Index<LocalizedDatasetPrototype>(_datasetId).Values));
+        return Loc.GetString(_random.Pick(ProtoMan.Index(_datasetId).Values));
     }
 
     private void DoAddictionEffect(EntityUid uid)

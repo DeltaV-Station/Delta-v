@@ -4,9 +4,7 @@ using Content.Shared.Mobs.Components;
 using Content.Server.Chat.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared.Random.Helpers;
 using Content.Shared.Kitchen;
-using Robust.Server.GameObjects;
 using Content.Server.Materials;
 using Content.Shared.Database;
 using Robust.Shared.Player;
@@ -17,24 +15,20 @@ namespace Content.Server.Roboisseur.Roboisseur
 {
     public sealed partial class RoboisseurSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly ChatSystem _chat = default!;
-        [Dependency] private readonly MaterialStorageSystem _material = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IAdminLogManager _adminLog = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private ChatSystem _chat = default!;
+        [Dependency] private MaterialStorageSystem _material = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private IAdminLogManager _adminLog = default!;
 
         public override void Initialize()
         {
             base.Initialize();
 
-
-            SubscribeLocalEvent<RoboisseurComponent, ComponentInit>(OnInit);
-            SubscribeLocalEvent<RoboisseurComponent, InteractHandEvent>(OnInteractHand);
-            SubscribeLocalEvent<RoboisseurComponent, InteractUsingEvent>(OnInteractUsing);
         }
 
 
+        [SubscribeLocalEvent]
         private void OnInit(EntityUid uid, RoboisseurComponent component, ComponentInit args)
         {
             NextItem(component);
@@ -45,7 +39,8 @@ namespace Content.Server.Roboisseur.Roboisseur
             base.Update(frameTime);
 
 
-            foreach (var roboisseur in EntityQuery<RoboisseurComponent>())
+            var query = EntityQueryEnumerator<RoboisseurComponent>();
+            while (query.MoveNext(out var uid, out var roboisseur))
             {
                 roboisseur.Accumulator += frameTime;
                 roboisseur.BarkAccumulator += frameTime;
@@ -60,7 +55,7 @@ namespace Content.Server.Roboisseur.Roboisseur
                     }
                     else if (CheckTier(roboisseur.DesiredPrototype.ID, roboisseur) > 2)
                         message = Loc.GetString(_random.Pick(roboisseur.DemandMessagesTier2), ("item", roboisseur.DesiredPrototype.Name));
-                    _chat.TrySendInGameICMessage(roboisseur.Owner, message, InGameICChatType.Speak, true);
+                    _chat.TrySendInGameICMessage(uid, message, InGameICChatType.Speak, true);
                 }
 
                 if (roboisseur.Accumulator >= roboisseur.ResetTime.TotalSeconds)
@@ -88,6 +83,7 @@ namespace Content.Server.Roboisseur.Roboisseur
             return;
         }
 
+        [SubscribeLocalEvent]
         private void OnInteractHand(EntityUid uid, RoboisseurComponent component, InteractHandEvent args)
         {
             if (!TryComp<ActorComponent>(args.User, out var actor))
@@ -102,9 +98,10 @@ namespace Content.Server.Roboisseur.Roboisseur
             if (CheckTier(component.DesiredPrototype.ID, component) > 1)
                 message = Loc.GetString(_random.Pick(component.DemandMessagesTier2), ("item", component.DesiredPrototype.Name));
 
-            _chat.TrySendInGameICMessage(component.Owner, message, InGameICChatType.Speak, true);
+            _chat.TrySendInGameICMessage(uid, message, InGameICChatType.Speak, true);
         }
 
+        [SubscribeLocalEvent]
         private void OnInteractUsing(EntityUid uid, RoboisseurComponent component, InteractUsingEvent args)
         {
             if (HasComp<MobStateComponent>(args.Used) ||
@@ -166,7 +163,7 @@ namespace Content.Server.Roboisseur.Roboisseur
             component.BarkAccumulator = 0;
             var protoString = GetDesiredItem(component);
 
-            if (_prototypeManager.TryIndex<EntityPrototype>(protoString, out var proto))
+            if (ProtoMan.TryIndex<EntityPrototype>(protoString, out var proto))
                 component.DesiredPrototype = proto;
             else
                 Log.Error("Roboisseur can't index prototype " + protoString);
@@ -180,7 +177,7 @@ namespace Content.Server.Roboisseur.Roboisseur
         public List<string> GetAllProtos(RoboisseurComponent component)
         {
 
-            var allRecipes = _prototypeManager.EnumeratePrototypes<FoodRecipePrototype>();
+            var allRecipes = ProtoMan.EnumeratePrototypes<FoodRecipePrototype>();
             var allProtos = new List<String>();
 
             foreach (var recipe in allRecipes)

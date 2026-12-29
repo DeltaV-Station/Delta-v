@@ -34,23 +34,23 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 // CC-BY-NC-SA-3.0
 // https://github.com/goonstation/goonstation/blob/ff86b044/code/obj/nuclearreactor/turbine.dm
 
-public sealed class TurbineSystem : SharedTurbineSystem
+public sealed partial class TurbineSystem : SharedTurbineSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = null!;
-    [Dependency] private readonly DeviceLinkSystem _signal = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly AmbientSoundSystem _ambientSoundSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
+    [Dependency] private GunSystem _gun = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private NodeContainerSystem _nodeContainer = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private TransformSystem _transformSystem = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = null!;
+    [Dependency] private DeviceLinkSystem _signal = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private EntityManager _entityManager = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private AmbientSoundSystem _ambientSoundSystem = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     private readonly List<string> _damageSoundList = [
         "/Audio/_FarHorizons/Effects/engine_grump1.ogg",
@@ -69,35 +69,10 @@ public sealed class TurbineSystem : SharedTurbineSystem
 
     private readonly Dictionary<KeyValuePair<EntityUid, EntityUid>, LogData> _logQueue = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<TurbineComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<TurbineComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<TurbineComponent, DamageChangedEvent>(OnDamaged);
-
-        SubscribeLocalEvent<TurbineComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<TurbineComponent, ItemSlotEjectAttemptEvent>(OnEjectAttempt);
-        SubscribeLocalEvent<TurbineComponent, EntInsertedIntoContainerMessage>(OnPartInserted);
-        SubscribeLocalEvent<TurbineComponent, EntRemovedFromContainerMessage>(OnPartEjected);
-
-        SubscribeLocalEvent<TurbineComponent, AtmosDeviceUpdateEvent>(OnUpdate);
-        SubscribeLocalEvent<TurbineComponent, GasAnalyzerScanEvent>(OnAnalyze);
-
-        SubscribeLocalEvent<TurbineComponent, TurbineChangeFlowRateMessage>(OnTurbineFlowRateChanged);
-        SubscribeLocalEvent<TurbineComponent, TurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
-
-        SubscribeLocalEvent<TurbineComponent, SignalReceivedEvent>(OnSignalReceived);
-        SubscribeLocalEvent<TurbineComponent, PortDisconnectedEvent>(OnPortDisconnected);
-
-        SubscribeLocalEvent<TurbineComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<TurbineComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
-    }
-
     private const string BladeContainer = "blade_slot";
     private const string StatorContainer = "stator_slot";
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, TurbineComponent comp, ref MapInitEvent args)
     {
         _signal.EnsureSourcePorts(uid, comp.SpeedHighPort, comp.SpeedLowPort, comp.TurbineDataPort);
@@ -126,6 +101,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnAnalyze(EntityUid uid, TurbineComponent comp, ref GasAnalyzerScanEvent args)
     {
         if (!comp.InletEnt.HasValue || !comp.OutletEnt.HasValue)
@@ -150,6 +126,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, TurbineComponent comp, ref ComponentShutdown args)
     {
         QueueDel(comp.InletEnt);
@@ -157,6 +134,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
     }
 
     #region Main Loop
+    [SubscribeLocalEvent]
     private void OnUpdate(EntityUid uid, TurbineComponent comp, ref AtmosDeviceUpdateEvent args)
     {
         var supplier = Comp<PowerSupplierComponent>(uid);
@@ -392,6 +370,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
            });
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineFlowRateChanged(EntityUid uid, TurbineComponent turbine, TurbineChangeFlowRateMessage args)
     {
         if(TrySetFlowRate())
@@ -424,6 +403,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineStatorLoadChanged(EntityUid uid, TurbineComponent turbine, TurbineChangeStatorLoadMessage args)
     {
         if (TrySetStatorLoad())
@@ -492,6 +472,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(EntityUid uid, TurbineComponent comp, ref SignalReceivedEvent args)
     {
         var state = SignalState.Momentary;
@@ -511,6 +492,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         _adminLogger.Add(LogType.Action, $"{ToPrettyString(args.Trigger):trigger} set the stator load on {ToPrettyString(uid):target} to {logtext}");
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, TurbineComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port == comp.StatorLoadIncreasePort)
@@ -520,6 +502,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
     }
 
     #region Anchoring
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, TurbineComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)
@@ -529,6 +512,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUnanchorAttempt(EntityUid uid, TurbineComponent comp, ref UnanchorAttemptEvent args)
     {
         if (comp.RPM>1)
@@ -574,6 +558,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         QueueDel(comp.OutletEnt);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamaged(EntityUid uid, TurbineComponent comp, ref DamageChangedEvent args)
     {
         if (comp.Ruined)
@@ -605,6 +590,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         comp.Ruined = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnEjectAttempt(EntityUid uid, TurbineComponent comp, ref ItemSlotEjectAttemptEvent args)
     {
         if (args.Cancelled)
@@ -616,6 +602,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnInsertAttempt(EntityUid uid, TurbineComponent comp, ref ItemSlotInsertAttemptEvent args)
     {
         if (args.Cancelled)
@@ -627,6 +614,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPartInserted(EntityUid uid, TurbineComponent comp, ref EntInsertedIntoContainerMessage args)
     {
         switch (args.Container.ID)
@@ -643,6 +631,7 @@ public sealed class TurbineSystem : SharedTurbineSystem
         UpdatePartValues(comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPartEjected(EntityUid uid, TurbineComponent comp, ref EntRemovedFromContainerMessage args)
     {
         switch (args.Container.ID)

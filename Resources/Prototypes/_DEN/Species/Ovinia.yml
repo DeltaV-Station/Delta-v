@@ -3,6 +3,13 @@
   name: species-name-ovinia
   roundStart: true
   prototype: MobOvinia
+  defaultSoundsBySex:
+  - MaleOvinia
+  - FemaleOvinia
+  - MaleOvinia
+  voices:
+  - MaleOvinia
+  - FemaleOvinia
   defaultSkinTone: "#ffffff"
   dollPrototype: AppearanceOvinia # Delta V - Nubody
   skinColoration: Hues

@@ -7,16 +7,11 @@ namespace Content.Server._DV.Radio;
 
 public sealed partial class EncryptionKeySystem : EntitySystem
 {
-    [Dependency] private readonly CloningSystem _clone = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<EncryptionKeyHolderComponent, CloningEvent>(OnClone);
-    }
+    [Dependency] private CloningSystem _clone = default!;
+    [Dependency] private ContainerSystem _container = default!;
 
     // This is basically just for IPCs
+    [SubscribeLocalEvent]
     public void OnClone(Entity<EncryptionKeyHolderComponent> keyHolder, ref CloningEvent args)
     {
         if (!args.Settings.CopyInternalStorage)

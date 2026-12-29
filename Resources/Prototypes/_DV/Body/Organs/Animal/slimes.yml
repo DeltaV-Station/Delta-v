@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseItem
+  parent: [ BaseItem, SolutionFood, SolutionSmall ]
   id: SentientSmileCore
   name: sentient smile core
   components:
@@ -7,18 +7,11 @@
     sprite: _DV/Mobs/Pets/Smile/organs.rsi
     state: brain-smile
   - type: Extractable
-    grindableSolutionName: organ
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: GreyMatter
-          Quantity: 5
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Slime
-          Quantity: 5
-        - ReagentId: SentientGreyMatter
-          Quantity: 5
+    grindableSolutionName: food
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 5
+      - ReagentId: GreyMatter
+        Quantity: 5

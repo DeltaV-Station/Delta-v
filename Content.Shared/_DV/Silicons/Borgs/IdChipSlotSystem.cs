@@ -16,36 +16,33 @@ namespace Content.Shared._DV.Silicons.Borgs;
 /// <summary>
 /// Handles all id chip interaction with borgs.
 /// </summary>
-public sealed class IdChipSlotSystem : EntitySystem
+public sealed partial class IdChipSlotSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedAccessSystem _access = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedWiresSystem _wires = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private SharedAccessSystem _access = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedWiresSystem _wires = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<IdChipSlotComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<IdChipSlotComponent, AfterInteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<IdChipSlotComponent, GetAdditionalAccessEvent>(OnGetAdditionalAccess);
-        SubscribeLocalEvent<IdChipSlotComponent, EntInsertedIntoContainerMessage>(OnChipInserted);
-        SubscribeLocalEvent<IdChipSlotComponent, EntRemovedFromContainerMessage>(OnChipRemoved);
         Subs.BuiEvents<IdChipSlotComponent>(BorgUiKey.Key, subs =>
         {
             subs.Event<BorgEjectIdChipMessage>(OnEjectMessage);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(Entity<IdChipSlotComponent> ent, ref ComponentStartup args)
     {
         ent.Comp.Container = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ContainerId);
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<IdChipSlotComponent> ent, ref AfterInteractUsingEvent args)
     {
         var user = args.User;
@@ -61,7 +58,7 @@ public sealed class IdChipSlotSystem : EntitySystem
 
         if (!_wires.IsPanelOpen(ent.Owner))
         {
-            _popup.PopupClient(Loc.GetString("borg-panel-not-open"), ent, user);
+            _popup.PopupEntity(Loc.GetString("borg-panel-not-open"), ent, user);
             return;
         }
 
@@ -70,12 +67,14 @@ public sealed class IdChipSlotSystem : EntitySystem
             $"{ToPrettyString(user):player} installed id chip {ToPrettyString(chip)} into borg {ToPrettyString(ent)}");
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAdditionalAccess(Entity<IdChipSlotComponent> ent, ref GetAdditionalAccessEvent args)
     {
         if (ent.Comp is { Active: true, Chip: {} chip })
             args.Entities.Add(chip);
     }
 
+    [SubscribeLocalEvent]
     private void OnChipInserted(Entity<IdChipSlotComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ContainerId)
@@ -85,6 +84,7 @@ public sealed class IdChipSlotSystem : EntitySystem
         _access.SetAccessEnabled(args.Entity, ent.Comp.Active);
     }
 
+    [SubscribeLocalEvent]
     private void OnChipRemoved(Entity<IdChipSlotComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ContainerId)

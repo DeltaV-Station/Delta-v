@@ -3,17 +3,11 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._DV.Communications;
 
-public sealed class DVCommunicationsConsoleSystem : SharedDVCommunicationsConsoleSystem
+public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicationsConsoleSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVCommunicationsConsoleComponent, AfterAutoHandleStateEvent>(OnHandleState);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHandleState(Entity<DVCommunicationsConsoleComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         if (!_userInterface.TryGetOpenUi<DVCommunicationsConsoleBoundUserInterface>(ent.Owner,

@@ -19,44 +19,37 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._Goobstation.Factory;
 
-public abstract class SharedInteractorSystem : EntitySystem
+public abstract partial class SharedInteractorSystem : EntitySystem
 {
-    // [Dependency] private readonly AutomationSystem _automation = default!; // Delta V - Never used
-    [Dependency] private readonly AutomationFilterSystem _filter = default!;
-    [Dependency] private readonly CollisionWakeSystem _wake = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] protected readonly StartableMachineSystem Machine = default!;
-    [Dependency] protected readonly SharedHandsSystem Hands = default!;
+    // [Dependency] private AutomationSystem _automation = default!; // Delta V - Never used
+    [Dependency] private AutomationFilterSystem _filter = default!;
+    [Dependency] private CollisionWakeSystem _wake = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] protected StartableMachineSystem Machine = default!;
+    [Dependency] protected SharedHandsSystem Hands = default!;
 
-    private EntityQuery<ActiveDoAfterComponent> _doAfterQuery;
-    private EntityQuery<HandsComponent> _handsQuery;
-    private EntityQuery<ThrownItemComponent> _thrownQuery;
+    [Dependency] private EntityQuery<ActiveDoAfterComponent> _doAfterQuery = default!;
+    [Dependency] private EntityQuery<HandsComponent> _handsQuery = default!;
+    [Dependency] private EntityQuery<ThrownItemComponent> _thrownQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        _doAfterQuery = GetEntityQuery<ActiveDoAfterComponent>();
-        _handsQuery = GetEntityQuery<HandsComponent>();
-        _thrownQuery = GetEntityQuery<ThrownItemComponent>();
-
-        SubscribeLocalEvent<InteractorComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<InteractorComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<InteractorComponent, DoAfterEndedEvent>(OnDoAfterEnded);
         // target entities
-        SubscribeLocalEvent<InteractorComponent, StartCollideEvent>(OnStartCollide);
-        SubscribeLocalEvent<InteractorComponent, EndCollideEvent>(OnEndCollide);
         // hand visuals
         SubscribeLocalEvent<InteractorComponent, EntInsertedIntoContainerMessage>(OnItemModified);
         SubscribeLocalEvent<InteractorComponent, EntRemovedFromContainerMessage>(OnItemModified);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<InteractorComponent> ent, ref ComponentInit args)
     {
         UpdateAppearance(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<InteractorComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -67,6 +60,7 @@ public abstract class SharedInteractorSystem : EntitySystem
             : Loc.GetString("robotic-arm-examine-no-filter"));
     }
 
+    [SubscribeLocalEvent]
     private void OnStartCollide(Entity<InteractorComponent> ent, ref StartCollideEvent args)
     {
         // only care about entities in the target area
@@ -90,6 +84,7 @@ public abstract class SharedInteractorSystem : EntitySystem
         DirtyField(ent, ent.Comp, nameof(InteractorComponent.TargetEntities));
     }
 
+    [SubscribeLocalEvent]
     private void OnEndCollide(Entity<InteractorComponent> ent, ref EndCollideEvent args)
     {
         // only care about entities leaving the input area
@@ -115,6 +110,7 @@ public abstract class SharedInteractorSystem : EntitySystem
         UpdateAppearance(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfterEnded(Entity<InteractorComponent> ent, ref DoAfterEndedEvent args)
     {
         UpdateToolAppearance(ent);

@@ -15,31 +15,25 @@ namespace Content.Shared._DV.Abilities;
 /// <summary>
 /// Not to be confused with laying down, <see cref="CrawlUnderObjectsComponent"/> lets you move under tables.
 /// </summary>
-public sealed class CrawlUnderObjectsSystem : EntitySystem
+public sealed partial class CrawlUnderObjectsSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _moveSpeed = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private MovementSpeedModifierSystem _moveSpeed = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, ToggleCrawlingStateEvent>(OnToggleCrawling);
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, AttemptClimbEvent>(OnAttemptClimb);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, DownAttemptEvent>(CancelWhenSneaking);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, StandAttemptEvent>(CancelWhenSneaking);
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMoveSpeed);
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, MobStateChangedEvent>(OnMobStateChanged);
-
-        SubscribeLocalEvent<FixturesComponent, CrawlingUpdatedEvent>(OnCrawlingUpdated);
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<CrawlUnderObjectsComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.ToggleHideAction != null)
@@ -48,6 +42,7 @@ public sealed class CrawlUnderObjectsSystem : EntitySystem
         _actions.AddAction(ent, ref ent.Comp.ToggleHideAction, ent.Comp.ActionProto);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleCrawling(Entity<CrawlUnderObjectsComponent> ent, ref ToggleCrawlingStateEvent args)
     {
         if (args.Handled)
@@ -56,6 +51,7 @@ public sealed class CrawlUnderObjectsSystem : EntitySystem
         args.Handled = TryToggle(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnAttemptClimb(Entity<CrawlUnderObjectsComponent> ent, ref AttemptClimbEvent args)
     {
         if (ent.Comp.Enabled)
@@ -68,12 +64,14 @@ public sealed class CrawlUnderObjectsSystem : EntitySystem
             args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshMoveSpeed(Entity<CrawlUnderObjectsComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (ent.Comp.Enabled)
             args.ModifySpeed(ent.Comp.SneakSpeedModifier, ent.Comp.SneakSpeedModifier);
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(Entity<CrawlUnderObjectsComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.OldMobState != MobState.Alive || !ent.Comp.Enabled)
@@ -84,6 +82,7 @@ public sealed class CrawlUnderObjectsSystem : EntitySystem
         _standing.Down(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnCrawlingUpdated(Entity<FixturesComponent> ent, ref CrawlingUpdatedEvent args)
     {
         if (args.Enabled)
@@ -134,7 +133,7 @@ public sealed class CrawlUnderObjectsSystem : EntitySystem
         SetEnabled(ent, enabled);
 
         var msg = Loc.GetString("crawl-under-objects-toggle-" + (enabled ? "on" : "off"));
-        _popup.PopupPredicted(msg, ent, ent);
+        _popup.PopupEntity(msg, ent);
 
         return true;
     }
@@ -146,7 +145,7 @@ public sealed class CrawlUnderObjectsSystem : EntitySystem
 
         _appearance.SetData(ent, SneakingVisuals.Sneaking, enabled);
 
-        _moveSpeed.RefreshMovementSpeedModifiers(ent);
+        _moveSpeed.RefreshMovementSpeedModifiers(ent.Owner);
 
         _actions.SetToggled(ent.Comp.ToggleHideAction, enabled); // L5
 

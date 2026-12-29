@@ -3,6 +3,13 @@
   name: species-name-vulpkanin
   roundStart: true
   prototype: MobVulpkanin
+  defaultSoundsBySex:
+  - MaleVulpkanin
+  - FemaleVulpkanin
+  - MaleVulpkanin
+  voices:
+  - MaleVulpkanin
+  - FemaleVulpkanin
   defaultSkinTone: "#985629"
   dollPrototype: AppearanceVulpkanin
   skinColoration: Hues

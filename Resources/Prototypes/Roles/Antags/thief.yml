@@ -9,6 +9,25 @@
   - !type:OverallPlaytimeRequirement
     time: 24h # DeltaV - was 1h
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Thief
+  prefRoles:
+  - Thief
+  allowNonHumans: true
+  multiAntagSetting: NotExclusive
+  startingGear: ThiefGear
+  # DeltaV Start - Thiefs are no longer pacified/have no innate thieving ability.
+  #components:
+  #- type: Pacified
+  #- type: Thieving
+  #  stripTimeReduction: 2
+  #  stealthy: true
+  mindRoles:
+  - MindRoleThief
+  briefing:
+    sound: "/Audio/Misc/thief_greeting.ogg"
+
 - type: startingGear
   id: ThiefGear
   storage:

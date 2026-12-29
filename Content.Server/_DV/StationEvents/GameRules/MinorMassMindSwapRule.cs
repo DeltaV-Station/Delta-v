@@ -17,17 +17,17 @@ namespace Content.Server._DV.StationEvents.GameRules;
 /// <summary>
 /// Forces a mind swap on a small amount of non-insulated psionic entities.
 /// </summary>
-internal sealed class MinorMassMindSwapRule : StationEventSystem<MinorMassMindSwapRuleComponent>
+internal sealed partial class MinorMassMindSwapRule : StationEventSystem<MinorMassMindSwapRuleComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedMindSwapPowerSystem _mindSwap = default!;
-    [Dependency] private readonly MobStateSystem _mobstateSystem = default!;
-    [Dependency] private readonly PsionicSystem _psionic = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedMindSwapPowerSystem _mindSwap = default!;
+    [Dependency] private MobStateSystem _mobstateSystem = default!;
+    [Dependency] private PsionicSystem _psionic = default!;
 
     private TimeSpan _warningSoundLength;
-    private ResolvedSoundSpecifier _resolvedWarningSound = string.Empty;
+    private ResolvedSoundSpecifier _resolvedWarningSound = new ResolvedPathSpecifier(string.Empty);
 
     protected override void Started(EntityUid uid, MinorMassMindSwapRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

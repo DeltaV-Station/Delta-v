@@ -93,6 +93,7 @@
   - type: Item
     size: Tiny
   - type: Damageable
+  - type: Injurable
   - type: TapeCassette
     maxCapacity: 180
     repairWhitelist:
@@ -118,7 +119,7 @@
   id: CassetteTapeInterview
   components:
   - type: Label
-    currentLabel: cassette-tape-garry-smosh
+    localizedLabel: cassette-tape-garry-smosh
   - type: TapeCassette
     recordedData:
       - timestamp: 2

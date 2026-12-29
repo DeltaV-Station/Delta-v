@@ -3,20 +3,23 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
+using Content.Shared._DV.CCVars; // DeltaV
 using Content.Shared._ST.Interaction;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
+using Robust.Shared.Configuration; // DeltaV
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Client._ST.Interaction;
 
-public sealed class StellarInteractionParticleSystem : EntitySystem
+public sealed partial class StellarInteractionParticleSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private AnimationPlayerSystem _animation = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // DeltaV - accessibility disable
 
     private const string AnimateKey = "particle-animation";
 
@@ -26,15 +29,13 @@ public sealed class StellarInteractionParticleSystem : EntitySystem
         { StellarInteractionParticleType.Pull, "StellarInteractionParticlePull" },
     };
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeAllEvent<StellarInteractionParticleEvent>(OnInteractionParticle);
-    }
-
+    [EventSubscription]
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
     {
+        // DeltaV - accessibility disable
+        if (_cfg.GetCVar(DCCVars.HideInteractionParticles))
+            return;
+
         var performer = GetEntity(ev.Performer);
         var used = GetEntity(ev.Used);
         var target = GetEntity(ev.Target);

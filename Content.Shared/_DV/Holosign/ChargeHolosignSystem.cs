@@ -9,23 +9,16 @@ using System.Linq;
 
 namespace Content.Shared._DV.Holosign;
 
-public sealed class ChargeHolosignSystem : EntitySystem
+public sealed partial class ChargeHolosignSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedChargesSystem _charges = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private readonly HashSet<Entity<IComponent>> _placedSigns = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ChargeHolosignProjectorComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<ChargeHolosignProjectorComponent, BeforeRangedInteractEvent>(OnBeforeInteract);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(Entity<ChargeHolosignProjectorComponent> ent, ref ComponentInit args)
     {
         // its required, funny test is still funny
@@ -35,6 +28,7 @@ public sealed class ChargeHolosignSystem : EntitySystem
         ent.Comp.SignComponent = EntityManager.ComponentFactory.GetRegistration(ent.Comp.SignComponentName).Type;
     }
 
+    [SubscribeLocalEvent]
     private void OnBeforeInteract(Entity<ChargeHolosignProjectorComponent> ent, ref BeforeRangedInteractEvent args)
     {
         if (args.Handled || !args.CanReach ||
@@ -62,13 +56,13 @@ public sealed class ChargeHolosignSystem : EntitySystem
     {
         if (!_charges.TryUseCharge((ent, ent.Comp2)))
         {
-            _popup.PopupClient(Loc.GetString("charge-holoprojector-no-charges", ("item", ent)), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("charge-holoprojector-no-charges", ("item", ent)), ent, args.User);
             return false;
         }
 
         var holoUid = PredictedSpawnAtPosition(ent.Comp1.SignProto, args.ClickLocation.SnapToGrid(EntityManager));
         var xform = Transform(holoUid);
-        xform.LocalRotation = Angle.Zero;
+        _transform.SetLocalRotation(holoUid, Angle.Zero, xform);
         if (!xform.Anchored)
             _transform.AnchorEntity(holoUid, xform); // anchor to prevent any tempering with (don't know what could even interact with it)
 
@@ -83,7 +77,7 @@ public sealed class ChargeHolosignSystem : EntitySystem
         _charges.AddCharges((ent, ent.Comp2), 1);
 
         var userIdentity = Identity.Name(user, EntityManager);
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("charge-holoprojector-reclaim", ("sign", sign)),
             Loc.GetString("charge-holoprojector-reclaim-others", ("sign", sign), ("user", userIdentity)),
             ent,

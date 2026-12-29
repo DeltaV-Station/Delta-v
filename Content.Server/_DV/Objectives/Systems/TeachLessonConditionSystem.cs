@@ -9,18 +9,12 @@ namespace Content.Server._DV.Objectives.Systems;
 /// <summary>
 /// Handles teach a lesson condition logic, does not assign target.
 /// </summary>
-public sealed class TeachLessonConditionSystem : EntitySystem
+public sealed partial class TeachLessonConditionSystem : EntitySystem
 {
-    [Dependency] private readonly CodeConditionSystem _codeCondition = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
-    }
+    [Dependency] private CodeConditionSystem _codeCondition = default!;
 
     // TODO: subscribe by ref at some point in the future
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(MobStateChangedEvent args)
     {
         if (args.NewMobState != MobState.Dead)

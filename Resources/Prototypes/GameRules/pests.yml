@@ -24,7 +24,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement-deltav # DeltaV - custom annoucement text
     startAudio:
       path: /Audio/_DV/Announcements/attention.ogg # DeltaV: custom announcer
     earliestStart: 15
@@ -53,12 +53,13 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement-deltav # DeltaV - custom annoucement text
     startAudio:
       path: /Audio/_DV/Announcements/attention.ogg # DeltaV: custom announcer
     earliestStart: 15
     weight: 6
     duration: 30 # DeltaV: was 50, used as a delay now
+    occursDuringRoundEnd: false
     minimumPlayers: 30 # Hopefully this is enough for the Rat King's potential Army (it was not, raised from 15 -> 30)
   - type: PrecognitionResult # DeltaV - Precogniton
     message: psionic-power-precognition-king-rat-migration-result-message
@@ -81,7 +82,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement-deltav # DeltaV - custom annoucement text
     startAudio:
       path: /Audio/_DV/Announcements/attention.ogg # DeltaV: custom announcer
     weight: 6
@@ -110,7 +111,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement-deltav # DeltaV - custom annoucement text
     startAudio:
       path: /Audio/_DV/Announcements/attention.ogg # DeltaV: custom announcer
     weight: 6
@@ -132,7 +133,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-announcement-deltav # DeltaV - custom annoucement text
     startAudio:
       path: /Audio/_DV/Announcements/attention.ogg # DeltaV: custom announcer
     earliestStart: 15

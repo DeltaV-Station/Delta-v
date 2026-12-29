@@ -11,7 +11,7 @@
       light:
         shape:
           !type:PhysShapeCircle
-          radius: 5
+          radius: 0.5
         hard: false
         mask:
         - GhostImpassable
@@ -24,7 +24,8 @@
         - None
         layer:
         - TabletopMachineLayer
-  - type: LightOnCollide
+  - type: CameraActiveOnCollide
+    requiresPower: false # TODO: Change this when AI can no longer see via unpowered cameras
   - type: PointLight
     enabled: false
     radius: 5
@@ -52,8 +53,9 @@
     alwaysRandomize: true
     layoutId: SurveillanceCamera
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Sprite
     drawdepth: WallMountedItems
     sprite: Structures/Wallmounts/camera.rsi
@@ -75,32 +77,34 @@
         type: WiresBoundUserInterface
   - type: StaticPrice
     price: 200
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 200
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-      - trigger:
-          !type:DamageTrigger
-          damage: 100
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
-              params:
-                volume: -8
+  # DeltaV - Destructible moved to SurveillanceCameraDestructible, thresholds push-inherit (#44644) and reinforced cameras need their own
   placement:
     mode: SnapgridCenter
     snap:
       - Wallmount
 
+# Begin DeltaV - opt-in camera thresholds
 - type: entity
-  parent: SurveillanceCameraBase
+  abstract: true
+  id: SurveillanceCameraDestructible
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -8
+# End DeltaV
+
+- type: entity
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraConstructed
   name: camera
   suffix: Constructed
@@ -121,7 +125,7 @@
         - SurveillanceCameraAI #DeltaV
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraEngineering
   name: camera
   suffix: Engineering
@@ -134,7 +138,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraSecurity
   name: camera
   suffix: Security
@@ -147,7 +151,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraScience
   name: camera
   suffix: Epistemics # DeltaV - Epistemics Department replacing Science
@@ -160,7 +164,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraSupply
   name: camera
   suffix: Logistics # DeltaV - Epistemics Department replacing Science
@@ -173,7 +177,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraCommand
   name: camera
   suffix: Command
@@ -186,7 +190,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraService
   name: camera
   suffix: Service
@@ -199,7 +203,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraMedical
   name: camera
   suffix: Medical
@@ -212,7 +216,7 @@
     networkSet: true
 
 - type: entity
-  parent: SurveillanceCameraBase
+  parent: [ SurveillanceCameraBase, SurveillanceCameraDestructible ] # DeltaV
   id: SurveillanceCameraGeneral
   name: camera
   suffix: General
@@ -238,8 +242,9 @@
     - type: Transform
       anchored: true
     - type: Damageable
-      damageContainer: StructuralInorganic
       damageModifierSet: Metallic
+    - type: Injurable
+      damageContainer: StructuralInorganic
     - type: Sprite
       drawdepth: WallMountedItems
       sprite: Structures/Wallmounts/camera.rsi

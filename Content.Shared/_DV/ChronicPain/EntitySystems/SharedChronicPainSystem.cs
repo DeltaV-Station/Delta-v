@@ -11,18 +11,16 @@ namespace Content.Shared._DV.ChronicPain.EntitySystems;
 
 public abstract partial class SharedChronicPainSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] protected readonly IPrototypeManager ProtoManager = default!;
-    [Dependency] protected readonly IRobustRandom RobustRandom = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] protected readonly StatusEffectsSystem StatusEffects = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] protected IRobustRandom RobustRandom = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] protected StatusEffectsSystem StatusEffects = default!;
     public static readonly EntProtoId ChronicPainStatusEffect = "StatusEffectChronicPainSuppressed";
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ChronicPainComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ChronicPainComponent, ComponentInit>(OnChronicPainInit);
         SubscribeLocalEvent<ChronicPainComponent, ComponentShutdown>(OnChronicPainShutdown);
         SubscribeLocalEvent<ChronicPainComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
@@ -52,6 +50,7 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
         return StatusEffects.TryAddStatusEffectDuration(entity.Owner, ChronicPainStatusEffect, duration.Value);
     }
 
+    [SubscribeLocalEvent]
     protected void OnMapInit(Entity<ChronicPainComponent> entity, ref MapInitEvent args)
     {
         entity.Comp.NextUpdateTime = _timing.CurTime;
@@ -86,7 +85,7 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
         if (IsChronicPainSuppressed((entity.Owner, entity.Comp)))
             return;
 
-        if (!ProtoManager.TryIndex(entity.Comp.DatasetPrototype, out var dataset))
+        if (!ProtoMan.TryIndex(entity.Comp.DatasetPrototype, out var dataset))
             return;
 
         var effects = dataset.Values;
@@ -94,7 +93,7 @@ public abstract partial class SharedChronicPainSystem : EntitySystem
             return;
 
         var effect = RobustRandom.Pick(effects);
-        Popup.PopupClient(Loc.GetString(effect), entity, entity);
+        Popup.PopupEntity(Loc.GetString(effect), entity, entity);
 
         // Set next popup time
         var delay = RobustRandom.Next(entity.Comp.MinimumPopupDelay, entity.Comp.MaximumPopupDelay);

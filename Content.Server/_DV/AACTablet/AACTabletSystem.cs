@@ -1,25 +1,29 @@
 using Content.Shared.Chat;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Shared._DV.AACTablet;
+using Content.Shared._DV.AACTablet.Components;
+using Content.Shared._DV.AACTablet.Events;
 using Content.Shared.Database;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Popups;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio;
+using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.AACTablet;
 
-public sealed class AACTabletSystem : EntitySystem
+public sealed partial class AACTabletSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
 
     private readonly List<string> _localisedPhrases = [];
 
@@ -28,7 +32,6 @@ public sealed class AACTabletSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<AACTabletComponent, AACTabletSendPhraseMessage>(OnSendPhrase);
 
         Subs.BuiEvents<AACTabletComponent>(AACTabletKey.Key, subs =>
         {
@@ -58,6 +61,7 @@ public sealed class AACTabletSystem : EntitySystem
         _userInterface.SetUiState(args.Entity, AACTabletKey.Key, state);
     }
 
+    [SubscribeLocalEvent]
     private void OnSendPhrase(Entity<AACTabletComponent> ent, ref AACTabletSendPhraseMessage message)
     {
         if (ent.Comp.NextPhrase > _timing.CurTime || message.PhraseIds.Count > MaxPhrases)
@@ -71,7 +75,7 @@ public sealed class AACTabletSystem : EntitySystem
         _localisedPhrases.Clear();
         foreach (var phraseProto in message.PhraseIds)
         {
-            if (_prototype.Resolve(phraseProto, out var phrase))
+            if (ProtoMan.Resolve(phraseProto, out var phrase))
             {
                 // Ensures each phrase is capitalised to maintain common AAC styling
                 _localisedPhrases.Add(_chat.SanitizeMessageCapital(Loc.GetString(phrase.Text)));
@@ -101,5 +105,22 @@ public sealed class AACTabletSystem : EntitySystem
 
         var curTime = _timing.CurTime;
         ent.Comp.NextPhrase = curTime + ent.Comp.Cooldown;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnAACOpenAttempt(Entity<AACTabletComponent> tablet, ref ActivatableUIOpenAttemptEvent args)
+    {
+        var ev = new AACTabletOpenAttemptEvent(tablet);
+        RaiseLocalEvent(args.User, ref ev);
+
+        if (!ev.Cancelled)
+            return;
+
+        args.Cancel();
+        if (ev.FailReason == null)
+            return;
+
+        var message = Loc.GetString(ev.FailReason);
+        _popup.PopupEntity(message, args.User, args.User, PopupType.MediumCaution);
     }
 }

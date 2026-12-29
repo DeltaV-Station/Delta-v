@@ -14,21 +14,17 @@ using static Content.Shared._DV.Pager.PagerConstants;
 
 namespace Content.Shared._DV.Pager;
 
-public sealed class PagerSystem : EntitySystem
+public sealed partial class PagerSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedDeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedDeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<PagerComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedDeviceNetworkSystem)]);
-        SubscribeLocalEvent<PagerComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<PagerComponent, DeviceNetworkPacketEvent>(OnDeviceNetworkPacket);
-        SubscribeLocalEvent<PagerComponent, PagerRemoveAddressMessage>(OnRemoveAddress);
-        SubscribeLocalEvent<FaxMachineComponent, PageSenderNameEvent>(OnFaxMachineName);
     }
 
     private void OnMapInit(Entity<PagerComponent> ent, ref MapInitEvent args)
@@ -40,6 +36,7 @@ public sealed class PagerSystem : EntitySystem
         _deviceNetwork.QueuePacket(ent, null, payload);
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<PagerComponent> ent, ref AfterInteractEvent args)
     {
         if (!args.CanReach)
@@ -51,7 +48,7 @@ public sealed class PagerSystem : EntitySystem
         var ourNetwork = Comp<DeviceNetworkComponent>(ent);
         if (ourNetwork.DeviceNetId != targetNetwork.DeviceNetId)
         {
-            _popup.PopupPredicted(Loc.GetString("pager-error-different-networks", ("sender", args.Target.Value), ("receiver", ent)), args.Target.Value, args.User);
+            _popup.PopupEntity(Loc.GetString("pager-error-different-networks", ("sender", args.Target.Value), ("receiver", ent)), args.Target.Value);
             return;
         }
 
@@ -74,12 +71,14 @@ public sealed class PagerSystem : EntitySystem
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoveAddress(Entity<PagerComponent> ent, ref PagerRemoveAddressMessage args)
     {
         ent.Comp.Devices.Remove(args.Address);
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnDeviceNetworkPacket(Entity<PagerComponent> ent, ref DeviceNetworkPacketEvent args)
     {
         if (!args.Data.TryGetValue(DeviceNetworkConstants.Command, out string? command))
@@ -124,6 +123,7 @@ public sealed class PagerSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnFaxMachineName(Entity<FaxMachineComponent> ent, ref PageSenderNameEvent args)
     {
         args.Name = ent.Comp.FaxName;
