@@ -809,17 +809,6 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
             );
             _messageQueues[msg.UserId].Enqueue(GenerateAHelpMessage(messageParams, _discordReplyPrefix));
         }
-
-        if (admins.Length != 0 || sendsWebhook)
-            return;
-
-        // No admin online, let the player know
-        if (senderChannel != null)
-        {
-            var systemText = Loc.GetString("cwoink-system-starmute-message-no-other-users");
-            var starMuteMsg = new CwoinkTextMessage(message.UserId, SystemUserId, systemText);
-            RaiseNetworkEvent(starMuteMsg, senderChannel);
-        }
     }
 
     private DiscordRelayedData GenerateAHelpMessage(CHelpMessageParams parameters, string? discordReplyPrefix = "(DISCORD)") // DeltaV - added reply prefix
