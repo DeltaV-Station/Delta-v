@@ -270,6 +270,14 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         // bookmark to determine where in the list of layers we should insert the clothing layers.
         var slotLayerExists = _sprite.LayerMapTryGet((equipee, sprite), slot, out var index, false);
 
+        // DeltaV - let clothing render below another slot
+        if (clothingComponent.RenderBelow is { } below && _sprite.LayerMapTryGet((equipee, sprite), below, out var belowIndex, false))
+        {
+            slotLayerExists = true;
+            index = belowIndex - 1; // layers get inserted after the index
+        }
+        // End DeltaV
+
         // Select displacement maps
         var displacementData = inventory.Displacements.GetValueOrDefault(slot); //Default unsexed map
 
