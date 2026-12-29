@@ -185,6 +185,7 @@ public abstract partial class ClothingSystem : EntitySystem
             return;
 
         clothing.ClothingVisuals = otherClothing.ClothingVisuals;
+        clothing.RenderBelow = otherClothing.RenderBelow; // DeltaV
         clothing.EquippedPrefix = otherClothing.EquippedPrefix;
         clothing.RsiPath = otherClothing.RsiPath;
 
