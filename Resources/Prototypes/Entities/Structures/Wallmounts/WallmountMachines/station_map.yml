@@ -33,7 +33,7 @@
   suffix: Wall
   components:
   - type: WallMount
-    arc: 360
+    arc: 175 # DeltaV - was 360, visible through walls
   - type: Appearance
   - type: StationMap
   - type: Sprite
@@ -110,7 +110,7 @@
   description: A station map assembly.
   components:
   - type: WallMount
-    arc: 360
+    arc: 175 # DeltaV - was 360, visible through walls
   - type: Sprite
     sprite: Structures/Machines/station_map.rsi
     layers:
