@@ -9,6 +9,7 @@
     sprite: _DV/Clothing/OuterClothing/Armor/platecarrier.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Armor/platecarrier.rsi
+    renderBelow: belt # so chest rigs go on top
   - type: Armor # Good against gunshots, decent against everything else. Balanced by reduced movement speed.
     modifiers:
       coefficients:
