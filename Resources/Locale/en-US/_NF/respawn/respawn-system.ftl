@@ -11,7 +11,7 @@ ghost-respawn-rules-window-rules = Respawning follows our rule B1.3: Follow the 
     You MAY NOT respawn as a character who has died this round. If your character has died, you must return as a different character.
 
     If you left the round via cryosleep due to IRL circumstances, you may come back as the same character, playing the same job. 
-    If your character's previous job is no longer available, you must choose another job in the same department or play another character.
+    If your character's previous job is no longer available, you must choose another job in the same department or play a different character.
     
     The respawning mechanic MAY NOT be abused to switch jobs, escape perma, or otherwise gain an in-game advantage or avoid player interaction.
 
