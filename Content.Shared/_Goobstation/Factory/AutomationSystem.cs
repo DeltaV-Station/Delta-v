@@ -12,13 +12,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Goobstation.Factory;
 
-public sealed class AutomationSystem : EntitySystem
+public sealed partial class AutomationSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
-    [Dependency] private readonly EntityQuery<AutomationSlotsComponent> _slotsQuery = default!;
-    [Dependency] private readonly EntityQuery<AutomatedComponent> _automatedQuery = default!;
+    [Dependency] private EntityQuery<AutomationSlotsComponent> _slotsQuery = default!;
+    [Dependency] private EntityQuery<AutomatedComponent> _automatedQuery = default!;
 
     private List<EntProtoId> _automatable = new();
     /// <summary>
@@ -30,17 +29,10 @@ public sealed class AutomationSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AutomationSlotsComponent, ComponentInit>(OnInit);
-
-        SubscribeLocalEvent<AutomatedComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<AutomatedComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<PhysicsComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         CacheEntities();
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<AutomationSlotsComponent> ent, ref ComponentInit args)
     {
         foreach (var slot in ent.Comp.Slots)
@@ -50,6 +42,7 @@ public sealed class AutomationSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<AutomatedComponent> ent, ref MapInitEvent args)
     {
         if (!_slotsQuery.TryComp(ent, out var comp))
@@ -61,6 +54,7 @@ public sealed class AutomationSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<AutomatedComponent> ent, ref ComponentShutdown args)
     {
         if (!_slotsQuery.TryComp(ent, out var comp))
@@ -72,6 +66,7 @@ public sealed class AutomationSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(Entity<PhysicsComponent> ent, ref AnchorStateChangedEvent args)
     {
         // force collision events so machines can react to objects getting unanchored
@@ -80,6 +75,7 @@ public sealed class AutomationSystem : EntitySystem
             _physics.WakeBody(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (!args.WasModified<EntityPrototype>())
@@ -92,9 +88,9 @@ public sealed class AutomationSystem : EntitySystem
     {
         _automatable.Clear();
         var factory = EntityManager.ComponentFactory;
-        foreach (var proto in _proto.EnumeratePrototypes<EntityPrototype>())
+        foreach (var proto in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
-            if (proto.HasComponent<AutomationSlotsComponent>(factory))
+            if (proto.HasComp<AutomationSlotsComponent>(factory))
                 _automatable.Add(proto.ID);
         }
 

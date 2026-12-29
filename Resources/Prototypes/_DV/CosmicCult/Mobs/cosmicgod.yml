@@ -92,10 +92,7 @@
   - type: CanMoveInAir
   - type: WarpPoint
     follow: true
-    blacklist:
-      tags:
-      - GhostOnlyWarp
-    location: The Unknown
+    location: location-cosmic-god
   - type: CosmicGod
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-god
@@ -125,6 +122,3 @@
     raffle:
         settings: short
   - type: GhostTakeoverAvailable
-  - type: Tag
-    tags:
-      - GhostOnlyWarp

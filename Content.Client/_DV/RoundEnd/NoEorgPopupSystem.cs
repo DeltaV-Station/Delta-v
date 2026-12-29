@@ -4,18 +4,13 @@ using Robust.Shared.Configuration;
 
 namespace Content.Client._DV.RoundEnd;
 
-public sealed class NoEorgPopupSystem : EntitySystem
+public sealed partial class NoEorgPopupSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private NoEorgPopup? _window;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeNetworkEvent<RoundEndMessageEvent>(OnRoundEnd);
-    }
-
+    [SubscribeNetworkEvent]
     private void OnRoundEnd(RoundEndMessageEvent ev)
     {
         if (_cfg.GetCVar(DCCVars.SkipRoundEndNoEorgPopup) || _cfg.GetCVar(DCCVars.RoundEndNoEorgPopup) == false)

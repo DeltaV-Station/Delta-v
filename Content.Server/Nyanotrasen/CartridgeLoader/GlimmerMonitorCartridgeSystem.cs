@@ -6,31 +6,26 @@ using Content.Server.Nyanotrasen.Psionics.Glimmer;
 
 namespace Content.Server.Nyanotrasen.CartridgeLoader;
 
-public sealed class GlimmerMonitorCartridgeSystem : EntitySystem
+public sealed partial class GlimmerMonitorCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem? _cartridgeLoaderSystem = default!;
-    [Dependency] private readonly PassiveGlimmerReductionSystem _glimmerReductionSystem = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<GlimmerMonitorCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<GlimmerMonitorCartridgeComponent, CartridgeMessageEvent>(OnMessage);
-    }
+    [Dependency] private CartridgeLoaderSystem _cartridgeLoaderSystem = default!;
+    [Dependency] private PassiveGlimmerReductionSystem _glimmerReductionSystem = default!;
 
     /// <summary>
     /// This gets called when the ui fragment needs to be updated for the first time after activating
     /// </summary>
-    private void OnUiReady(EntityUid uid, GlimmerMonitorCartridgeComponent component, CartridgeUiReadyEvent args)
+    [SubscribeLocalEvent]
+    private void OnUiReady(Entity<GlimmerMonitorCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
-        UpdateUiState(uid, args.Loader, component);
+        UpdateUiState(ent, args.Loader, ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnMessage(EntityUid uid, GlimmerMonitorCartridgeComponent component, CartridgeMessageEvent args)
     {
         if (args is not GlimmerMonitorSyncMessageEvent)
             return;
-        ;
+
         UpdateUiState(uid, GetEntity( args.LoaderUid ), component);
     }
 
@@ -40,6 +35,6 @@ public sealed class GlimmerMonitorCartridgeSystem : EntitySystem
             return;
 
         var state = new GlimmerMonitorUiState(_glimmerReductionSystem.GlimmerValues);
-        _cartridgeLoaderSystem?.UpdateCartridgeUiState(loaderUid, state);
+        _cartridgeLoaderSystem.UpdateCartridgeUiState(loaderUid, state);
     }
 }

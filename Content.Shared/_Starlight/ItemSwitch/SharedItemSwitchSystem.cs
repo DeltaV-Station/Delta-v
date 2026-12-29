@@ -13,29 +13,25 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._Starlight.ItemSwitch;
 
-public abstract class SharedItemSwitchSystem : EntitySystem
+public abstract partial class SharedItemSwitchSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly ClothingSystem _clothing = default!;
+    [Dependency] private INetManager _netManager = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedItemSystem _item = default!;
+    [Dependency] private ClothingSystem _clothing = default!;
 
-    [Dependency] private readonly EntityQuery<ItemSwitchComponent> _query = default!;
+    [Dependency] private EntityQuery<ItemSwitchComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ItemSwitchComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ItemSwitchComponent, UseInHandEvent>(OnUseInHand);
-        SubscribeLocalEvent<ItemSwitchComponent, GetVerbsEvent<ActivationVerb>>(OnActivateVerb);
         SubscribeLocalEvent<ItemSwitchComponent, ActivateInWorldEvent>(OnActivate);
-
-        SubscribeLocalEvent<ClothingComponent, ItemSwitchedEvent>(UpdateClothingLayer);
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<ItemSwitchComponent> ent, ref MapInitEvent args)
     {
         var state = ent.Comp.State;
@@ -44,6 +40,7 @@ public abstract class SharedItemSwitchSystem : EntitySystem
             Switch((ent, ent.Comp), state, predicted: ent.Comp.Predictable);
     }
 
+    [SubscribeLocalEvent]
     private void OnUseInHand(Entity<ItemSwitchComponent> ent, ref UseInHandEvent args)
     {
         if (args.Handled || !ent.Comp.OnUse || ent.Comp.States.Count == 0) 
@@ -57,6 +54,7 @@ public abstract class SharedItemSwitchSystem : EntitySystem
         Switch((ent, ent.Comp), Next(ent), args.User, predicted: ent.Comp.Predictable);
     }
 
+    [SubscribeLocalEvent]
     private void OnActivateVerb(Entity<ItemSwitchComponent> ent, ref GetVerbsEvent<ActivationVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || !ent.Comp.OnActivate || ent.Comp.States.Count == 0) return;
@@ -152,7 +150,7 @@ public abstract class SharedItemSwitchSystem : EntitySystem
 
             if (attempt.Popup != null && user != null)
                 if (predicted)
-                    _popup.PopupClient(attempt.Popup, uid, user.Value);
+                    _popup.PopupEntity(attempt.Popup, uid, user.Value);
                 else
                     _popup.PopupEntity(attempt.Popup, uid, user.Value);
 
@@ -185,6 +183,7 @@ public abstract class SharedItemSwitchSystem : EntitySystem
 
         VisualsChanged(ent, key);
     }
+    [SubscribeLocalEvent]
     private void UpdateClothingLayer(Entity<ClothingComponent> ent, ref ItemSwitchedEvent args)
         => _clothing.SetEquippedPrefix(ent, args.State, ent.Comp);
 }

@@ -7,19 +7,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._DV.Screens;
 
-public sealed class DVScreenSystem : DVSharedScreenSystem
+public sealed partial class DVScreenSystem : DVSharedScreenSystem
 {
-    [Dependency] private readonly DVTextVisualsSystem _textVisuals = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ClientGameTicker _ticker = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVScreenComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<DVScreenComponent, AfterAutoHandleStateEvent>(OnScreenState);
-    }
+    [Dependency] private DVTextVisualsSystem _textVisuals = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ClientGameTicker _ticker = default!;
 
     public override void FrameUpdate(float frameTime)
     {
@@ -46,12 +38,14 @@ public sealed class DVScreenSystem : DVSharedScreenSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<DVScreenComponent> ent, ref ComponentInit args)
     {
         // Remove interaction outline because it outlines the offscreen text and looks bad
         RemComp<InteractionOutlineComponent>(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnScreenState(Entity<DVScreenComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         UpdateVisuals(ent);

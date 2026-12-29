@@ -1,0 +1,19 @@
+- type: entity
+  id: BaseStationAlertLevels
+  abstract: true
+  components:
+  - type: AlertLevel
+    availableAlertLevels:
+    - Blue
+    - DeltaNuke
+    - Epsilon
+    - Gamma
+    - Green
+    - Red
+    - Violet
+    - Yellow
+    # Begin DeltaV additions
+    - White
+    - Octarine
+    - Zeta
+    # End DeltaV additions

@@ -10,18 +10,10 @@ namespace Content.Server.Revenant.EntitySystems;
 
 public sealed partial class RevealRevenantOnCollideSystem : SharedRevealRevenantOnCollideSystem
 {
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
-    // [Dependency] private readonly CollisionWakeSystem _collisionWake = default!; // DeltaV - unused
+    [Dependency] private FixtureSystem _fixtures = default!;
+    // [Dependency] private CollisionWakeSystem _collisionWake = default!; // DeltaV - unused
 
     private const string FixtureId = "revenantReveal";
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevealRevenantOnCollideComponent, ComponentStartup>(MapInitEvent);
-        SubscribeLocalEvent<RevealRevenantOnCollideComponent, ComponentShutdown>(OnShutdown);
-    }
 
     private IPhysShape GetOrCreateShape(EntityUid uid, FixturesComponent? fixtures = null)
     {
@@ -32,6 +24,7 @@ public sealed partial class RevealRevenantOnCollideSystem : SharedRevealRevenant
         return new PhysShapeCircle(0.35f);
     }
 
+    [SubscribeLocalEvent]
     private void MapInitEvent(EntityUid uid, RevealRevenantOnCollideComponent comp, ComponentStartup args)
     {
         var fixtures = EnsureComp<FixturesComponent>(uid);
@@ -53,6 +46,7 @@ public sealed partial class RevealRevenantOnCollideSystem : SharedRevealRevenant
         // End DeltaV - don't break player hitboxes
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, RevealRevenantOnCollideComponent comp, ComponentShutdown args)
     {
         _fixtures.DestroyFixture(uid, FixtureId);

@@ -15,14 +15,14 @@ using Robust.Shared.Player;
 
 namespace Content.Server._DV.Administration;
 
-public sealed class EventAlertSystem : EntitySystem
+public sealed partial class EventAlertSystem : EntitySystem
 {
-    [Dependency] private readonly PlayTimeTrackingManager _playTime = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private PlayTimeTrackingManager _playTime = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     private double _lateJoinAlertMaxHours;
     private HashSet<EntityUid> _eorgAlerted = new();
@@ -30,12 +30,6 @@ public sealed class EventAlertSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete);
-        SubscribeLocalEvent<DestructibleComponent, BrokenWithOriginEvent>(OnBrokenWithOrigin);
-        SubscribeLocalEvent<TimerTriggerComponent, ActiveTimerTriggerEvent>(OnTimerTrigger);
-        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
-        SubscribeLocalEvent<ActorComponent, AttackedEvent>(OnPlayerAttacked);
 
         _config.OnValueChanged(DCCVars.LateJoinAlertMaxHours, OnMaxHoursCvarChanged, true); // DeltaV
     }
@@ -45,6 +39,7 @@ public sealed class EventAlertSystem : EntitySystem
         _lateJoinAlertMaxHours = hours;
     }
 
+    [SubscribeLocalEvent]
     private void OnTimerTrigger(Entity<TimerTriggerComponent> ent, ref ActiveTimerTriggerEvent args)
     {
         if (_gameTicker.RunLevel != GameRunLevel.PostRound || args.User is not { } user)
@@ -60,6 +55,7 @@ public sealed class EventAlertSystem : EntitySystem
 
     // Alert if player starts destroying stuff at EOR.
     // Only sent if it's the first instance of possible EORG for that player to avoid spam.
+    [SubscribeLocalEvent]
     private void OnBrokenWithOrigin(Entity<DestructibleComponent> target, ref BrokenWithOriginEvent ev)
     {
         if (_gameTicker.RunLevel != GameRunLevel.PostRound || !HasComp<ActorComponent>(ev.Origin))
@@ -74,6 +70,7 @@ public sealed class EventAlertSystem : EntitySystem
 
     // Alert if player starts attacking others at EOR.
     // Only sent if it's the first instance of possible EORG for that player to avoid spam.
+    [SubscribeLocalEvent]
     private void OnPlayerAttacked(Entity<ActorComponent> targetPlayer, ref AttackedEvent ev)
     {
         if (_gameTicker.RunLevel != GameRunLevel.PostRound)
@@ -87,6 +84,7 @@ public sealed class EventAlertSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
     {
         _eorgAlerted.Clear();
@@ -94,6 +92,7 @@ public sealed class EventAlertSystem : EntitySystem
 
     // Alert when overall playtime is lower than this and player latejoins.
     // Useful for raiders that first-join and then wait in Lobby for a while to slip in or briefly join to get a bit of playtime.
+    [SubscribeLocalEvent]
     private void OnSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
         if (!ev.LateJoin)

@@ -4,22 +4,14 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._Goobstation.Factory;
 
-public sealed class StorageBinSystem : EntitySystem
+public sealed partial class StorageBinSystem : EntitySystem
 {
-    [Dependency] private readonly AutomationFilterSystem _filter = default!;
-    [Dependency] private readonly SharedDeviceLinkSystem _device = default!;
+    [Dependency] private AutomationFilterSystem _filter = default!;
+    [Dependency] private SharedDeviceLinkSystem _device = default!;
 
     public const string ContainerId = "storagebase";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<StorageBinComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<StorageBinComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
-        SubscribeLocalEvent<StorageBinComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInsertAttempt(Entity<StorageBinComponent> ent, ref ContainerIsInsertingAttemptEvent args)
     {
         if (args.Container.ID != ContainerId)
@@ -29,6 +21,7 @@ public sealed class StorageBinSystem : EntitySystem
             args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnEntInserted(Entity<StorageBinComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ContainerId)
@@ -37,6 +30,7 @@ public sealed class StorageBinSystem : EntitySystem
         _device.InvokePort(ent, ent.Comp.InsertedPort);
     }
 
+    [SubscribeLocalEvent]
     private void OnEntRemoved(Entity<StorageBinComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ContainerId)

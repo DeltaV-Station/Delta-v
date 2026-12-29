@@ -6,16 +6,15 @@ using Content.Shared.Xenoarchaeology.Artifact.XAT;
 
 namespace Content.Shared._DV.Xenoarcheology.XenoArtifacts.Triggers.Systems;
 
-public sealed class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsageComponent>
+public sealed partial class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsageComponent>
 {
-    [Dependency] private readonly EntityQuery<XenoArtifactComponent> _xenoArtifactQuery = default!;
+    [Dependency] private EntityQuery<XenoArtifactComponent> _xenoArtifactQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         XATSubscribeDirectEvent<PsionicPowerDetectedEvent>(OnPowerDetected);
-        SubscribeLocalEvent<GlimmerEventEndedEvent>(OnGlimmerEventEnded);
     }
 
     private void OnPowerDetected(Entity<XenoArtifactComponent> artifact, Entity<XATPsionicUsageComponent, XenoArtifactNodeComponent> node, ref PsionicPowerDetectedEvent args)
@@ -23,6 +22,7 @@ public sealed class XATPsionicUsageSystem : BaseXATSystem<XATPsionicUsageCompone
         Trigger(artifact, node);
     }
 
+    [SubscribeLocalEvent]
     private void OnGlimmerEventEnded(ref GlimmerEventEndedEvent args)
     {
         var query = EntityQueryEnumerator<XATPsionicUsageComponent, XenoArtifactNodeComponent>();

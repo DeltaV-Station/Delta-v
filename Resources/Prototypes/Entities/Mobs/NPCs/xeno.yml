@@ -2,7 +2,7 @@
 - type: entity
   name: burrower
   id: MobXeno
-  parent: SimpleSpaceMobBase
+  parent: [ SimpleSpaceMobBase, MobNightVision, BaseMobDestructible ]
   description: They mostly come at night. Mostly.
   components:
   - type: Insulated
@@ -93,7 +93,6 @@
         Base: dead
   - type: Puller
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatXeno
       amount: 5
@@ -109,8 +108,6 @@
 #  - type: GhostTakeoverAvailable
   - type: TypingIndicator
     proto: alien
-  - type: Temperature
-    currentTemperature: 310.15
   - type: TemperatureDamage
     heatDamageThreshold: 360
     coldDamageThreshold: -150
@@ -125,8 +122,6 @@
   - type: Speech
     speechVerb: LargeMob
     speechSounds: Xenonid # DeltaV: Use RMC's speech sounds for sentient xenos
-  - type: NightVision #DeltaV - Added nightvision
-    color: "#808080"
 
 - type: entity
   name: praetorian
@@ -344,7 +339,6 @@
     sprite: Mobs/Aliens/Xenos/rouny.rsi
     offset: 0,0.6
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatRouny
       amount: 3
@@ -398,7 +392,7 @@
 
 - type: entity
   name: space adder
-  parent: SimpleSpaceMobBase
+  parent: [SimpleSpaceMobBase, BaseSlicingRefinable, MobNightVision, BaseMobDestructible] # DeltaV - Added nightvision to animals
   id: MobPurpleSnake
   description: A menacing purple snake from Kepler-283c.
   components:
@@ -416,8 +410,8 @@
         Base: dead_purple_snake
       Dead:
         Base: dead_purple_snake
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatSnake
       amount: 4
   - type: Grammar
@@ -462,8 +456,6 @@
     tags:
     - DoorBumpOpener
     - FootstepSound
-  - type: NightVision #DeltaV - Added nightvision to animals
-    color: "#808080"
 
 - type: entity
   parent: [SolutionWeapon, SolutionTiny]
@@ -478,7 +470,7 @@
 
 - type: entity
   name: space adder
-  parent: MobPurpleSnake
+  parent: [MobPurpleSnake, BaseSlicingRefinable]
   id: MobSmallPurpleSnake
   suffix: small
   description: A smaller version of the menacing purple snake from Kepler-283c.
@@ -497,8 +489,8 @@
         Base: dead_small_purple_snake
       Dead:
         Base: dead_small_purple_snake
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatSnake
       amount: 2
   - type: SolutionTransfer
@@ -509,7 +501,7 @@
 - type: entity
   name: lone praetorian
   description: The last of its kind.
-  parent: SimpleSpaceMobBase
+  parent: [SimpleSpaceMobBase, BaseMobDestructible]
   id: MobXenoLonePraetorianNoGhost
   components:
   - type: Insulated
@@ -564,14 +556,11 @@
         Base: dead
   - type: Puller
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatXeno
       amount: 5
   - type: TypingIndicator
     proto: alien
-  - type: Temperature
-    currentTemperature: 310.15
   - type: TemperatureDamage
     heatDamageThreshold: 360
     coldDamageThreshold: -150

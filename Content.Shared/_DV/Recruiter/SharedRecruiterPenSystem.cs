@@ -16,25 +16,17 @@ namespace Content.Shared._DV.Recruiter;
 /// <summary>
 /// Handles finger pricking and signing for the recruiter pen.
 /// </summary>
-public abstract class SharedRecruiterPenSystem : EntitySystem
+public abstract partial class SharedRecruiterPenSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] protected readonly SharedMindSystem Mind = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] protected SharedMindSystem Mind = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] private SharedRoleSystem _role = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RecruiterPenComponent, HandSelectedEvent>(OnHandSelected);
-        SubscribeLocalEvent<RecruiterPenComponent, UseInHandEvent>(OnPrick);
-        SubscribeLocalEvent<RecruiterPenComponent, SignAttemptEvent>(OnSignAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHandSelected(Entity<RecruiterPenComponent> ent, ref HandSelectedEvent args)
     {
         var (uid, comp) = ent;
@@ -56,6 +48,7 @@ public abstract class SharedRecruiterPenSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPrick(Entity<RecruiterPenComponent> ent, ref UseInHandEvent args)
     {
         var (uid, comp) = ent;
@@ -75,6 +68,7 @@ public abstract class SharedRecruiterPenSystem : EntitySystem
         DrawBlood(ent, dest.Value, user);
     }
 
+    [SubscribeLocalEvent]
     private void OnSignAttempt(Entity<RecruiterPenComponent> ent, ref SignAttemptEvent args)
     {
         var (uid, comp) = ent;
@@ -89,7 +83,7 @@ public abstract class SharedRecruiterPenSystem : EntitySystem
         var user = args.User;
         if (!comp.Bound)
         {
-            Popup.PopupClient(Loc.GetString("recruiter-pen-locked", ("pen", uid)), user, user);
+            Popup.PopupEntity(Loc.GetString("recruiter-pen-locked", ("pen", uid)), user, user);
             return;
         }
 
@@ -98,7 +92,7 @@ public abstract class SharedRecruiterPenSystem : EntitySystem
 
         if (blood.Value.Comp.Solution.AvailableVolume > 0)
         {
-            Popup.PopupClient(Loc.GetString("recruiter-pen-empty", ("pen", uid)), user, user);
+            Popup.PopupEntity(Loc.GetString("recruiter-pen-empty", ("pen", uid)), user, user);
             return;
         }
 
@@ -114,7 +108,7 @@ public abstract class SharedRecruiterPenSystem : EntitySystem
         var (uid, comp) = ent;
         if (_whitelist.IsWhitelistPass(comp.Blacklist, user) || _faction.IsMemberOfAny(user, ent.Comp.FactionBlacklist))
         {
-            Popup.PopupPredicted(Loc.GetString($"recruiter-pen-{action}-forbidden", ("pen", uid)), user, user);
+            Popup.PopupEntity(Loc.GetString($"recruiter-pen-{action}-forbidden", ("pen", uid)), user);
             return true;
         }
 

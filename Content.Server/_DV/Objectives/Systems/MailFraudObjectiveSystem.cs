@@ -5,18 +5,12 @@ using Content.Shared._DV.Mail;
 
 namespace Content.Server._DV.Objectives.Systems;
 
-public sealed class MailFraudObjectiveSystem : EntitySystem
+public sealed partial class MailFraudObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly CounterConditionSystem _counterCondition = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private CounterConditionSystem _counterCondition = default!;
+    [Dependency] private MindSystem _mind = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MailComponent, MailOpenedEvent>(OnMailOpened);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMailOpened(Entity<MailComponent> ent, ref MailOpenedEvent args)
     {
         if (!args.Fraudulent)

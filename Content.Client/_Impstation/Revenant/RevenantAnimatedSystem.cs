@@ -3,17 +3,9 @@ using Robust.Shared.Map;
 
 namespace Content.Client.Revenant;
 
-public sealed class RevenantAnimatedSystem : EntitySystem
+public sealed partial class RevenantAnimatedSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevenantAnimatedComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<RevenantAnimatedComponent, ComponentShutdown>(OnShutdown);
-    }
+    [Dependency] private SharedPointLightSystem _lights = default!;
 
     public override void Update(float frameTime)
     {
@@ -30,6 +22,7 @@ public sealed class RevenantAnimatedSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, RevenantAnimatedComponent comp, ComponentStartup args)
     {
         var lightEnt = Spawn(null, new EntityCoordinates(uid, 0, 0));
@@ -42,6 +35,7 @@ public sealed class RevenantAnimatedSystem : EntitySystem
         _lights.SetRadius(lightEnt, comp.LightRadius, light);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, RevenantAnimatedComponent comp, ComponentShutdown args)
     {
         if (comp.LightOverlay != null)

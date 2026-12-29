@@ -13,10 +13,10 @@ namespace Content.Shared._ES.Camera;
 ///     of every entity currently screenshaking, and setting offset/rotation when updated
 /// </summary>
 // DeltaV - renamed from ESScreenshakeSystem to SharedESScreenshakeSystem
-public sealed class SharedESScreenshakeSystem : EntitySystem
+public sealed partial class SharedESScreenshakeSystem : EntitySystem
 {
-    // [Dependency] private readonly IRobustRandom _random = default!; // Delta V - Never used
-    [Dependency] private readonly IGameTiming _timing = default!;
+    // [Dependency] private IRobustRandom _random = default!; // Delta V - Never used
+    [Dependency] private IGameTiming _timing = default!;
 
     #region Internal
 
@@ -26,7 +26,6 @@ public sealed class SharedESScreenshakeSystem : EntitySystem
 
         // SubscribeLocalEvent<ESScreenshakeComponent, ESGetEyeRotationEvent>(OnGetEyeRotation); // DeltaV - Moved to Client system
         // SubscribeLocalEvent<ESScreenshakeComponent, GetEyeOffsetEvent>(OnGetEyeOffset); // DeltaV - Moved to Client system
-        SubscribeLocalEvent<ESScreenshakeComponent, EntityUnpausedEvent>(OnEntityUnpaused);
     }
 
 
@@ -55,6 +54,7 @@ public sealed class SharedESScreenshakeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnEntityUnpaused(Entity<ESScreenshakeComponent> ent, ref EntityUnpausedEvent args)
     {
         // rebuild screenshake commands but with offset times
