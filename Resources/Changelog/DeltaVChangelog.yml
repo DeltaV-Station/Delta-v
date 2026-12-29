@@ -1,17 +1,4 @@
 ﻿Entries:
-- author: mirrorcult, neomoth, DisposableCrewmember42
-  changes:
-  - message: Fancy Screenshake ported from Ephemeral Space
-    type: Add
-  - message: The old screenshake slider has been renamed to "Camera kick intensity"
-      and controls the basic camera kick that may still be used in some places.
-    type: Tweak
-  - message: A new checkbox has been added to the Accessibility options to disable
-      screenshake. Make sure to check it if you are prone to motion sickness!
-    type: Tweak
-  id: 2298
-  time: '2026-05-15T21:32:40.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5503
 - author: sowelipililimute
   changes:
   - message: You can now build pagers that send notifications to linked PDAs when
@@ -4418,4 +4405,17 @@
   id: 2797
   time: '2026-12-29T12:09:08.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6765
+- author: Skunkybutt
+  changes:
+  - message: Nerfed purifying salt healing by half
+    type: Tweak
+  - message: Removed purifying salts from Nanomed Band-Aid, added them to standard
+      Nanomed
+    type: Tweak
+  - message: Changed quantities of salts in the Nanomed Vendors (Nanomed Plus has
+      3 instead of 5, Standard Nanomed has 2 instead of 3)
+    type: Tweak
+  id: 2798
+  time: '2026-12-29T12:11:32.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6661
 Order: 1
