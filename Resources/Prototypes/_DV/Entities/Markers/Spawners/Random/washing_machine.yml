@@ -1,0 +1,17 @@
+- type: entity
+  parent: MarkerBase
+  id: RandomWashingMachineSpawner
+  name: random washing machine spawner
+  components:
+  - type: Sprite
+    layers:
+      - state: red
+      - sprite: Nyanotrasen/Structures/Machines/washer.rsi
+        state: normal-base
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: WashingMachine
+      - id: WashingMachineFilledClothes
+      - id: WashingMachineBroken
