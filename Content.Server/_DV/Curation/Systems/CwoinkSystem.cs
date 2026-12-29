@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.Afk;
-using Content.Server.Afk.Events;
 using Content.Server.Database;
 using Content.Server.Discord;
 using Content.Server.GameTicking;
