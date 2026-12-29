@@ -5,22 +5,14 @@
   - type: DevilRule
   - type: GameRule
     minPlayers: 15
+    cancelPresetOnTooFewPlayers: false # DeltaV - Devil only runs as a sub-gamemode
   - type: AntagObjectives
     objectives:
     - DevilContractObjective
     - DevilWeightObjective
   - type: AntagSelection
-    selectionTime: IntraPlayerSpawn
+    selectionTime: JobsAssigned
     agentName: devil-roundend-name
-    definitions:
-    - prefRoles: [ Devil ]
-      max: 1
-      playerRatio: 40
-      mindRoles:
-      - DevilMindRole
-      startingGear: DevilStartingGear
-      blacklist:
-        components:
-        - MindShield # DeltaV - Obvious
-        - AntagImmune # DeltaV - Obvious
-        - BibleUser # DeltaV - The people who can stop the devil shouldn't become the devil lol
+    antags:
+    - !type:FixedAntagCount
+      proto: Devil

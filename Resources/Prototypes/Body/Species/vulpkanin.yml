@@ -164,10 +164,7 @@
     speechVerb: Vulpkanin
     allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl', 'Yip' ] # DeltaV - Added Yip Emote
   - type: Vocal
-    sounds:
-      Male: MaleVulpkanin
-      Female: FemaleVulpkanin
-      Unsexed: MaleVulpkanin
+    emoteSounds: MaleVulpkanin
   - type: Damageable
     damageModifierSet: Vulpkanin
   - type: MeleeWeapon
@@ -178,8 +175,6 @@
       types:
         Piercing: 2
         Slash: 3
-  - type: Temperature
-    specificHeat: 44
   - type: TemperatureDamage
     heatDamageThreshold: 320
     coldDamageThreshold: 230
@@ -191,26 +186,22 @@
         Heat: 2.5 # Per second, scales with temperature & other constants
   - type: Wagging
     # action: ActionToggleWaggingVulpkanin # DeltaV - We have no vulp wagging action, use default
-  - type: TemperatureProtection
-    heatingCoefficient: 1.2
-    coolingCoefficient: 0.3
-    # DV - No jumps for Vulpy
-#  - type: JumpAbility
-#    action: ActionVulpkaninGravityJump
-#    canCollide: true
-#    jumpDistance: 3
-#    jumpSound:
-#      path: /Audio/Weapons/punchmiss.ogg
-#      params:
-#        pitch: 1.33
-#        volume: -5
-#        variation: 0.05
+  - type: JumpAbility
+    action: ActionVulpkaninGravityJump
+    canCollide: true
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
 # DeltaV start - no vulp sulfur blood
 #  - type: Bloodstream
 #    bloodReferenceSolution:
 #      reagents:
 #      - ReagentId: SulfurBlood
-#        Quantity: 300
+#        Quantity: 600
 # DeltaV end - no vulp sulfur blood
   - type: CreamPied
     sprite:
@@ -218,7 +209,7 @@
       state: creampie_vulpkanin
 
 - type: entity
-  parent: OrganBase
+  parent: OrganBaseOrganic
   id: OrganVulpkanin
   abstract: true
   suffix: vulpkanin

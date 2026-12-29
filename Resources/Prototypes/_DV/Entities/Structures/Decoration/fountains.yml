@@ -1,34 +1,22 @@
 - type: entity
-  parent: BaseStructure
-  id: FountainLargeRound
-  name: large round fountain
-  description: A fountain full of yummy water's.
+  abstract: true
+  parent: [ BaseStructure, SolutionTank, SolutionTile ]
+  id: BaseFountainLargeRound
   components:
   - type: Sprite
     noRot: true
     drawdepth: FloorObjects
     offset: "0.0,0.1"
-    sprite: _DV/Structures/Decoration/fountains.rsi
     layers:
-      - state: large-round-base
-      - state: large-round-base-water
-  - type: SolutionContainerManager
-    solutions:
-      fountain:
-        maxVol: 100
-  - type: SolutionRegeneration
-    solution: fountain
-    generated:
-      reagents:
-      - ReagentId: Water
-        Quantity: 100
+    - state: large-round-base
+    - state: large-round-base-overlay
   - type: Edible
     edible: Drink
-    solution: fountain
+    solution: tank
   - type: ExaminableSolution
-    solution: fountain
+    solution: tank
   - type: DrainableSolution
-    solution: fountain
+    solution: tank
   - type: InteractionOutline
   - type: Prayable
     sentMessage: prayer-popup-notify-fountainwish-sent
@@ -46,18 +34,49 @@
         - WallLayer
 
 - type: entity
+  abstract: true
   parent: BaseStructure
-  id: FountainLargeRoundTop
-  name: large round fountain top
-  description: Sprinkel!
+  id: BaseFountainLargeRoundTop
   components:
   - type: SpriteFade
   - type: Sprite
     noRot: true
     drawdepth: Overdoors
     offset: "0.0,0.1"
-    sprite: _DV/Structures/Decoration/fountains.rsi
     layers:
-      - state: large-round-top
-      - state: large-round-top-water
-      - state: large-round-flows
+    - state: large-round-top
+    - state: large-round-top-overlay
+    - state: large-round-flows
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.5
+        density: 400
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: BaseFountainLargeRound
+  id: FountainLargeRound
+  name: large round fountain
+  description: A fountain full of yummy water's.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/fountains.rsi
+  - type: SolutionManager
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 100
+
+- type: entity
+  parent: BaseFountainLargeRoundTop
+  id: FountainLargeRoundTop
+  name: large round fountain top
+  description: Sprinkel!
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/fountains.rsi

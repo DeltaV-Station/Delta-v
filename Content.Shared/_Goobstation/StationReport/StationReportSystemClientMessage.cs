@@ -3,17 +3,12 @@ using Robust.Shared.GameObjects;
 
 namespace Content.Shared._Goobstation.StationReport;
 
-public sealed class StationReportSystem : EntitySystem
+public sealed partial class StationReportSystem : EntitySystem
 {
     //stores the last received station report
     public string? StationReportText { get; private set; } = null;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeNetworkEvent<StationReportEvent>(OnStationReportReceived);
-    }
-
+    [SubscribeNetworkEvent]
     private void OnStationReportReceived(StationReportEvent ev)
     {
         //Save the received message in the variable

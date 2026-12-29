@@ -8,14 +8,14 @@ using Robust.Shared.Console;
 namespace Content.Server._DV.Cargo;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class ChangeStocksPriceCommand : IConsoleCommand
+public sealed partial class ChangeStocksPriceCommand : IConsoleCommand
 {
     public string Command => "changestocksprice";
     public string Description => Loc.GetString("cmd-changestocksprice-desc");
     public string Help => Loc.GetString("cmd-changestocksprice-help", ("command", Command));
 
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IEntitySystemManager _entitySystemManager = default!;
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
@@ -74,14 +74,14 @@ public sealed class ChangeStocksPriceCommand : IConsoleCommand
 }
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class AddStocksCompanyCommand : IConsoleCommand
+public sealed partial class AddStocksCompanyCommand : IConsoleCommand
 {
     public string Command => "addstockscompany";
     public string Description => Loc.GetString("cmd-addstockscompany-desc");
     public string Help => Loc.GetString("cmd-addstockscompany-help", ("command", Command));
 
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IEntitySystemManager _entitySystemManager = default!;
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {

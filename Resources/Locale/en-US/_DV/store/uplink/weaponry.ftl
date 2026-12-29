@@ -29,3 +29,10 @@ uplink-pacifier-bundle-desc = A compact grenade launcher that fires cluster bomb
 
 uplink-akm-bundle-name = AKM Bundle
 uplink-akm-bundle-desc = An ancient relic of a rifle that can still take a beating. Comes bundled with 2 spare .30 rifle magazines.
+
+# Moved from the upstream uplink catalog in the #44806 split
+uplink-revolver-python-name = Python
+uplink-revolver-python-desc = A brutally simple, effective, and loud Syndicate revolver. Comes loaded with armor-piercing rounds. Uses .45 magnum.
+
+uplink-hypereutactic-blade-name = Hypereutactic Blade
+uplink-hypereutactic-blade-desc = A gigantic energy sword with power that matches its looks. Requires two hands. Slow and unwieldy, yet pretty adept at reflecting. Previously made infamous by an operative wearing a joy mask. You wouldn't want to see this coming at you down the hall!

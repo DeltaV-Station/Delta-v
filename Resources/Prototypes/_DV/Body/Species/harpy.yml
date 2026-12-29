@@ -140,10 +140,7 @@
     speechVerb: Harpy
     allowedEmotes: ['Meow', 'Hiss', 'Mew', 'Purr', 'Growl', 'Bark', 'Snarl', 'Whine', 'Howl', 'Awoo', 'Honk', 'HarpyRing', 'HarpyPew', 'HarpyBang', 'Beep', 'HarpyRev', 'HarpyCaw', 'Squish', 'Chitter', 'Chirp', 'Squeak', 'Click', 'Gnash', 'HarpyQuack', 'HarpySquawk', 'Moo', 'Baa']
   - type: Vocal
-    sounds:
-      Male: SoundsHarpyMale
-      Female: SoundsHarpyFemale
-      Unsexed: SoundsHarpy
+    emoteSounds: SoundsHarpyMale
   - type: InstrumentVisuals
   - type: GenericVisualizer
     visuals:
@@ -170,6 +167,13 @@
   id: OrganHarpy
   abstract: true
   suffix: Harpy
+
+- type: entity
+  abstract: true
+  id: OrganHarpyMetabolizer
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Harpy ]
 
 - type: entity
   parent: OrganHarpy
@@ -253,25 +257,7 @@
   id: OrganHarpyFootRight
 
 - type: entity
-  parent: [ OrganBaseLungs, OrganHarpyInternal ]
+  parent: [ OrganBaseLungs, OrganHarpyInternal, OrganHarpyMetabolizer ]
   id: OrganHarpyLungs
   name: harpy lungs
   description: "An advanced pair of avian lungs. Filters oxygen by way of moving air constantly through air sacs."
-  components:
-  - type: Metabolizer
-    solutionOnBody: false
-    metabolizerTypes: [ Harpy ]
-  - type: SolutionContainerManager
-    solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5

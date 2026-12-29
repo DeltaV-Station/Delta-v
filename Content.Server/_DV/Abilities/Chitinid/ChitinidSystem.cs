@@ -10,15 +10,13 @@ namespace Content.Server._DV.Abilities.Chitinid;
 
 public sealed partial class ChitinidSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ItemCougherSystem _cougher = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ItemCougherSystem _cougher = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<ChitinidComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ChitinidComponent, ItemCoughedUpEvent>(OnItemCoughedUp);
     }
 
     public override void Update(float frameTime)
@@ -45,11 +43,13 @@ public sealed partial class ChitinidSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<ChitinidComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextUpdate = _timing.CurTime + ent.Comp.UpdateInterval;
     }
 
+    [SubscribeLocalEvent]
     private void OnItemCoughedUp(Entity<ChitinidComponent> ent, ref ItemCoughedUpEvent args)
     {
         // start healing radiation again

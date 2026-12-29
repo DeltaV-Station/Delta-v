@@ -12,29 +12,21 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicMonumentSystem : EntitySystem
+public sealed partial class CosmicMonumentSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly CosmicCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly MonumentSystem _monument = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private CosmicCultRuleSystem _cultRule = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private MonumentSystem _monument = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StationSystem _station = default!;
 
     private static readonly EntProtoId MonumentCollider = "MonumentCollider";
     private static readonly EntProtoId MonumentCosmicCultMoveEnd = "MonumentCosmicCultMoveEnd";
     private static readonly EntProtoId MonumentCosmicCultMoveStart = "MonumentCosmicCultMoveStart";
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicCultLeadComponent, EventCosmicPlaceMonument>(OnCosmicPlaceMonument);
-        SubscribeLocalEvent<CosmicCultLeadComponent, EventCosmicMoveMonument>(OnCosmicMoveMonument);
-    }
 
     //todo attack this with a debugger at some point, it seems to un-prime before it should sometimes?
     //no idea why, might be something to do with verifying placement inside the action's execution instead of in an attemptEvent beforehand?
@@ -44,6 +36,7 @@ public sealed class CosmicMonumentSystem : EntitySystem
     //I've got the client stuff working well & this works out to making the ghost stay up so long as you consistently try (& fail) to place the monument
     //guess I should ask for specific feedback for this one tiny feature?
     //they never asked for specific feedback for this one tiny feature and I can't be bothered fixing it. If it ain't broke, don't fix it.
+    [SubscribeLocalEvent]
     private void OnCosmicPlaceMonument(Entity<CosmicCultLeadComponent> uid, ref EventCosmicPlaceMonument args)
     {
         if (_cultRule.AssociatedGamerule(uid) is not {} cult)
@@ -52,7 +45,6 @@ public sealed class CosmicMonumentSystem : EntitySystem
         if (!VerifyPlacement(uid, out var pos))
             return;
 
-        cult.Comp.MonumentPlaced = true;
         var leadQuery = EntityQueryEnumerator<CosmicCultLeadComponent>(); // If there are ever multiple leaders for some reason, they all use the action once it's used.
         while (leadQuery.MoveNext(out var lead, out var leadComp))
         {
@@ -61,10 +53,12 @@ public sealed class CosmicMonumentSystem : EntitySystem
 
         Spawn(MonumentCollider, pos);
         var monument = Spawn(uid.Comp.MonumentPrototype, pos);
+        cult.Comp.MonumentPlaced = true;
 
         _cultRule.TransferCultAssociation(uid, monument);
     }
 
+    [SubscribeLocalEvent]
     private void OnCosmicMoveMonument(Entity<CosmicCultLeadComponent> uid, ref EventCosmicMoveMonument args)
     {
         if (_cultRule.AssociatedGamerule(uid) is not {} cult)

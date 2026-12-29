@@ -13,25 +13,17 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 // CC-BY-NC-SA-3.0
 // https://github.com/goonstation/goonstation/blob/ff86b044/code/obj/nuclearreactor/centrifuge.dm
 
-public sealed class NuclearCentrifugeSystem : EntitySystem
+public sealed partial class NuclearCentrifugeSystem : EntitySystem
 {
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly StackSystem _stackSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
+    [Dependency] private EntityManager _entityManager = default!;
+    [Dependency] private StackSystem _stackSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
 
     private readonly float _threshold = 1f;
     private float _accumulator = 0f;
     private readonly int _stackSize = 30;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NuclearCentrifugeComponent, InteractUsingEvent>(OnInteract);
-        SubscribeLocalEvent<NuclearCentrifugeComponent, PowerChangedEvent>(OnPowerChange);
-    }
 
     public override void Update(float frameTime)
     {
@@ -84,6 +76,7 @@ public sealed class NuclearCentrifugeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInteract(EntityUid uid, NuclearCentrifugeComponent comp, ref InteractUsingEvent args)
     {
         if (!this.IsPowered(uid, _entityManager))
@@ -116,6 +109,7 @@ public sealed class NuclearCentrifugeSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerChange(EntityUid uid, NuclearCentrifugeComponent comp, ref PowerChangedEvent args)
     {
         if(!args.Powered && comp.Processing)

@@ -3,6 +3,13 @@
   name: species-name-rodentia
   roundStart: true
   prototype: MobRodentia
+  defaultSoundsBySex:
+  - MaleRodentia
+  - FemaleRodentia
+  - MaleRodentia
+  voices:
+  - MaleRodentia
+  - FemaleRodentia
   defaultSkinTone: "#747474"
   dollPrototype: AppearanceRodentia
   skinColoration: Hues

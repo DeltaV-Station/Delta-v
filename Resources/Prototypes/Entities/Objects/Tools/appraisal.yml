@@ -12,7 +12,7 @@
     size: Small
   - type: PriceGun
   - type: UseDelay
-    delay: 3
+    delay: 1 # DeltaV - was 3
   - type: Clothing
     sprite: Objects/Tools/appraisal-tool.rsi
     quickEquip: false

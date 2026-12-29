@@ -7,19 +7,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Psionics.NPC;
 
-public sealed class PsionicNpcCombatSystem : EntitySystem
+public sealed partial class PsionicNpcCombatSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NoosphericZapPowerComponent, NPCSteeringEvent>(ZapCombat);
-    }
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     // TODO: would be useful if this can be reused for other powers like pyrokinesis wyci
+    [SubscribeLocalEvent]
     private void ZapCombat(Entity<NoosphericZapPowerComponent> ent, ref NPCSteeringEvent args)
     {
         var (uid, comp) = ent;

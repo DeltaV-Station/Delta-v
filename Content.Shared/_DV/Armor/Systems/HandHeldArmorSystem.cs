@@ -13,27 +13,18 @@ namespace Content.Shared._DV.Armor.Systems;
 /// <summary>
 ///     This handles logic relating to <see cref="HeldArmorComponent" />
 /// </summary>
-public sealed class HandHeldArmorSystem : EntitySystem
+public sealed partial class HandHeldArmorSystem : EntitySystem
 {
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
-    /// <inheritdoc />
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HandHeldArmorComponent, GotEquippedHandEvent>(OnHandEquipped);
-        SubscribeLocalEvent<HandHeldArmorComponent, HeldRelayedEvent<CoefficientQueryEvent>>(OnCoefficientQuery);
-        SubscribeLocalEvent<HandHeldArmorComponent, HeldRelayedEvent<DamageModifyEvent>>(OnDamageModify);
-        SubscribeLocalEvent<HandHeldArmorComponent, GetVerbsEvent<ExamineVerb>>(OnHeldArmorVerbExamine);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHandEquipped(Entity<HandHeldArmorComponent> armor, ref GotEquippedHandEvent args)
     {
         armor.Comp.Holder = args.User; // So we can check the whitelists later. The events actually don't carry over the user.
     }
 
+    [SubscribeLocalEvent]
     private void OnCoefficientQuery(Entity<HandHeldArmorComponent> armor, ref HeldRelayedEvent<CoefficientQueryEvent> args)
     {
         if (!armor.Comp.Holder.HasValue
@@ -50,6 +41,7 @@ public sealed class HandHeldArmorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageModify(Entity<HandHeldArmorComponent> armor, ref HeldRelayedEvent<DamageModifyEvent> args)
     {
         if (!armor.Comp.Holder.HasValue
@@ -60,6 +52,7 @@ public sealed class HandHeldArmorSystem : EntitySystem
         args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, armor.Comp.Modifiers);
     }
 
+    [SubscribeLocalEvent]
     private void OnHeldArmorVerbExamine(Entity<HandHeldArmorComponent> armor, ref GetVerbsEvent<ExamineVerb> args)
     {
         if (!args.CanInteract

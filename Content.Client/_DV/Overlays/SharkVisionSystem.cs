@@ -7,9 +7,9 @@ using Robust.Client.Graphics;
 
 namespace Content.Client._Goobstation.Overlays;
 
-public sealed class SharkVisionSystem : EquipmentHudSystem<SharkVisionComponent>
+public sealed partial class SharkVisionSystem : EquipmentHudSystem<SharkVisionComponent>
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
 
     private SharkVisionOverlay _sharkOverlay = default!;
     private BaseSwitchableOverlay<SharkVisionComponent> _overlay = default!;
@@ -17,8 +17,6 @@ public sealed class SharkVisionSystem : EquipmentHudSystem<SharkVisionComponent>
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<SharkVisionComponent, SwitchableOverlayToggledEvent>(OnToggle);
 
         _sharkOverlay = new SharkVisionOverlay();
         _overlay = new BaseSwitchableOverlay<SharkVisionComponent>();
@@ -38,6 +36,7 @@ public sealed class SharkVisionSystem : EquipmentHudSystem<SharkVisionComponent>
             base.OnRefreshEquipmentHud(ent, ref args);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggle(Entity<SharkVisionComponent> ent, ref SwitchableOverlayToggledEvent args)
     {
         RefreshOverlay();

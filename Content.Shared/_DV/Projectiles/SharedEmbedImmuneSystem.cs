@@ -6,15 +6,9 @@ namespace Content.Shared._DV.Projectiles;
 public sealed partial class SharedEmbedImmuneSystem : EntitySystem
 {
 
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<EmbedImmuneComponent, ProjectileReflectAttemptEvent>(OnProjectileReflectAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnProjectileReflectAttempt(Entity<EmbedImmuneComponent> entity, ref ProjectileReflectAttemptEvent args)
     {
         if (!TryComp<EmbeddableProjectileComponent>(args.ProjUid, out var embeddable))

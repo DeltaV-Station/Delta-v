@@ -6,24 +6,17 @@ using Content.Shared.Verbs;
 
 namespace Content.Shared._DV.Chapel;
 
-public abstract class SharedSacrificialAltarSystem : EntitySystem
+public abstract partial class SharedSacrificialAltarSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
+    [Dependency] protected SharedDoAfterSystem DoAfter = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SacrificialAltarComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<SacrificialAltarComponent, UnstrappedEvent>(OnUnstrapped);
-        SubscribeLocalEvent<SacrificialAltarComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<SacrificialAltarComponent> ent, ref ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString("altar-examine"));
     }
 
+    [SubscribeLocalEvent]
     private void OnUnstrapped(Entity<SacrificialAltarComponent> ent, ref UnstrappedEvent args)
     {
         if (ent.Comp.DoAfter is {} id)
@@ -33,6 +26,7 @@ public abstract class SharedSacrificialAltarSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVerbs(Entity<SacrificialAltarComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || ent.Comp.DoAfter != null)

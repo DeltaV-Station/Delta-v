@@ -10,7 +10,7 @@ public sealed class AmbientSoundTreeSystem : ComponentTreeSystem<AmbientSoundTre
     #region Component Tree Overrides
     protected override bool DoFrameUpdate => false;
     protected override bool DoTickUpdate => true;
-    protected override int InitialCapacity => 256;
+    protected override int InitialCapacity => DynamicTree.MinimumCapacity; // DeltaV - was 256, remove with RT v296.0.0
     protected override bool Recursive => true;
 
     protected override Box2 ExtractAabb(in ComponentTreeEntry<AmbientSoundComponent> entry, Vector2 pos, Angle rot)

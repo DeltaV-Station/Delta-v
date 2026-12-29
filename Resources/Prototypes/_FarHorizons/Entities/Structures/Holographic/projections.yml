@@ -4,6 +4,14 @@
   name: holographic radiation barrier
   description: A barrier of hard light that blocks light and radiation, but nothing else.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: Sprite
     sprite: _FarHorizons/Structures/Holo/radiation.rsi
     state: icon

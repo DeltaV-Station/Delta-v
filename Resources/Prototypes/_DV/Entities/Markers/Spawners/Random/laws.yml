@@ -11,24 +11,25 @@
     sprite: Objects/Misc/module.rsi
     layers:
     - state: std_mod
-  - type: RandomSpawner
+  - type: EntityTableSpawner
     offset: 0
-    prototypes:
-    - AsimovCircuitBoard
-    - CorporateCircuitBoard
-    - NTDefaultCircuitBoard
-    - CommandmentCircuitBoard
-    - PaladinCircuitBoard
-    - LiveLetLiveCircuitBoard
-    - StationEfficiencyCircuitBoard
-    - RobocopCircuitBoard
-    - GameMasterCircuitBoard
-    - ArtistCircuitBoard
-    - NutimovCircuitBoard
-    - AquariusCircuitBoard
-    - EightfoldCircuitBoard
-    - FreedomCircuitBoard
-    - ForbinCircuitBoard
-    - OverrideCircuitBoard
-    - StreamerCircuitBoard
-    - FamilyCircuitBoard
+    table: !type:GroupSelector
+      children:
+      - id: AsimovCircuitBoard
+      - id: CorporateCircuitBoard
+      - id: NTDefaultCircuitBoard
+      - id: CommandmentCircuitBoard
+      - id: PaladinCircuitBoard
+      - id: LiveLetLiveCircuitBoard
+      - id: StationEfficiencyCircuitBoard
+      - id: RobocopCircuitBoard
+      - id: GameMasterCircuitBoard
+      - id: ArtistCircuitBoard
+      - id: NutimovCircuitBoard
+      - id: AquariusCircuitBoard
+      - id: EightfoldCircuitBoard
+      - id: FreedomCircuitBoard
+      - id: ForbinCircuitBoard
+      - id: OverrideCircuitBoard
+      - id: StreamerCircuitBoard
+      - id: FamilyCircuitBoard

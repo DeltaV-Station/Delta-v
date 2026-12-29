@@ -2,15 +2,14 @@ using Content.Shared.Actions;
 
 namespace Content.Shared._DV.Movement;
 
-public abstract class SharedCursorOffsetActionSystem : EntitySystem
+public abstract partial class SharedCursorOffsetActionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<CursorOffsetActionComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<CursorOffsetActionComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<CursorOffsetActionComponent, CursorOffsetActionEvent>(OnAction);
     }
 
@@ -19,6 +18,7 @@ public abstract class SharedCursorOffsetActionSystem : EntitySystem
         _actions.AddAction(ent, ref ent.Comp.CursorOffsetActionEntity, ent.Comp.CursorOffsetActionId);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemove(Entity<CursorOffsetActionComponent> ent, ref ComponentRemove args)
     {
         _actions.RemoveAction(ent.Owner, ent.Comp.CursorOffsetActionEntity);

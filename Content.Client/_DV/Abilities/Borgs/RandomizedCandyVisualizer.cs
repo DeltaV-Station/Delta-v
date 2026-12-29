@@ -16,7 +16,7 @@ public sealed class RandomizedCandyVisualizer : VisualizerSystem<RandomizedCandy
             return;
         }
 
-        sprite.LayerSetColor(CandyVisualLayers.Ball, color);
+        SpriteSystem.LayerSetColor((uid, sprite), CandyVisualLayers.Ball, color);
     }
 }
 

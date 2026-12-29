@@ -2,15 +2,10 @@ using Content.Shared.Projectiles;
 
 namespace Content.Shared._DV.Projectiles;
 
-public abstract class SharedPressureProjectileSystem : EntitySystem
+public abstract partial class SharedPressureProjectileSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<PressureProjectileComponent, ProjectileHitEvent>(OnProjectileHit);
-    }
-
+    [SubscribeLocalEvent]
     private void OnProjectileHit(Entity<PressureProjectileComponent> ent, ref ProjectileHitEvent args)
     {
         if (GetPressure(ent) > ent.Comp.MaxPressure)

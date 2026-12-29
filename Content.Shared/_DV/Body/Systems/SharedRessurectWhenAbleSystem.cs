@@ -9,17 +9,10 @@ namespace Content.Shared._DV.Body.Systems;
 
 public sealed partial class SharedResurrectWhenAbleSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ResurrectWhenAbleComponent, ExaminedEvent>(OnExamined);
-    }
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
 
     public override void Update(float frameTime)
     {
@@ -66,6 +59,7 @@ public sealed partial class SharedResurrectWhenAbleSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<ResurrectWhenAbleComponent> entity, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)

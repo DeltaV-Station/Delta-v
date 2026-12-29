@@ -5,13 +5,12 @@
   suffix: salbutamol
   components:
   - type: Label
-    currentLabel: reagent-name-salbutamol
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Salbutamol
-          Quantity: 200
+    localizedLabel: reagent-name-salbutamol
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Salbutamol
+        Quantity: 240
 
 - type: entity
   parent: Jug
@@ -19,12 +18,11 @@
   suffix: salbutamol + saline
   components:
   - type: Label
-    currentLabel: reagent-name-salbutamol-saline
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Salbutamol
-          Quantity: 100
-        - ReagentId: Saline
-          Quantity: 100
+    localizedLabel: reagent-name-salbutamol-saline
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Salbutamol
+        Quantity: 120
+      - ReagentId: Saline
+        Quantity: 120

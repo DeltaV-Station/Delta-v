@@ -7,23 +7,18 @@ using Robust.Shared.Animations;
 
 namespace Content.Client._DV.Waddle;
 
-public sealed class WaddleAnimationSystem : SharedWaddleAnimationSystem
+public sealed partial class WaddleAnimationSystem : SharedWaddleAnimationSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
+    [Dependency] private AnimationPlayerSystem _animation = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<WaddleAnimationComponent, AfterAutoHandleStateEvent>(OnHandleState);
-        SubscribeLocalEvent<WaddleAnimationComponent, AnimationCompletedEvent>(OnAnimationCompleted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHandleState(Entity<WaddleAnimationComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         UpdateAnimation(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnAnimationCompleted(Entity<WaddleAnimationComponent> ent, ref AnimationCompletedEvent args)
     {
         if (args.Key != ent.Comp.KeyName || !ent.Comp.IsWaddling)
@@ -56,8 +51,8 @@ public sealed class WaddleAnimationSystem : SharedWaddleAnimationSystem
             return;
 
         // FIXME: this interferes with laying down and stuff since it just bulldozes the rotation
-        sprite.Offset = new Vector2();
-        sprite.Rotation = Angle.FromDegrees(0);
+        _sprite.SetOffset((ent.Owner, sprite), new Vector2());
+        _sprite.SetRotation((ent.Owner, sprite), Angle.FromDegrees(0));
     }
 
     private void PlayAnimation(Entity<WaddleAnimationComponent> ent)

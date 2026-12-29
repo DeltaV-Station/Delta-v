@@ -15,7 +15,6 @@
   icon: "JobIconWarden"
   requireAdminNotify: true # DeltaV
   supervisors: job-supervisors-hos
-  canBeAntag: false
   whitelisted: true # DeltaV
   access:
   - Security
