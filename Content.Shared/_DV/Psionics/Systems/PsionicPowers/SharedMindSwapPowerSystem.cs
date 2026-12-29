@@ -16,7 +16,6 @@ public abstract partial class SharedMindSwapPowerSystem : BasePsionicPowerSystem
 
     [Dependency] private EntityQuery<MindSwappedReturnPowerComponent> _mindSwappedQuery = default!;
     [Dependency] private EntityQuery<MindShieldComponent> _mindshieldQuery = default!;
-    [Dependency] private EntityQuery<CryostorageComponent> _cryoStorageQuery = default!;
 
     protected override void OnPowerUsed(Entity<MindSwapPowerComponent> psionic, ref MindSwapPowerActionEvent args)
     {
@@ -164,7 +163,7 @@ public abstract partial class SharedMindSwapPowerSystem : BasePsionicPowerSystem
     private void OnContainerGettingInsertedAttempt(Entity<MindSwappedReturnPowerComponent> entity, ref ContainerGettingInsertedAttemptEvent args)
     {
         // If the players can return to their original body, we should not let either of them cryo.
-        if(_cryoStorageQuery.HasComp(args.Container.Owner))
+        if(HasComp<CryostorageComponent>(args.Container.Owner))
             args.Cancel();
     }
 }
