@@ -1,13 +1,4 @@
 ﻿Entries:
-- author: Stxcking
-  changes:
-  - message: Added 11 New Service Borg Modules! Read more in the
-    type: Add
-  - message: Service Borg now start with the new Chef, Botany, and Bartender modules.
-    type: Tweak
-  id: 2296
-  time: '2026-05-15T16:58:34.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5662
 - author: Starcup, Stxcking
   changes:
   - message: Your AAC Tablet now syncs to your radio and can send messages directly
@@ -4422,4 +4413,13 @@
   id: 2795
   time: '2026-12-29T11:54:20.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6882
+- author: CMuncey
+  changes:
+  - message: Fixed server sprites
+    type: Fix
+  - message: Fixed pager button sprites
+    type: Fix
+  id: 2796
+  time: '2026-12-29T12:06:05.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6798
 Order: 1
