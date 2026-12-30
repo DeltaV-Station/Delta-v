@@ -1,6 +1,7 @@
 using Content.Server.Research.Systems;
 using Content.Server.Xenoarchaeology.Artifact;
 using Content.Shared.Popups;
+using Content.Shared.Psionics.Glimmer;
 using Content.Shared.Xenoarchaeology.Equipment;
 using Content.Shared.Xenoarchaeology.Equipment.Components;
 
@@ -17,6 +18,7 @@ public sealed partial class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSyste
     [Dependency] private ResearchSystem _research = default!;
     [Dependency] private XenoArtifactSystem _xenoArtifact = default!;
     [Dependency] private ArtifactAnalyzerSystem _analyzerSystem = default!; //DeltaV
+    [Dependency] private GlimmerSystem _glimmerSystem = default!; // DeltaV
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -50,7 +52,7 @@ public sealed partial class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSyste
             if (analyzer != null)
             {
                 sumGlimmer += (int)(research / (float)analyzer.Value.Comp.ExtractRatio);
-                research = (int)(research * GetGlimmerMultiplier());
+                research = (int)(research * _glimmerSystem.GetGlimmerResearchMultiplier());
             }
             // End DeltaV
             sumResearch += research;
@@ -60,7 +62,7 @@ public sealed partial class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSyste
         if (sumResearch <= 0)
             return;
 
-        GlimmerSystem.Glimmer += sumGlimmer; // DeltaV - Add glimmer based on extracted points.
+        _glimmerSystem.Glimmer += sumGlimmer; // DeltaV - Add glimmer based on extracted points.
         _research.ModifyServerPoints(server.Value, sumResearch, serverComponent);
         _audio.PlayPvs(ent.Comp.ExtractSound, artifact.Value);
         _popup.PopupEntity(Loc.GetString("analyzer-artifact-extract-popup"), artifact.Value, PopupType.Large);

@@ -4,6 +4,7 @@ using Content.Client.Resources;
 using Content.Client.UserInterface.Controls;
 using Content.Client.Xenoarchaeology.Artifact;
 using Content.Client.Xenoarchaeology.Equipment;
+using Content.Shared.Psionics.Glimmer; // DeltaV
 using Content.Shared.Xenoarchaeology.Artifact.Components;
 using Content.Shared.Xenoarchaeology.Equipment.Components;
 using Robust.Client.Audio;
@@ -31,6 +32,7 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
     private readonly XenoArtifactSystem _xenoArtifact;
     private readonly AudioSystem _audio;
     private readonly MetaDataSystem _meta = default!;
+    private readonly GlimmerSystem _glimmer; // DeltaV
 
     private Entity<AnalysisConsoleComponent> _owner;
     private Entity<XenoArtifactNodeComponent>? _currentNode;
@@ -49,6 +51,7 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
         _artifactAnalyzer = _ent.System<ArtifactAnalyzerSystem>();
         _audio = _ent.System<AudioSystem>();
         _meta = _ent.System<MetaDataSystem>();
+        _glimmer = _ent.System<GlimmerSystem>(); // DeltaV
 
         if (BackPanel.PanelOverride is StyleBoxTexture tex)
             tex.Texture = _resCache.GetTexture("/Textures/Interface/Nano/button.svg.96dpi.png");
@@ -98,7 +101,7 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
         // Begin DeltaV
         var extractionSum = 0;
         var glimmerSum = 0;
-        var glimmerMultiplier = _artifactAnalyzer.GetGlimmerMultiplier();
+        var glimmerMultiplier = _glimmer.GetGlimmerResearchMultiplier();
         var analyzerExtractRatio = analyzer.Value.Comp.ExtractRatio;
         // End DeltaV
 
