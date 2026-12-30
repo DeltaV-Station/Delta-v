@@ -469,6 +469,7 @@
   name: leaking P.A.C.M.A.N. generator
   description: An old looking P.A.C.M.A.N. generator whos plasma tanks started leaking.
   components:
+  - type: anchorable # DeltaV: Generator scrap now able to be fultoned
   - type: Sprite
     sprite: Objects/Materials/Scrap/generator.rsi
     snapCardinals: true
@@ -487,6 +488,7 @@
   name: old P.A.C.M.A.N. generator
   description: An old looking P.A.C.M.A.N. generator. It's in very poor condition and non functional.
   components:
+  - type: anchorable # DeltaV: Generator scrap now able to be fultoned
   - type: Sprite
     sprite: Objects/Materials/Scrap/generator.rsi
     layers:
@@ -503,6 +505,7 @@
   name: leaking S.U.P.E.R.P.A.C.M.A.N. generator
   description: A S.U.P.E.R.P.A.C.M.A.N. generator that appears to have had some kind of catastrophic failure. It's leaking uranium.
   components:
+  - type: anchorable # DeltaV: Generator scrap now able to be fultoned
   - type: Sprite
     sprite: Objects/Materials/Scrap/generator.rsi
     layers:
@@ -532,6 +535,7 @@
   name: destroyed S.U.P.E.R.P.A.C.M.A.N. generator
   description: A S.U.P.E.R.P.A.C.M.A.N. generator that appears to have had some kind of catastrophic failure.
   components:
+  - type: anchorable # DeltaV: Generator scrap now able to be fultoned
   - type: Sprite
     sprite: Objects/Materials/Scrap/generator.rsi
     layers:
@@ -556,6 +560,7 @@
   name: generator frame
   description: A frame of a P.A.C.M.A.N. or S.U.P.E.R.P.A.C.M.A.N. type generator. Where is the rest of it?
   components:
+  - type: Anchorable # DeltaV: Generator scrap now able to be fultoned
   - type: Sprite
     sprite: Objects/Materials/Scrap/generator.rsi
     layers:
