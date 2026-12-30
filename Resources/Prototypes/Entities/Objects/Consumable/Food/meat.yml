@@ -288,14 +288,14 @@
 - type: entity
   name: prime-cut corgi meat
   # can't rot since that would be very bad for syndies
-  parent: [FoodMeatBase, BaseGrandTheftContraband]
+  parent: FoodMeatBase # Delta-V - Removed BaseGrandTheftContraband as it is no longer an objective.
   id: FoodMeatCorgi
   description: The tainted gift of an evil crime. The meat may be delicious, but at what cost?
   components:
   - type: Tag
     tags:
     - Raw
-    - HighRiskItem
+#    - HighRiskItem # Delta-V - Removed as it is no longer an objective.
     - Meat
   - type: Sprite
     state: corgi
@@ -308,8 +308,9 @@
         Quantity: 20
   - type: StaticPrice
     price: 750
-  - type: StealTarget
-    stealGroup: FoodMeatCorgi
+# Delta-V - Removed as it is no longer an objective.
+#  - type: StealTarget
+#    stealGroup: FoodMeatCorgi
   - type: Item
     inhandVisuals:
       left:
