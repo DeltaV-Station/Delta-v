@@ -237,7 +237,7 @@
   parent: BaseMagazinePistolSpecial
   id: MagazinePistolSpecialHoly
   name: pistol magazine (.38 special holy)
-  description: 5-round single-stack magazine for the psi-breaker pistol. Silver-tipped rounds lean into superstition for the takedown of paranormal threats. #Delta V
+  description: 5-round single-stack magazine for the psi-breaker pistol. Silver-tipped rounds lean into superstition for the takedown of paranormal threats.
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeSpecialHoly
@@ -252,7 +252,7 @@
   parent: BaseMagazinePistolSpecial
   id: MagazinePistolSpecialIncendiary
   name: pistol magazine (.38 special incendiary)
-  description: 5-round single-stack magazine for the psi-breaker pistol. Intended to hold self-igniting incendiary ammunition. #Delta V
+  description: 5-round single-stack magazine for the psi-breaker pistol. Intended to hold self-igniting incendiary ammunition.
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeSpecialIncendiary
@@ -266,7 +266,7 @@
 - type: entity
   parent: BaseMagazinePistolSpecial
   id: MagazinePistolSpecialEmpty
-  description: 5-round single-stack magazine for the psi-breaker pistol. Accepts any .38 Special cartridge. #Delta V
+  description: 5-round single-stack magazine for the psi-breaker pistol. Accepts any .38 Special cartridge.
   name: pistol magazine (.38 special any)
   components:
   - type: BallisticAmmoProvider
