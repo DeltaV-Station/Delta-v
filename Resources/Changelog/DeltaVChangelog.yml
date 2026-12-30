@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: rebe83
-  changes:
-  - message: Hypereutactic blades have been slightly refined, dealing more damage
-      and are more lightweight.
-    type: Tweak
-  id: 2306
-  time: '2026-05-18T03:38:49.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5721
 - author: AeraAulin, Ahzpy
   changes:
   - message: Added the syndicate dual swords
@@ -4417,4 +4409,12 @@
   id: 2805
   time: '2026-12-30T17:17:00.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6975
+- author: J0w03L
+  changes:
+  - message: The tram driver will no longer try to wear their loadout gloves on their
+      head.
+    type: Fix
+  id: 2806
+  time: '2026-12-30T17:17:18.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6963
 Order: 1
