@@ -18,7 +18,7 @@ public sealed partial class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSyste
     [Dependency] private ResearchSystem _research = default!;
     [Dependency] private XenoArtifactSystem _xenoArtifact = default!;
     [Dependency] private ArtifactAnalyzerSystem _analyzerSystem = default!; //DeltaV
-    [Dependency] private GlimmerSystem _glimmerSystem = default!; // DeltaV
+    [Dependency] private GlimmerSystem _glimmer = default!; // DeltaV
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -52,7 +52,7 @@ public sealed partial class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSyste
             if (analyzer != null)
             {
                 sumGlimmer += (int)(research / (float)analyzer.Value.Comp.ExtractRatio);
-                research = (int)(research * _glimmerSystem.GetGlimmerResearchMultiplier());
+                research = (int)(research * _glimmer.GetGlimmerResearchMultiplier());
             }
             // End DeltaV
             sumResearch += research;
@@ -62,7 +62,7 @@ public sealed partial class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSyste
         if (sumResearch <= 0)
             return;
 
-        _glimmerSystem.Glimmer += sumGlimmer; // DeltaV - Add glimmer based on extracted points.
+        _glimmer.Glimmer += sumGlimmer; // DeltaV - Add glimmer based on extracted points.
         _research.ModifyServerPoints(server.Value, sumResearch, serverComponent);
         _audio.PlayPvs(ent.Comp.ExtractSound, artifact.Value);
         _popup.PopupEntity(Loc.GetString("analyzer-artifact-extract-popup"), artifact.Value, PopupType.Large);
