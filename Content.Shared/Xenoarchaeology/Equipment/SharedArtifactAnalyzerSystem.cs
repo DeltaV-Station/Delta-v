@@ -3,6 +3,7 @@ using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Placeable;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.Psionics.Glimmer; // DeltaV
 using Content.Shared.Xenoarchaeology.Artifact.Components;
 using Content.Shared.Xenoarchaeology.Equipment.Components;
 
@@ -14,6 +15,8 @@ namespace Content.Shared.Xenoarchaeology.Equipment;
 /// </summary>
 public abstract partial class SharedArtifactAnalyzerSystem : EntitySystem
 {
+    [Dependency] protected GlimmerSystem GlimmerSystem = default!; // DeltaV
+
     [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
     [Dependency] private SharedDeviceLinkSystem _deviceLink = default!;
 
@@ -158,5 +161,15 @@ public abstract partial class SharedArtifactAnalyzerSystem : EntitySystem
 
         analysisConsole = (ent.Comp.Console.Value, consoleComp);
         return true;
+    }
+
+    /// <summary>
+    /// DeltaV - Gets the current research points multiplier due to glimmer level
+    /// </summary>
+    public float GetGlimmerMultiplier()
+    {
+        float normalizedGlimmer = Math.Clamp(GlimmerSystem.Glimmer / 1000f, 0, 1);
+        // Prevents extreme glimmer multipliers
+        return (float)(.5f + Math.Clamp(Math.Pow(normalizedGlimmer, 0.5f) + 1.5f * Math.Pow(normalizedGlimmer, 10f), 0f, 2.5f));
     }
 }
