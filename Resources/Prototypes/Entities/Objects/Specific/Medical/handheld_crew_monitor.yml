@@ -1,7 +1,7 @@
 - type: entity
   name: handheld crew monitor
   categories: [ DoNotMap ]
-  parent: BaseHandheldComputer # Delta-V - Removed BaseGrandTheftContraband as it's not a steal objective here.
+  parent: [ BaseHandheldComputer, BaseMedicalContraband ] # DeltaV - Changed to Medical Contraband
   # CMO-only bud, don't add more.
   id: HandheldCrewMonitor
   description: A hand-held crew monitor displaying the status of suit sensors.
