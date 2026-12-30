@@ -1,164 +1,4 @@
 ﻿Entries:
-- author: Halo3moth
-  changes:
-  - message: Xenoborg laser cannon nerfed from 2 fire rate to 1 (84 dps to 42) to
-      be in line with the sec laser cannon changes
-    type: Tweak
-  id: 2289
-  time: '2026-05-12T16:36:30.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5661
-- author: AirlineFood001
-  changes:
-  - message: Salvage magnet now requires salvage access to use, or an EMAG.
-    type: Tweak
-  id: 2290
-  time: '2026-05-14T01:42:13.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5795
-- author: stormyatt
-  changes:
-  - message: Added Hitman, a new side antagonist
-    type: Add
-  id: 2291
-  time: '2026-05-14T01:46:21.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5506
-- author: Coryler
-  changes:
-  - message: Nubody
-    type: Add
-  - message: Nubody Visual Refactor
-    type: Add
-  - message: Nubody related fixes
-    type: Add
-  - message: Vox can eat trash
-    type: Add
-  - message: IPCs
-    type: Remove
-  - message: _ShitMed
-    type: Remove
-  id: 2292
-  time: '2026-05-12T19:55:30.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5670
-- author: rebe83
-  changes:
-  - message: Syndicate agents may now purchase a syndicate lawboard for 14tc. Death
-      to Nanotrasen!
-    type: Add
-  id: 2293
-  time: '2026-05-14T17:02:43.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5753
-- author: rebe83, einknusprigestoast
-  changes:
-  - message: Syndicate agents may now purchase Nocturine and Mute-toxin laced Tranquilizer
-      .25 caseless ammo for covert operations and kidnappings.
-    type: Add
-  - message: Syndicate agents may now purchase toxic .25 caseless ammo, for use in
-      killing heavily armored targets.
-    type: Add
-  id: 2294
-  time: '2026-05-14T17:08:15.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5752
-- author: rebe83
-  changes:
-  - message: Rat kings are no longer able to talk, and just squeak like normal mice.
-    type: Tweak
-  id: 2295
-  time: '2026-05-15T16:55:43.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5803
-- author: Stxcking
-  changes:
-  - message: Added 11 New Service Borg Modules! Read more in the
-    type: Add
-  - message: Service Borg now start with the new Chef, Botany, and Bartender modules.
-    type: Tweak
-  id: 2296
-  time: '2026-05-15T16:58:34.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5662
-- author: Starcup, Stxcking
-  changes:
-  - message: Your AAC Tablet now syncs to your radio and can send messages directly
-      over it!
-    type: Add
-  - message: AAC Tablet transformed names are now considered names and can be highlighted
-      in chat
-    type: Tweak
-  id: 2297
-  time: '2026-05-15T17:17:50.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5569
-- author: mirrorcult, neomoth, DisposableCrewmember42
-  changes:
-  - message: Fancy Screenshake ported from Ephemeral Space
-    type: Add
-  - message: The old screenshake slider has been renamed to "Camera kick intensity"
-      and controls the basic camera kick that may still be used in some places.
-    type: Tweak
-  - message: A new checkbox has been added to the Accessibility options to disable
-      screenshake. Make sure to check it if you are prone to motion sickness!
-    type: Tweak
-  id: 2298
-  time: '2026-05-15T21:32:40.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5503
-- author: sowelipililimute
-  changes:
-  - message: You can now build pagers that send notifications to linked PDAs when
-      pressed.
-    type: Add
-  id: 2299
-  time: '2026-05-16T15:08:50.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5799
-- author: rebe83
-  changes:
-  - message: Diona nymphs are now ghost roles. Chirp!
-    type: Tweak
-  id: 2300
-  time: '2026-05-16T15:21:17.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5802
-- author: Radezolid
-  changes:
-  - message: Now syndicate refugees spawn with a syndicate headset again, but with
-      the common channel only.
-    type: Tweak
-  id: 2301
-  time: '2026-05-17T05:45:23.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5698
-- author: Stxcking
-  changes:
-  - message: Added a new plant mutation between Ambrosia Vulgaris and Ambrosia Deus
-      called "Ambrosia Nobilis" which contains Tricordrazine and Negacordrazine!
-    type: Add
-  id: 2302
-  time: '2026-05-18T00:09:51.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5575
-- author: Minerva
-  changes:
-  - message: Tape recorders now change their voice when hidden in plushies, toilets,
-      or plants.
-    type: Tweak
-  id: 2303
-  time: '2026-05-18T01:27:45.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5629
-- author: cargomouse
-  changes:
-  - message: Added nocaf coffee to Solar's Best Hot Drinks. Contains no caffeine or
-      theobromine.
-    type: Add
-  id: 2304
-  time: '2026-05-18T03:05:21.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5582
-- author: keekee38
-  changes:
-  - message: after years of research, NT finally managed to give more clothes pockets
-    type: Tweak
-  id: 2305
-  time: '2026-05-18T03:12:21.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5646
-- author: rebe83
-  changes:
-  - message: Hypereutactic blades have been slightly refined, dealing more damage
-      and are more lightweight.
-    type: Tweak
-  id: 2306
-  time: '2026-05-18T03:38:49.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5721
 - author: AeraAulin, Ahzpy
   changes:
   - message: Added the syndicate dual swords
@@ -4427,4 +4267,154 @@
   id: 2788
   time: '2026-12-28T21:28:16.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6947
+- author: MilonPL
+  changes:
+  - message: Buttons, switches, button frames, station maps and pagers no longer show
+      through to the other side of walls.
+    type: Fix
+  - message: Status displays are now visible from every side of the wall they are
+      on.
+    type: Fix
+  id: 2789
+  time: '2026-12-29T04:51:34.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6953
+- author: pixelStrife
+  changes:
+  - message: "Thanks to a resolved lawsuit, HydroCo Powdered Drink Tins\u2122 now\
+      \ contain 120u of powder, just the right amount to fill one of Nanotrasen's\
+      \ recently expanded beverage jugs to the brim when prepared properly!"
+    type: Fix
+  - message: An issue at a beverage plant producing Syndicate-branded products has
+      been "taken care of," and Dr. Gibb Blood Red cans are once again filled to capacity.
+      Wait, why is this in Nanotrasen's newsfeed?!
+    type: Fix
+  id: 2790
+  time: '2026-12-29T04:54:18.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6910
+- author: FaintSpeaker
+  changes:
+  - message: Telegnosis and temporary mindswaps now interfere with cryogenic sleep.
+    type: Tweak
+  id: 2791
+  time: '2026-12-29T07:49:26.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6935
+- author: MilonPL
+  changes:
+  - message: The fire-fighting door remote works on firelocks again.
+    type: Fix
+  id: 2792
+  time: '2026-12-29T11:07:19.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6956
+- author: Creb206
+  changes:
+  - message: Fixed the quality of the Gorlex Girlfriends lobby art
+    type: Fix
+  id: 2793
+  time: '2026-12-29T11:37:31.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6952
+- author: MilonPL
+  changes:
+  - message: Chest rigs, belts and PDAs are now drawn over plate carriers instead
+      of under them.
+    type: Tweak
+  id: 2794
+  time: '2026-12-29T11:51:36.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6958
+- author: Radezolid
+  changes:
+  - message: Added grappling hooks to the engineering locker.
+    type: Add
+  id: 2795
+  time: '2026-12-29T11:54:20.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6882
+- author: CMuncey
+  changes:
+  - message: Fixed server sprites
+    type: Fix
+  - message: Fixed pager button sprites
+    type: Fix
+  id: 2796
+  time: '2026-12-29T12:06:05.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6798
+- author: AeraAuling
+  changes:
+  - message: modified the accursed scythe numbers.
+    type: Tweak
+  id: 2797
+  time: '2026-12-29T12:09:08.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6765
+- author: Skunkybutt
+  changes:
+  - message: Nerfed purifying salt healing by half
+    type: Tweak
+  - message: Removed purifying salts from Nanomed Band-Aid, added them to standard
+      Nanomed
+    type: Tweak
+  - message: Changed quantities of salts in the Nanomed Vendors (Nanomed Plus has
+      3 instead of 5, Standard Nanomed has 2 instead of 3)
+    type: Tweak
+  id: 2798
+  time: '2026-12-29T12:11:32.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6661
+- author: Cepelinas1
+  changes:
+  - message: Insubordination is now a misdemeanor in Space Law. Listen to your Commander!
+    type: Add
+  id: 2799
+  time: '2026-12-29T12:49:52.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6791
+- author: Creb206
+  changes:
+  - message: Made the rigged laser gun cheaper and a disabler
+    type: Tweak
+  id: 2800
+  time: '2026-12-29T13:01:32.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6872
+- author: stormyatt
+  changes:
+  - message: hitmans shuttle now has a cyrobed for when theyre done
+    type: Add
+  id: 2801
+  time: '2026-12-29T23:47:31.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6743
+- author: Radezolid
+  changes:
+  - message: Removed santa anomalies.
+    type: Remove
+  id: 2802
+  time: '2026-12-30T00:21:01.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6965
+- author: J0w03L
+  changes:
+  - message: Corgi meat is no longer considered a high-risk item, so it can now be
+      hidden in storage implants. Sorry HoP.
+    type: Fix
+  - message: Handheld crew monitors have also received the same fix as corgi meat.
+    type: Fix
+  id: 2803
+  time: '2026-12-30T03:19:03.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6964
+- author: ShepardToTheStars
+  changes:
+  - message: The Mysta's muffin cap is once again available to be chosen in the loadout
+      menu.
+    type: Fix
+  id: 2804
+  time: '2026-12-30T17:02:19.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6974
+- author: ShepardToTheStars
+  changes:
+  - message: Board games UIs should be fixed.
+    type: Fix
+  id: 2805
+  time: '2026-12-30T17:17:00.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6975
+- author: J0w03L
+  changes:
+  - message: The tram driver will no longer try to wear their loadout gloves on their
+      head.
+    type: Fix
+  id: 2806
+  time: '2026-12-30T17:17:18.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6963
 Order: 1

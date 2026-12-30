@@ -4,6 +4,8 @@
   name: status display
   description: Displays the current status of the station.
   components:
+  - type: WallMount
+    arc: 360 # a lot of these are mapped facing into the wall
   - type: Rotatable
   - type: DVTextVisuals
     rows:
