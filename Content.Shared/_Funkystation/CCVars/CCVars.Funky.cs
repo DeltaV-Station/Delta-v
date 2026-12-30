@@ -7,7 +7,7 @@ public sealed class CCVars_Funky
 {
     // imp start. Automatically disable content warnings in debug builds. // DeltaV - and tools, too
 #if DEBUG || TOOLS
-    private static bool _cwOnBuildType;
+    private static bool _cwOnBuildType = false;
 #else
     private static bool _cwOnBuildType = true;
 #endif
@@ -29,5 +29,5 @@ public sealed class CCVars_Funky
     /// If the content warning popup was acknowledged.
     /// </summary>
     public static readonly CVarDef<bool> ContentWarningAcknowledged =
-        CVarDef.Create("cw.acknowledged.deltav", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("cw.acknowledged_deltav", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

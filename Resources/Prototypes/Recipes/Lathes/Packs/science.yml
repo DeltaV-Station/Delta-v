@@ -26,6 +26,7 @@
   - DeviceQuantumSpinInverter
   - DeviceDesynchronizer
   # - ClothingBackpackHarmpack # DeltaV - HARMPACKS deemed harmful
+  - TeleporterChipBlank
 
 - type: latheRecipePack
   id: ScienceClothing
@@ -94,6 +95,8 @@
   - APECircuitboard
   - ArtifactAnalyzerMachineCircuitboard
   - ArtifactCrusherMachineCircuitboard
+  - StationTeleportersControlCircuitboard
+  - StationTeleporterMachineCircuitboard
 
 - type: latheRecipePack
   id: CameraBoards

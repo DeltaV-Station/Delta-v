@@ -24,15 +24,15 @@ namespace Content.Server.Nyanotrasen.Chat;
 /// Extensions for nyano's chat stuff
 /// </summary>
 
-public sealed class NyanoChatSystem : EntitySystem
+public sealed partial class NyanoChatSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly GlimmerSystem _glimmerSystem = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly PsionicSystem _psionicSystem = default!;
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private GlimmerSystem _glimmerSystem = default!;
+    [Dependency] private ChatSystem _chatSystem = default!;
+    [Dependency] private PsionicSystem _psionicSystem = default!;
 
     private IEnumerable<INetChannel> GetPsionicChatClients()
     {
@@ -103,9 +103,10 @@ public sealed class NyanoChatSystem : EntitySystem
             _chatManager.ChatMessageToMany(ChatChannel.Telepathic, obfuscated, messageWrap, source, hideChat, false, GetDreamers(clients), Color.PaleVioletRed);
         }
 
-        foreach (var repeater in EntityQuery<TelepathicRepeaterComponent>())
+        var repeaters = EntityQueryEnumerator<TelepathicRepeaterComponent>();
+        while (repeaters.MoveNext(out var repeater, out _))
         {
-            _chatSystem.TrySendInGameICMessage(repeater.Owner, message, InGameICChatType.Speak, false);
+            _chatSystem.TrySendInGameICMessage(repeater, message, InGameICChatType.Speak, false);
         }
     }
 

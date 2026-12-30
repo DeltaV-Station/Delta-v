@@ -4,22 +4,14 @@ using Content.Shared.Antag;
 using Content.Shared.Ghost; // DeltaV
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.Player;
-using Robust.Shared.Prototypes;
 
 namespace Content.Client._Harmony.Conspirators.EntitySystems;
 
-public sealed class ConspiratorSystem : SharedConspiratorSystem
+public sealed partial class ConspiratorSystem : SharedConspiratorSystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ConspiratorComponent, GetStatusIconsEvent>(OnConspiratorGetIcons);
-    }
-
+    [SubscribeLocalEvent]
     private void OnConspiratorGetIcons(Entity<ConspiratorComponent> entity, ref GetStatusIconsEvent args)
     {
         if (_playerManager.LocalSession?.AttachedEntity is { } playerEntity)
@@ -30,7 +22,7 @@ public sealed class ConspiratorSystem : SharedConspiratorSystem
                 return;
         }
 
-        if (_prototypeManager.TryIndex(entity.Comp.ConspiratorIcon, out var iconPrototype))
+        if (ProtoMan.TryIndex(entity.Comp.ConspiratorIcon, out var iconPrototype))
             args.StatusIcons.Add(iconPrototype);
     }
 }

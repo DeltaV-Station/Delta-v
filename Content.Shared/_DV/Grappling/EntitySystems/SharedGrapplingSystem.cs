@@ -35,44 +35,34 @@ namespace Content.Shared._DV.Grappling.EntitySystems;
 /// </summary>
 public sealed partial class SharedGrapplingSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedJointSystem _joint = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StandingStateSystem _standingState = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtual = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedJointSystem _joint = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StandingStateSystem _standingState = default!;
+    [Dependency] private SharedVirtualItemSystem _virtual = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private INetManager _netManager = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GrapplerComponent, DamageChangedEvent>(OnGrapplerDamage);
         SubscribeLocalEvent<GrapplerComponent, UpdateCanMoveEvent>(OnCanMoveQuery);
-        SubscribeLocalEvent<GrapplerComponent, AttackAttemptEvent>(OnAttemptAttack);
-        SubscribeLocalEvent<GrapplerComponent, StartPullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<GrapplerComponent, EscapeGrappleAlertEvent>(OnEscapeGrapplerAlert);
         SubscribeLocalEvent<GrapplerComponent, MobStateChangedEvent>(OnGrapplerStateChanged);
 
         SubscribeLocalEvent<GrappledComponent, MobStateChangedEvent>(OnGrappledStateChanged);
-        SubscribeLocalEvent<GrappledComponent, MoveInputEvent>(OnGrappledMove);
-        SubscribeLocalEvent<GrappledComponent, GrappledEscapeDoAfter>(OnEscapeDoAfter);
         SubscribeLocalEvent<GrappledComponent, EscapeGrappleAlertEvent>(OnEscapeGrappledAlert);
-        SubscribeLocalEvent<GrappledComponent, EntInsertedIntoContainerMessage>(OnCuffsInsertedIntoContainer);
-        SubscribeLocalEvent<GrappledComponent, StandUpAttemptEvent>(OnGrappledStandUp);
-        SubscribeLocalEvent<GrappledComponent, StandAttemptEvent>(OnGrappledStand);
         SubscribeLocalEvent<GrappledComponent, UpdateCanMoveEvent>(OnGrappleCanMoveQuery);
-        SubscribeLocalEvent<GrappledComponent, RefreshMovementSpeedModifiersEvent>(OnGrappledMovementSpeedModifier);
-        SubscribeLocalEvent<GrappledComponent, EnterStaminaCritEvent>(OnGrappledStaminaCrit);
     }
 
     public override void Update(float frameTime)
@@ -267,6 +257,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappler">Entity attempting to start pulling.</param>
     /// <param name="args">Args for the event, notably the entity being pulled.</param>
+    [SubscribeLocalEvent]
     private void OnPullAttempt(Entity<GrapplerComponent> grappler, ref StartPullAttemptEvent args)
     {
         if (grappler.Comp.ActiveVictim.HasValue)
@@ -374,6 +365,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappled">Entity attempting to move.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnGrappledMove(Entity<GrappledComponent> grappled, ref MoveInputEvent args)
     {
         if (!args.HasDirectionalMovement)
@@ -429,6 +421,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappled">Entity which has finished escaping from the grapple.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnEscapeDoAfter(Entity<GrappledComponent> grappled, ref GrappledEscapeDoAfter args)
     {
         if (args.Cancelled)
@@ -456,6 +449,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappled">Entity which has had an item inserted into a container.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnCuffsInsertedIntoContainer(Entity<GrappledComponent> grappled, ref EntInsertedIntoContainerMessage args)
     {
         if (!TryComp<CuffableComponent>(grappled, out var cuffable))
@@ -588,7 +582,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
         // Cleanup the grappling on the victim
         RemComp<GrappledComponent>(victim);
         _actionBlocker.UpdateCanMove(victim); // Must be done AFTER the component is removed.
-        _movement.RefreshFrictionModifiers(victim);
+        _movement.RefreshFrictionModifiers(victim.Owner);
 
         // Automatically get the grappler back up
         if (grappler.Comp.ProneOnGrapple && TryComp<StandingStateComponent>(grappler, out var standingState) && _standingState.IsDown((grappler, standingState)))
@@ -618,6 +612,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappled">Grappled entity attempting to stand.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnGrappledStand(Entity<GrappledComponent> grappled, ref StandAttemptEvent args)
     {
         args.Cancel(); // Can't stand while being grappled
@@ -628,6 +623,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappled">Grappled entity attempting to stand.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnGrappledStandUp(Entity<GrappledComponent> grappled, ref StandUpAttemptEvent args)
     {
         args.Cancelled = true; // Can't stand while being grappled
@@ -654,6 +650,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappled">Grappled entity we are refreshing movement params for.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnGrappledMovementSpeedModifier(Entity<GrappledComponent> grappled, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (!grappled.Comp.MovementSpeedModifier.HasValue)
@@ -667,6 +664,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappled">Grappled entity that has entered stamina crit.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnGrappledStaminaCrit(Entity<GrappledComponent> grappled, ref EnterStaminaCritEvent args)
     {
         var grappler = grappled.Comp.Grappler;
@@ -685,6 +683,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappler">Grappler attempting to attack an entity.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnAttemptAttack(Entity<GrapplerComponent> grappler, ref AttackAttemptEvent args)
     {
         if (grappler.Comp.ActiveVictim.HasValue)
@@ -697,6 +696,7 @@ public sealed partial class SharedGrapplingSystem : EntitySystem
     /// </summary>
     /// <param name="grappler">The grappler receiving damage.</param>
     /// <param name="args">Args for the event, notably how much damage was done.</param>
+    [SubscribeLocalEvent]
     private void OnGrapplerDamage(Entity<GrapplerComponent> grappler, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased || args.DamageDelta == null || _gameTiming.ApplyingState)

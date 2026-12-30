@@ -15,24 +15,22 @@ using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Configuration;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CartridgeLoader.Cartridges;
 
-public sealed class NanoChatCartridgeSystem : EntitySystem
+public sealed partial class NanoChatCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem _cartridge = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedNanoChatSystem _nanoChat = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
+    [Dependency] private CartridgeLoaderSystem _cartridge = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedNanoChatSystem _nanoChat = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private RadioSystem _radio = default!;
 
-    private EntityQuery<PdaComponent> _pdaQuery;
-    private EntityQuery<NanoChatCardComponent> _cardQuery;
+    [Dependency] private EntityQuery<PdaComponent> _pdaQuery = default!;
+    [Dependency] private EntityQuery<NanoChatCardComponent> _cardQuery = default!;
 
     // Messages in notifications get cut off after this point
     // no point in storing it on the comp
@@ -48,21 +46,11 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     {
         base.Initialize();
 
-        _pdaQuery = GetEntityQuery<PdaComponent>();
-        _cardQuery = GetEntityQuery<NanoChatCardComponent>();
-
-        SubscribeLocalEvent<CartridgeLoaderComponent, ActiveProgramChangedEvent>(OnActiveProgramChanged);
-
-        SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIOpenedEvent>(OnUiOpened);
-        SubscribeLocalEvent<CartridgeLoaderComponent, BoundUIClosedEvent>(OnUiClosed);
-
-        SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeMessageEvent>(OnMessage);
-
         Subs.CVar(_cfg, CCVars.MaxNameLength, x => _maxNameLength = x, true);
         Subs.CVar(_cfg, CCVars.MaxIdJobLength, x => _maxIdJobLength = x, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnActiveProgramChanged(Entity<CartridgeLoaderComponent> ent, ref ActiveProgramChangedEvent args)
     {
         if (!GetCardEntity(ent, out var nanoChatCard))
@@ -71,6 +59,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         _nanoChat.SetClosed(nanoChatCard.Value.AsNullable(), !HasComp<NanoChatCartridgeComponent>(args.NewActiveProgram));
     }
 
+    [SubscribeLocalEvent]
     private void OnUiOpened(Entity<CartridgeLoaderComponent> ent, ref BoundUIOpenedEvent args)
     {
         if (!PdaUiKey.Key.Equals(args.UiKey))
@@ -84,6 +73,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
 
     }
 
+    [SubscribeLocalEvent]
     private void OnUiClosed(Entity<CartridgeLoaderComponent> ent, ref BoundUIClosedEvent args)
     {
         if (!PdaUiKey.Key.Equals(args.UiKey))
@@ -109,7 +99,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
                 continue;
 
             // Check if we need to update our card reference
-            if (!_pdaQuery.TryComp(cartridge.LoaderUid, out var pda))
+            if (!_pdaQuery.HasComp(cartridge.LoaderUid))
                 continue; // TODO Perf: this could be faster if we get rid of the trycomp in the update loop altogether
                           //  There was a reason I did this in the Update loop but I can't remember.
 
@@ -132,6 +122,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     /// <summary>
     ///     Handles incoming UI messages from the NanoChat cartridge.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnMessage(Entity<NanoChatCartridgeComponent> ent, ref CartridgeMessageEvent args)
     {
         if (args is not NanoChatUiMessageEvent msg)
@@ -186,7 +177,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     {
         card = null;
 
-        if (TryComp<NanoChatCardComponent>(loaderUid, out var selfCard))
+        if (_cardQuery.TryComp(loaderUid, out var selfCard))
         {
             card = (loaderUid, selfCard);
             return true;
@@ -454,7 +445,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         uint recipientNumber)
     {
         // First verify we can send from this device
-        var channel = _prototype.Index(sender.Comp.RadioChannel);
+        var channel = ProtoMan.Index(sender.Comp.RadioChannel);
         if (!CanSend(sender))
             return (true, new List<Entity<NanoChatCardComponent>>());
 
@@ -514,7 +505,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     /// <param name="sender">The NanoChat cartridge trying to send</param>
     private bool CanSend(Entity<NanoChatCartridgeComponent> sender)
     {
-        var sendAttemptEvent = new RadioSendAttemptEvent(_prototype.Index(sender.Comp.RadioChannel), sender);
+        var sendAttemptEvent = new RadioSendAttemptEvent(ProtoMan.Index(sender.Comp.RadioChannel), sender);
         RaiseLocalEvent(ref sendAttemptEvent);
         return !sendAttemptEvent.Cancelled;
     }
@@ -526,7 +517,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     /// <param name="receiver">The receiver cartridge trying to receive</param>
     private bool CanReceive(Entity<NanoChatCartridgeComponent> sender, EntityUid receiver)
     {
-        var receiveAttemptEv = new RadioReceiveAttemptEvent(_prototype.Index(sender.Comp.RadioChannel), sender, receiver);
+        var receiveAttemptEv = new RadioReceiveAttemptEvent(ProtoMan.Index(sender.Comp.RadioChannel), sender, receiver);
         RaiseLocalEvent(ref receiveAttemptEv);
         return !receiveAttemptEv.Cancelled;
     }
@@ -589,7 +580,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
                 HasComp<NanoChatCartridgeComponent>(loader.Value.Comp.ActiveProgram)))
             return;
 
-        var title = "";
+        string title;
         if (!string.IsNullOrEmpty(senderRecipient.JobTitle))
         {
             var titleRecipient = SharedNanoChatSystem.Truncate(Loc.GetString("nano-chat-new-message-title-recipient",
@@ -674,9 +665,9 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         return null;
     }
 
+    [SubscribeLocalEvent]
     private void OnUiReady(Entity<NanoChatCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
-        _cartridge.RegisterBackgroundProgram(args.Loader, ent);
         UpdateUI(ent, args.Loader);
     }
 
@@ -689,7 +680,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             contacts = [];
 
             var query = AllEntityQuery<NanoChatCardComponent, IdCardComponent>();
-            while (query.MoveNext(out var entityId, out var nanoChatCard, out var idCardComponent))
+            while (query.MoveNext(out _, out var nanoChatCard, out var idCardComponent))
             {
                 if (nanoChatCard.ListNumber && nanoChatCard.Number is uint nanoChatNumber && idCardComponent.FullName is string fullName)
                 {

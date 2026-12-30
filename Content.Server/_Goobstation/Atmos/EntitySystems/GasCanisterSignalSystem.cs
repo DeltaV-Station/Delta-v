@@ -3,10 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Shared.Atmos.Piping.Binary.Components;
 using Content.Shared.Atmos.Piping.Unary.Components;
-using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 
 namespace Content.Server._Goobstation.Atmos.EntitySystems;
@@ -14,26 +12,21 @@ namespace Content.Server._Goobstation.Atmos.EntitySystems;
 /// <summary>
 /// Handles control signals for automated gas canisters.
 /// </summary>
-public sealed class GasCanisterSignalSystem : EntitySystem
+public sealed partial class GasCanisterSignalSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<GasCanisterComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<GasCanisterComponent> ent, ref SignalReceivedEvent args)
     {
         var valve = args.Port switch
         {
             "Open" => true,
             "Close" => false,
-            "Toggle" => !ent.Comp.ReleaseValve,
+            "Toggle" => !ent.Comp.ReleaseValveOpen,
             _ => false // fuck you c# cant just return
         };
 
-        if (ent.Comp.ReleaseValve == valve)
+        if (ent.Comp.ReleaseValveOpen == valve)
             return;
 
         var ev = new GasCanisterChangeReleaseValveMessage(valve);

@@ -9,9 +9,9 @@ namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 /// <summary>
 /// This system allows a psionic user to spot other psionic entities via a pulse.
 /// </summary>
-public sealed class MetapsionicPulsePowerSystem : BasePsionicPowerSystem<MetapsionicPulsePowerComponent,  MetapsionicPulsePowerActionEvent>
+public sealed partial class MetapsionicPulsePowerSystem : BasePsionicPowerSystem<MetapsionicPulsePowerComponent,  MetapsionicPulsePowerActionEvent>
 {
-    [Dependency] private readonly EntityLookupSystem _lookupSystem = default!;
+    [Dependency] private EntityLookupSystem _lookupSystem = default!;
 
     protected override void OnPowerInit(Entity<MetapsionicPulsePowerComponent> power, ref MapInitEvent args)
     {
@@ -31,13 +31,13 @@ public sealed class MetapsionicPulsePowerSystem : BasePsionicPowerSystem<Metapsi
             if (!Psionic.CanBeTargeted(target)) // Cannot detect shielded psionics.
                 continue;
 
-            Popup.PopupClient(Loc.GetString("psionic-power-metapsionic-success"), args.Performer, args.Performer, PopupType.LargeCaution);
+            Popup.PopupEntity(Loc.GetString("psionic-power-metapsionic-success"), args.Performer, args.Performer, PopupType.LargeCaution);
             AfterPowerUsed(psionic, args.Performer);
 
             args.Handled = true;
             return;
         }
-        Popup.PopupClient(Loc.GetString("psionic-power-metapsionic-failure"), args.Performer, args.Performer, PopupType.Large);
+        Popup.PopupEntity(Loc.GetString("psionic-power-metapsionic-failure"), args.Performer, args.Performer, PopupType.Large);
         AfterPowerUsed(psionic, args.Performer);
 
         args.Handled = true;

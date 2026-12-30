@@ -10,19 +10,11 @@ using Content.Server.Construction.Components;
 
 namespace Content.Server._Goobstation.Factory;
 
-public sealed class InteractorSystem : SharedInteractorSystem
+public sealed partial class InteractorSystem : SharedInteractorSystem
 {
-    private EntityQuery<ConstructionComponent> _constructionQuery;
+    [Dependency] private EntityQuery<ConstructionComponent> _constructionQuery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _constructionQuery = GetEntityQuery<ConstructionComponent>();
-
-        SubscribeLocalEvent<InteractorComponent, MachineStartedEvent>(OnStarted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStarted(Entity<InteractorComponent> ent, ref MachineStartedEvent args)
     {
         // nothing there or another doafter is already running

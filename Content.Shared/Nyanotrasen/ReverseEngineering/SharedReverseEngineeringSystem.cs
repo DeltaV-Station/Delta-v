@@ -9,23 +9,19 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.ReverseEngineering;
 
-public abstract class SharedReverseEngineeringSystem : EntitySystem
+public abstract partial class SharedReverseEngineeringSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSound = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedAmbientSoundSystem _ambientSound = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ReverseEngineeringComponent, ExaminedEvent>(OnItemExamined);
-
-        SubscribeLocalEvent<ReverseEngineeringMachineComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
-        SubscribeLocalEvent<ReverseEngineeringMachineComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
         Subs.BuiEvents<ReverseEngineeringMachineComponent>(ReverseEngineeringMachineUiKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>(OnOpened);
@@ -35,9 +31,6 @@ public abstract class SharedReverseEngineeringSystem : EntitySystem
             subs.Event<ReverseEngineeringStopMessage>(OnStopPressed);
             subs.Event<ReverseEngineeringEjectMessage>(OnEjectPressed);
         });
-
-        SubscribeLocalEvent<ActiveReverseEngineeringMachineComponent, ComponentStartup>(OnActiveStartup);
-        SubscribeLocalEvent<ActiveReverseEngineeringMachineComponent, ComponentShutdown>(OnActiveShutdown);
     }
 
     /// <summary>
@@ -70,12 +63,14 @@ public abstract class SharedReverseEngineeringSystem : EntitySystem
         return rev.Difficulty;
     }
 
+    [SubscribeLocalEvent]
     private void OnItemExamined(Entity<ReverseEngineeringComponent> ent, ref ExaminedEvent args)
     {
         // TODO: Eventually this should probably get shoved into a contextual examine somewhere like health or machine upgrading.
         args.PushMarkup(Loc.GetString("reverse-engineering-examine", ("diff", ent.Comp.Difficulty)));
     }
 
+    [SubscribeLocalEvent]
     private void OnEntInserted(Entity<ReverseEngineeringMachineComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         var (uid, comp) = ent;
@@ -88,6 +83,7 @@ public abstract class SharedReverseEngineeringSystem : EntitySystem
         _appearance.SetData(uid, OpenableVisuals.Opened, false);
     }
 
+    [SubscribeLocalEvent]
     private void OnEntRemoved(Entity<ReverseEngineeringMachineComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.Slot)
@@ -98,11 +94,13 @@ public abstract class SharedReverseEngineeringSystem : EntitySystem
         _appearance.SetData(ent, OpenableVisuals.Opened, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnActiveStartup(Entity<ActiveReverseEngineeringMachineComponent> ent, ref ComponentStartup args)
     {
         _ambientSound.SetAmbience(ent, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnActiveShutdown(Entity<ActiveReverseEngineeringMachineComponent> ent, ref ComponentShutdown args)
     {
         _ambientSound.SetAmbience(ent, false);

@@ -20,21 +20,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Devil.GameTicking.Rules;
 
-public sealed class DevilRuleSystem : GameRuleSystem<DevilRuleComponent>
+public sealed partial class DevilRuleSystem : GameRuleSystem<DevilRuleComponent>
 {
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly ObjectivesSystem _objective = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private ObjectivesSystem _objective = default!;
 
-        SubscribeLocalEvent<DevilRuleComponent, AfterAntagEntitySelectedEvent>(OnSelectAntag);
-        SubscribeLocalEvent<DevilRuleComponent, ObjectivesTextPrependEvent>(OnTextPrepend);
-        SubscribeLocalEvent<DevilRoleComponent, GetBriefingEvent>(OnGetBrief);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSelectAntag(EntityUid uid, DevilRuleComponent comp, ref AfterAntagEntitySelectedEvent args)
     {
         MakeDevil(args.EntityUid, comp);
@@ -53,6 +46,7 @@ public sealed class DevilRuleSystem : GameRuleSystem<DevilRuleComponent>
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnGetBrief(Entity<DevilRoleComponent> role, ref GetBriefingEvent args)
     {
         var ent = args.Mind.Comp.OwnedEntity;
@@ -70,6 +64,7 @@ public sealed class DevilRuleSystem : GameRuleSystem<DevilRuleComponent>
             : Loc.GetString("devil-role-greeting", ("trueName", devilComp.TrueName), ("playerName", Name(ent)));
     }
 
+    [SubscribeLocalEvent]
     private void OnTextPrepend(EntityUid uid, DevilRuleComponent comp, ref ObjectivesTextPrependEvent args)
 
     {

@@ -14,9 +14,9 @@ using Robust.Client.Graphics;
 
 namespace Content.Client._Goobstation.Overlays;
 
-public sealed class ThermalVisionSystem : EquipmentHudSystem<ThermalVisionComponent>
+public sealed partial class ThermalVisionSystem : EquipmentHudSystem<ThermalVisionComponent>
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
 
     private ThermalVisionOverlay _thermalOverlay = default!;
     private BaseSwitchableOverlay<ThermalVisionComponent> _overlay = default!;
@@ -24,8 +24,6 @@ public sealed class ThermalVisionSystem : EquipmentHudSystem<ThermalVisionCompon
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<ThermalVisionComponent, SwitchableOverlayToggledEvent>(OnToggle);
 
         _thermalOverlay = new ThermalVisionOverlay();
         _overlay = new BaseSwitchableOverlay<ThermalVisionComponent>();
@@ -45,6 +43,7 @@ public sealed class ThermalVisionSystem : EquipmentHudSystem<ThermalVisionCompon
             base.OnRefreshEquipmentHud(ent, ref args);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggle(Entity<ThermalVisionComponent> ent, ref SwitchableOverlayToggledEvent args)
     {
         RefreshOverlay();

@@ -5,6 +5,13 @@
   name: species-name-avali
   roundStart: true
   prototype: MobAvali # DeltaV - rename base entity
+  defaultSoundsBySex:
+  - RMCMaleAvali
+  - RMCFemaleAvali
+  - RMCMaleAvali
+  voices:
+  - RMCMaleAvali
+  - RMCFemaleAvali
   dollPrototype: AppearanceAvali # Delta V - Nubody
   skinColoration: Hues
   maleFirstNames: names_avali_unisex

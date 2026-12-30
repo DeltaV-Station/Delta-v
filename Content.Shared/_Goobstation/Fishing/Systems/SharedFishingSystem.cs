@@ -26,37 +26,25 @@ namespace Content.Shared._Goobstation.Fishing.Systems;
 /// <summary>
 /// This handles... da fish
 /// </summary>
-public abstract class SharedFishingSystem : EntitySystem
+public abstract partial class SharedFishingSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly INetManager Net = default!;
-    [Dependency] protected readonly ThrowingSystem Throwing = default!;
-    [Dependency] protected readonly SharedTransformSystem Xform = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected INetManager Net = default!;
+    [Dependency] protected ThrowingSystem Throwing = default!;
+    [Dependency] protected SharedTransformSystem Xform = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
-    protected EntityQuery<ActiveFisherComponent> FisherQuery;
-    protected EntityQuery<ActiveFishingSpotComponent> ActiveFishSpotQuery;
-    protected EntityQuery<FishingSpotComponent> FishSpotQuery;
-    protected EntityQuery<FishingRodComponent> FishRodQuery;
-    protected EntityQuery<FishingLureComponent> FishLureQuery;
+    [Dependency] protected EntityQuery<ActiveFisherComponent> FisherQuery = default!;
+    [Dependency] protected EntityQuery<ActiveFishingSpotComponent> ActiveFishSpotQuery = default!;
+    [Dependency] protected EntityQuery<FishingSpotComponent> FishSpotQuery = default!;
+    [Dependency] protected EntityQuery<FishingRodComponent> FishRodQuery = default!;
+    [Dependency] protected EntityQuery<FishingLureComponent> FishLureQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        FisherQuery = GetEntityQuery<ActiveFisherComponent>();
-        ActiveFishSpotQuery = GetEntityQuery<ActiveFishingSpotComponent>();
-        FishSpotQuery = GetEntityQuery<FishingSpotComponent>();
-        FishRodQuery = GetEntityQuery<FishingRodComponent>();
-        FishLureQuery = GetEntityQuery<FishingLureComponent>();
-
-        SubscribeLocalEvent<FishingRodComponent, MapInitEvent>(OnFishingRodInit);
-        SubscribeLocalEvent<FishingRodComponent, GetItemActionsEvent>(OnGetActions);
-        SubscribeLocalEvent<FishingRodComponent, ThrowFishingLureActionEvent>(OnThrowFloat);
-        SubscribeLocalEvent<FishingRodComponent, PullFishingLureActionEvent>(OnPullFloat);
-        SubscribeLocalEvent<FishingRodComponent, EntParentChangedMessage>(OnRodParentChanged);
 
         SubscribeLocalEvent<FishingRodComponent, EntityTerminatingEvent>(OnRodTerminating);
         SubscribeLocalEvent<FishingLureComponent, EntityTerminatingEvent>(OnLureTerminating);
@@ -149,7 +137,7 @@ public abstract class SharedFishingSystem : EntitySystem
             activeFisher.NextStruggle = Timing.CurTime + TimeSpan.FromSeconds(fishRodComp.StartingStruggleTime); // Compensate ping for 0.3 seconds
 
             // Predicted because it works like 99.9% of the time anyway.
-            _popup.PopupPredicted(Loc.GetString("fishing-progress-start"), fisher, fisher);
+            _popup.PopupEntity(Loc.GetString("fishing-progress-start"), fisher);
             activeSpotComp.IsActive = true;
         }
 
@@ -303,6 +291,7 @@ public abstract class SharedFishingSystem : EntitySystem
 
     #region Event Handling
 
+    [SubscribeLocalEvent]
     private void OnThrowFloat(Entity<FishingRodComponent> ent, ref ThrowFishingLureActionEvent args)
     {
         if (args.Handled || !Timing.IsFirstTimePredicted)
@@ -321,6 +310,7 @@ public abstract class SharedFishingSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPullFloat(Entity<FishingRodComponent> ent, ref PullFishingLureActionEvent args)
     {
         if (args.Handled || !Timing.IsFirstTimePredicted)
@@ -336,7 +326,7 @@ public abstract class SharedFishingSystem : EntitySystem
             return;
         }
 
-        _popup.PopupPredicted(Loc.GetString("fishing-rod-remove-lure", ("ent", Name(uid))), uid, uid);
+        _popup.PopupEntity(Loc.GetString("fishing-rod-remove-lure", ("ent", Name(uid))), uid);
 
         if (!FishLureQuery.TryComp(component.FishingLure, out var lureComp))
             return;
@@ -364,11 +354,13 @@ public abstract class SharedFishingSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnFishingRodInit(Entity<FishingRodComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent, ref ent.Comp.ThrowLureActionEntity, ent.Comp.ThrowLureActionId);
     }
 
+    [SubscribeLocalEvent]
     private void OnRodParentChanged(Entity<FishingRodComponent> ent, ref EntParentChangedMessage args)
     {
         if (TerminatingOrDeleted(ent) || !Exists(args.Transform.ParentUid))
@@ -381,6 +373,7 @@ public abstract class SharedFishingSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGetActions(Entity<FishingRodComponent> ent, ref GetItemActionsEvent args)
     {
         if (ent.Comp.FishingLure == null)

@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Content.Server._Goobstation.StationReportSystem;
 
-public sealed class StationReportSystem : EntitySystem
+public sealed partial class StationReportSystem : EntitySystem
 {
 
     //this is shitcode?
@@ -14,9 +14,9 @@ public sealed class StationReportSystem : EntitySystem
     public override void Initialize()
     {
         //subscribes to the endroundevent
-        SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndTextAppend);
     }
 
+    [SubscribeLocalEvent]
     private void OnRoundEndTextAppend(RoundEndTextAppendEvent args)
     {
         //locates the first entity with StationReportComponent and combines them

@@ -16,45 +16,33 @@ using Content.Shared.Random.Helpers;
 using Content.Shared.StatusEffect;
 using Content.Shared.Verbs;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Body.Systems;
 
-public sealed class PreenableSystem : EntitySystem
+public sealed partial class PreenableSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedForensicsSystem _forensics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly SharedChatSystem _chat = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedForensicsSystem _forensics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private SharedChatSystem _chat = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PreenableComponent, GetVerbsEvent<Verb>>(AddVerb);
-        SubscribeLocalEvent<PreenableComponent, PreeningEvent>(OnPreened);
-        SubscribeLocalEvent<PreenableComponent, DamageChangedEvent>(OnDamaged);
-        SubscribeLocalEvent<PreenableComponent, DamageModifyEvent>(OnDamageModify);
-        SubscribeLocalEvent<PreenableComponent, ComponentInit>(OnCompInit);
-        SubscribeLocalEvent<PreenableComponent, AppearanceLoadedEvent>(OnProfileLoadFinished);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCompInit(Entity<PreenableComponent> ent, ref ComponentInit args)
     {
         ent.Comp.CurrentFeathers = ent.Comp.MaximumFeathers;
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void AddVerb(Entity<PreenableComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
@@ -84,17 +72,18 @@ public sealed class PreenableSystem : EntitySystem
 
         if (userUid == ent.Owner)
         {
-            _popup.PopupClient(Loc.GetString(ent.Comp.SelfPreeningMessage), ent, ent);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.SelfPreeningMessage), ent, ent);
         }
         else
         {
             _popup.PopupEntity(Loc.GetString(ent.Comp.GettingPreenedMessage, ("preener", Identity.Entity(userUid, EntityManager))), ent, ent, PopupType.Medium);
-            _popup.PopupClient(Loc.GetString(ent.Comp.PreeningOtherMessage, ("preenee", Identity.Entity(ent, EntityManager))), userUid, userUid);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.PreeningOtherMessage, ("preenee", Identity.Entity(ent, EntityManager))), userUid, userUid);
         }
 
         _doAfter.TryStartDoAfter(doArgs);
     }
 
+    [SubscribeLocalEvent]
     private void OnPreened(Entity<PreenableComponent> ent, ref PreeningEvent args)
     {
         if (args.Cancelled || args.Handled)
@@ -109,6 +98,7 @@ public sealed class PreenableSystem : EntitySystem
         _hands.TryPickupAnyHand(args.User, feather);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamaged(Entity<PreenableComponent> ent, ref DamageChangedEvent args)
     {
         if (args.DamageDelta == null || ent.Comp.ValidDamageTypes == null || !args.DamageIncreased)
@@ -153,13 +143,14 @@ public sealed class PreenableSystem : EntitySystem
         Dirty(feather, meta);
 
         // yeeeowch!
-        _popup.PopupClient(Loc.GetString(ent.Comp.DroppedFeatherString), ent, ent, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.DroppedFeatherString), ent, ent, PopupType.MediumCaution);
         _chat.TryEmoteWithoutChat(ent, ent.Comp.ScreamEmote);
 
         // old StatusEffects is obsolete, however Adrenaline has not been moved over to the new system yet
         _statusEffects.TryAddStatusEffect(ent, "Adrenaline", TimeSpan.FromSeconds(3), true);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamageModify(Entity<PreenableComponent> ent, ref DamageModifyEvent args)
     {
         if (ent.Comp.VulnerabilityModifier == null)
@@ -201,11 +192,12 @@ public sealed class PreenableSystem : EntitySystem
             return feather;
 
         var solution = bloodstream.BloodSolution.Value.Comp.Solution;
-        _appearance.SetData(feather, FeatherVisuals.BloodColor, solution.GetColor(_prototype));
+        _appearance.SetData(feather, FeatherVisuals.BloodColor, solution.GetColor(ProtoMan));
 
         return feather;
     }
 
+    [SubscribeLocalEvent]
     private void OnProfileLoadFinished(Entity<PreenableComponent> ent, ref AppearanceLoadedEvent args)
     {
         ent.Comp.Color = args.SkinColor;

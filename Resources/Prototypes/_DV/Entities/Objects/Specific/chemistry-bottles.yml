@@ -4,14 +4,12 @@
   suffix: napalm
   components:
   - type: Label
-    currentLabel: reagent-name-napalm
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Napalm
-          Quantity: 30
+    localizedLabel: reagent-name-napalm
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Napalm
+        Quantity: 30
 
 - type: entity
   parent: BaseChemistryBottleFilled
@@ -19,14 +17,12 @@
   suffix: chloral hydrate
   components:
   - type: Label
-    currentLabel: reagent-name-chloral-hydrate
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: ChloralHydrate
-          Quantity: 30
+    localizedLabel: reagent-name-chloral-hydrate
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: ChloralHydrate
+        Quantity: 30
 
 - type: entity
   parent: BaseChemistryBottleFilled
@@ -34,16 +30,14 @@
   suffix: firebug's friend
   components:
   - type: Label
-    currentLabel: chemistry-bottle-firebugs-friend
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Tritium
-          Quantity: 28
-        - ReagentId: Phlogiston
-          Quantity: 2
+    localizedLabel: chemistry-bottle-firebugs-friend
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tritium
+        Quantity: 28
+      - ReagentId: Phlogiston
+        Quantity: 2
 
 - type: entity
   parent: BaseChemistryBottleFilled
@@ -51,11 +45,9 @@
   suffix: revivopine
   components:
   - type: Label
-    currentLabel: chemistry-bottle-revivopine
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Revivopine
-          Quantity: 30
+    localizedLabel: chemistry-bottle-revivopine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Revivopine
+        Quantity: 30

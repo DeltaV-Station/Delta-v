@@ -16,16 +16,16 @@ namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 /// This is a base psionic power system that handles being mindbroken and checks for being able to use psionic powers automagically!
 /// You WILL NEED to parent of this.
 /// </summary>
-public abstract class BasePsionicPowerSystem<T, T1> : EntitySystem where T : BasePsionicPowerComponent where T1 : BaseActionEvent
+public abstract partial class BasePsionicPowerSystem<T, T1> : EntitySystem where T : BasePsionicPowerComponent where T1 : BaseActionEvent
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] protected readonly IRobustRandom Random = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly SharedActionsSystem Action = default!;
-    [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
-    [Dependency] private readonly GlimmerSystem _glimmer = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] protected readonly SharedPsionicSystem Psionic = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] protected IRobustRandom Random = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected SharedActionsSystem Action = default!;
+    [Dependency] protected SharedDoAfterSystem DoAfter = default!;
+    [Dependency] private GlimmerSystem _glimmer = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] protected SharedPsionicSystem Psionic = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -75,7 +75,7 @@ public abstract class BasePsionicPowerSystem<T, T1> : EntitySystem where T : Bas
             return;
         }
 
-        Popup.PopupClient(Loc.GetString("psionic-cannot-use-psionics"), args.Performer, args.Performer);
+        Popup.PopupEntity(Loc.GetString("psionic-cannot-use-psionics"), args.Performer, args.Performer);
     }
 
     /// <summary>
@@ -105,7 +105,7 @@ public abstract class BasePsionicPowerSystem<T, T1> : EntitySystem where T : Bas
             return;
 
         DoAfter.Cancel(doAfterId);
-        Popup.PopupClient(Loc.GetString("psionic-dispelled"), args.Target, args.Target, PopupType.MediumCaution);
+        Popup.PopupEntity(Loc.GetString("psionic-dispelled"), args.Target, args.Target, PopupType.MediumCaution);
         psionic.Comp.RemoveSavedDoAfterId();
 
         args.Handled = true;
@@ -199,7 +199,7 @@ public abstract class BasePsionicPowerSystem<T, T1> : EntitySystem where T : Bas
 
         DoAfter.Cancel(doAfterId);
         if (popup != null)
-            Popup.PopupClient(Loc.GetString(popup), performer, performer, PopupType.MediumCaution);
+            Popup.PopupEntity(Loc.GetString(popup), performer, performer, PopupType.MediumCaution);
 
         psionic.Comp.RemoveSavedDoAfterId();
         Dirty(psionic);

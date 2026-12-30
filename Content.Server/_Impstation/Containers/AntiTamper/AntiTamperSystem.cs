@@ -18,23 +18,21 @@ namespace Content.Server._Impstation.Containers.AntiTamper;
 
 public sealed partial class AntiTamperSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly LockSystem _lockSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedToolSystem _toolSystem = default!;
-    // [Dependency] private readonly SharedEntityStorageSystem _entityStorageSystem = default!; // Delta V - Never used
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private LockSystem _lockSystem = default!;
+    [Dependency] private SharedAudioSystem _audioSystem = default!;
+    [Dependency] private SharedToolSystem _toolSystem = default!;
+    // [Dependency] private SharedEntityStorageSystem _entityStorageSystem = default!; // Delta V - Never used
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<AntiTamperComponent, DestructionEventArgs>(OnDestroy, before: [typeof(EntityStorageSystem)]);
-        SubscribeLocalEvent<AntiTamperComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<AntiTamperComponent, AntiTamperDisarmDoAfterEvent>(OnDisarmDoAfter);
     }
 
     private void OnDestroy(EntityUid uid, AntiTamperComponent comp, DestructionEventArgs args)
@@ -75,6 +73,7 @@ public sealed partial class AntiTamperSystem : EntitySystem
         _audioSystem.PlayPvs(comp.Sound, coords);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVerbs(EntityUid uid, AntiTamperComponent comp, GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || !args.CanComplexInteract)
@@ -150,6 +149,7 @@ public sealed partial class AntiTamperSystem : EntitySystem
             );
     }
 
+    [SubscribeLocalEvent]
     private void OnDisarmDoAfter(EntityUid uid, AntiTamperComponent comp, AntiTamperDisarmDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || args.Args.Target == null || args.Args.Used == null)

@@ -47,8 +47,14 @@ limit    = 10.0
 see_own_notes   = true
 deadmin_on_join = true
 allow_multi_server_play = false
+afk_time = 5400 # 1.5 hours
+
 [admin.alert]
 min_players_sharing_connection = 2
+
+[afk]
+time = 600 # 10 minutes, old value was too aggressive interrupting players on a short break
+confirm_timeout = 300 # 5 minutes, extra time to acknowledge
 
 [server]
 id         = "deltav"
@@ -104,7 +110,7 @@ easy_mode = false # reclaimer can work on soul-ful bodies, mrp server
 storage_limit = 3
 
 [nf14.respawn]
-time = 600
+time = 1200
 
 [chat]
 max_announcement_length = 512
@@ -116,3 +122,8 @@ z_offset = -2
 
 [deltav]
 round_end_is_ooc_vote = true
+
+[status]
+privacy_policy_link = "https://wiki.deltav.gay/view/Delta-V_Wiki:Privacy_policy"
+privacy_policy_identifier = "deltav"
+privacy_policy_version = "2026-10-30"

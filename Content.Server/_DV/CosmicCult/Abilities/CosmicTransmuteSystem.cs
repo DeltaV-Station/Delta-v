@@ -4,22 +4,15 @@ using Robust.Shared.Random;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicTransmuteSystem : EntitySystem
+public sealed partial class CosmicTransmuteSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     private readonly HashSet<EntityUid> _entities = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<CosmicGlyphTransmuteComponent, TryActivateGlyphEvent>(OnTransmuteGlyph);
-        SubscribeLocalEvent<CosmicGlyphTransmuteComponent, CheckGlyphConditionsEvent>(OnCheckGlyphConditions);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCheckGlyphConditions(Entity<CosmicGlyphTransmuteComponent> uid, ref CheckGlyphConditionsEvent args)
     {
         var possibleTargets = GatherEntities(uid);
@@ -31,6 +24,7 @@ public sealed class CosmicTransmuteSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTransmuteGlyph(Entity<CosmicGlyphTransmuteComponent> uid, ref TryActivateGlyphEvent args)
     {
         var ev = new CheckGlyphConditionsEvent(args.User, args.Cultists);

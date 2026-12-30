@@ -25,9 +25,12 @@
   - type: Access
     tags:
     - Chapel
-  - type: Damageable # DeltaV
-    damageContainer: BiologicalMetaphysical
+  # DeltaV Start.
+  - type: Damageable
     damageModifierSet: ManifestedSpirit
+  - type: Injurable
+    damageContainer: BiologicalMetaphysical
+  # DeltaV End.
   - type: MindContainer
   - type: MindExaminable
   - type: NpcFactionMember
@@ -98,7 +101,4 @@
   - type: Dispellable
   - type: Psionic #Nyano - Summary: makes psionic on creation.
   - type: Vocal
-    sounds:
-      Male: Cerberus
-      Female: Cerberus
-      Unsexed: Cerberus
+    emoteSounds: Cerberus

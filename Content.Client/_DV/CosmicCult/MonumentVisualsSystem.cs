@@ -6,18 +6,12 @@ namespace Content.Client._DV.CosmicCult;
 /// <summary>
 /// Visualizer for The Monument of the Cosmic Cult.
 /// </summary>
-public sealed class MonumentVisualizerSystem : EntitySystem
+public sealed partial class MonumentVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MonumentComponent, AppearanceChangeEvent>(OnAppearanceChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAppearanceChanged(Entity<MonumentComponent> ent, ref AppearanceChangeEvent args)
     {
         if (args.Sprite == null)

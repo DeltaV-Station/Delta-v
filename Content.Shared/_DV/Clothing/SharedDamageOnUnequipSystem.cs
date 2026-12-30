@@ -3,15 +3,10 @@ using Content.Shared.Examine;
 
 namespace Content.Shared._DV.Clothing;
 
-public abstract class SharedDamageOnUnequipSystem : EntitySystem
+public abstract partial class SharedDamageOnUnequipSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<DamageOnUnequipComponent, ExaminedEvent>(OnExamined);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<DamageOnUnequipComponent> selfUnremovableClothing, ref ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString("damage-on-unequip-examine"));

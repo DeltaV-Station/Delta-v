@@ -1,25 +1,24 @@
 - type: entity
-  name: raw thaven fillet
   parent: FoodMeatBase
   # MeatFish?...
   id: FoodThavenMeat
+  name: raw thaven fillet
   description: Concerning.
   components:
   - type: FlavorProfile
     flavors:
-      - fishy
+    - fishy
   - type: Tag
     tags:
     - Raw
     - Meat
   - type: Sprite
     state: fish
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: CarpoToxin
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 5
   - type: Extractable
     juiceSolution:
       reagents:

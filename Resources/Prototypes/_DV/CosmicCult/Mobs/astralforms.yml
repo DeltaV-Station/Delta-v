@@ -63,7 +63,7 @@
     layer: 2 #ghost vis layer
 
 - type: entity
-  parent: [ BaseSimpleMob ]
+  parent: [BaseSimpleMob, BaseMobDestructible]
   id: MobCosmicAstralAscended
   name: astral ascended
   description: Transcendant, ascendant.

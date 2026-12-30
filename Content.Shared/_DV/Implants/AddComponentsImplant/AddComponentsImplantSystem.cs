@@ -3,16 +3,11 @@ using Content.Shared.Implants;
 
 namespace Content.Shared._DV.Implants.AddComponentsImplant;
 
-public sealed class AddComponentsImplantSystem : EntitySystem
+public sealed partial class AddComponentsImplantSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<AddComponentsImplantComponent, ImplantImplantedEvent>(OnImplantImplantedEvent);
-        SubscribeLocalEvent<AddComponentsImplantComponent, EntGotRemovedFromContainerMessage>(OnRemove);
-    }
+    [Dependency] private IComponentFactory _factory = default!;
 
+    [SubscribeLocalEvent]
     private void OnImplantImplantedEvent(Entity<AddComponentsImplantComponent> ent, ref ImplantImplantedEvent args)
     {
         var target = args.Implanted;
@@ -28,6 +23,7 @@ public sealed class AddComponentsImplantSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRemove(Entity<AddComponentsImplantComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         EntityManager.RemoveComponents(args.Container.Owner, ent.Comp.AddedComponents);

@@ -7,22 +7,21 @@ namespace Content.Server.Nyanotrasen.Laundry;
 
 // I just wanted the sprite to change states when it broke.
 
-public sealed class LaundrySystem : EntitySystem
+public sealed partial class LaundrySystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SharedWashingMachineComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<SharedWashingMachineComponent, BreakageEventArgs>(OnBreak);
         SubscribeLocalEvent<SharedWashingMachineComponent, EntInsertedIntoContainerMessage>(OnContainerModified);
         SubscribeLocalEvent<SharedWashingMachineComponent, EntRemovedFromContainerMessage>(OnContainerModified);
 
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, SharedWashingMachineComponent component, MapInitEvent args)
     {
         if (!_containerSystem.TryGetContainer(uid, "storagebase", out var container))
@@ -31,6 +30,7 @@ public sealed class LaundrySystem : EntitySystem
         _appearanceSystem.SetData(uid, StorageVisuals.HasContents, container.ContainedEntities.Count > 0);
     }
 
+    [SubscribeLocalEvent]
     private void OnBreak(EntityUid uid, SharedWashingMachineComponent component, BreakageEventArgs args)
     {
         _appearanceSystem.SetData(uid, WashingMachineVisualState.Broken, true);

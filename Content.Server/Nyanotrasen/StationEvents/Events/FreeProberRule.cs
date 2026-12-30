@@ -11,12 +11,13 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Nyanotrasen.StationEvents.Events;
 
-internal sealed class FreeProberRule : StationEventSystem<FreeProberRuleComponent>
+internal sealed partial class FreeProberRule : StationEventSystem<FreeProberRuleComponent>
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly AnchorableSystem _anchorable = default!;
-    [Dependency] private readonly GlimmerSystem _glimmerSystem = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
+    [Dependency] private IRobustRandom _robustRandom = default!;
+    [Dependency] private AnchorableSystem _anchorable = default!;
+    [Dependency] private GlimmerSystem _glimmerSystem = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private StationSystem _stationSystem = default!;
 
     private static readonly string ProberPrototype = "GlimmerProber";
     private static readonly int SpawnDirections = 4;
@@ -58,10 +59,13 @@ internal sealed class FreeProberRule : StationEventSystem<FreeProberRuleComponen
 
                 var coordinates = xform.Coordinates;
                 var gridUid = xform.GridUid;
-                if (CompOrNull<MapGridComponent>(gridUid) is not {} grid)
+                if (gridUid == null)
                     continue;
 
-                var tileIndices = grid.TileIndicesFor(coordinates);
+                if (CompOrNull<MapGridComponent>(gridUid) is not { } grid)
+                    continue;
+
+                var tileIndices = _map.TileIndicesFor(gridUid.Value, grid, coordinates);
 
                 for (var i = 0; i < SpawnDirections; i++)
                 {
@@ -69,10 +73,10 @@ internal sealed class FreeProberRule : StationEventSystem<FreeProberRuleComponen
                     var offsetIndices = tileIndices.Offset(direction.AsDir());
 
                     // This doesn't check against the prober's mask/layer, because it hasn't spawned yet...
-                    if (!_anchorable.TileFree(grid, offsetIndices))
+                    if (!_anchorable.TileFree((gridUid.Value, grid), offsetIndices))
                         continue;
 
-                    Spawn(ProberPrototype, grid.GridTileToLocal(offsetIndices));
+                    Spawn(ProberPrototype, _map.GridTileToLocal(gridUid.Value, grid, offsetIndices));
                     return;
                 }
             }

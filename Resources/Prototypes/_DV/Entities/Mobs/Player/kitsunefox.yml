@@ -1,6 +1,6 @@
 - type: entity
   name: Kitsune
-  parent: [SimpleMobBase, StripableInventoryBase]
+  parent: [SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable, BaseMobDestructible]
   id: MobKitsuneFox
   description: A Kitsune's fox form.
   components:
@@ -20,8 +20,9 @@
       100: Critical
       200: Dead
   - type: Damageable
-    damageContainer: BiologicalMetaphysical
     damageModifierSet: KitsuneFox
+  - type: Injurable
+    damageContainer: BiologicalMetaphysical
   - type: Inventory
     speciesId: fox
     templateId: pet
@@ -37,10 +38,7 @@
     speechSounds: Alto
     allowedEmotes: ['Growl', 'Squeak']
   - type: Vocal
-    sounds:
-      Male: MaleKitsune
-      Female: FemaleKitsune
-      Unsexed: MaleKitsune
+    emoteSounds: MaleKitsune
   - type: DamageStateVisuals
     states:
       Alive:
@@ -49,8 +47,8 @@
         Base: fox_dead
       Dead:
         Base: fox_dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
       amount: 3
   - type: Bloodstream

@@ -13,13 +13,13 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class GasTurbineMonitorSystem : EntitySystem
 {
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly TurbineSystem _turbineSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly DeviceLinkSystem _signal = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = null!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private EntityManager _entityManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private TurbineSystem _turbineSystem = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private DeviceLinkSystem _signal = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = null!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     private readonly float _threshold = 0.5f;
     private float _accumulator = 0f;
@@ -34,21 +34,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
 
     private readonly Dictionary<KeyValuePair<EntityUid, EntityUid>, LogData> _logQueue = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, MapInitEvent>(OnMapInit);
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<GasTurbineMonitorComponent, PortDisconnectedEvent>(OnPortDisconnected);
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, TurbineChangeFlowRateMessage>(OnTurbineFlowRateChanged);
-        SubscribeLocalEvent<GasTurbineMonitorComponent, TurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
-
-        SubscribeLocalEvent<GasTurbineMonitorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, GasTurbineMonitorComponent comp, ref MapInitEvent args)
     {
         if (!_entityManager.TryGetComponent<DeviceLinkSinkComponent>(uid, out var sink))
@@ -65,6 +51,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnNewLink(EntityUid uid, GasTurbineMonitorComponent comp, ref NewLinkEvent args)
     {
         if (!HasComp<TurbineComponent>(args.Source))
@@ -74,6 +61,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, GasTurbineMonitorComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port != comp.LinkingPort)
@@ -144,6 +132,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineFlowRateChanged(EntityUid uid, GasTurbineMonitorComponent comp, TurbineChangeFlowRateMessage args)
     {
         if (!TryGetTurbineComp(comp, out var turbine))
@@ -180,6 +169,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnTurbineStatorLoadChanged(EntityUid uid, GasTurbineMonitorComponent comp, TurbineChangeStatorLoadMessage args)
     {
         if (!TryGetTurbineComp(comp, out var turbine))
@@ -217,6 +207,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, GasTurbineMonitorComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)

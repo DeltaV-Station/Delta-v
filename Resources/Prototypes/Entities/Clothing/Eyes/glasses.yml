@@ -192,7 +192,6 @@
     - HamsterWearable
     - PetWearable
     - WhitelistChameleon
-    - SecDogWearable # DeltaV - let Laika wear secglasses
   - type: GuideHelp
     guides:
     - Security
@@ -287,7 +286,7 @@
   - type: Clothing
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
   - type: FlashImmunity
-  - type: NightVision # DeltaV
+  - type: SwitchableNightVision # DeltaV
     isEquipment: true
 
 - type: entity

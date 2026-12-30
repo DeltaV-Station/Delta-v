@@ -7,8 +7,8 @@ namespace Content.Client._DV.Overlays;
 
 public sealed partial class GlimmerOverlaySystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private GlimmerOverlay _overlay = default!;
 
@@ -19,11 +19,11 @@ public sealed partial class GlimmerOverlaySystem : EntitySystem
         base.Initialize();
 
         _overlay = new GlimmerOverlay();
-        SubscribeNetworkEvent<GlimmerChangedEvent>(OnGlimmerChanged);
         _cfg.OnValueChanged(DCCVars.DisableGlimmerShader, OnDisableGlimmerShaderChanged);
         OnDisableGlimmerShaderChanged(_cfg.GetCVar(DCCVars.DisableGlimmerShader));
     }
 
+    [SubscribeNetworkEvent]
     private void OnGlimmerChanged(GlimmerChangedEvent eventArgs)
     {
         if(_cvarDisabled)

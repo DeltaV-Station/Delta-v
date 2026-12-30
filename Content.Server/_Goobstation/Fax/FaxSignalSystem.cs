@@ -15,17 +15,11 @@ namespace Content.Server._Goobstation.Fax;
 /// <summary>
 /// Handles signals for automated fax machines.
 /// </summary>
-public sealed class FaxSignalSystem : EntitySystem
+public sealed partial class FaxSignalSystem : EntitySystem
 {
     public static readonly ProtoId<SinkPortPrototype> CopyPort = "FaxCopy";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FaxMachineComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<FaxMachineComponent> ent, ref SignalReceivedEvent args)
     {
         if (args.Port == CopyPort)
