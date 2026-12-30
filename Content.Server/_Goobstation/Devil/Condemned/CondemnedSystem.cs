@@ -24,17 +24,13 @@ namespace Content.Server._Goobstation.Devil.Condemned;
 
 public sealed partial class CondemnedSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly PolymorphSystem _poly = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ForensicsSystem _forensics = default!; // DeltaV - Forensics DNA
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private PolymorphSystem _poly = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ForensicsSystem _forensics = default!; // DeltaV - Forensics DNA
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<CondemnedComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<CondemnedComponent, MapInitEvent>(OnStartup);
-        SubscribeLocalEvent<CondemnedComponent, ComponentRemove>(OnRemoved);
-        SubscribeLocalEvent<CondemnedComponent, UpdateCanMoveEvent>(OnMoveAttempt);
         InitializeOnDeath();
     }
 
@@ -57,6 +53,7 @@ public sealed partial class CondemnedSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(Entity<CondemnedComponent> condemned, ref MapInitEvent args)
     {
         if (condemned.Comp.SoulOwnedNotDevil)
@@ -68,6 +65,7 @@ public sealed partial class CondemnedSystem : EntitySystem
             EnsureComp<WeakToHolyComponent>(condemned).AlwaysTakeHoly = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoved(Entity<CondemnedComponent> condemned, ref ComponentRemove args)
     {
         if (condemned.Comp.SoulOwnedNotDevil)
@@ -77,6 +75,7 @@ public sealed partial class CondemnedSystem : EntitySystem
             RemComp<WeakToHolyComponent>(condemned);
     }
 
+    [SubscribeLocalEvent]
     private void OnMoveAttempt(Entity<CondemnedComponent> condemned, ref UpdateCanMoveEvent args)
     {
         if (!condemned.Comp.FreezeDuringCondemnation
@@ -169,6 +168,7 @@ public sealed partial class CondemnedSystem : EntitySystem
         RemCompDeferred(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<CondemnedComponent> condemned, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange

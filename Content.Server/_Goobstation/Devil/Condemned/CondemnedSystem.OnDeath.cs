@@ -13,9 +13,9 @@ public sealed partial class CondemnedSystem
 {
     public void InitializeOnDeath()
     {
-        SubscribeLocalEvent<CondemnedComponent, MobStateChangedEvent>(OnMobStateChanged);
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(EntityUid uid, CondemnedComponent comp, MobStateChangedEvent args)
     {
         if (args.NewMobState != MobState.Dead

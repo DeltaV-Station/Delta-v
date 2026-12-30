@@ -6,22 +6,14 @@ namespace Content.Shared._DV.Psionics.Systems;
 
 public abstract partial class SharedPsionicSystem
 {
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedVisibilitySystem _visibility = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedVisibilitySystem _visibility = default!;
 
     private void InitializeInvisibility()
     {
-        SubscribeLocalEvent<PsionicallyInvisibleComponent, MapInitEvent>(OnInvisInit);
-        SubscribeLocalEvent<PsionicallyInvisibleComponent, ComponentShutdown>(OnInvisShutdown);
-
-        SubscribeLocalEvent<PotentialPsionicComponent, MapInitEvent>(OnInit);
-
-        SubscribeLocalEvent<PsionicallyInvisibleComponent, PsionicSuppressedEvent>(OnSuppression);
-        SubscribeLocalEvent<PsionicallyInvisibleComponent, PsionicStoppedSuppressedEvent>(OnSuppressionStop);
-        SubscribeLocalEvent<PotentialPsionicComponent, PsionicShieldedEvent>(OnShielded);
-        SubscribeLocalEvent<PotentialPsionicComponent, PsionicStoppedShieldedEvent>(OnShieldedStop);
     }
 
+    [SubscribeLocalEvent]
     private void OnInvisInit(Entity<PsionicallyInvisibleComponent> invisible, ref MapInitEvent args)
     {
         if (!CanUsePsionicAbility(invisible))
@@ -30,22 +22,26 @@ public abstract partial class SharedPsionicSystem
         SetPsionicInvisibility(invisible.Owner, invisible.Comp.Active);
     }
 
+    [SubscribeLocalEvent]
     private void OnInvisShutdown(Entity<PsionicallyInvisibleComponent> invisible, ref ComponentShutdown args)
     {
         SetPsionicInvisibility(invisible.Owner, false);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<PotentialPsionicComponent> potPsionic, ref MapInitEvent args)
     {
         SetCanSeePsionicInvisiblity(potPsionic, false);
     }
 
+    [SubscribeLocalEvent]
     private void OnSuppression(Entity<PsionicallyInvisibleComponent> invisible, ref PsionicSuppressedEvent args)
     {
         invisible.Comp.Active = false;
         SetPsionicInvisibility(invisible.Owner, invisible.Comp.Active);
     }
 
+    [SubscribeLocalEvent]
     private void OnSuppressionStop(Entity<PsionicallyInvisibleComponent> invisible, ref PsionicStoppedSuppressedEvent args)
     {
         // This event only raises when they can use psionic abilities again, so no need for a check.
@@ -53,11 +49,13 @@ public abstract partial class SharedPsionicSystem
         SetPsionicInvisibility(invisible.Owner, invisible.Comp.Active);
     }
 
+    [SubscribeLocalEvent]
     private void OnShielded(Entity<PotentialPsionicComponent> potPsionic, ref PsionicShieldedEvent args)
     {
         SetCanSeePsionicInvisiblity(potPsionic, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnShieldedStop(Entity<PotentialPsionicComponent> potPsionic, ref PsionicStoppedShieldedEvent args)
     {
         //This only gets raised when they are no longer shielded, so no need for a check.

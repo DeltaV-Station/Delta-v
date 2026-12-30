@@ -6,18 +6,17 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._DV.Silicons;
 
-public abstract class SharedStationAiFaxSystem : EntitySystem
+public abstract partial class SharedStationAiFaxSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
+    [Dependency] private PaperSystem _paper = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<StationAiFaxComponent, EntInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<StationAiFaxComponent, FaxPrintedEvent>(OnFaxPrinted);
         Subs.BuiEvents<StationAiFaxComponent>(FaxUiKey.Key,
             subs =>
             {
@@ -71,6 +70,7 @@ public abstract class SharedStationAiFaxSystem : EntitySystem
         return entity;
     }
 
+    [SubscribeLocalEvent]
     private void OnFaxPrinted(Entity<StationAiFaxComponent> ent, ref FaxPrintedEvent args)
     {
         var container = _container.EnsureContainer<Container>(ent, StationAiFaxComponent.Container);

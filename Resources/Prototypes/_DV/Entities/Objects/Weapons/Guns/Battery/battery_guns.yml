@@ -613,18 +613,10 @@
     fireModes:
     - proto: BulletDisablerPractice
       fireCost: 50
+      name: normal
+    - proto: BulletDisabler
+      fireCost: 50
       name: disable
-      state: disabler
-    - proto: BulletEnergyGunLaser
-      fireCost: 150
-      name: lethal
-      state: lethal
-  - type: GenericVisualizer
-    visuals:
-      enum.EnergyGunFireModeVisuals.State:
-        Firemode:
-          Disabler: { state: mode-disabler }
-          Lethal: { state: mode-lethal }
 
 - type: entity
   name: microwave emitter

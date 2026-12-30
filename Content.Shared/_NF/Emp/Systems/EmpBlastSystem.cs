@@ -4,16 +4,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._NF.Emp.Systems;
 
-public sealed class EmpBlastSystem : EntitySystem
+public sealed partial class EmpBlastSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<EmpBlastComponent, ComponentStartup>(OnStartup);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, EmpBlastComponent component, ComponentStartup args)
     {
         component.StartTime = _timing.RealTime;

@@ -8,26 +8,15 @@ using Content.Shared.Zombies;
 
 namespace Content.Shared._DV.Abilities.Kitsune;
 
-public abstract class SharedKitsuneSystem : EntitySystem
+public abstract partial class SharedKitsuneSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] protected readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] protected SharedChargesSystem _charges = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<KitsuneComponent, CreateFoxfireActionEvent>(OnCreateFoxfire);
-        SubscribeLocalEvent<FoxfireComponent, ComponentShutdown>(OnFoxfireShutdown);
-        SubscribeLocalEvent<KitsuneComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<KitsuneComponent, AppearanceLoadedEvent>(OnProfileLoadFinished);
-
-        SubscribeLocalEvent<KitsuneComponent, EntityZombifiedEvent>(OnKitsuneZombified);
-    }
-
+    [SubscribeLocalEvent]
     private void OnProfileLoadFinished(Entity<KitsuneComponent> ent, ref AppearanceLoadedEvent args)
     {
         // Eye color is stored on component to be used for fox fire/fox form color.
@@ -50,6 +39,7 @@ public abstract class SharedKitsuneSystem : EntitySystem
         ent.Comp.ColorLight = lightColor;
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<KitsuneComponent> ent, ref MapInitEvent args)
     {
         // Kitsune Fox form should not have action to transform into fox form.
@@ -63,12 +53,14 @@ public abstract class SharedKitsuneSystem : EntitySystem
     /// </summary>
     /// <param name="kitsune">The Kitsune zombie that has just spawned.</param>
     /// <param name="args">Args for the event.</param>
+    [SubscribeLocalEvent]
     private void OnKitsuneZombified(Entity<KitsuneComponent> kitsune, ref EntityZombifiedEvent args)
     {
         _actions.RemoveAction(kitsune.Comp.KitsuneActionEntity);
         _actions.RemoveAction(kitsune.Comp.FoxfireAction);
     }
 
+    [SubscribeLocalEvent]
     private void OnCreateFoxfire(Entity<KitsuneComponent> ent, ref CreateFoxfireActionEvent args)
     {
         // Kitsune fox can make fox fires from their mouth otherwise they need hands.
@@ -101,6 +93,7 @@ public abstract class SharedKitsuneSystem : EntitySystem
         _light.SetColor(fireEnt, ent.Comp.ColorLight ?? Color.Purple);
     }
 
+    [SubscribeLocalEvent]
     private void OnFoxfireShutdown(Entity<FoxfireComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Comp.Kitsune is not { } kitsune || !TryComp<KitsuneComponent>(kitsune, out var kitsuneComp))

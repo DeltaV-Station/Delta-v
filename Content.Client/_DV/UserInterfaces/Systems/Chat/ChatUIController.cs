@@ -52,7 +52,7 @@ public sealed partial class ChatUIController : IOnSystemChanged<CharacterInfoSys
         if (!_charInfoIsAttach)
             return;
 
-        var (_, job, _, _, entityName) = data;
+        var (_, _, _, job, entityName) = data;
 
         // Mark this entity's name as our character name for the "UpdateHighlights" function.
         string newHighlights = "@" + entityName;
@@ -66,46 +66,19 @@ public sealed partial class ChatUIController : IOnSystemChanged<CharacterInfoSys
         if (newHighlights.Count(c => c == '-') > 1)
             newHighlights = newHighlights.Split('-')[0] + "\n@" + newHighlights.Split('-')[^1];
 
-        // Convert the job title to kebab-case and use it as a key for the loc file.
-        string jobKey = job.Replace(' ', '-').ToLower();
+        if (job != null)
+        {
+            // Convert the job ID to lowercase and use it as a key for the loc file.
+            var jobKey = job.Value.Id.Replace(' ', '-').ToLower();
 
-        if (Loc.TryGetString($"highlights-{jobKey}", out var jobMatches))
-            newHighlights += '\n' + jobMatches.Replace(", ", "\n");
+            if (_loc.TryGetString($"highlights-{jobKey}", out var jobMatches))
+                newHighlights += '\n' + jobMatches.Replace(", ", "\n");
+        }
 
         _autoHighlights = newHighlights; // DeltaV
         UpdateHighlights(CurrentUserHighlights); // DeltaV
         OnAutoHighlightsUpdated?.Invoke($"{AutoHighlights}"); // DeltaV
         _charInfoIsAttach = false;
-    }
-
-    /// <summary>
-    /// This is ugly but it's only going to be around until the next upstream merge.
-    /// We'll still use DCCVars.ChatHighlights.
-    /// </summary>
-    private void MigrateDVHighlightSettings()
-    {
-        // AutoHightligt Checkbox
-        bool shouldSave = false;
-        var oldDCCAutofillFlag = _config.GetCVar(DCCVars.ChatAutoFillHighlights);
-        if (oldDCCAutofillFlag)
-        {
-            _config.SetCVar(CCVars.ChatAutoFillHighlights, oldDCCAutofillFlag);
-            _config.SetCVar(DCCVars.ChatAutoFillHighlights, false); // Next time this runs, it won't migrate this value again since CCVars.ChatAutoFillHighlights defaults to false.
-            shouldSave = true;
-        }
-
-        // Chat Color
-        var oldDCCVarColor = _config.GetCVar(DCCVars.ChatHighlightsColor);
-        var defaultColor = "#17FFC1FF";
-        if (!oldDCCVarColor.Equals(defaultColor)) // Default value
-        {
-            _config.SetCVar(CCVars.ChatHighlightsColor, oldDCCVarColor); // Next time, it should equal those words
-            _config.SetCVar(DCCVars.ChatHighlightsColor, defaultColor); // Prevents it from running again
-            shouldSave = true;
-        }
-
-        if (shouldSave)
-            _config.SaveToFile();
     }
 
     /// <summary>

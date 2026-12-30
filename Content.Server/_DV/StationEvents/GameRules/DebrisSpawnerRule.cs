@@ -8,45 +8,33 @@ using System.Linq;
 using Content.Server._DV.StationEvents.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server.StationEvents.Events;
-using Content.Shared.CCVar;
 using Content.Shared.Salvage;
-using Robust.Shared.Configuration;
+using Robust.Server.GameObjects;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._DV.StationEvents.GameRules;
 
-public sealed class DebrisSpawnerRule : StationEventSystem<DebrisSpawnerRuleComponent>
+public sealed partial class DebrisSpawnerRule : StationEventSystem<DebrisSpawnerRuleComponent>
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DebrisSpawnerRuleComponent, RuleLoadedGridsEvent>(OnLoadedGrids);
-    }
-
+    [SubscribeLocalEvent]
     private void OnLoadedGrids(Entity<DebrisSpawnerRuleComponent> ent, ref RuleLoadedGridsEvent args)
     {
-        if (_config.GetCVar<bool>(CCVars.WorldgenEnabled))
-            return;
-
         // get world AABBs of every grid that was loaded, probably just 1 anyway
         var boxes = new List<Box2>(args.Grids.Count);
         foreach (var gridId in args.Grids)
         {
             var grid = Comp<MapGridComponent>(gridId);
-            var aabb = Transform(gridId).WorldMatrix.TransformBox(grid.LocalAABB);
+            var aabb = _transform.GetWorldMatrix(gridId).TransformBox(grid.LocalAABB);
             boxes.Add(aabb);
         }
 
         // fetch all the salvage maps that can be picked
-        var salvageMaps = _proto.EnumeratePrototypes<SalvageMapPrototype>().ToList();
+        var salvageMaps = ProtoMan.EnumeratePrototypes<SalvageMapPrototype>().ToList();
 
         // spawn them!
         for (var i = 0; i < ent.Comp.Count; i++)

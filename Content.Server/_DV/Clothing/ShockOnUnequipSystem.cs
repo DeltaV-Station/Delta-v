@@ -11,29 +11,23 @@ namespace Content.Server._DV.Clothing;
 /// <summary>
 ///     This system implements electrocution for ShockOnUnequipComponent.
 /// </summary>
-public sealed class ShockOnUnequipSystem : SharedShockOnUnequipSystem
+public sealed partial class ShockOnUnequipSystem : SharedShockOnUnequipSystem
 {
-    [Dependency] private readonly ElectrocutionSystem _electrocutionSystem = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] private ElectrocutionSystem _electrocutionSystem = default!;
+    [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ShockOnUnequipComponent, BeingUnequippedAttemptEvent>(OnUnequipAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnUnequipAttempt(Entity<ShockOnUnequipComponent> entity, ref BeingUnequippedAttemptEvent args)
     {
         if (TryComp<ClothingComponent>(entity, out var clothing) && (clothing.Slots & args.SlotFlags) == SlotFlags.NONE)
             return;
 
-        if (entity.Comp.UseAccess && _accessReaderSystem.IsAllowed(args.Unequipee, args.Equipment))
+        if (entity.Comp.UseAccess && _accessReaderSystem.IsAllowed(args.UnEquipTarget, args.Equipment))
         {
             return;
         }
 
-        var wasStunned = _electrocutionSystem.TryDoElectrocution(args.Unequipee, args.Equipment, entity.Comp.Damage, entity.Comp.Duration, true);
+        var wasStunned = _electrocutionSystem.TryDoElectrocution(args.UnEquipTarget, args.Equipment, entity.Comp.Damage, entity.Comp.Duration, true);
         if (wasStunned)
         {
             args.Cancel();

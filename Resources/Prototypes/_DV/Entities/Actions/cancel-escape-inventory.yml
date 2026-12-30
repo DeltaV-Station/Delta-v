@@ -4,7 +4,10 @@
   description: Calm down and sit peacefuly in your carrier's inventory
   components:
   - type: Action
-    icon: { sprite: _DV/Actions/escapeinventory.rsi, state: cancel-escape }
     useDelay: 2
+  - type: Sprite
+    sprite: _DV/Actions/escapeinventory.rsi
+    layers:
+    - state: cancel-escape
   - type: InstantAction
     event: !type:EscapeInventoryCancelActionEvent

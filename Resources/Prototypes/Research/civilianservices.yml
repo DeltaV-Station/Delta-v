@@ -121,6 +121,7 @@
   - FauxTileAstroSnow
   - FauxTileMowedAstroSnow # DeltaV
   - FauxTileAstroAsteroidSand
+  - FauxTileAstroAsteroidSandBorderless
   - FauxTileDesertAstroSand
   - FauxTileAstroIronsand
   - FauxTileAstroIronsandBorderless
@@ -167,7 +168,7 @@
   - AdvMopItem
   - MegaSprayBottle
   - BorgModuleAdvancedCleaning
-  - TrashBagOfHolding # DeltaV
+  - TrashBagHolding
 
 # Begin DeltaV Removals - waste of points nobody makes, moved into civilian mechs
 #- type: technology

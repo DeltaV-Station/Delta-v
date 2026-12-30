@@ -305,11 +305,11 @@
     pocket2: FlashlightSeclite
   inhand:
   - AdvMopItem
+  - TrashBag
   storage:
     back:
     - CrowbarRed
     - BoxCleanerGrenades
-    - TrashBag
 
 - type: startingGear
   parent: ERTJanitorGearAmber
@@ -322,13 +322,12 @@
     pocket2: FlashlightSeclite
   inhand:
   - AdvMopItem
-  - TrashBagOfHolding
+  - TrashBagHolding
   storage:
     back:
     - WeaponLauncherHydra
     - CleanadeGrenadeBox
     - CrowbarRed
-    - TrashBagOfHolding
 
 - type: startingGear
   parent: ERTJanitorGearRed
@@ -389,7 +388,6 @@
   startingGear: SRTOfficerBase
   icon: "JobIconDeathSquad"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   access:
   - CentralCommand
   - ERT

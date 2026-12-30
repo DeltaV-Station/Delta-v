@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [BaseMachinePowered, ConstructibleMachine]
+  parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
   id: BaseRecharger
   placement:
     mode: SnapgridCenter
@@ -21,17 +21,9 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 80
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 40
+        damage: 175
       behaviors:
       - !type:EmptyAllContainersBehaviour
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
@@ -94,12 +86,7 @@
     chargeRate: 40
   # End DeltaV additions
   - type: WiresPanel
-  - type: GenericVisualizer
-    visuals:
-      enum.WiresVisuals.MaintenancePanelState:
-        enum.WiresVisualLayers.MaintenancePanel:
-          True: { visible: true }
-          False: { visible: false }
+  - type: WiresVisuals
   - type: PowerCellSlot
     cellSlotId: charger_slot
     # fitsInCharger is true i dont think this will ever affect anything negatively but it lets it function
@@ -115,6 +102,9 @@
         blacklist:
           tags:
           - PotatoBattery
+  - type: Item
+    size: Ginormous
+  - type: MultiHandedItem
 
 - type: entity
   parent: [ BaseItemRecharger, ConstructibleMachine ]
@@ -146,6 +136,7 @@
     slots:
       charger_slot:
         ejectOnInteract: true
+        name: Power cage
         whitelist:
           tags:
           - PowerCage
@@ -188,6 +179,9 @@
           tags:
           - PotatoBattery
           - GamblagatorCartridge # DeltaV - prevents recharging of superweapon cartridges
+  - type: Item
+    size: Ginormous
+  - type: MultiHandedItem
 
 - type: entity
   parent: BaseItemRecharger
@@ -219,6 +213,9 @@
           tags:
           - PotatoBattery
           - GamblagatorCartridge # DeltaV - Disallows recharging of superweapon
+  - type: Item
+    size: Ginormous
+  - type: MultiHandedItem
 
 - type: entity
   parent: [ BaseItemRecharger, BaseWallmount ]
@@ -341,6 +338,9 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: EmptyOnMachineDeconstruct # DeltaV - Eject borgs on deconstruction
+    containers:
+    - entity_storage
 
 - type: entity
   parent: BorgCharger

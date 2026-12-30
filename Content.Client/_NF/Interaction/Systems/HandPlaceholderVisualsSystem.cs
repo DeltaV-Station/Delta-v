@@ -19,13 +19,10 @@ public sealed partial class HandPlaceholderVisualsSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<HandPlaceholderComponent, AfterAutoHandleStateEvent>(OnAfterAutoHandleState);
-
-        SubscribeLocalEvent<HandPlaceholderVisualsComponent, ComponentRemove>(PlaceholderRemove);
-
         Subs.ItemStatus<HandPlaceholderVisualsComponent>(_ => new HandPlaceholderStatus());
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterAutoHandleState(Entity<HandPlaceholderComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         if (!TryComp(ent, out HandPlaceholderVisualsComponent? placeholder))
@@ -39,6 +36,7 @@ public sealed partial class HandPlaceholderVisualsSystem : EntitySystem
             _item.VisualsChanged(ent);
     }
 
+    [SubscribeLocalEvent]
     private void PlaceholderRemove(Entity<HandPlaceholderVisualsComponent> ent, ref ComponentRemove args)
     {
         if (ent.Comp.Dummy != EntityUid.Invalid)

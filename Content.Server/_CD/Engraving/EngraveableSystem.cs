@@ -10,20 +10,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._CD.Engraving;
 
-public sealed class EngraveableSystem : EntitySystem
+public sealed partial class EngraveableSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly QuickDialogSystem _dialog = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private QuickDialogSystem _dialog = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<EngraveableComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<EngraveableComponent, GetVerbsEvent<ActivationVerb>>(AddEngraveVerb);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<EngraveableComponent> ent, ref ExaminedEvent args)
     {
         var msg = new FormattedMessage();
@@ -38,6 +31,7 @@ public sealed class EngraveableSystem : EntitySystem
         args.PushMessage(msg, 1);
     }
 
+    [SubscribeLocalEvent]
     private void AddEngraveVerb(Entity<EngraveableComponent> ent, ref GetVerbsEvent<ActivationVerb> args)
     {
         // First check if it's already been engraved. If it has, don't let them do it again.

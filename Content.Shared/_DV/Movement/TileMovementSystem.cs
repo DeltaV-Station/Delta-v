@@ -16,46 +16,25 @@ using System.Numerics;
 
 namespace Content.Shared._DV.Movement;
 
-public sealed class TileMovementSystem : EntitySystem
+public sealed partial class TileMovementSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _map = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedMoverController _mover = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
-    private EntityQuery<TileMovementComponent> _query;
-    private EntityQuery<FixturesComponent> _fixturesQuery;
-    private EntityQuery<InputMoverComponent> _moverQuery;
-    private EntityQuery<MobMoverComponent> _mobMoverQuery;
-    private EntityQuery<MovementSpeedModifierComponent> _modifierQuery;
-    private EntityQuery<NoRotateOnMoveComponent> _noRotQuery;
-    private EntityQuery<PhysicsComponent> _physicsQuery;
-    private EntityQuery<PullerComponent> _pullerQuery;
-    private EntityQuery<RelayInputMoverComponent> _relayQuery;
+    [Dependency] private EntityQuery<TileMovementComponent> _query = default!;
+    [Dependency] private EntityQuery<InputMoverComponent> _moverQuery = default!;
+    [Dependency] private EntityQuery<MobMoverComponent> _mobMoverQuery = default!;
+    [Dependency] private EntityQuery<MovementSpeedModifierComponent> _modifierQuery = default!;
+    [Dependency] private EntityQuery<NoRotateOnMoveComponent> _noRotQuery = default!;
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    [Dependency] private EntityQuery<PullerComponent> _pullerQuery = default!;
+    [Dependency] private EntityQuery<RelayInputMoverComponent> _relayQuery = default!;
 
     private HashSet<EntityUid> _ticked = new();
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _query = GetEntityQuery<TileMovementComponent>();
-        _fixturesQuery = GetEntityQuery<FixturesComponent>();
-        _moverQuery = GetEntityQuery<InputMoverComponent>();
-        _mobMoverQuery = GetEntityQuery<MobMoverComponent>();
-        _modifierQuery = GetEntityQuery<MovementSpeedModifierComponent>();
-        _noRotQuery = GetEntityQuery<NoRotateOnMoveComponent>();
-        _physicsQuery = GetEntityQuery<PhysicsComponent>();
-        _pullerQuery = GetEntityQuery<PullerComponent>();
-        _relayQuery = GetEntityQuery<RelayInputMoverComponent>();
-
-        SubscribeLocalEvent<TileMovementComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<TileMovementComponent, PullStartedMessage>(OnPullStarted);
-        SubscribeLocalEvent<TileMovementComponent, PullStoppedMessage>(OnPullStopped);
-    }
 
     public override void Update(float frameTime)
     {
@@ -64,6 +43,7 @@ public sealed class TileMovementSystem : EntitySystem
         _ticked.Clear();
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<TileMovementComponent> ent, ref MapInitEvent args)
     {
         if (GetTarget(ent) is not {} target)
@@ -74,6 +54,7 @@ public sealed class TileMovementSystem : EntitySystem
         UpdateSlide(target);
     }
 
+    [SubscribeLocalEvent]
     private void OnPullStarted(Entity<TileMovementComponent> ent, ref PullStartedMessage args)
     {
         var target = args.PulledUid;
@@ -88,6 +69,7 @@ public sealed class TileMovementSystem : EntitySystem
         DirtyField(target, comp, nameof(TileMovementComponent.Temporary));
     }
 
+    [SubscribeLocalEvent]
     private void OnPullStopped(Entity<TileMovementComponent> ent, ref PullStoppedMessage args)
     {
         // only remove temporary tile movement when no longer pulled
@@ -391,7 +373,7 @@ public sealed class TileMovementSystem : EntitySystem
     /// </summary>
     private void ForceSnapToTile(Entity<PhysicsComponent, TransformComponent> target)
     {
-        var coords = target.Comp2.Coordinates.SnapToGrid(EntityManager, _map);
+        var coords = target.Comp2.Coordinates.SnapToGrid(EntityManager);
         _transform.SetCoordinates(target, target.Comp2, coords);
         _physics.WakeBody(target, body: target.Comp1);
     }

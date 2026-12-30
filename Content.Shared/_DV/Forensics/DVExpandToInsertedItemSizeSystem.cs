@@ -3,18 +3,10 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._DV.Forensics;
 
-public sealed class DVExpandToInsertedItemSizeSystem : EntitySystem
+public sealed partial class DVExpandToInsertedItemSizeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVExpandToInsertedItemSizeComponent, EntInsertedIntoContainerMessage>(OnItemInserted);
-        SubscribeLocalEvent<DVExpandToInsertedItemSizeComponent, EntRemovedFromContainerMessage>(OnItemRemoved);
-    }
+    [Dependency] private SharedItemSystem _item = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     private void Refresh(Entity<DVExpandToInsertedItemSizeComponent> ent)
     {
@@ -32,6 +24,7 @@ public sealed class DVExpandToInsertedItemSizeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnItemInserted(Entity<DVExpandToInsertedItemSizeComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (ent.Comp.ItemSlot != args.Container.ID)
@@ -40,6 +33,7 @@ public sealed class DVExpandToInsertedItemSizeSystem : EntitySystem
         Refresh(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemRemoved(Entity<DVExpandToInsertedItemSizeComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (ent.Comp.ItemSlot != args.Container.ID)

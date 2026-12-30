@@ -1,0 +1,11 @@
+# Programs every borg PDA comes with. A table so borgs that fill other containers can repeat it,
+# since EntityTableContainerFill containers are replaced rather than merged on inheritance.
+- type: entityTable
+  id: BorgPreinstalledCartridges
+  table: !type:AllSelector
+    children:
+    - id: CrewManifestCartridge
+    - id: NotekeeperCartridge
+    - id: NanoTaskCartridge
+    - id: NewsReaderCartridge
+    - id: NanoChatCartridge

@@ -1,6 +1,7 @@
 using Content.Server.Administration;
 using Content.Server.Database;
 using Content.Server.Players.PlayTimeTracking;
+using Content.Server.Players.Whitelist;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.Players;
@@ -12,10 +13,13 @@ using Robust.Shared.Network;
 namespace Content.Server.Whitelist;
 
 [AdminCommand(AdminFlags.Whitelist)] // DeltaV - Custom permission for whitelist
-public sealed class AddWhitelistCommand : LocalizedCommands
+public sealed partial class AddWhitelistCommand : LocalizedCommands
 {
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
+    [Dependency] private IPlayerLocator _locator = default!;
+    [Dependency] private IServerDbManager _dbManager = default!;
+    [Dependency] private WhitelistManager _whitelistManager = default!;
+    [Dependency] private IPlayerManager _player = default!; // Nyanotrasen
+    [Dependency] private PlayTimeTrackingManager _playtime = default!; // Nyanotrasen
     public override string Command => "whitelistadd";
 
     public override async void Execute(IConsoleShell shell, string argStr, string[] args)
@@ -27,32 +31,26 @@ public sealed class AddWhitelistCommand : LocalizedCommands
             return;
         }
 
-        var db = IoCManager.Resolve<IServerDbManager>();
-        var loc = IoCManager.Resolve<IPlayerLocator>();
-        var player = IoCManager.Resolve<IPlayerManager>();
-        var playtime = IoCManager.Resolve<PlayTimeTrackingManager>();
-
         var name = string.Join(' ', args).Trim();
         var data = await _locator.LookupIdByNameOrIdAsync(name);
 
         if (data != null)
         {
             var guid = data.UserId;
-            var isWhitelisted = await _dbManager.GetWhitelistStatusAsync(guid);
-            if (isWhitelisted)
+            if (await _dbManager.GetWhitelistStatusAsync(guid))
             {
                 shell.WriteLine(Loc.GetString("cmd-whitelistadd-existing", ("username", data.Username)));
                 return;
             }
 
-            await db.AddToWhitelistAsync(guid);
+            _whitelistManager.AddWhitelist(guid);
 
             // Nyanotrasen - Update whitelist status in player data.
-            if (player.TryGetPlayerDataByUsername(name, out var playerData) &&
-                player.TryGetSessionByUsername(name, out var session))
+            if (_player.TryGetPlayerDataByUsername(name, out var playerData) &&
+                _player.TryGetSessionByUsername(name, out var session))
             {
                 playerData.ContentData()!.Whitelisted = true;
-                playtime.QueueSendWhitelist(session);
+                _playtime.QueueSendWhitelist(session);
             }
 
             shell.WriteLine(Loc.GetString("cmd-whitelistadd-added", ("username", data.Username)));
@@ -74,10 +72,13 @@ public sealed class AddWhitelistCommand : LocalizedCommands
 }
 
 [AdminCommand(AdminFlags.Ban), AdminCommand(AdminFlags.Whitelist)] // DeltaV - Custom permission for whitelist.
-public sealed class RemoveWhitelistCommand : LocalizedCommands
+public sealed partial class RemoveWhitelistCommand : LocalizedCommands
 {
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
+    [Dependency] private IPlayerLocator _locator = default!;
+    [Dependency] private IServerDbManager _dbManager = default!;
+    [Dependency] private WhitelistManager _whitelistManager = default!;
+    [Dependency] private IPlayerManager _player = default!; // Nyanotrasen
+    [Dependency] private PlayTimeTrackingManager _playtime = default!; // Nyanotrasen
 
     public override string Command => "whitelistremove";
 
@@ -90,32 +91,26 @@ public sealed class RemoveWhitelistCommand : LocalizedCommands
             return;
         }
 
-        var db = IoCManager.Resolve<IServerDbManager>();
-        var loc = IoCManager.Resolve<IPlayerLocator>();
-        var player = IoCManager.Resolve<IPlayerManager>();
-        var playtime = IoCManager.Resolve<PlayTimeTrackingManager>();
-
         var name = string.Join(' ', args).Trim();
         var data = await _locator.LookupIdByNameOrIdAsync(name);
 
         if (data != null)
         {
             var guid = data.UserId;
-            var isWhitelisted = await _dbManager.GetWhitelistStatusAsync(guid);
-            if (!isWhitelisted)
+            if (!await _dbManager.GetWhitelistStatusAsync(guid))
             {
                 shell.WriteLine(Loc.GetString("cmd-whitelistremove-existing", ("username", data.Username)));
                 return;
             }
 
-            await db.RemoveFromWhitelistAsync(guid);
+            _whitelistManager.RemoveWhitelist(guid);
 
             // Nyanotrasen - Update whitelist status in player data.
-            if (player.TryGetPlayerDataByUsername(name, out var playerData) &&
-                player.TryGetSessionByUsername(name, out var session))
+            if (_player.TryGetPlayerDataByUsername(name, out var playerData) &&
+                _player.TryGetSessionByUsername(name, out var session))
             {
                 playerData.ContentData()!.Whitelisted = false;
-                playtime.QueueSendWhitelist(session);
+                _playtime.QueueSendWhitelist(session);
             }
 
             shell.WriteLine(Loc.GetString("cmd-whitelistremove-removed", ("username", data.Username)));
@@ -137,12 +132,12 @@ public sealed class RemoveWhitelistCommand : LocalizedCommands
 }
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed class KickNonWhitelistedCommand : LocalizedCommands
+public sealed partial class KickNonWhitelistedCommand : LocalizedCommands
 {
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly IServerNetManager _netManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
+    [Dependency] private IConfigurationManager _configManager = default!;
+    [Dependency] private IServerNetManager _netManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IServerDbManager _dbManager = default!;
 
     public override string Command => "kicknonwhitelisted";
 
@@ -163,6 +158,8 @@ public sealed class KickNonWhitelistedCommand : LocalizedCommands
             if (await _dbManager.GetAdminDataForAsync(session.UserId) is not null)
                 continue;
 
+            // We let this one query the whitelist to be 100% certain it's kicking out non-whitelisted players +
+            // it's mostly adding/removing whitelists that needs to go through the cache.
             if (!await _dbManager.GetWhitelistStatusAsync(session.UserId))
                 _netManager.DisconnectChannel(session.Channel, Loc.GetString("whitelist-not-whitelisted"));
         }

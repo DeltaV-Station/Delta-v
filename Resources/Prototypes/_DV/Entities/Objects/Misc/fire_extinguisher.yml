@@ -1,7 +1,7 @@
 - type: entity
-  name: bluespace fire extinguisher
-  parent: FireExtinguisher
+  parent: [ SolutionToolGinormous, FireExtinguisher ] # Bluespace Technology
   id: FireExtinguisherBluespace
+  name: bluespace fire extinguisher
   description: An experimental fire extinguisher that uses bluespace technology to gradually refill itself. The faint blue glow is only slightly disconcerting.
   components:
   - type: Sprite
@@ -12,19 +12,17 @@
   - type: Item
     sprite: _DV/Objects/Misc/fire_extinguisher_bluespace.rsi
     size: Normal
-  - type: SolutionContainerManager
-    solutions:
-      spray:
-        maxVol: 200
-        reagents:
-        - ReagentId: Water
-          Quantity: 200
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 480
   - type: PhysicalComposition
     materialComposition:
       Steel: 80
       Bluespace: 20
+  - type: SolutionManager
   - type: SolutionRegeneration
-    solution: spray
     generated:
       reagents:
       - ReagentId: Water

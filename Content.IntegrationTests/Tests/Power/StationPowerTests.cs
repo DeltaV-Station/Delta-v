@@ -11,6 +11,7 @@ using Content.Shared.Power.Components;
 using Content.Shared.NodeContainer;
 using Robust.Server.GameObjects;
 using Robust.Shared.EntitySerialization;
+using Robust.Shared.GameObjects; // DeltaV
 
 namespace Content.IntegrationTests.Tests.Power;
 
@@ -22,7 +23,7 @@ public sealed class StationPowerTests : GameTest
     private const float MinimumPowerDurationSeconds = 10 * 60;
 
     // Begin DeltaV Additions - DeltaV maps for testing
-    private static readonly string[] GameMaps =
+    public static readonly string[] GameMaps = // public so PostMapInitTest can use it
     [
         "Academy",
         "Arena",
@@ -110,6 +111,7 @@ public sealed class StationPowerTests : GameTest
         });
     }
 
+    [Explicit] // DeltaV - GameMapsLoadableTest checks this on the map it already loaded, this is only here to run by hand
     [Test, TestCaseSource(nameof(GameMaps))]
     public async Task TestApcLoad(string mapProtoId)
     {
@@ -119,7 +121,7 @@ public sealed class StationPowerTests : GameTest
         var entMan = server.EntMan;
         var protoMan = server.ProtoMan;
         var ticker = entMan.System<GameTicker>();
-        var xform = entMan.System<TransformSystem>();
+        // DeltaV - xform moved to AssertApcLoad
 
         // Load the map
         await server.WaitAssertion(() =>
@@ -131,6 +133,18 @@ public sealed class StationPowerTests : GameTest
 
         // Wait long enough for power to ramp up, but before anything can trip
         await pair.RunSeconds(2);
+
+        // Begin DeltaV - split out so GameMapsLoadableTest can use it
+        AssertApcLoad(entMan, mapProtoId);
+    }
+
+    /// <summary>
+    /// Checks that no APC is overloaded. Power needs a few seconds to ramp up after loading the map before calling this.
+    /// </summary>
+    public static void AssertApcLoad(IEntityManager entMan, string mapProtoId)
+    {
+        var xform = entMan.System<TransformSystem>();
+        // End DeltaV
 
         // Check that no APCs start overloaded
         var apcQuery = entMan.EntityQueryEnumerator<ApcComponent, PowerNetworkBatteryComponent>();

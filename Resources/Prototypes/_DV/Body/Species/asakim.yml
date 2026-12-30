@@ -128,7 +128,6 @@
     sprite: _Mono/Mobs/Species/Asakim/parts.rsi
     state: full
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatLizard
       amount: 7
@@ -140,10 +139,7 @@
   - type: TypingIndicator
     proto: lizard
   - type: Vocal
-    sounds:
-      Male: MaleReptilian
-      Female: FemaleReptilian
-      Unsexed: MaleReptilian
+    emoteSounds: MaleReptilian
   #- type: LanguageKnowledge # DeltaV - ee language port when
   #  speaks:
   #  - Draconic
@@ -154,6 +150,7 @@
   - type: BodyEmotes
     soundsId: ReptilianBodyEmotes
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
 #    damageModifierSet: GenemoddedScale # DV - No dmg modifier set called that?
   - type: MeleeWeapon
@@ -165,18 +162,9 @@
       types:
         Slash: 15
         Structural: 24
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      melee:
-        reagents:
-        - ReagentId: GastroToxin
-          Quantity: 20
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: GastroToxin
-        Quantity: 20
+    - SolutionVenomAsakim
   #- type: NightVision # DeltaV - moved to eye organ
   #  isEquipment: false
   #  color: "#ae65bf"
@@ -186,8 +174,6 @@
     solution: melee
     transferAmount: 1
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage # DeltaV - Update for TemperatureDamage
     heatDamageThreshold: 400
     coldDamageThreshold: 285
@@ -211,11 +197,27 @@
     accent: draconian
   - type: BlockWriting # can't speak common can't write common. better get an AAC tablet
   # End DeltaV Additions
-  - type: NightVision
+  - type: SwitchableNightVision
     isEquipment: false
     color: "#ae65bf"
     activateSound: null
     deactivateSound: null
+
+- type: entity
+  parent: [ SolutionWeapon, SolutionTiny ]
+  id: SolutionVenomAsakim
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 30
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 30
 
 - type: entity
   parent: OrganBase

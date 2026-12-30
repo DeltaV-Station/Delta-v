@@ -8,10 +8,8 @@ namespace Content.Shared._DV.Overlays.Components;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class SharkVisionComponent : SwitchableVisionOverlayComponent
 {
-    [DataField]
     public override EntProtoId? ToggleAction { get; set; } = "ActionSharkVisionPulse";
 
-    [DataField]
     public override Color Color { get; set; } = Color.FromHex("#fc0800ff");
 
     public readonly ProtoId<ReagentPrototype>[] BloodPrototypes = [

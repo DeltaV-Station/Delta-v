@@ -4,11 +4,31 @@
   objective: roles-antag-syndicate-synthesis-objective
   antagonist: true # making poisions and shit on demand is evil
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 24h
   - !type:RoleTimeRequirement
     role: JobChemist
-    time: 2h
+    time: 4h
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: SynthesisSpecialist
+  spawnerPrototype: SpawnPointGhostSynthesis
+  pickPlayer: false
+  startingGear: SyndicateSynthesisGear
+  roleLoadout:
+  - RoleSurvivalStandard
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesFakeHumanFirst
+    - NamesFakeHumanLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  mindRoles:
+  - MindRoleSynthesis
 
 - type: startingGear
   id: SyndicateSynthesisGear

@@ -21,8 +21,9 @@
     - type: DeviceNetworkRequiresPower
     - type: InteractionOutline
     - type: Damageable
-      damageContainer: StructuralInorganic
       damageModifierSet: StructuralMetallicStrong
+    - type: Injurable
+      damageContainer: StructuralInorganic
     - type: RCDDeconstructable
       cost: 4
       delay: 6
@@ -30,6 +31,7 @@
     - type: Tag
       tags:
       - ForceFixRotations # Allow fixrotations to target these
+      - DoorRemoteWhitelist # DeltaV - let the fire-fighting door remote work on firelocks
     - type: Destructible
       thresholds:
       - trigger:
@@ -229,6 +231,7 @@
     - type: Tag
       tags:
       - ForceNoFixRotations # Prevent fixrotations from targeting these, since the base Firelock is targeted
+      - DoorRemoteWhitelist # DeltaV - let the fire-fighting door remote work on firelocks
     - type: Door
       occludes: false
     - type: Physics

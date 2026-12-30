@@ -8,17 +8,12 @@ using Robust.Shared.Random;
 
 namespace Content.Server._DV.Weapons.Ranged.Systems;
 
-public sealed class FireOnLandSystem : EntitySystem
+public sealed partial class FireOnLandSystem : EntitySystem
 {
-    [Dependency] private readonly GunSystem _gunSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private GunSystem _gunSystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<FireOnLandComponent, LandEvent>(FireOnLand);
-    }
-
+    [SubscribeLocalEvent]
     private void FireOnLand(Entity<FireOnLandComponent> ent, ref LandEvent args)
     {
         if (!_random.Prob(ent.Comp.Probability) || !TryComp(ent, out GunComponent? gc))

@@ -6,7 +6,9 @@
   components:
   - type: Action
     useDelay: 3
-    icon: "Nyanotrasen/Icons/verbiconfangs.png"
+  - type: Sprite
+    layers:
+    - texture: "Nyanotrasen/Icons/verbiconfangs.png"
   - type: InstantAction
     event: !type:GravityJumpEvent {}
 
@@ -17,7 +19,12 @@
   description: Begin or stop clawing the floor.
   components:
   - type: Action
-    icon: _DV/Actions/sinkclaws/claws-off.png
-    iconOn: _DV/Actions/sinkclaws/claws-on.png
     itemIconStyle: NoItem
     useDelay: 0.5
+  - type: Sprite
+    layers:
+    - texture: _DV/Actions/sinkclaws/claws-off.png
+      map: ["enum.ActionVisuals.Icon"]
+    - texture: _DV/Actions/sinkclaws/claws-on.png
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
