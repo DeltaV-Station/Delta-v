@@ -14,20 +14,11 @@ namespace Content.Server._DV.Weapons.Ranged.Systems;
 
 public sealed partial class EnergyGunSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<EnergyGunComponent, ActivateInWorldEvent>(OnInteractHandEvent);
-        SubscribeLocalEvent<EnergyGunComponent, GetVerbsEvent<Verb>>(OnGetVerb);
-        SubscribeLocalEvent<EnergyGunComponent, ExaminedEvent>(OnExamined);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(EntityUid uid, EnergyGunComponent component, ExaminedEvent args)
     {
         if (component.FireModes == null || component.FireModes.Count < 2)
@@ -41,12 +32,13 @@ public sealed partial class EnergyGunSystem : EntitySystem
         if (component.CurrentFireMode?.Prototype == null)
             return;
 
-        if (!_prototypeManager.TryIndex<EntityPrototype>(component.CurrentFireMode.Prototype, out var proto))
+        if (!ProtoMan.TryIndex<EntityPrototype>(component.CurrentFireMode.Prototype, out var proto))
             return;
 
         args.PushMarkup(Loc.GetString("energygun-examine-fire-mode", ("mode", component.CurrentFireMode.Name != string.Empty ? component.CurrentFireMode.Name : proto.Name)));
     }
 
+    [SubscribeLocalEvent]
     private void OnGetVerb(EntityUid uid, EnergyGunComponent component, GetVerbsEvent<Verb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands == null)
@@ -62,7 +54,7 @@ public sealed partial class EnergyGunSystem : EntitySystem
 
         foreach (var fireMode in component.FireModes)
         {
-            var entProto = _prototypeManager.Index<EntityPrototype>(fireMode.Prototype);
+            var entProto = ProtoMan.Index<EntityPrototype>(fireMode.Prototype);
 
             var v = new Verb
             {
@@ -82,6 +74,7 @@ public sealed partial class EnergyGunSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractHandEvent(EntityUid uid, EnergyGunComponent component, ActivateInWorldEvent args)
     {
         if (component.FireModes == null || component.FireModes.Count < 2)
@@ -119,7 +112,7 @@ public sealed partial class EnergyGunSystem : EntitySystem
 
         if (TryComp(uid, out BatteryAmmoProviderComponent? batteryAmmoProvider))
         {
-            if (!_prototypeManager.TryIndex<EntityPrototype>(fireMode.Prototype, out var prototype))
+            if (!ProtoMan.TryIndex<EntityPrototype>(fireMode.Prototype, out var prototype))
                 return;
 
             batteryAmmoProvider.Prototype = fireMode.Prototype;

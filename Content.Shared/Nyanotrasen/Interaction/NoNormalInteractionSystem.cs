@@ -2,14 +2,10 @@ using Content.Shared.Interaction.Events;
 
 namespace Content.Shared.Nyanotrasen.Interaction
 {
-    public sealed class NoNormalInteractionSystem : EntitySystem
+    public sealed partial class NoNormalInteractionSystem : EntitySystem
     {
-        public override void Initialize()
-        {
-            base.Initialize();
-            SubscribeLocalEvent<NoNormalInteractionComponent, InteractionAttemptEvent>(OnInteractionAttempt);
-        }
 
+        [SubscribeLocalEvent]
         private void OnInteractionAttempt(EntityUid uid, NoNormalInteractionComponent component, InteractionAttemptEvent args)
         {
             args.Cancelled = true;

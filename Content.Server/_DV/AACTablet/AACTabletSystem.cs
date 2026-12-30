@@ -1,7 +1,7 @@
 using Content.Shared.Chat;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Shared._DV.AACTablet;
 using Content.Shared._DV.AACTablet.Components;
 using Content.Shared._DV.AACTablet.Events;
@@ -21,7 +21,6 @@ public sealed partial class AACTabletSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UserInterfaceSystem _userInterface = default!;
@@ -33,8 +32,6 @@ public sealed partial class AACTabletSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<AACTabletComponent, AACTabletSendPhraseMessage>(OnSendPhrase);
-        SubscribeLocalEvent<AACTabletComponent, ActivatableUIOpenAttemptEvent>(OnAACOpenAttempt);
 
         Subs.BuiEvents<AACTabletComponent>(AACTabletKey.Key, subs =>
         {
@@ -64,6 +61,7 @@ public sealed partial class AACTabletSystem : EntitySystem
         _userInterface.SetUiState(args.Entity, AACTabletKey.Key, state);
     }
 
+    [SubscribeLocalEvent]
     private void OnSendPhrase(Entity<AACTabletComponent> ent, ref AACTabletSendPhraseMessage message)
     {
         if (ent.Comp.NextPhrase > _timing.CurTime || message.PhraseIds.Count > MaxPhrases)
@@ -77,7 +75,7 @@ public sealed partial class AACTabletSystem : EntitySystem
         _localisedPhrases.Clear();
         foreach (var phraseProto in message.PhraseIds)
         {
-            if (_prototype.Resolve(phraseProto, out var phrase))
+            if (ProtoMan.Resolve(phraseProto, out var phrase))
             {
                 // Ensures each phrase is capitalised to maintain common AAC styling
                 _localisedPhrases.Add(_chat.SanitizeMessageCapital(Loc.GetString(phrase.Text)));
@@ -109,6 +107,7 @@ public sealed partial class AACTabletSystem : EntitySystem
         ent.Comp.NextPhrase = curTime + ent.Comp.Cooldown;
     }
 
+    [SubscribeLocalEvent]
     private void OnAACOpenAttempt(Entity<AACTabletComponent> tablet, ref ActivatableUIOpenAttemptEvent args)
     {
         var ev = new AACTabletOpenAttemptEvent(tablet);

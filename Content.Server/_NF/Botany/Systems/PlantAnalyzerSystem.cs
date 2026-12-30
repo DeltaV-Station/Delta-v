@@ -5,9 +5,7 @@ using Content.Shared._NF.PlantAnalyzer;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using System.Linq;
-using System.Text;
 using Content.Shared.Atmos;
 using Content.Shared.PowerCell;
 
@@ -15,20 +13,12 @@ namespace Content.Server.Botany.Systems;
 
 public sealed partial class PlantAnalyzerSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private PowerCellSystem _cell = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PlantAnalyzerComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<PlantAnalyzerComponent, PlantAnalyzerDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<PlantAnalyzerComponent, PlantAnalyzerSetMode>(OnModeSelected);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<PlantAnalyzerComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Target == null || !args.CanReach || !_cell.HasActivatableCharge(ent.Owner, user: args.User))
@@ -65,6 +55,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerDoAfterEvent args)
     {
         ent.Comp.DoAfter = null;
@@ -105,7 +96,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
                 var state = ObtainingGeneDataSeed(seedComp.Seed, target, false, ent.Comp.Settings.AdvancedScan);
                 _uiSystem.ServerSendUiMessage(ent.Owner, PlantAnalyzerUiKey.Key, state);
             }
-            else if (seedComp.SeedId != null && _prototypeManager.TryIndex(seedComp.SeedId, out SeedPrototype? protoSeed))
+            else if (seedComp.SeedId != null && ProtoMan.TryIndex(seedComp.SeedId, out SeedPrototype? protoSeed))
             {
                 var state = ObtainingGeneDataSeed(protoSeed, target, false, ent.Comp.Settings.AdvancedScan);
                 _uiSystem.ServerSendUiMessage(ent.Owner, PlantAnalyzerUiKey.Key, state);
@@ -147,7 +138,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         List<string> mutationStrings = new();
         foreach (var mutationProto in mutationProtos)
         {
-            if (_prototypeManager.TryIndex<SeedPrototype>(mutationProto, out var seed))
+            if (ProtoMan.TryIndex(mutationProto, out var seed))
             {
                 mutationStrings.Add(seed.DisplayName);
             }
@@ -248,6 +239,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         return gasFlags;
     }
 
+    [SubscribeLocalEvent]
     private void OnModeSelected(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerSetMode args)
     {
         SetMode(ent, args.AdvancedScan);

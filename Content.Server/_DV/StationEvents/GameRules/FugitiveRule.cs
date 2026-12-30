@@ -26,13 +26,6 @@ public sealed partial class FugitiveRule : StationEventSystem<FugitiveRuleCompon
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FugitiveRuleComponent, AfterAntagEntitySelectedEvent>(OnEntitySelected);
-    }
-
     protected override void ActiveTick(EntityUid uid, FugitiveRuleComponent comp, GameRuleComponent rule, float frameTime)
     {
         if (comp.NextAnnounce is not {} next || next > Timing.CurTime)
@@ -64,6 +57,7 @@ public sealed partial class FugitiveRule : StationEventSystem<FugitiveRuleCompon
         RemCompDeferred(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnEntitySelected(Entity<FugitiveRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
         var (uid, comp) = ent;
@@ -120,7 +114,7 @@ public sealed partial class FugitiveRule : StationEventSystem<FugitiveRuleCompon
             return report;
         }
 
-        var species = PrototypeManager.Index(humanoid.Species);
+        var species = ProtoMan.Index(humanoid.Species);
 
         report.AddMarkupOrThrow(Loc.GetString("fugitive-report-morphotype", ("species", Loc.GetString(species.Name))));
         report.PushNewline();
@@ -168,7 +162,7 @@ public sealed partial class FugitiveRule : StationEventSystem<FugitiveRuleCompon
 
     private void AddCharges(FormattedMessage report, FugitiveRuleComponent rule)
     {
-        var crimeTypes = PrototypeManager.Index(rule.CrimesDataset);
+        var crimeTypes = ProtoMan.Index(rule.CrimesDataset);
         var crimes = new HashSet<LocId>();
         var total = RobustRandom.Next(rule.MinCrimes, rule.MaxCrimes + 1);
         while (crimes.Count < total)

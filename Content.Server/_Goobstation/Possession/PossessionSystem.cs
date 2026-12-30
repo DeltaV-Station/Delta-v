@@ -28,7 +28,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Robust.Shared.Prototypes;
 using Content.Shared._Goobstation.Religion;
 
@@ -52,17 +52,6 @@ public sealed partial class PossessionSystem : EntitySystem
     // private static readonly ProtoId<TagPrototype> CannotSuicideAnyTag = "CannotSuicideAny"; // DeltaV - Don't use literals. // DV - ShitMed Removal
     private static readonly EntProtoId LolipopProto = "FoodLollipop"; // DeltaV - Don't use literals.
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<PossessedComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<PossessedComponent, ComponentRemove>(OnComponentRemoved);
-
-        SubscribeLocalEvent<PossessedComponent, ExaminedEvent>(OnExamined);
-
-        SubscribeLocalEvent<PossessedComponent, EndPossessionEarlyEvent>(OnEarlyEnd);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -77,6 +66,7 @@ public sealed partial class PossessionSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<PossessedComponent> possessed, ref MapInitEvent args)
     {
         if (!HasComp<WeakToHolyComponent>(possessed))
@@ -94,6 +84,7 @@ public sealed partial class PossessionSystem : EntitySystem
         possessed.Comp.PossessedContainer = _container.EnsureContainer<Container>(possessed, "PossessedContainer");
     }
 
+    [SubscribeLocalEvent]
     private void OnEarlyEnd(EntityUid uid, PossessedComponent comp, ref EndPossessionEarlyEvent args)
     {
         if (args.Handled)
@@ -105,6 +96,7 @@ public sealed partial class PossessionSystem : EntitySystem
 
         args.Handled = true;
     }
+    [SubscribeLocalEvent]
     private void OnComponentRemoved(Entity<PossessedComponent> possessed, ref ComponentRemove args)
     {
         MapCoordinates? coordinates = null;
@@ -146,6 +138,7 @@ public sealed partial class PossessionSystem : EntitySystem
         _container.CleanContainer(possessed.Comp.PossessedContainer);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<PossessedComponent> possessed, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange
@@ -171,26 +164,26 @@ public sealed partial class PossessionSystem : EntitySystem
         // Possessing a dead guy? What.
         if (_mobState.IsIncapacitated(possessed) || HasComp<ZombieComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-dead"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-dead"), possessor, possessor);
             return false;
         }
 
         // if you ever wanted to prevent this
         if (doesMindshieldBlock && HasComp<MindShieldComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-shielded"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-shielded"), possessor, possessor);
             return false;
         }
 
         if (doesChaplainBlock && HasComp<BibleUserComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-chaplain"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-chaplain"), possessor, possessor);
             return false;
         }
 
         if (HasComp<PossessedComponent>(possessed))
         {
-            _popup.PopupClient(Loc.GetString("possession-fail-target-already-possessed"), possessor, possessor);
+            _popup.PopupEntity(Loc.GetString("possession-fail-target-already-possessed"), possessor, possessor);
             return false;
         }
 
@@ -273,7 +266,7 @@ public sealed partial class PossessionSystem : EntitySystem
         if (!HasComp(possessed, type))
             return false;
 
-        _popup.PopupClient(Loc.GetString($"possession-fail-{message}"), possessor, possessor);
+        _popup.PopupEntity(Loc.GetString($"possession-fail-{message}"), possessor, possessor);
         return true;
     }
 

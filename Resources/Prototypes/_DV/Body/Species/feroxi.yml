@@ -90,10 +90,7 @@
     speechVerb: Feroxi
     allowedEmotes: [ "Gnash", "Thump" ]
   - type: Vocal
-    sounds:
-      Male: MaleFeroxi
-      Female: FemaleFeroxi
-      Unsexed: MaleFeroxi
+    emoteSounds: MaleFeroxi
   - type: BodyEmotes
     soundsId: FeroxiBodyEmotes
   - type: MeleeWeapon

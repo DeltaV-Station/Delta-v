@@ -31,6 +31,7 @@
     - type: Tag
       tags:
       - ForceFixRotations # Allow fixrotations to target these
+      - DoorRemoteWhitelist # DeltaV - let the fire-fighting door remote work on firelocks
     - type: Destructible
       thresholds:
       - trigger:
@@ -230,6 +231,7 @@
     - type: Tag
       tags:
       - ForceNoFixRotations # Prevent fixrotations from targeting these, since the base Firelock is targeted
+      - DoorRemoteWhitelist # DeltaV - let the fire-fighting door remote work on firelocks
     - type: Door
       occludes: false
     - type: Physics

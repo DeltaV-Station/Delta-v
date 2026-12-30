@@ -13,14 +13,7 @@ public sealed partial class DiscouragedWriterSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DiscouragedWriterComponent, PaperWriteAttemptEvent>(OnPaperWriteAttempt);
-        SubscribeLocalEvent<DiscouragedWriterComponent, AACTabletOpenAttemptEvent>(OnAACTabletOpenAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPaperWriteAttempt(Entity<DiscouragedWriterComponent> writer, ref PaperWriteAttemptEvent args)
     {
         if (args.IsSavingText) // Saving text after opening the UI calls the same event.
@@ -31,6 +24,7 @@ public sealed partial class DiscouragedWriterSystem : EntitySystem
             args.FailReason = failReason;
     }
 
+    [SubscribeLocalEvent]
     private void OnAACTabletOpenAttempt(Entity<DiscouragedWriterComponent> writer, ref AACTabletOpenAttemptEvent args)
     {
         args.Cancelled = true;

@@ -7,7 +7,7 @@
     layers:
     - state: red
     - sprite: Objects/Misc/coins.rsi
-      state: coin_gold
+      state: coinGold_1
   - type: EntityTableSpawner
     offset: 0
     table: !type:GroupSelector

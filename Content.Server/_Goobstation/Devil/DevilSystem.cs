@@ -28,12 +28,10 @@ using Content.Server.Popups;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Server.Stunnable;
-using Content.Server.Temperature.Components;
 using Content.Shared.Zombies;
 using Content.Shared._Lavaland.Chasm;
 using Content.Shared.Actions;
 using Content.Shared.CombatMode;
-using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
@@ -47,12 +45,10 @@ using Content.Shared.Temperature.Components;
 using Robust.Server.Containers;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Body.Components; // Delta V - Nubody Merge
-using Content.Shared.Body; // Delta V - Nubody Merge
 
 namespace Content.Server._Goobstation.Devil;
 
@@ -61,7 +57,6 @@ public sealed partial class DevilSystem : EntitySystem
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private PolymorphSystem _poly = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private StunSystem _stun = default!;
     [Dependency] private PopupSystem _popup = default!;
@@ -82,14 +77,6 @@ public sealed partial class DevilSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<DevilComponent, MapInitEvent>(OnStartup);
-        SubscribeLocalEvent<DevilComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<DevilComponent, ListenEvent>(OnListen);
-        SubscribeLocalEvent<DevilComponent, SoulAmountChangedEvent>(OnSoulAmountChanged);
-        SubscribeLocalEvent<DevilComponent, PowerLevelChangedEvent>(OnPowerLevelChanged);
-        SubscribeLocalEvent<DevilComponent, ExorcismDoAfterEvent>(OnExorcismDoAfter);
-
-        SubscribeLocalEvent<IdentityBlockerComponent, InventoryRelayedEvent<IsEyesCoveredCheckEvent>>(OnEyesCoveredCheckEvent);
 
         InitializeHandshakeSystem();
         SubscribeAbilities();
@@ -97,6 +84,7 @@ public sealed partial class DevilSystem : EntitySystem
 
     #region Startup & Remove
 
+    [SubscribeLocalEvent]
     private void OnStartup(Entity<DevilComponent> devil, ref MapInitEvent args)
     {
         // Remove human components.
@@ -139,6 +127,7 @@ public sealed partial class DevilSystem : EntitySystem
 
     #region Event Listeners
 
+    [SubscribeLocalEvent]
     private void OnSoulAmountChanged(Entity<DevilComponent> devil, ref SoulAmountChangedEvent args)
     {
         if (!_mind.TryGetMind(args.User, out var mindId, out var mind))
@@ -160,12 +149,13 @@ public sealed partial class DevilSystem : EntitySystem
             objectiveComp.ContractsSigned += args.Amount;
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerLevelChanged(Entity<DevilComponent> devil, ref PowerLevelChangedEvent args)
     {
         var popup = Loc.GetString($"devil-power-level-increase-{args.NewLevel.ToString().ToLowerInvariant()}");
         _popup.PopupEntity(popup, args.User, args.User, PopupType.Large);
 
-        if (!_prototype.TryIndex(devil.Comp.DevilBranchPrototype, out var proto))
+        if (!ProtoMan.TryIndex(devil.Comp.DevilBranchPrototype, out var proto))
             return;
 
         foreach (var ability in proto.PowerActions)
@@ -178,6 +168,7 @@ public sealed partial class DevilSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<DevilComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange || ent.Comp.PowerLevel < DevilPowerLevel.Weak)
@@ -192,11 +183,13 @@ public sealed partial class DevilSystem : EntitySystem
         args.PushMarkup(Loc.GetString("devil-component-examined", ("target", Identity.Entity(ent, EntityManager))));
     }
 
+    [SubscribeLocalEvent]
     private void OnEyesCoveredCheckEvent(Entity<IdentityBlockerComponent> ent, ref InventoryRelayedEvent<IsEyesCoveredCheckEvent> args)
     {
         if (ent.Comp.Enabled)
             args.Args.IsEyesProtected = true;
     }
+    [SubscribeLocalEvent]
     private void OnListen(Entity<DevilComponent> devil, ref ListenEvent args)
     {
         // Other Devils and entities without souls have no authority over you.
@@ -237,6 +230,7 @@ public sealed partial class DevilSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnExorcismDoAfter(Entity<DevilComponent> devil, ref ExorcismDoAfterEvent args)
     {
         if (args.Target is not { } target
@@ -277,8 +271,8 @@ public sealed partial class DevilSystem : EntitySystem
     private void GenerateTrueName(DevilComponent comp)
     {
         // Generate true name.
-        var firstNameOptions = _prototype.Index(comp.FirstNameTrue);
-        var lastNameOptions = _prototype.Index(comp.LastNameTrue);
+        var firstNameOptions = ProtoMan.Index(comp.FirstNameTrue);
+        var lastNameOptions = ProtoMan.Index(comp.LastNameTrue);
 
         comp.TrueName = string.Concat(_random.Pick(firstNameOptions.Values), " ", _random.Pick(lastNameOptions.Values));
     }

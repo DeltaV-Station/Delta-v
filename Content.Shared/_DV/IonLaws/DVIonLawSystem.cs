@@ -12,7 +12,6 @@ namespace Content.Shared._DV.IonLaws;
 public sealed partial class DVIonLawSystem : EntitySystem
 {
     [Dependency] private ILocalizationManager _localization = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
 
     private const string Culture = "en-US";
@@ -47,7 +46,7 @@ public sealed partial class DVIonLawSystem : EntitySystem
 
     public string GenerateLaw(IRobustRandom random)
     {
-        var template = random.PickId(_proto.Index(IonLawTemplates));
+        var template = random.PickId(ProtoMan.Index(IonLawTemplates));
         var players = _player.Sessions
             .Where(x => HasComp<HumanoidProfileComponent>(x.AttachedEntity))
             .Select(x => x.AttachedEntity!.Value)

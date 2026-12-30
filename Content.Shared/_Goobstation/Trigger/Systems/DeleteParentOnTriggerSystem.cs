@@ -7,18 +7,12 @@ using Content.Shared.Body;
 
 namespace Content.Shared._Goobstation.Trigger.Systems;
 
-public sealed class DeleteParentOnTriggerSystem : EntitySystem
+public sealed partial class DeleteParentOnTriggerSystem : EntitySystem
 {
     // [Dependency] private BodySystem _body = default!; // Delta V - Not used
     // [Dependency] private InventorySystem _inventory = default!; // Delta V - Not used
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DeleteParentOnTriggerComponent, TriggerEvent>(OnTrigger);
-    }
-
+    [SubscribeLocalEvent]
     private void OnTrigger(Entity<DeleteParentOnTriggerComponent> ent, ref TriggerEvent args)
     {
         if (args.Key != null && !ent.Comp.KeysIn.Contains(args.Key))

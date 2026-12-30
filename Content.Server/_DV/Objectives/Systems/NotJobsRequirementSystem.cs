@@ -11,13 +11,7 @@ public sealed partial class NotJobsRequirementSystem : EntitySystem
 {
     [Dependency] private EntityQuery<MindRoleComponent> _query = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NotJobsRequirementComponent, RequirementCheckEvent>(OnCheck);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCheck(Entity<NotJobsRequirementComponent> ent, ref RequirementCheckEvent args)
     {
         if (args.Cancelled)

@@ -1,7 +1,9 @@
-﻿using Content.Shared.CharacterInfo;
+using Content.Shared.CharacterInfo;
 using Content.Shared.Objectives;
+using Content.Shared.Roles;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.CharacterInfo;
 
@@ -34,8 +36,8 @@ public sealed partial class CharacterInfoSystem : EntitySystem
         // DeltaV - Refactored to use TryGetEntity instead of GetEntity because of message highlighting which requests character info too soon and I don't know how to delay it properly
         if (!TryGetEntity(msg.NetEntity, out var entity))
             return;
+        var data = new CharacterData(entity.Value, msg.Objectives, msg.Briefing, msg.Job, Name(entity.Value));
 
-        var data = new CharacterData(entity.Value, msg.JobTitle, msg.Objectives, msg.Briefing, Name(entity.Value));
         OnCharacterUpdate?.Invoke(data);
     }
 
@@ -48,9 +50,9 @@ public sealed partial class CharacterInfoSystem : EntitySystem
 
     public readonly record struct CharacterData(
         EntityUid Entity,
-        string Job,
         Dictionary<string, List<ObjectiveInfo>> Objectives,
         string? Briefing,
+        ProtoId<JobPrototype>? JobId,
         string EntityName
     );
 

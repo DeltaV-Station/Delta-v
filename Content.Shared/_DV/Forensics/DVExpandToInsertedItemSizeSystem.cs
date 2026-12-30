@@ -8,14 +8,6 @@ public sealed partial class DVExpandToInsertedItemSizeSystem : EntitySystem
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private SharedContainerSystem _container = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVExpandToInsertedItemSizeComponent, EntInsertedIntoContainerMessage>(OnItemInserted);
-        SubscribeLocalEvent<DVExpandToInsertedItemSizeComponent, EntRemovedFromContainerMessage>(OnItemRemoved);
-    }
-
     private void Refresh(Entity<DVExpandToInsertedItemSizeComponent> ent)
     {
         var slot = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ItemSlot);
@@ -32,6 +24,7 @@ public sealed partial class DVExpandToInsertedItemSizeSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnItemInserted(Entity<DVExpandToInsertedItemSizeComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (ent.Comp.ItemSlot != args.Container.ID)
@@ -40,6 +33,7 @@ public sealed partial class DVExpandToInsertedItemSizeSystem : EntitySystem
         Refresh(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemRemoved(Entity<DVExpandToInsertedItemSizeComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (ent.Comp.ItemSlot != args.Container.ID)

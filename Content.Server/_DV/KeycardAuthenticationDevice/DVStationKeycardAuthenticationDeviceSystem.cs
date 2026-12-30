@@ -1,4 +1,4 @@
-using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Audio.Jukebox;
 using Content.Server.Instruments;
 using Content.Server.Light.Components;
@@ -18,20 +18,20 @@ public sealed partial class DVStationKeycardAuthenticationDeviceSystem : SharedD
     [Dependency] private NukeCodePaperSystem _nukeCodePaper = default!;
     [Dependency] private AlertLevelSystem _alertLevel = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private PoweredLightSystem _poweredLight = default!;
     [Dependency] private PointLightSystem _pointLight = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private JukeboxSystem _jukebox = default!;
     [Dependency] private EntityQuery<LightBulbComponent> _bulbQuery = default!;
 
+    private static readonly ProtoId<AlertLevelPrototype> MaydayAlertLevel = "Zeta";
+
     protected override void Mayday(Entity<DVStationKeycardAuthenticationDeviceComponent> station)
     {
         base.Mayday(station);
 
-        _alertLevel.SetLevel(station, "zeta", true, true, true, true);
-        var alertLevel = Comp<AlertLevelComponent>(station);
-        var level = _prototype.Index<AlertLevelPrototype>(alertLevel.AlertLevelPrototype).Levels[alertLevel.CurrentLevel];
+        _alertLevel.SetLevel(station.Owner, MaydayAlertLevel, true, true, true, true);
+        var level = ProtoMan.Index(MaydayAlertLevel);
         _roundEnd.RequestRoundEnd(level.ShuttleTime, null, null, false, cantRecall: true);
 
         var tubeQuery = EntityQueryEnumerator<PoweredLightComponent>();

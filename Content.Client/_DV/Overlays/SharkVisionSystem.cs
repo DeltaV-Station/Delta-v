@@ -18,8 +18,6 @@ public sealed partial class SharkVisionSystem : EquipmentHudSystem<SharkVisionCo
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SharkVisionComponent, SwitchableOverlayToggledEvent>(OnToggle);
-
         _sharkOverlay = new SharkVisionOverlay();
         _overlay = new BaseSwitchableOverlay<SharkVisionComponent>();
     }
@@ -38,6 +36,7 @@ public sealed partial class SharkVisionSystem : EquipmentHudSystem<SharkVisionCo
             base.OnRefreshEquipmentHud(ent, ref args);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggle(Entity<SharkVisionComponent> ent, ref SwitchableOverlayToggledEvent args)
     {
         RefreshOverlay();

@@ -7,14 +7,6 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
 {
     [Dependency] private SharedPointLightSystem _lights = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevenantAnimatedComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<RevenantAnimatedComponent, ComponentShutdown>(OnShutdown);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -30,6 +22,7 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnStartup(EntityUid uid, RevenantAnimatedComponent comp, ComponentStartup args)
     {
         var lightEnt = Spawn(null, new EntityCoordinates(uid, 0, 0));
@@ -42,6 +35,7 @@ public sealed partial class RevenantAnimatedSystem : EntitySystem
         _lights.SetRadius(lightEnt, comp.LightRadius, light);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, RevenantAnimatedComponent comp, ComponentShutdown args)
     {
         if (comp.LightOverlay != null)

@@ -1,5 +1,5 @@
 using Content.Server.Administration.Logs;
-using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
@@ -17,7 +17,6 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using System.Linq;
 using Content.Shared._FarHorizons.Materials.Systems;
@@ -53,7 +52,6 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
     [Dependency] private EntityManager _entityManager = default!;
     [Dependency] private ExplosionSystem _explosionSystem = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
-    [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private NodeContainerSystem _nodeContainer = default!;
     [Dependency] private RadioSystem _radioSystem = default!;
@@ -86,32 +84,21 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         base.Initialize();
 
         // Component events
-        SubscribeLocalEvent<NuclearReactorComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<NuclearReactorComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<NuclearReactorComponent, DamageChangedEvent>(OnDamaged);
 
         // Atmos events
-        SubscribeLocalEvent<NuclearReactorComponent, AtmosDeviceUpdateEvent>(OnUpdate);
-        SubscribeLocalEvent<NuclearReactorComponent, GasAnalyzerScanEvent>(OnAnalyze);
 
         // Item events
         SubscribeLocalEvent<NuclearReactorComponent, EntInsertedIntoContainerMessage>(OnPartChanged);
         SubscribeLocalEvent<NuclearReactorComponent, EntRemovedFromContainerMessage>(OnPartChanged);
 
         // BUI events
-        SubscribeLocalEvent<NuclearReactorComponent, ReactorItemActionMessage>(OnItemActionMessage);
-        SubscribeLocalEvent<NuclearReactorComponent, ReactorControlRodModifyMessage>(OnControlRodMessage);
 
         // Signal events
-        SubscribeLocalEvent<NuclearReactorComponent, SignalReceivedEvent>(OnSignalReceived);
-        SubscribeLocalEvent<NuclearReactorComponent, PortDisconnectedEvent>(OnPortDisconnected);
 
         // Anchor events
-        SubscribeLocalEvent<NuclearReactorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<NuclearReactorComponent, UnanchorAttemptEvent>(OnUnanchorAttempt);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, NuclearReactorComponent comp, ref MapInitEvent args)
     {
         _signal.EnsureSinkPorts(uid, comp.ControlRodInsertPort, comp.ControlRodRetractPort);
@@ -161,39 +148,37 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
 
     private ReactorPartComponent RandomComponent()
     {
-        var compName = Factory.GetComponentName<ReactorPartComponent>();
         var source = "NuclearReactorRandomParts";
-        var protoID = _prototypes.Index<WeightedRandomPrototype>(source).Pick(_random);
-        if (!_prototypes.TryIndex(protoID, out var entProto)
-                || !entProto.TryGetComponent<ReactorPartComponent>(compName, out var comp))
+        var protoID = ProtoMan.Index<WeightedRandomPrototype>(source).Pick(_random);
+        if (!ProtoMan.TryIndex(protoID, out var entProto)
+                || !entProto.TryComp<ReactorPartComponent>(out var comp, Factory))
             return new();
-        comp.ProtoId = protoID;
-        return comp;
+        // DeltaV - copy instead of mutating the prototype's shared component
+        return new ReactorPartComponent(comp) { ProtoId = protoID };
     }
 
     private Dictionary<Vector2i, ReactorPartComponent> GetPrefabFromProto(NuclearReactorComponent comp)
     {
         var exportDict = new Dictionary<Vector2i, ReactorPartComponent>();
 
-        if (!_prototypes.TryIndex<NuclearReactorPrefabPrototype>(comp.Prefab, out var proto) || proto.ReactorComponents == null)
+        if (!ProtoMan.TryIndex<NuclearReactorPrefabPrototype>(comp.Prefab, out var proto) || proto.ReactorComponents == null)
             return exportDict;
-
-        var compName = Factory.GetComponentName<ReactorPartComponent>();
 
         foreach (var pair in proto.ReactorComponents)
         {
-            if (!_prototypes.TryIndex(pair.Value, out var entProto)
-                || !entProto.TryGetComponent<ReactorPartComponent>(compName, out var reactorPart))
+            if (!ProtoMan.TryIndex(pair.Value, out var entProto)
+                || !entProto.TryComp<ReactorPartComponent>(out var reactorPart, Factory))
                 continue;
 
-            reactorPart.ProtoId = pair.Value;
-            exportDict.Add(pair.Key, reactorPart);
+            // DeltaV - copy instead of mutating the prototype's shared component
+            exportDict.Add(pair.Key, new ReactorPartComponent(reactorPart) { ProtoId = pair.Value });
         }
 
         return exportDict;
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnAnalyze(EntityUid uid, NuclearReactorComponent comp, ref GasAnalyzerScanEvent args)
     {
         if (!comp.InletEnt.HasValue || !comp.OutletEnt.HasValue)
@@ -224,9 +209,11 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         UpdateUI(uid, component);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<NuclearReactorComponent> ent, ref ComponentShutdown args) => CleanUp(ent.Comp);
 
     #region Main Loop
+    [SubscribeLocalEvent]
     private void OnUpdate(Entity<NuclearReactorComponent> ent, ref AtmosDeviceUpdateEvent args)
     {
         var comp = ent.Comp;
@@ -467,7 +454,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
             var DeltaT = reactor.Temperature - reactor.AirContents.Temperature;
             var DeltaTr = Math.Pow(reactor.Temperature, 4) - Math.Pow(reactor.AirContents.Temperature, 4);
 
-            var k = MaterialSystem.CalculateHeatTransferCoefficient(_prototypes.Index(reactor.Material).Properties, null);
+            var k = MaterialSystem.CalculateHeatTransferCoefficient(ProtoMan.Index(reactor.Material).Properties, null);
             var A = 1 * (0.4 * 8);
 
             var ThermalEnergy = _atmosphereSystem.GetThermalEnergy(reactor.AirContents);
@@ -653,7 +640,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         if (comp.Melted)
             return;
 
-        var engi = _prototypes.Index<RadioChannelPrototype>(ent.Comp.EngineeringChannel);
+        var engi = ProtoMan.Index<RadioChannelPrototype>(ent.Comp.EngineeringChannel);
 
         if (comp.Temperature >= comp.ReactorOverheatTemp)
         {
@@ -759,7 +746,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
                     Temperature = reactor.TemperatureGrid[x, y],
                     NeutronCount = reactor.NeutronGrid[x, y],
                     IconName = reactorPart.IconStateInserted,
-                    PartName = _prototypes.Index(reactorPart.ProtoId).Name,
+                    PartName = ProtoMan.Index(reactorPart.ProtoId).Name,
                     NeutronRadioactivity = reactorPart.Properties.NeutronRadioactivity,
                     Radioactivity = reactorPart.Properties.Radioactivity,
                     SpentFuel = reactorPart.Properties.FissileIsotopes
@@ -788,6 +775,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
            });
     }
 
+    [SubscribeLocalEvent]
     private void OnItemActionMessage(Entity<NuclearReactorComponent> ent, ref ReactorItemActionMessage args)
     {
         var comp = ent.Comp;
@@ -830,6 +818,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         UpdateUI(ent.Owner, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnControlRodMessage(Entity<NuclearReactorComponent> ent, ref ReactorControlRodModifyMessage args)
     {
         if(AdjustControlRods(ent.Comp, args.Change))
@@ -876,6 +865,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(EntityUid uid, NuclearReactorComponent comp, ref SignalReceivedEvent args)
     {
         var state = SignalState.Momentary;
@@ -895,6 +885,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         _adminLog.Add(LogType.Action, $"{ToPrettyString(args.Trigger):trigger} set control rod insertion of {ToPrettyString(uid):target} to {logtext}");
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, NuclearReactorComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port == comp.ControlRodInsertPort)
@@ -904,6 +895,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
     }
 
     #region Anchoring
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, NuclearReactorComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)
@@ -913,6 +905,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUnanchorAttempt(EntityUid uid, NuclearReactorComponent comp, ref UnanchorAttemptEvent args)
     {
         // One does not simply move a reactor that has welded itself in place
@@ -975,6 +968,7 @@ public sealed partial class NuclearReactorSystem : SharedNuclearReactorSystem
         QueueDel(comp.OutletEnt);
     }
 
+    [SubscribeLocalEvent]
     private void OnDamaged(EntityUid uid, NuclearReactorComponent comp, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased || args.DamageDelta == null)

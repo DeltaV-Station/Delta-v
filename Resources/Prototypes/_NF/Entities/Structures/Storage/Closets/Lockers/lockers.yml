@@ -1,7 +1,7 @@
 # Basic
 - type: entity
   id: NFLockerBaseSecure
-  parent: LockerBaseSecure
+  parent: LockerBase # DeltaV - LockerBaseSecure merged into LockerBase upstream
   abstract: true
   components:
   - type: Sprite

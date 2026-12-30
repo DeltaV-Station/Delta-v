@@ -46,16 +46,6 @@ public sealed partial class TipSystem : SharedTipSystem
         public EntityUid PlayerEntity;
     }
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
-        SubscribeNetworkEvent<TipDismissedEvent>(OnTipDismissed);
-        SubscribeNetworkEvent<ResetAllSeenTipsRequest>(OnResetAllSeenTipsRequest);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -79,7 +69,7 @@ public sealed partial class TipSystem : SharedTipSystem
                     continue;
 
                 // Re-check conditions at show time in case state changed
-                if (Prototype.TryIndex(scheduled.TipId, out var tipProto) &&
+                if (ProtoMan.TryIndex(scheduled.TipId, out var tipProto) &&
                     CheckConditions(scheduled.PlayerEntity, session, tipProto))
                 {
                     ShowTip(session, tipProto);
@@ -98,6 +88,7 @@ public sealed partial class TipSystem : SharedTipSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
         if (ev.Player is not { } session)
@@ -106,12 +97,14 @@ public sealed partial class TipSystem : SharedTipSystem
         ScheduleTipsForPlayer(session, ev.Mob);
     }
 
+    [SubscribeLocalEvent]
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
         _scheduledTips.Clear();
         _seenTipsCache.Clear();
     }
 
+    [SubscribeNetworkEvent]
     private void OnTipDismissed(TipDismissedEvent ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession is not { } session)
@@ -124,6 +117,7 @@ public sealed partial class TipSystem : SharedTipSystem
         MarkTipSeen(session.UserId, ev.TipId);
     }
 
+    [SubscribeNetworkEvent]
     private void OnResetAllSeenTipsRequest(ResetAllSeenTipsRequest ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession is not { } session)
@@ -201,7 +195,7 @@ public sealed partial class TipSystem : SharedTipSystem
         var currentTime = _timing.CurTime;
         var tips = new List<ScheduledTip>();
 
-        foreach (var tipProto in Prototype.EnumeratePrototypes<TipPrototype>())
+        foreach (var tipProto in ProtoMan.EnumeratePrototypes<TipPrototype>())
         {
             // Skip tips the player has already dismissed with "Don't show again"
             if (HasSeenTip(session.UserId, tipProto.ID))
@@ -225,8 +219,8 @@ public sealed partial class TipSystem : SharedTipSystem
         // Sort by priority then show time
         tips.Sort((a, b) =>
         {
-            var protoA = Prototype.Index(a.TipId);
-            var protoB = Prototype.Index(b.TipId);
+            var protoA = ProtoMan.Index(a.TipId);
+            var protoB = ProtoMan.Index(b.TipId);
             var priorityCompare = protoA.Priority.CompareTo(protoB.Priority);
             return priorityCompare != 0 ? priorityCompare : a.ShowTime.CompareTo(b.ShowTime);
         });

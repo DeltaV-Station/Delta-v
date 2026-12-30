@@ -14,16 +14,7 @@ public sealed partial class DVSeenInsertedItemSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedItemSystem _item = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, RefreshNameModifiersEvent>(OnRefreshModifiers);
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, EntInsertedIntoContainerMessage>(OnItemInserted);
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, EntRemovedFromContainerMessage>(OnItemRemoved);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<DVSeenInsertedItemComponent> ent, ref ExaminedEvent args)
     {
         var slot = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ItemSlot);
@@ -37,6 +28,7 @@ public sealed partial class DVSeenInsertedItemSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshModifiers(Entity<DVSeenInsertedItemComponent> ent, ref RefreshNameModifiersEvent args)
     {
         var slot = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ItemSlot);
@@ -62,6 +54,7 @@ public sealed partial class DVSeenInsertedItemSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnItemInserted(Entity<DVSeenInsertedItemComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot || _timing.ApplyingState)
@@ -70,6 +63,7 @@ public sealed partial class DVSeenInsertedItemSystem : EntitySystem
         Refresh(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemRemoved(Entity<DVSeenInsertedItemComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot || _timing.ApplyingState)

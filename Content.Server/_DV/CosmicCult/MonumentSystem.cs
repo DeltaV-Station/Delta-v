@@ -37,7 +37,6 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private ServerGlobalSoundSystem _sound = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -55,8 +54,6 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         base.Initialize();
 
         SubscribeLocalEvent<EvacShuttleDockedEvent>(OnEvacDocked); // for no more finale once the evac shuttle docks
-        SubscribeLocalEvent<MonumentComponent, InteractUsingEvent>(OnInfuseHeldEntropy);
-        SubscribeLocalEvent<MonumentComponent, ActivateInWorldEvent>(OnInfuseEntropy);
     }
 
 
@@ -121,6 +118,13 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
                 comp.PhaseInTimer = null;
             }
         }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnUiOpenAttempt(EntityUid uid, CosmicFinaleComponent comp, ActivatableUIOpenAttemptEvent args)
+    {
+        if (comp.UiDisabled)
+            args.Cancel();
     }
 
     /// <summary>
@@ -188,6 +192,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         ent.Comp.CurrentProgress = ent.Comp.TotalEntropy + cult.Comp.TotalCult * _config.GetCVar(DCCVars.CosmicCultistEntropyValue);
     }
 
+    [SubscribeLocalEvent]
     private void OnInfuseEntropy(Entity<MonumentComponent> uid, ref ActivateInWorldEvent args)
     {
         if (!args.Complex)
@@ -198,6 +203,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInfuseHeldEntropy(Entity<MonumentComponent> uid, ref InteractUsingEvent args)
     {
         if (!HasComp<CosmicEntropyMoteComponent>(args.Used) || !TryComp<CosmicCultComponent>(args.User, out var cultComp) || !uid.Comp.Enabled || args.Handled)
@@ -328,7 +334,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         var query = EntityQueryEnumerator<CosmicCultComponent>();
         while (query.MoveNext(out var cultist, out var cultComp))
         {
-            foreach (var influenceProto in _protoMan.EnumeratePrototypes<InfluencePrototype>().Where(influenceProto => influenceProto.Tier == 1))
+            foreach (var influenceProto in ProtoMan.EnumeratePrototypes<InfluencePrototype>().Where(influenceProto => influenceProto.Tier == 1))
             {
                 cultComp.UnlockedInfluences.Add(influenceProto.ID);
             }
@@ -359,7 +365,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         var query = EntityQueryEnumerator<CosmicCultComponent>();
         while (query.MoveNext(out var cultist, out var cultComp))
         {
-            foreach (var influenceProto in _protoMan.EnumeratePrototypes<InfluencePrototype>().Where(influenceProto => influenceProto.Tier == 2))
+            foreach (var influenceProto in ProtoMan.EnumeratePrototypes<InfluencePrototype>().Where(influenceProto => influenceProto.Tier == 2))
             {
                 cultComp.UnlockedInfluences.Add(influenceProto.ID);
             }
@@ -401,7 +407,7 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
             EnsureComp<PressureImmunityComponent>(cultist);
             EnsureComp<TemperatureImmunityComponent>(cultist);
 
-            foreach (var influenceProto in _protoMan.EnumeratePrototypes<InfluencePrototype>().Where(influenceProto => influenceProto.Tier == 3))
+            foreach (var influenceProto in ProtoMan.EnumeratePrototypes<InfluencePrototype>().Where(influenceProto => influenceProto.Tier == 3))
             {
                 cultComp.UnlockedInfluences.Add(influenceProto.ID);
             }
@@ -428,15 +434,8 @@ public sealed partial class MonumentSystem : SharedMonumentSystem
         if (TryComp<CosmicCorruptingComponent>(uid, out var comp))
             _corrupting.Enable((uid, comp));
 
-        if (TryComp<ActivatableUIComponent>(uid, out var uiComp))
-        {
-            if (TryComp<UserInterfaceComponent>(uid, out var uiComp2)) //close the UI for everyone who has it open
-            {
-                _ui.CloseUi((uid.Owner, uiComp2), MonumentKey.Key);
-            }
-
-            uiComp.Key = null; //kazne called this the laziest way to disable a UI ever
-        }
+        _ui.CloseUi(uid.Owner, MonumentKey.Key); // close the UI for everyone who has it open
+        finaleComp.UiDisabled = true;
 
         finaleComp.CurrentState = FinaleState.ReadyFinale;
         uid.Comp.Enabled = false;

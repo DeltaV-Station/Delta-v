@@ -97,7 +97,7 @@ public abstract partial class SharedDispelPowerSystem : BasePsionicPowerSystem<D
     {
         QueueDel(dispellable);
         Spawn("Ash", Transform(dispellable).Coordinates);
-        Popup.PopupPredicted(Loc.GetString("psionic-burns-up", ("item", dispellable)), dispellable, args.Dispeller, PopupType.MediumCaution);
+        Popup.PopupEntity(Loc.GetString("psionic-burns-up", ("item", dispellable)), dispellable, PopupType.MediumCaution);
         _audio.PlayPredicted(dispellable.Comp.DispelSound, dispellable.Owner, args.Dispeller);
         args.Handled = true;
     }
@@ -125,7 +125,7 @@ public abstract partial class SharedDispelPowerSystem : BasePsionicPowerSystem<D
         if (Deleted(dispelled))
             return;
 
-        Popup.PopupPredicted(Loc.GetString("psionic-burn-resist", ("item", dispelled)), dispelled, dispeller, PopupType.SmallCaution);
+        Popup.PopupEntity(Loc.GetString("psionic-burn-resist", ("item", dispelled)), dispelled, PopupType.SmallCaution);
         _audio.PlayPredicted(sound, dispelled, dispeller);
 
         if (damage == null)

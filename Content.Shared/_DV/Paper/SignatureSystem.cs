@@ -26,9 +26,9 @@ public sealed partial class SignatureSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<PaperComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs);
     }
 
+    [SubscribeLocalEvent]
     private void OnGetAltVerbs(Entity<PaperComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
@@ -92,7 +92,7 @@ public sealed partial class SignatureSystem : EntitySystem
             _popup.PopupEntity(signedOtherMessage, signer, Filter.PvsExcept(signer, entityManager: EntityManager), true);
 
             var signedSelfMessage = Loc.GetString("paper-signed-self", ("target", paper.Owner));
-            _popup.PopupClient(signedSelfMessage, signer, signer);
+            _popup.PopupEntity(signedSelfMessage, signer, signer);
         }
 
         _audio.PlayPredicted(comp.Sound, signer, signer);

@@ -10,18 +10,20 @@ public sealed partial class RMCEffectSystem : SharedRMCEffectSystem
     private const int OpacityDivider = 3;
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery;
 
     public override void FrameUpdate(float frameTime)
     {
         var time = _timing.CurTime;
         var query = EntityQueryEnumerator<EffectAlphaAnimationComponent, SpriteComponent>();
-        while (query.MoveNext(out var effect, out var sprite))
+        while (query.MoveNext(out var uid, out var effect, out var sprite))
         {
             if (effect.SpawnedAt is not { } spawned)
                 continue;
 
             var alpha = MathHelper.Lerp((spawned + effect.Delay).TotalSeconds, spawned.TotalSeconds, time.TotalSeconds);
-            sprite.Color = sprite.Color.WithAlpha((float) alpha);
+            _sprite.SetColor((uid, sprite), sprite.Color.WithAlpha((float) alpha));
         }
 
         var query2 = EntityQueryEnumerator<RMCEffectComponent>();
@@ -29,15 +31,15 @@ public sealed partial class RMCEffectSystem : SharedRMCEffectSystem
         {
             var parent = Transform(uid).ParentUid;
 
-            if (!TryComp(parent, out SpriteComponent? parentSprite))
-                return;
+            if (!_spriteQuery.TryComp(parent, out var parentSprite))
+                continue;
 
-            if (!TryComp(uid, out SpriteComponent? sprite))
-                return;
+            if (!_spriteQuery.TryComp(uid, out var sprite))
+                continue;
 
             // Only apply the reduced opacity to the effect if the parent's opacity is < 1.
             if (sprite.Color.A < 1)
-                sprite.Color = sprite.Color.WithAlpha(parentSprite.Color.A / OpacityDivider);
+                _sprite.SetColor((uid, sprite), sprite.Color.WithAlpha(parentSprite.Color.A / OpacityDivider));
         }
     }
 }
