@@ -1,12 +1,4 @@
 ﻿Entries:
-- author: Minerva
-  changes:
-  - message: Tape recorders now change their voice when hidden in plushies, toilets,
-      or plants.
-    type: Tweak
-  id: 2303
-  time: '2026-05-18T01:27:45.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5629
 - author: cargomouse
   changes:
   - message: Added nocaf coffee to Solar's Best Hot Drinks. Contains no caffeine or
@@ -4415,4 +4407,14 @@
   id: 2802
   time: '2026-12-30T00:21:01.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6965
+- author: J0w03L
+  changes:
+  - message: Corgi meat is no longer considered a high-risk item, so it can now be
+      hidden in storage implants. Sorry HoP.
+    type: Fix
+  - message: Handheld crew monitors have also received the same fix as corgi meat.
+    type: Fix
+  id: 2803
+  time: '2026-12-30T03:19:03.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6964
 Order: 1
