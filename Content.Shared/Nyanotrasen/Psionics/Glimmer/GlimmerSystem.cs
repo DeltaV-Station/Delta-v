@@ -68,6 +68,12 @@ namespace Content.Shared.Psionics.Glimmer
             // Prevents extreme glimmer multipliers
             return (float)(.5f + Math.Clamp(Math.Pow(normalizedGlimmer, 0.5f) + 1.5f * Math.Pow(normalizedGlimmer, 10f), 0f, 2.5f));
         }
+
+        [SubscribeNetworkEvent]
+        private void OnGlimmerChanged(GlimmerChangedEvent args)
+        {
+            _glimmer = args.Glimmer;
+        }
     }
 
     [Serializable, NetSerializable]
