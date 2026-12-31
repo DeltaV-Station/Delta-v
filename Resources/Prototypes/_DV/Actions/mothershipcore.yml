@@ -5,9 +5,15 @@
   description: View the Xenoborgs Turrets Control.
   components:
   - type: Action
-    icon: { sprite: _DV/Interface/Actions/actions_borg.rsi, state: xenoborg-turret }
-    iconOn: { sprite: _DV/Interface/Actions/actions_borg.rsi, state: xenoborg-turret }
     keywords: [ "Mothership Core", "console", "interface" ]
     priority: -6
+  - type: Sprite
+    sprite: _DV/Interface/Actions/actions_borg.rsi
+    layers:
+    - state: xenoborg-turret
+      map: ["enum.ActionVisuals.Icon"]
+    - state: xenoborg-turret
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.DeployableTurretControllerUiKey.Key }

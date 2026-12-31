@@ -9,7 +9,7 @@
 
 - type: entity
   name: Cortical Borer
-  parent: SimpleSpaceMobBase
+  parent: [ SimpleSpaceMobBase, BaseMobDestructible ]
   id: MobCorticalBorer
   description: A worm that burrows into brains and lays its eggs. # DeltaV - added a period
   components:
@@ -126,6 +126,7 @@
   - type: GhostRoleMobSpawner
     prototype: MobCorticalBorer
   - type: Damageable
+  - type: Injurable
     damageContainer: Biological
   - type: Destructible
     thresholds:

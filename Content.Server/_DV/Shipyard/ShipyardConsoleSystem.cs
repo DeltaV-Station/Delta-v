@@ -10,22 +10,21 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Shipyard;
 
-public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
+public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
 {
-    [Dependency] private readonly CargoSystem _cargo = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly ShipyardSystem _shipyard = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private CargoSystem _cargo = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private ShipyardSystem _shipyard = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BankBalanceUpdatedEvent>(OnBalanceUpdated);
         Subs.BuiEvents<ShipyardConsoleComponent>(ShipyardConsoleUiKey.Key,
             subs =>
         {
@@ -79,6 +78,7 @@ public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
         Audio.PlayPvs(ent.Comp.ConfirmSound, ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnBalanceUpdated(ref BankBalanceUpdatedEvent args)
     {
         var query = EntityQueryEnumerator<ShipyardConsoleComponent>();

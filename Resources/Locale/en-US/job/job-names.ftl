@@ -52,6 +52,7 @@ job-name-security = Security Officer
 job-name-serviceworker = Service Worker
 job-name-station-ai = Station AI
 job-name-technical-assistant = Technical Assistant
+job-name-tram-driver = Tram Driver
 job-name-visitor = Visitor
 job-name-warden = Warden
 
@@ -64,6 +65,7 @@ job-name-no-id = No ID
 job-name-prisoner = Prisoner
 job-name-roboticist = Roboticist
 job-name-unknown = Unknown
+job-name-sus = Sus
 job-name-virologist = Virologist
 #job-name-zookeeper = Zookeeper # DeltaV - Keeping Boxer/Zookeper job
 

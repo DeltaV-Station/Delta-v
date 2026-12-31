@@ -11,22 +11,12 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Shared._Goobstation.Factory;
 
-public sealed class StartableMachineSystem : EntitySystem
+public sealed partial class StartableMachineSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDeviceLinkSystem _device = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
+    [Dependency] private SharedDeviceLinkSystem _device = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!;
 
-    private EntityQuery<StartableMachineComponent> _query;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _query = GetEntityQuery<StartableMachineComponent>();
-
-        SubscribeLocalEvent<StartableMachineComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<StartableMachineComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
+    [Dependency] private EntityQuery<StartableMachineComponent> _query = default!;
 
     public override void Update(float frameTime)
     {
@@ -41,12 +31,14 @@ public sealed class StartableMachineSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<StartableMachineComponent> ent, ref ComponentInit args)
     {
         _device.EnsureSinkPorts(ent, ent.Comp.StartPort, ent.Comp.AutoStartPort);
         _device.EnsureSourcePorts(ent, ent.Comp.StartedPort, ent.Comp.CompletedPort, ent.Comp.FailedPort);
     }
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<StartableMachineComponent> ent, ref SignalReceivedEvent args)
     {
         if (args.Port == ent.Comp.StartPort)

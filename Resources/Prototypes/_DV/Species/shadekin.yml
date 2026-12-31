@@ -3,6 +3,13 @@
   name: species-name-shadekin
   roundStart: true
   prototype: MobShadekin
+  defaultSoundsBySex:
+  - MaleShadowkin
+  - FemaleShadowkin
+  - MaleShadowkin
+  voices:
+  - MaleShadowkin
+  - FemaleShadowkin
   dollPrototype: AppearanceShadekin
   defaultSkinTone: "#ffffff"
   skinColoration: Hues

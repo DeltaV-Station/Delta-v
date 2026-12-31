@@ -1,11 +1,9 @@
 using Content.Server._Harmony.GameTicking.Rules.Components;
 using Content.Server.Antag;
-using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Roles;
 using Content.Shared._Harmony.Conspirators.Components;
 using Content.Shared._Harmony.Roles.Components;
-using Content.Shared.GameTicking.Components;
 using Content.Shared.Mind;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
@@ -15,20 +13,11 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Server._Harmony.GameTicking.Rules;
 
-public sealed class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRuleComponent>
+public sealed partial class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRuleComponent>
 {
-    // [Dependency] private readonly AntagSelectionSystem _antag = default!; // Delta V - Never used
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ConspiratorRoleComponent, GetBriefingEvent>(OnGetBriefing);
-        SubscribeLocalEvent<ConspiratorRuleComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected);
-    }
+    // [Dependency] private AntagSelectionSystem _antag = default!; // Delta V - Never used
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     /* DeltaV - removed custom round end text in favor of individually displayed objective summaries
 
@@ -48,13 +37,14 @@ public sealed class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRuleCompon
                 ("username", data.UserName)));
         }
 
-        if (!_proto.TryIndex(component.Objective, out var objectiveProto))
+        if (!ProtoMan.TryIndex(component.Objective, out var objectiveProto))
             return;
 
         args.AddLine(Loc.GetString("conspirator-objective", ("objective", objectiveProto.Name)));
     }
     */
 
+    [SubscribeLocalEvent]
     private void OnGetBriefing(Entity<ConspiratorRoleComponent> ent, ref GetBriefingEvent args)
     {
         args.Append(Loc.GetString("conspirator-identities"));
@@ -68,6 +58,7 @@ public sealed class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRuleCompon
         args.Append(Loc.GetString("conspirator-radio-implant"));
     }
 
+    [SubscribeLocalEvent]
     private void OnAntagSelected(Entity<ConspiratorRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
         if (!_mind.TryGetMind(args.Session, out var mindId, out var mind))
@@ -87,7 +78,7 @@ public sealed class ConspiratorRuleSystem : GameRuleSystem<ConspiratorRuleCompon
     {
         objectiveProto = null;
 
-        if (!_proto.TryIndex(comp.ObjectiveGroup, out var group))
+        if (!ProtoMan.TryIndex(comp.ObjectiveGroup, out var group))
             return false;
 
         var objectives = group.Weights.ShallowClone();

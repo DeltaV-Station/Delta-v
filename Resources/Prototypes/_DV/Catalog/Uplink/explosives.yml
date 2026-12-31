@@ -23,3 +23,40 @@
     Telecrystal: 4
   categories:
   - UplinkExplosives
+
+# Moved from the upstream uplink catalog in the #44806 split
+- type: listing
+  id: UplinkExplosiveGrenadeFlash
+  name: uplink-flash-grenade-name
+  description: uplink-flash-grenade-desc
+  productEntity: GrenadeFlashBang
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkExplosives
+
+- type: listing
+  id: UplinkClusterGrenade
+  name: uplink-cluster-grenade-name
+  description: uplink-cluster-grenade-desc
+  productEntity: ClusterGrenade
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 5
+  cost:
+    Telecrystal: 6 # DeltaV - was 8
+  categories:
+  - UplinkExplosives
+
+- type: listing
+  id: UplinkEmpKit
+  name: uplink-emp-kit-name
+  description: uplink-emp-kit-desc
+  productEntity: ElectricalDisruptionKit
+  discountCategory: veryRareDiscounts
+  discountDownTo:
+    Telecrystal: 3 # DeltaV - was 4
+  cost:
+    Telecrystal: 5 # DeltaV - was 6
+  categories:
+    - UplinkExplosives

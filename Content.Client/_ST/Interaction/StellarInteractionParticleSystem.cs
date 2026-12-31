@@ -14,12 +14,12 @@ using Robust.Shared.Random;
 
 namespace Content.Client._ST.Interaction;
 
-public sealed class StellarInteractionParticleSystem : EntitySystem
+public sealed partial class StellarInteractionParticleSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!; // DeltaV - accessibility disable
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private AnimationPlayerSystem _animation = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // DeltaV - accessibility disable
 
     private const string AnimateKey = "particle-animation";
 
@@ -29,13 +29,7 @@ public sealed class StellarInteractionParticleSystem : EntitySystem
         { StellarInteractionParticleType.Pull, "StellarInteractionParticlePull" },
     };
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeAllEvent<StellarInteractionParticleEvent>(OnInteractionParticle);
-    }
-
+    [EventSubscription]
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
     {
         // DeltaV - accessibility disable

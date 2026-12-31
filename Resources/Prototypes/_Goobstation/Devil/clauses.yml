@@ -170,8 +170,8 @@
 - type: clause
   id: voice
   clauseWeight: 20
-  addedComponents:
-  - type: Muted
+  statusEffects: # DeltaV - Muted is a status effect now (#43668)
+  - TraitStatusEffectMuted
 
 # Delta V Begin - Nubody, doesn't work currently
 # - type: clause

@@ -40,10 +40,7 @@
   - type: ReplacementAccent
     accent: cat
   - type: Vocal
-    sounds:
-      Male: Cat
-      Female: Cat
-      Unsexed: Cat
+    emoteSounds: Cat
   - type: Inventory
     templateId: nfcat
     speciesId: cat

@@ -10,36 +10,30 @@ using Content.Shared.CartridgeLoader.Cartridges;
 
 namespace Content.Server._DV.CartridgeLoader.Cartridges;
 
-public sealed class StockTradingCartridgeSystem : EntitySystem
+public sealed partial class StockTradingCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem _cartridgeLoader = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
+    [Dependency] private StationSystem _station = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<StockTradingCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<StockMarketUpdatedEvent>(OnStockMarketUpdated);
-        SubscribeLocalEvent<StationStockMarketComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<BankBalanceUpdatedEvent>(OnBalanceUpdated);
-    }
-
+    [SubscribeLocalEvent]
     private void OnBalanceUpdated(ref BankBalanceUpdatedEvent args)
     {
         UpdateAllCartridges(args.Station);
     }
 
+    [SubscribeLocalEvent]
     private void OnUiReady(Entity<StockTradingCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
         UpdateUI(ent, args.Loader);
     }
 
+    [SubscribeLocalEvent]
     private void OnStockMarketUpdated(ref StockMarketUpdatedEvent args)
     {
         UpdateAllCartridges(args.Station);
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<StationStockMarketComponent> ent, ref MapInitEvent args)
     {
         // Initialize price history for each company

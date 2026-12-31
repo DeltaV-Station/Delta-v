@@ -23,21 +23,22 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Goobstation.Factory;
 
-public sealed class RoboticArmSystem : EntitySystem
+public sealed partial class RoboticArmSystem : EntitySystem
 {
-    [Dependency] private readonly AutomationSystem _automation = default!;
-    [Dependency] private readonly AutomationFilterSystem _filter = default!;
-    [Dependency] private readonly CollisionWakeSystem _wake = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedDeviceLinkSystem _device = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private AutomationSystem _automation = default!;
+    [Dependency] private AutomationFilterSystem _filter = default!;
+    [Dependency] private CollisionWakeSystem _wake = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedDeviceLinkSystem _device = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
-    private EntityQuery<ItemComponent> _itemQuery;
-    private EntityQuery<ThrownItemComponent> _thrownQuery;
+    [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
+    [Dependency] private EntityQuery<ThrownItemComponent> _thrownQuery = default!;
+
     private TimeSpan _nextUpdate = TimeSpan.Zero;
     private static readonly TimeSpan _updateDelay = TimeSpan.FromSeconds(0.5);
 
@@ -45,22 +46,11 @@ public sealed class RoboticArmSystem : EntitySystem
     {
         base.Initialize();
 
-        _itemQuery = GetEntityQuery<ItemComponent>();
-        _thrownQuery = GetEntityQuery<ThrownItemComponent>();
-
-        SubscribeLocalEvent<RoboticArmComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<RoboticArmComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<RoboticArmComponent, AfterAutoHandleStateEvent>(OnHandleState);
         // input items
-        SubscribeLocalEvent<RoboticArmComponent, StartCollideEvent>(OnStartCollide);
-        SubscribeLocalEvent<RoboticArmComponent, EndCollideEvent>(OnEndCollide);
         // HasItem visuals
         SubscribeLocalEvent<RoboticArmComponent, EntInsertedIntoContainerMessage>(OnItemModified);
         SubscribeLocalEvent<RoboticArmComponent, EntRemovedFromContainerMessage>(OnItemModified);
         // linking
-        SubscribeLocalEvent<RoboticArmComponent, LinkAttemptEvent>(OnLinkAttempt);
-        SubscribeLocalEvent<RoboticArmComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<RoboticArmComponent, PortDisconnectedEvent>(OnPortDisconnected);
     }
 
     public override void Update(float frameTime)
@@ -100,6 +90,7 @@ public sealed class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<RoboticArmComponent> ent, ref ComponentInit args)
     {
         _device.EnsureSinkPorts(ent, ent.Comp.InputPort);
@@ -110,6 +101,7 @@ public sealed class RoboticArmSystem : EntitySystem
         UpdateItemSlots(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<RoboticArmComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -126,12 +118,14 @@ public sealed class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnHandleState(Entity<RoboticArmComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         // incase client didnt predict linked port changing, update them
         UpdateSlots(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnStartCollide(Entity<RoboticArmComponent> ent, ref StartCollideEvent args)
     {
         // only care about items in the input area
@@ -164,6 +158,7 @@ public sealed class RoboticArmSystem : EntitySystem
         DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.InputItems));
     }
 
+    [SubscribeLocalEvent]
     private void OnEndCollide(Entity<RoboticArmComponent> ent, ref EndCollideEvent args)
     {
         // only care about items leaving the input area
@@ -191,6 +186,7 @@ public sealed class RoboticArmSystem : EntitySystem
         _appearance.SetData(ent, RoboticArmVisuals.HasItem, ent.Comp.HasItem);
     }
 
+    [SubscribeLocalEvent]
     private void OnLinkAttempt(Entity<RoboticArmComponent> ent, ref LinkAttemptEvent args)
     {
         // only prevent linking machines, don't care about control ports
@@ -233,6 +229,7 @@ public sealed class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnNewLink(Entity<RoboticArmComponent> ent, ref NewLinkEvent args)
     {
         if (args.SinkPort == ent.Comp.InputPort)
@@ -253,6 +250,7 @@ public sealed class RoboticArmSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(Entity<RoboticArmComponent> ent, ref PortDisconnectedEvent args)
     {
         // this event is shit and doesnt have source/sink entity and port just 1 string

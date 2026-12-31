@@ -18,7 +18,7 @@ using Content.Shared.Inventory;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Timing;
 using Content.Shared.Timing;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Shared.Body;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -27,12 +27,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Religion;
 
-public sealed class WeakToHolySystem : EntitySystem
+public sealed partial class WeakToHolySystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly GoobBibleSystem _goobBible = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private GoobBibleSystem _goobBible = default!;
+    [Dependency] private UseDelaySystem _useDelay = default!;
 
     private static readonly ProtoId<DamageContainerPrototype> DamageContainerId = "BiologicalMetaphysical"; // Delta V - Metaphysical Biological for Holy Damage
 
@@ -40,7 +40,6 @@ public sealed class WeakToHolySystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<WeakToHolyComponent, InteractUsingEvent>(AfterBibleUse);
         SubscribeLocalEvent<WeakToHolyComponent, MapInitEvent>(OnInit); // DeltaV - Add damage set
         SubscribeLocalEvent<WeakToHolyComponent, ComponentRemove>(OnRemove); // DeltaV - Clean up on removal
     }
@@ -49,11 +48,12 @@ public sealed class WeakToHolySystem : EntitySystem
     // Begin DeltaV Additions - Holy Weakness
     private void OnInit(Entity<WeakToHolyComponent> ent, ref MapInitEvent args)
     {
-        if (!TryComp<DamageableComponent>(ent, out var damageable))
+        if (!TryComp<DamageableComponent>(ent, out var damageable)
+            || !TryComp<InjurableComponent>(ent, out var injurable))
             return;
 
         var dmg = _damageableSystem.GetPositiveDamage((ent, damageable));
-        _damageableSystem.ChangeDamageContainer((ent, damageable), DamageContainerId); // Delta V - Changes the DamageContainer of the Entity from (presumably) Biological to BiologicalMetaphysical.
+        _damageableSystem.ChangeDamageContainer((ent, injurable), DamageContainerId); // Delta V - Changes the DamageContainer of the Entity from (presumably) Biological to BiologicalMetaphysical.
     }
 
     private void OnRemove(Entity<WeakToHolyComponent> ent, ref ComponentRemove args)
@@ -71,6 +71,7 @@ public sealed class WeakToHolySystem : EntitySystem
     }
     // End DeltaV additions
 
+    [SubscribeLocalEvent]
     private void AfterBibleUse(Entity<WeakToHolyComponent> ent, ref InteractUsingEvent args)
     {
         if (!TryComp<BibleComponent>(args.Used, out var bibleComp))

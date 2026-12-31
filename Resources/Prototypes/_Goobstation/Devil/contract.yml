@@ -7,7 +7,7 @@
 
 - type: entity
   id: BaseDevilContract
-  parent: [BaseItem, BaseMagicalContraband]
+  parent: [BaseItem, BaseMagicalContraband, SolutionFood ]
   abstract: true
   name: contract from below
   description: A devilish piece of black parchment detailing a contract. All ink that touches the page seems to turn to blood.
@@ -43,13 +43,12 @@
     delay: 12 # contracts take slightly longer to eat so shitters can't weaponize the explosions
     forceFeedDelay: 12
   - type: BadFood
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 1
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 1
+  - type: Solution
+    solution:
+      maxVol: 2.5 # I consider paper to be like material sheets, so we divide their capacity by 12
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 1.25
   - type: FlavorProfile
     flavors:
     - paper

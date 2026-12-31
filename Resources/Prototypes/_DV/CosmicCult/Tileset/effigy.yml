@@ -44,8 +44,9 @@
         - FlyingMobLayer
   - type: Clickable
   - type: Damageable
-    damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: DamageOnAttacked
     damage:
       types:
@@ -113,9 +114,3 @@
       - MobCosmicLodestarHostile
   - type: WarpPoint
     follow: true
-    blacklist:
-      tags:
-      - GhostOnlyWarp
-  - type: Tag
-    tags:
-      - GhostOnlyWarp

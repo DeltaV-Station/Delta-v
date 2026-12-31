@@ -7,26 +7,17 @@ using Content.Shared._Goobstation.Factory;
 using Content.Server.Construction;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.DoAfter;
-using Robust.Shared.Maths;
 
 namespace Content.Server._Goobstation.Factory;
 
-public sealed class ConstructorSystem : SharedConstructorSystem
+public sealed partial class ConstructorSystem : SharedConstructorSystem
 {
-    [Dependency] private readonly ConstructionSystem _construction = default!;
-    [Dependency] private readonly StartableMachineSystem _machine = default!;
+    [Dependency] private ConstructionSystem _construction = default!;
+    [Dependency] private StartableMachineSystem _machine = default!;
 
-    private EntityQuery<ActiveDoAfterComponent> _activeQuery;
+    [Dependency] private EntityQuery<ActiveDoAfterComponent> _activeQuery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _activeQuery = GetEntityQuery<ActiveDoAfterComponent>();
-
-        SubscribeLocalEvent<ConstructorComponent, MachineStartedEvent>(OnStarted);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStarted(Entity<ConstructorComponent> ent, ref MachineStartedEvent args)
     {
         // can't start if it's already building something
@@ -48,7 +39,7 @@ public sealed class ConstructorSystem : SharedConstructorSystem
 
         _machine.Started(uid);
 
-        var proto = Proto.Index(id);
+        var proto = ProtoMan.Index(id);
         var completed = proto.Type switch
         {
             ConstructionType.Structure => await _construction.TryStartStructureConstruction(uid, id, OutputPosition(ent), Angle.Zero),

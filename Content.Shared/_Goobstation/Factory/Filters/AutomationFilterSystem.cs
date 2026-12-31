@@ -15,25 +15,21 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Goobstation.Factory.Filters;
 
-public sealed class AutomationFilterSystem : EntitySystem
+public sealed partial class AutomationFilterSystem : EntitySystem
 {
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
 
-    private EntityQuery<FilterSlotComponent> _slotQuery;
-    private EntityQuery<LabelComponent> _labelQuery;
-    private EntityQuery<StackComponent> _stackQuery;
+    [Dependency] private EntityQuery<FilterSlotComponent> _slotQuery = default!;
+    [Dependency] private EntityQuery<LabelComponent> _labelQuery = default!;
+    [Dependency] private EntityQuery<StackComponent> _stackQuery = default!;
 
     public static readonly int GateCount = Enum.GetValues(typeof(LogicGate)).Length;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _slotQuery = GetEntityQuery<FilterSlotComponent>();
-        _labelQuery = GetEntityQuery<LabelComponent>();
-        _stackQuery = GetEntityQuery<StackComponent>();
 
         Subs.BuiEvents<LabelFilterComponent>(LabelFilterUiKey.Key, subs =>
         {
@@ -59,8 +55,6 @@ public sealed class AutomationFilterSystem : EntitySystem
         SubscribeLocalEvent<StackFilterComponent, AutomationFilterEvent>(OnStackFilter);
         SubscribeLocalEvent<StackFilterComponent, AutomationFilterSplitEvent>(OnStackSplit);
 
-        SubscribeLocalEvent<CombinedFilterComponent, ComponentInit>(OnCombinedInit);
-        SubscribeLocalEvent<CombinedFilterComponent, UseInHandEvent>(OnCombinedUse);
         SubscribeLocalEvent<CombinedFilterComponent, ExaminedEvent>(OnCombinedExamined);
         SubscribeLocalEvent<CombinedFilterComponent, AutomationFilterEvent>(OnCombinedFilter);
         SubscribeLocalEvent<CombinedFilterComponent, AutomationFilterSplitEvent>(OnCombinedSplit);
@@ -72,8 +66,6 @@ public sealed class AutomationFilterSystem : EntitySystem
         });
         SubscribeLocalEvent<PressureFilterComponent, ExaminedEvent>(OnPressureExamined);
         // OnPressureFilter is in server because atmos is serverside
-
-        SubscribeLocalEvent<FilterSlotComponent, ComponentInit>(OnSlotInit);
     }
 
     /* Label filter */
@@ -204,6 +196,7 @@ public sealed class AutomationFilterSystem : EntitySystem
 
     /* Combined filter */
 
+    [SubscribeLocalEvent]
     private void OnCombinedInit(Entity<CombinedFilterComponent> ent, ref ComponentInit args)
     {
         if (!TryComp<ItemSlotsComponent>(ent, out var slots))
@@ -221,6 +214,7 @@ public sealed class AutomationFilterSystem : EntitySystem
         ent.Comp.FilterB = filterB;
     }
 
+    [SubscribeLocalEvent]
     private void OnCombinedUse(Entity<CombinedFilterComponent> ent, ref UseInHandEvent args)
     {
         if (args.Handled)
@@ -234,7 +228,7 @@ public sealed class AutomationFilterSystem : EntitySystem
         Dirty(ent);
 
         var msg = Loc.GetString("logic-gate-cycle", ("gate", ent.Comp.Gate.ToString().ToUpper()));
-        _popup.PopupClient(msg, ent, args.User);
+        _popup.PopupEntity(msg, ent, args.User);
     }
 
     private void OnCombinedExamined(Entity<CombinedFilterComponent> ent, ref ExaminedEvent args)
@@ -301,6 +295,7 @@ public sealed class AutomationFilterSystem : EntitySystem
 
     /* Filter slot */
 
+    [SubscribeLocalEvent]
     private void OnSlotInit(Entity<FilterSlotComponent> ent, ref ComponentInit args)
     {
         if (!TryComp<ItemSlotsComponent>(ent, out var slots))
@@ -370,7 +365,7 @@ public sealed class AutomationFilterSystem : EntitySystem
             return item;
 
         // don't need to split if it's already a multiple of the split size
-        var stack = Comp<StackComponent>(item);
+        var stack = _stackQuery.Comp(item);
         var excess = stack.Count % split;
         if (excess == 0)
             return item;

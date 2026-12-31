@@ -13,13 +13,13 @@ namespace Content.Server._FarHorizons.Power.Generation.FissionGenerator;
 
 public sealed partial class NuclearReactorMonitorSystem : EntitySystem
 {
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly NuclearReactorSystem _reactorSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly DeviceLinkSystem _signal = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = null!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private EntityManager _entityManager = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private NuclearReactorSystem _reactorSystem = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private DeviceLinkSystem _signal = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = null!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     private readonly float _threshold = 0.5f;
     private float _accumulator = 0f;
@@ -33,20 +33,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
 
     private readonly Dictionary<KeyValuePair<EntityUid, EntityUid>, LogData> _logQueue = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, MapInitEvent>(OnMapInit);
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, PortDisconnectedEvent>(OnPortDisconnected);
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, ReactorControlRodModifyMessage>(OnControlRodMessage);
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, NuclearReactorMonitorComponent comp, ref MapInitEvent args)
     {
         if (!_entityManager.TryGetComponent<DeviceLinkSinkComponent>(uid, out var sink))
@@ -63,6 +50,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnNewLink(EntityUid uid, NuclearReactorMonitorComponent comp, ref NewLinkEvent args)
     {
         if (!HasComp<NuclearReactorComponent>(args.Source))
@@ -72,6 +60,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, NuclearReactorMonitorComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port != comp.LinkingPort)
@@ -137,6 +126,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnControlRodMessage(EntityUid uid, NuclearReactorMonitorComponent comp, ref ReactorControlRodModifyMessage args)
     {
         if (!TryGetReactorComp(comp, out var reactor))
@@ -160,6 +150,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, NuclearReactorMonitorComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)

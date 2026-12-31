@@ -3,27 +3,24 @@ using Content.Shared.Physics;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Linq;
 using System.Numerics;
 
 namespace Content.Shared._DV.Light;
 
-public abstract class SharedLightReactiveSystem : EntitySystem
+public abstract partial class SharedLightReactiveSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    private static readonly ProtoId<LightMaskPrototype> ConeSingle = "ConeSingle";
+    private static readonly ProtoId<LightMaskPrototype> ConeDouble = "ConeDouble";
 
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
-    private EntityQuery<LightReactiveComponent> _lightReactive;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _lightReactive = GetEntityQuery<LightReactiveComponent>();
-    }
+    [Dependency] private EntityQuery<LightReactiveComponent> _lightReactive = default!;
 
     public override void Update(float frameTime)
     {
@@ -130,12 +127,12 @@ public abstract class SharedLightReactiveSystem : EntitySystem
                 continue;
 
             // Manual hack for cones.
-            if (lightComp.MaskPath == "/Textures/Effects/LightMasks/cone.png")
+            if (lightComp.LightMask == ConeSingle)
             {
                 var forward = _transform.GetWorldRotation(lightUid).RotateVec(new Vector2(0.0f, -1.0f));
                 energy *= MathF.Max(0f, Vector2.Dot((pos - lightPos).Normalized(), forward));
             }
-            else if (lightComp.MaskPath == "/Textures/Effects/LightMasks/double_cone.png")
+            else if (lightComp.LightMask == ConeDouble)
             {
                 var forward = _transform.GetWorldRotation(lightUid).RotateVec(new Vector2(0.0f, -1.0f));
                 energy *= MathF.Abs(Vector2.Dot((pos - lightPos).Normalized(), forward));
@@ -144,7 +141,6 @@ public abstract class SharedLightReactiveSystem : EntitySystem
             // If we reach here, the light is unobstructed and within range, calculate a light value to add.
             val += energy * (1.0f - sqrDistance / (radius * radius));
         }
-
 
         return val;
     }

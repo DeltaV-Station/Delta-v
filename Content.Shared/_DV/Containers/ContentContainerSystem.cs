@@ -7,20 +7,14 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._DV.Containers;
 
-public sealed class ContentContainerSystem : EntitySystem
+public sealed partial class ContentContainerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private List<EntityUid> _found = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ContainerManagerComponent, BeforePolymorphedEvent>(OnBeforePolymorphed);
-    }
-
+    [SubscribeLocalEvent]
     private void OnBeforePolymorphed(Entity<ContainerManagerComponent> ent, ref BeforePolymorphedEvent args)
     {
         // Recursively drop all entities with MindContainerComponent in all containers on the entity

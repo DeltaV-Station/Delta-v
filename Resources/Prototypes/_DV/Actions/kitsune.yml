@@ -8,7 +8,10 @@
     maxCharges: 3
     disableWhenEmpty: false
   - type: Action
-    icon: { sprite: _DV/Structures/Specific/Species/Kitsune/foxfire.rsi, state: icon }
+  - type: Sprite
+    sprite: _DV/Structures/Specific/Species/Kitsune/foxfire.rsi
+    layers:
+    - state: icon
   - type: InstantAction
     event: !type:CreateFoxfireActionEvent
 
@@ -19,7 +22,10 @@
   description: Shift into your fox form
   components:
   - type: Action
-    icon: { sprite: Mobs/Animals/fox.rsi, state: fox }
     useDelay: 2
+  - type: Sprite
+    sprite: Mobs/Animals/fox.rsi
+    layers:
+    - state: fox
   - type: InstantAction
     event: !type:MorphIntoKitsune

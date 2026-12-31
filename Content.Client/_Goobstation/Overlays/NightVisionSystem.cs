@@ -14,18 +14,16 @@ using Robust.Client.Graphics;
 
 namespace Content.Client._Goobstation.Overlays;
 
-public sealed class NightVisionSystem : EquipmentHudSystem<NightVisionComponent>
+public sealed partial class NightVisionSystem : EquipmentHudSystem<NightVisionComponent>
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly ILightManager _lightManager = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private ILightManager _lightManager = default!;
 
     private BaseSwitchableOverlay<NightVisionComponent> _overlay = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<NightVisionComponent, SwitchableOverlayToggledEvent>(OnToggle);
 
         _overlay = new BaseSwitchableOverlay<NightVisionComponent>();
     }
@@ -44,6 +42,7 @@ public sealed class NightVisionSystem : EquipmentHudSystem<NightVisionComponent>
             base.OnRefreshEquipmentHud(ent, ref args);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggle(Entity<NightVisionComponent> ent, ref SwitchableOverlayToggledEvent args)
     {
         RefreshOverlay();

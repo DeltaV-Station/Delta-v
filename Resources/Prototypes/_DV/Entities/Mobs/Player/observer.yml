@@ -5,8 +5,11 @@
   description: View the mass scanner interface.
   components:
   - type: Action
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: mass_scanner }
     priority: 6
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: mass_scanner
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent
       key: enum.RadarConsoleUiKey.Key
