@@ -1,11 +1,4 @@
 ﻿Entries:
-- author: Stxcking
-  changes:
-  - message: Readd Round Start Tools Module to Medical, Service, and Janitor Borgs.
-    type: Tweak
-  id: 2308
-  time: '2026-05-18T03:44:36.0000000+00:00'
-  url: https://github.com/DeltaV-Station/Delta-v/pull/5657
 - author: rebe83, turtlemutt
   changes:
   - message: Epistemics lockers now come with toolbelts, wrenches, anomaly locators,
@@ -4417,4 +4410,11 @@
   id: 2807
   time: '2026-12-31T16:26:20.0000000+00:00'
   url: https://github.com/DeltaV-Station/Delta-v/pull/6972
+- author: nlaky
+  changes:
+  - message: Artifact consoles once again show extracted points.
+    type: Fix
+  id: 2808
+  time: '2026-12-31T16:27:57.0000000+00:00'
+  url: https://github.com/DeltaV-Station/Delta-v/pull/6970
 Order: 1
