@@ -32,17 +32,16 @@ namespace Content.Shared.Chemistry.EntitySystems;
 /// <seealso cref="InjectorModePrototype"/>
 public sealed partial class InjectorSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedForensicsSystem _forensics = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly OpenableSystem _openable = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ReactiveSystem _reactiveSystem = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly StandingStateSystem _standingState = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedForensicsSystem _forensics = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private OpenableSystem _openable = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ReactiveSystem _reactiveSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private StandingStateSystem _standingState = default!;
+    [Dependency] private UseDelaySystem _useDelay = default!;
 
     public override void Initialize()
     {
@@ -57,7 +56,7 @@ public sealed partial class InjectorSystem : EntitySystem
     private void OnInjectorUse(Entity<InjectorComponent> injector, ref UseInHandEvent args)
     {
         if (args.Handled
-            || !_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeProto))
+            || !ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeProto))
             return;
 
         if (activeProto.InjectOnUse) // Injectors that can't toggle transferAmounts will be used.
@@ -80,7 +79,7 @@ public sealed partial class InjectorSystem : EntitySystem
             // Are use using an injector capable of targeting a mob?
             if (injector.Comp.IgnoreMobs)
             {
-                _popup.PopupClient(Loc.GetString("injector-component-ignore-mobs"), args.Target.Value, args.User);
+                _popup.PopupEntity(Loc.GetString("injector-component-ignore-mobs"), args.Target.Value, args.User);
                 return;
             }
 
@@ -120,7 +119,7 @@ public sealed partial class InjectorSystem : EntitySystem
     private void AddVerbs(Entity<InjectorComponent> injector, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || args.Hands == null
-            || !_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
+            || !ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
             return;
 
         var user = args.User;
@@ -140,7 +139,7 @@ public sealed partial class InjectorSystem : EntitySystem
                 Act = () =>
                 {
                     injector.Comp.CurrentTransferAmount = toggleAmount;
-                    _popup.PopupClient(Loc.GetString("comp-solution-transfer-set-amount", ("amount", toggleAmount)), user, user);
+                    _popup.PopupEntity(Loc.GetString("comp-solution-transfer-set-amount", ("amount", toggleAmount)), user, user);
                     Dirty(injector);
                 },
 
@@ -160,7 +159,7 @@ public sealed partial class InjectorSystem : EntitySystem
                     Act = () =>
                     {
                         injector.Comp.CurrentTransferAmount = amount;
-                        _popup.PopupClient(Loc.GetString("comp-solution-transfer-set-amount", ("amount", amount)), user, user);
+                        _popup.PopupEntity(Loc.GetString("comp-solution-transfer-set-amount", ("amount", amount)), user, user);
                         Dirty(injector);
                     },
 
@@ -215,11 +214,11 @@ public sealed partial class InjectorSystem : EntitySystem
             return true;
 
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var injectorSolution)
-            || !_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
+            || !ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
             return false;
 
         // Create a pop-up for the user.
-        _popup.PopupClient(Loc.GetString(activeMode.PopupUserAttempt), target, user);
+        _popup.PopupEntity(Loc.GetString(activeMode.PopupUserAttempt), target, user);
 
         if (user == target)
         {
@@ -271,7 +270,7 @@ public sealed partial class InjectorSystem : EntitySystem
         amount = FixedPoint2.Zero;
 
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var injectorSolution)
-            || !_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
+            || !ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
             return false;
 
         doAfterTime = activeMode.MobTime;
@@ -287,7 +286,7 @@ public sealed partial class InjectorSystem : EntitySystem
             // Check if we have anything to inject.
             if (injectorSolution.Volume == 0)
             {
-                _popup.PopupClient(Loc.GetString("injector-component-empty-message", ("injector", injector)), target, user);
+                _popup.PopupEntity(Loc.GetString("injector-component-empty-message", ("injector", injector)), target, user);
                 return false;
             }
 
@@ -340,7 +339,7 @@ public sealed partial class InjectorSystem : EntitySystem
     {
         doAfterTime = TimeSpan.Zero;
 
-        if (!_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
+        if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
             return false;
 
         // Check if the Injector has a draw time, but only when drawing.
@@ -350,19 +349,19 @@ public sealed partial class InjectorSystem : EntitySystem
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var solution)
             || solution.AvailableVolume == 0)
         {
-            _popup.PopupClient(Loc.GetString("injector-component-cannot-toggle-draw-message"), user, user);
+            _popup.PopupEntity(Loc.GetString("injector-component-cannot-toggle-draw-message"), user, user);
             return false; // If already full, fail drawing.
         }
 
         if (!_solutionContainer.TryGetDrawableSolution(target, out _, out var drawableSol))
         {
-            _popup.PopupClient(Loc.GetString("injector-component-cannot-draw-message", ("target", Identity.Entity(target, EntityManager))), injector, user);
+            _popup.PopupEntity(Loc.GetString("injector-component-cannot-draw-message", ("target", Identity.Entity(target, EntityManager))), injector, user);
             return false;
         }
 
         if (drawableSol.Volume == 0)
         {
-            _popup.PopupClient(Loc.GetString("injector-component-target-is-empty-message", ("target", Identity.Entity(target, EntityManager))), injector, user);
+            _popup.PopupEntity(Loc.GetString("injector-component-target-is-empty-message", ("target", Identity.Entity(target, EntityManager))), injector, user);
             return false;
         }
 
@@ -382,7 +381,7 @@ public sealed partial class InjectorSystem : EntitySystem
     /// <exception cref="ArgumentOutOfRangeException">The injector has a different <see cref="InjectorBehavior"/>.</exception>
     private bool TryUseInjector(Entity<InjectorComponent> injector, EntityUid user, EntityUid target)
     {
-        if (!_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
+        if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
             return false;
 
         var isOpenOrIgnored = injector.Comp.IgnoreClosed || !_openable.IsClosed(target);
@@ -393,50 +392,50 @@ public sealed partial class InjectorSystem : EntitySystem
         {
             // Handle injecting/drawing for solutions
             case InjectorBehavior.Inject:
-                {
-                    if (isOpenOrIgnored && _solutionContainer.TryGetInjectableSolution(target, out var injectableSolution, out _))
-                        return TryInject(injector, user, target, injectableSolution.Value, false);
+            {
+                if (isOpenOrIgnored && _solutionContainer.TryGetInjectableSolution(target, out var injectableSolution, out _))
+                    return TryInject(injector, user, target, injectableSolution.Value, false);
 
-                    if (isOpenOrIgnored && _solutionContainer.TryGetRefillableSolution(target, out var refillableSolution, out _))
-                        return TryInject(injector, user, target, refillableSolution.Value, true);
-                    break;
-                }
+                if (isOpenOrIgnored && _solutionContainer.TryGetRefillableSolution(target, out var refillableSolution, out _))
+                    return TryInject(injector, user, target, refillableSolution.Value, true);
+                break;
+            }
             case InjectorBehavior.Draw:
+            {
+                // Draw from a bloodstream if the target has that
+                if (TryComp<BloodstreamComponent>(target, out var stream) &&
+                    _solutionContainer.ResolveSolution(target, stream.BloodSolutionName, ref stream.BloodSolution))
                 {
-                    // Draw from a bloodstream if the target has that
-                    if (TryComp<BloodstreamComponent>(target, out var stream) &&
-                        _solutionContainer.ResolveSolution(target, stream.BloodSolutionName, ref stream.BloodSolution))
-                    {
-                        return TryDraw(injector, user, (target, stream), stream.BloodSolution.Value);
-                    }
-
-                    // Draw from an object (food, beaker, etc)
-                    if (isOpenOrIgnored && _solutionContainer.TryGetDrawableSolution(target, out var drawableSolution, out _))
-                        return TryDraw(injector, user, target, drawableSolution.Value);
-
-                    msg = target == user ? "injector-component-cannot-draw-message-self" : "injector-component-cannot-draw-message";
-                    _popup.PopupClient(Loc.GetString(msg, ("target", Identity.Entity(target, EntityManager))), injector, user);
-                    break;
+                    return TryDraw(injector, user, (target, stream), stream.BloodSolution.Value);
                 }
+
+                // Draw from an object (food, beaker, etc)
+                if (isOpenOrIgnored && _solutionContainer.TryGetDrawableSolution(target, out var drawableSolution, out _))
+                    return TryDraw(injector, user, target, drawableSolution.Value);
+
+                msg = target == user ? "injector-component-cannot-draw-message-self" : "injector-component-cannot-draw-message";
+                _popup.PopupEntity(Loc.GetString(msg, ("target", Identity.Entity(target, EntityManager))), injector, user);
+                break;
+            }
             case InjectorBehavior.Dynamic:
+            {
+                // If it's a mob, inject. We're using injectableSolution so I don't have to code a sole method for injecting into bloodstreams.
+                if (HasComp<BloodstreamComponent>(target)
+                    && _solutionContainer.TryGetInjectableSolution(target, out var injectableSolution, out _))
                 {
-                    // If it's a mob, inject. We're using injectableSolution so I don't have to code a sole method for injecting into bloodstreams.
-                    if (HasComp<BloodstreamComponent>(target)
-                        && _solutionContainer.TryGetInjectableSolution(target, out var injectableSolution, out _))
-                    {
-                        return TryInject(injector, user, target, injectableSolution.Value, false);
-                    }
-
-                    // Draw from an object (food, beaker, etc.)
-                    if (isOpenOrIgnored && _solutionContainer.TryGetDrawableSolution(target, out var drawableSolution, out _))
-                        return TryDraw(injector, user, target, drawableSolution.Value);
-                    break;
+                    return TryInject(injector, user, target, injectableSolution.Value, false);
                 }
+
+                // Draw from an object (food, beaker, etc.)
+                if (isOpenOrIgnored && _solutionContainer.TryGetDrawableSolution(target, out var drawableSolution, out _))
+                    return TryDraw(injector, user, target, drawableSolution.Value);
+                break;
+            }
             default:
                 throw new ArgumentOutOfRangeException();
         }
 
-        _popup.PopupClient(Loc.GetString(msg, ("target", Identity.Entity(target, EntityManager))), injector, user);
+        _popup.PopupEntity(Loc.GetString(msg, ("target", Identity.Entity(target, EntityManager))), injector, user);
         return false;
     }
 
@@ -457,11 +456,11 @@ public sealed partial class InjectorSystem : EntitySystem
                 out var injectorSolution) || injectorSolution.Volume == 0)
         {
             // If empty, show a popup.
-            _popup.PopupClient(Loc.GetString("injector-component-empty-message", ("injector", injector)), user, user);
+            _popup.PopupEntity(Loc.GetString("injector-component-empty-message", ("injector", injector)), user, user);
             return false;
         }
 
-        if (!_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
+        if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode))
             return false;
 
         var selfEv = new SelfBeforeInjectEvent(user, injector, target);
@@ -471,7 +470,7 @@ public sealed partial class InjectorSystem : EntitySystem
         {
             // Clowns will now also fumble Syringes.
             if (selfEv.OverrideMessage != null)
-                _popup.PopupPredicted(selfEv.OverrideMessage, user, user);
+                _popup.PopupEntity(selfEv.OverrideMessage, user, user);
             return true;
         }
 
@@ -485,7 +484,7 @@ public sealed partial class InjectorSystem : EntitySystem
         {
             var userMessage = Loc.GetString("injector-component-blocked-user");
             var otherMessage = Loc.GetString("injector-component-blocked-other", ("target", target), ("user", user));
-            _popup.PopupPredicted(userMessage, otherMessage, target, user, PopupType.SmallCaution);
+            _popup.PopupEntity(userMessage, otherMessage, target, user, PopupType.SmallCaution);
             return true;
         }
 
@@ -496,7 +495,7 @@ public sealed partial class InjectorSystem : EntitySystem
         if (realTransferAmount <= 0)
         {
             LocId msg = target == user ? "injector-component-target-already-full-message-self" : "injector-component-target-already-full-message";
-            _popup.PopupClient(
+            _popup.PopupEntity(
                 Loc.GetString(msg,
                     ("target", Identity.Entity(target, EntityManager))),
                 injector.Owner,
@@ -525,11 +524,11 @@ public sealed partial class InjectorSystem : EntitySystem
         else if (ev.OverrideMessage != null)
             msgSuccess = ev.OverrideMessage;
 
-        _popup.PopupClient(Loc.GetString(msgSuccess, ("amount", removedSolution.Volume), ("target", Identity.Entity(target, EntityManager))), target, user);
+        _popup.PopupEntity(Loc.GetString(msgSuccess, ("amount", removedSolution.Volume), ("target", Identity.Entity(target, EntityManager))), target, user);
 
         // it is IMPERATIVE that when an injector is instant, that it has a pop-up.
         if (activeMode.InjectPopupTarget != null && target != user)
-            _popup.PopupClient(Loc.GetString(activeMode.InjectPopupTarget), target, target);
+            _popup.PopupEntity(Loc.GetString(activeMode.InjectPopupTarget), target, target);
 
         // Some injectors like hyposprays have sound, some like syringes have not.
         if (activeMode.InjectSound != null)
@@ -554,7 +553,7 @@ public sealed partial class InjectorSystem : EntitySystem
     {
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var solution) || solution.AvailableVolume == 0)
         {
-            _popup.PopupClient("injector-component-cannot-toggle-draw-message", user, user);
+            _popup.PopupEntity("injector-component-cannot-toggle-draw-message", user, user);
             return false;
         }
 
@@ -586,7 +585,7 @@ public sealed partial class InjectorSystem : EntitySystem
         {
             LocId msg = target.Owner == user ? "injector-component-target-is-empty-message-self" : "injector-component-target-is-empty-message";
             var targetIdentity = Identity.Entity(target, EntityManager);
-            _popup.PopupClient(Loc.GetString(msg, ("target", targetIdentity)), injector.Owner, user);
+            _popup.PopupEntity(Loc.GetString(msg, ("target", targetIdentity)), injector.Owner, user);
             return false;
         }
 
@@ -610,7 +609,7 @@ public sealed partial class InjectorSystem : EntitySystem
 
         LocId msgSuccess = target.Owner == user ? "injector-component-draw-success-message-self" : "injector-component-draw-success-message";
         var targetIdentitySuccess = Identity.Entity(target, EntityManager);
-        _popup.PopupClient(
+        _popup.PopupEntity(
             Loc.GetString(msgSuccess, ("amount", removedSolution.Volume), ("target", targetIdentitySuccess)),
             target,
             user);
@@ -642,7 +641,7 @@ public sealed partial class InjectorSystem : EntitySystem
         LocId msg = target.Owner == user ? "injector-component-draw-success-message-self" : "injector-component-draw-success-message";
         var targetIdentity = Identity.Entity(target, EntityManager);
         var finalMessage = Loc.GetString(msg, ("amount", transferAmount), ("target", targetIdentity));
-        _popup.PopupClient(finalMessage, target, user);
+        _popup.PopupEntity(finalMessage, target, user);
 
         AfterDraw(injector, user, target);
     }
@@ -666,17 +665,17 @@ public sealed partial class InjectorSystem : EntitySystem
             || solution.Volume != 0)
             return;
 
-        if (!_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode)
+        if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode)
             || activeMode.Behavior.HasFlag(InjectorBehavior.Dynamic))
             return;
 
         foreach (var mode in injector.Comp.AllowedModes)
         {
-            if (!_prototypeManager.Resolve(mode, out var proto)
+            if (!ProtoMan.Resolve(mode, out var proto)
                 || !proto.Behavior.HasFlag(InjectorBehavior.Draw))
                 continue;
 
-            ToggleMode(injector, user, proto);
+            ToggleMode(injector, user, proto, false);
             return;
         }
     }
@@ -697,44 +696,50 @@ public sealed partial class InjectorSystem : EntitySystem
             || solution.AvailableVolume != 0)
             return;
 
-        if (!_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode)
+        if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeMode)
             || activeMode.Behavior.HasFlag(InjectorBehavior.Dynamic))
             return;
 
         foreach (var mode in injector.Comp.AllowedModes)
         {
-            if (!_prototypeManager.Resolve(mode, out var proto)
+            if (!ProtoMan.Resolve(mode, out var proto)
                 || !proto.Behavior.HasFlag(InjectorBehavior.Inject))
                 continue;
 
-            ToggleMode(injector, user, proto);
+            ToggleMode(injector, user, proto, false);
             return;
         }
     }
     #endregion Injecting/Drawing
 
     #region Mode Toggling
+
     /// <summary>
     /// Toggle modes of the injector if possible.
     /// </summary>
     /// <param name="injector">The injector whose mode is to be toggled.</param>
     /// <param name="user">The user toggling the mode.</param>
     /// <param name="mode">The desired mode.</param>
+    /// <param name="popup">Whether we should show popup text for the mode being changed.</param>
     /// <remarks>This will still check if the injector can use that mode.</remarks>
     [PublicAPI]
-    public void ToggleMode(Entity<InjectorComponent> injector, EntityUid user, InjectorModePrototype mode)
+    public void ToggleMode(Entity<InjectorComponent> injector, EntityUid user, InjectorModePrototype mode, bool popup = true)
     {
         var index = injector.Comp.AllowedModes.FindIndex(nextMode => mode == nextMode);
 
         injector.Comp.ActiveModeProtoId = injector.Comp.AllowedModes[index];
 
-        if (!_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var newMode))
+        if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var newMode))
+            return;
+
+        Dirty(injector);
+
+        if (!popup)
             return;
 
         var modeName = Loc.GetString(newMode.Name);
         var message = Loc.GetString("injector-component-mode-changed-text", ("mode", modeName));
-        _popup.PopupClient(message, user, user);
-        Dirty(injector);
+        _popup.PopupEntity(message, user, user);
     }
 
     /// <summary>
@@ -745,14 +750,14 @@ public sealed partial class InjectorSystem : EntitySystem
     [PublicAPI]
     public void ToggleMode(Entity<InjectorComponent> injector, EntityUid user)
     {
-        if (!_prototypeManager.Resolve(injector.Comp.ActiveModeProtoId, out var activeProto))
+        if (!ProtoMan.Resolve(injector.Comp.ActiveModeProtoId, out var activeProto))
             return;
 
         string? errorMessage = null;
 
         foreach (var allowedMode in injector.Comp.AllowedModes)
         {
-            if (!_prototypeManager.Resolve(allowedMode, out var proto)
+            if (!ProtoMan.Resolve(allowedMode, out var proto)
                 || proto.Behavior.HasFlag(activeProto.Behavior)
                 || !_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var solution))
                 continue;
@@ -773,7 +778,7 @@ public sealed partial class InjectorSystem : EntitySystem
             return;
         }
         if (errorMessage != null)
-            _popup.PopupClient(Loc.GetString(errorMessage), user, user);
+            _popup.PopupEntity(Loc.GetString(errorMessage), user, user);
     }
     #endregion Mode Toggling
 }

@@ -7,17 +7,11 @@ namespace Content.Server.StationEvents.Events;
 /// <summary>
 /// Makes antags spawn at a random midround antag or vent critter spawner.
 /// </summary>
-public sealed class MidRoundAntagRule : StationEventSystem<MidRoundAntagRuleComponent>
+public sealed partial class MidRoundAntagRule : StationEventSystem<MidRoundAntagRuleComponent>
 {
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MidRoundAntagRuleComponent, AntagSelectLocationEvent>(OnSelectLocation);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSelectLocation(Entity<MidRoundAntagRuleComponent> ent, ref AntagSelectLocationEvent args)
     {
         if (!TryGetRandomStation(out var station))

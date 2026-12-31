@@ -4,16 +4,11 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._DV.Implants.AddFactions;
 
-public sealed class AddFactionsImplantSystem : EntitySystem
+public sealed partial class AddFactionsImplantSystem : EntitySystem
 {
-    [Dependency] private readonly NpcFactionSystem _npc = default!;
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<AddFactionsImplantComponent, ImplantImplantedEvent>(OnImplantImplantedEvent);
-        SubscribeLocalEvent<AddFactionsImplantComponent, EntGotRemovedFromContainerMessage>(OnRemove);
-    }
+    [Dependency] private NpcFactionSystem _npc = default!;
 
+    [SubscribeLocalEvent]
     private void OnImplantImplantedEvent(Entity<AddFactionsImplantComponent> ent, ref ImplantImplantedEvent args)
     {
         var target = args.Implanted;
@@ -28,6 +23,7 @@ public sealed class AddFactionsImplantSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRemove(Entity<AddFactionsImplantComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         foreach (var faction in ent.Comp.AddedFactions)

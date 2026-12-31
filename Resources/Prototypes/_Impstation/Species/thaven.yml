@@ -3,6 +3,14 @@
   name: species-name-thaven
   roundStart: true
   prototype: MobThaven
+  defaultSoundsBySex:
+  - MaleThaven
+  - FemaleThaven
+  - UnisexThaven
+  voices:
+  - MaleThaven
+  - FemaleThaven
+  - UnisexThaven
   defaultSkinTone: "#ffffff"
   dollPrototype: AppearanceThaven
   skinColoration: Hues

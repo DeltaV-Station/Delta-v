@@ -8,11 +8,11 @@ using Content.Shared._DV.Psionics.Events; // Delta-V - Telekinesis
 
 namespace Content.Server.DeviceLinking.Systems;
 
-public sealed partial class SignalSwitchSystem : EntitySystem // Delta-V - Made partial
+public sealed partial class SignalSwitchSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
+    [Dependency] private DeviceLinkSystem _deviceLink = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private LockSystem _lock = default!;
 
     public override void Initialize()
     {
@@ -20,8 +20,6 @@ public sealed partial class SignalSwitchSystem : EntitySystem // Delta-V - Made 
 
         SubscribeLocalEvent<SignalSwitchComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<SignalSwitchComponent, ActivateInWorldEvent>(OnActivated);
-
-        SubscribeLocalEvent<SignalSwitchComponent, TelekinesisUsedEvent>(OnTelekinesisUsed); // Delta-V - Telekinesis
     }
 
     private void OnInit(EntityUid uid, SignalSwitchComponent comp, ComponentInit args)
@@ -46,7 +44,9 @@ public sealed partial class SignalSwitchSystem : EntitySystem // Delta-V - Made 
             _deviceLink.SendSignal(uid, comp.StatusPort, comp.State);
         }
 
-        _audio.PlayPvs(comp.ClickSound, uid, AudioParams.Default.WithVariation(0.125f).WithVolume(8f));
+        var audioParams = comp.ClickSound?.Params ?? AudioParams.Default;
+        audioParams = audioParams.WithVariation(0.125f).AddVolume(8f);
+        _audio.PlayPvs(comp.ClickSound, uid, audioParams);
 
         args.Handled = true;
     }

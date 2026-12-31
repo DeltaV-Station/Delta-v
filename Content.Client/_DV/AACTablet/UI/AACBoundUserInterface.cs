@@ -7,14 +7,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._DV.AACTablet.UI;
 
-public sealed class AACBoundUserInterface : BoundUserInterface
+public sealed partial class AACBoundUserInterface : BoundUserInterface
 {
     [ViewVariables]
     private AACWindow? _window;
 
     private static readonly ProtoId<TypingIndicatorPrototype> AACTypingIndicator = "aac";
 
-    private TypingIndicatorSystem? _typing;
+    [Dependency] private TypingIndicatorSystem _typing = default!;
 
     public AACBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -41,14 +41,12 @@ public sealed class AACBoundUserInterface : BoundUserInterface
 
     private void OnTyping()
     {
-        _typing ??= EntMan.System<TypingIndicatorSystem>();
-        _typing?.ClientAlternateTyping(AACTypingIndicator);
+        _typing.ClientAlternateTyping(AACTypingIndicator);
     }
 
     private void OnSubmit()
     {
-        _typing ??= EntMan.System<TypingIndicatorSystem>();
-        _typing?.ClientSubmittedChatText();
+        _typing.ClientSubmittedChatText();
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

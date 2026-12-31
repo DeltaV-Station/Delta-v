@@ -10,26 +10,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Abilities;
 
-public sealed class ItemCougherSystem : EntitySystem
+public sealed partial class ItemCougherSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
-    private EntityQuery<ItemCougherComponent> _query;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _query = GetEntityQuery<ItemCougherComponent>();
-
-        SubscribeLocalEvent<ItemCougherComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ItemCougherComponent, CoughItemActionEvent>(OnCoughItemAction);
-    }
+    [Dependency] private EntityQuery<ItemCougherComponent> _query = default!;
 
     public override void Update(float frameTime)
     {
@@ -52,6 +42,7 @@ public sealed class ItemCougherSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<ItemCougherComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.ActionEntity != null)
@@ -60,18 +51,19 @@ public sealed class ItemCougherSystem : EntitySystem
         _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action);
     }
 
+    [SubscribeLocalEvent]
     private void OnCoughItemAction(Entity<ItemCougherComponent> ent, ref CoughItemActionEvent args)
     {
         if (_inventory.TryGetSlotEntity(ent, "mask", out var maskUid) &&
             TryComp<MaskComponent>(maskUid, out var mask) &&
             !mask.IsToggled)
         {
-            _popup.PopupClient(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
+            _popup.PopupEntity(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
             return;
         }
 
         var msg = Loc.GetString(ent.Comp.CoughPopup, ("name", Identity.Entity(ent, EntityManager)));
-        _popup.PopupPredicted(msg, ent, ent);
+        _popup.PopupEntity(msg, ent);
         _audio.PlayPredicted(ent.Comp.Sound, ent, ent);
 
         var path = _audio.ResolveSound(ent.Comp.Sound);

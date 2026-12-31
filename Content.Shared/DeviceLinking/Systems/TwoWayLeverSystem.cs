@@ -6,10 +6,10 @@ using Content.Shared._DV.Psionics.Events; // Delta-V - Telekinesis
 
 namespace Content.Shared.DeviceLinking.Systems
 {
-    public sealed partial class TwoWayLeverSystem : EntitySystem // Delta-V - Made partial
+    public sealed partial class TwoWayLeverSystem : EntitySystem
     {
-        [Dependency] private readonly SharedDeviceLinkSystem _signalSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+        [Dependency] private SharedDeviceLinkSystem _signalSystem = default!;
+        [Dependency] private SharedAppearanceSystem _appearance = default!;
 
         const string _leftToggleImage = "rotate_ccw.svg.192dpi.png";
         const string _rightToggleImage = "rotate_cw.svg.192dpi.png";
@@ -20,8 +20,6 @@ namespace Content.Shared.DeviceLinking.Systems
             SubscribeLocalEvent<TwoWayLeverComponent, ComponentInit>(OnInit);
             SubscribeLocalEvent<TwoWayLeverComponent, ActivateInWorldEvent>(OnActivated);
             SubscribeLocalEvent<TwoWayLeverComponent, GetVerbsEvent<InteractionVerb>>(OnGetInteractionVerbs);
-
-            SubscribeLocalEvent<TwoWayLeverComponent, TelekinesisUsedEvent>(OnTelekinesisUsed); // Delta-V - Telekinesis
         }
 
         private void OnInit(EntityUid uid, TwoWayLeverComponent component, ComponentInit args)

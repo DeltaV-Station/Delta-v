@@ -7,7 +7,6 @@
   startingGear: CBURNGearDeltaV # DeltaV - Different startingGear
   icon: "JobIconCBURN"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   requirements: # DeltaV - Playtime requirements
   - !type:DepartmentTimeRequirement
     department: Security

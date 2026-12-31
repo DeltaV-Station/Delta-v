@@ -14,10 +14,10 @@ namespace Content.Shared._DV.ShadowWalk;
 /// </summary>
 public sealed partial class SharedShadowWalkSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedLightReactiveSystem _lightReactive = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedLightReactiveSystem _lightReactive = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     /// <summary>
     /// How far outside a tagged object's AABB the walker's centre must be before the object is untagged (and so becomes solid again on the next collision).
@@ -30,22 +30,11 @@ public sealed partial class SharedShadowWalkSystem : EntitySystem
     /// </summary>
     private const float MovableUnstickMargin = 1f;
 
-    private EntityQuery<LightLevelHealthComponent> _lightHealthQuery;
-    private EntityQuery<PhysicsComponent> _physicsQuery;
-    private EntityQuery<ProjectileComponent> _projectileQuery;
+    [Dependency] private EntityQuery<LightLevelHealthComponent> _lightHealthQuery = default!;
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    [Dependency] private EntityQuery<ProjectileComponent> _projectileQuery = default!;
 
     private readonly List<EntityUid> _toRemove = [];
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        _lightHealthQuery = GetEntityQuery<LightLevelHealthComponent>();
-        _physicsQuery = GetEntityQuery<PhysicsComponent>();
-        _projectileQuery = GetEntityQuery<ProjectileComponent>();
-
-        SubscribeLocalEvent<ShadowWalkerComponent, PreventCollideEvent>(OnPreventCollide);
-    }
 
     public override void Update(float frameTime)
     {
@@ -81,6 +70,7 @@ public sealed partial class SharedShadowWalkSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPreventCollide(Entity<ShadowWalkerComponent> ent, ref PreventCollideEvent args)
     {
         if (args.Cancelled)

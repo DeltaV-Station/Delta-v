@@ -6,15 +6,17 @@
   - GroupTankHarness
   - ChiefMedicalOfficerHead
   - MedicalMask
+  - MedicalGloves # DeltaV
   - ChiefMedicalOfficerJumpsuit
   - MedicalBackpack
   - ChiefMedicalOfficerOuterClothing
   - ChiefMedicalOfficerNeck
   - ChiefMedicalOfficerShoes
-  - Glasses
+  - MedicalEyewear #DeltaV - Was Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
-#  - ChiefMedicalOfficerJobTrinkets
+  - ChiefMedicalOfficerJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathToolMedical
 
 - type: roleLoadout
@@ -23,16 +25,18 @@
   - GroupTankHarness
   - MedicalDoctorHead
   - MedicalMask
+  - MedicalGloves # DeltaV
   - MedicalDoctorNeck # DeltaV
   - MedicalDoctorJumpsuit
   - MedicalBackpack
   - MedicalDoctorOuterClothing
   - MedicalShoes
   - MedicalDoctorPDA
-  - Glasses
+  - MedicalEyewear #DeltaV - Was Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
-#  - MedicalDoctorJobTrinkets
+  - MedicalDoctorJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathToolMedical
 
 - type: roleLoadout
@@ -41,11 +45,12 @@
   - GroupTankHarness
   - MedicalInternJumpsuit
   - MedicalBackpack
-  - Glasses
+  - MedicalEyewear #DeltaV - Was Glasses
+  - AssistiveItems
   - MedicalInternPDADelta # DeltaV
   - SurvivalMedical
   - Trinkets
-#  - MedicalInternJobTrinkets
+  - MedicalInternJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathToolMedical
 
 - type: roleLoadout
@@ -62,9 +67,10 @@
   - ChemistOuterClothing
   - ChemistShoes # DeltaV - Was MedicalShoes
   - Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
-#  - ChemistJobTrinkets
+  - ChemistJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathToolMedical
 
 - type: roleLoadout
@@ -73,13 +79,15 @@
   - GroupTankHarness
   - ParamedicHead
   - MedicalMask
+  - MedicalGloves # DeltaV
   - MedicalDoctorNeck # DeltaV
   - ParamedicJumpsuit
   - MedicalBackpack
   - ParamedicOuterClothing
   - ParamedicShoes
-  - Glasses
+  - MedicalEyewear #DeltaV - Was Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
-#  - ParamedicJobTrinkets
+  - ParamedicJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathToolMedical

@@ -4,10 +4,10 @@ using Robust.Shared.Player;
 
 namespace Content.Client._DV.Overlays;
 
-public sealed class DarkVisionSystem : EntitySystem
+public sealed partial class DarkVisionSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerMan = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private ISharedPlayerManager _playerMan = default!;
 
     private DarkVisionOverlay _overlay = default!;
 
@@ -15,31 +15,30 @@ public sealed class DarkVisionSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DarkVisionComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<DarkVisionComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<DarkVisionComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
-        SubscribeLocalEvent<DarkVisionComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
-
         _overlay = new();
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<DarkVisionComponent> ent, ref ComponentInit args)
     {
         if (ent.Owner == _playerMan.LocalEntity)
             EnableOverlay(ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<DarkVisionComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Owner == _playerMan.LocalEntity)
             _overlayMan.RemoveOverlay(_overlay);
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerAttached(Entity<DarkVisionComponent> ent, ref LocalPlayerAttachedEvent args)
     {
         EnableOverlay(ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerDetached(Entity<DarkVisionComponent> ent, ref LocalPlayerDetachedEvent args)
     {
         _overlayMan.RemoveOverlay(_overlay);

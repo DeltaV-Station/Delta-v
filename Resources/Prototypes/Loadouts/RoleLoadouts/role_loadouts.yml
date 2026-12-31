@@ -9,9 +9,10 @@
   - CaptainOuterClothing
   - CaptainGloves # DeltaV
   - CaptainShoes # DeltaV
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- CaptainJobTrinkets
+  - CaptainJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -26,9 +27,10 @@
   - HoPGloves # DeltaV
   - HoPShoes # DeltaV
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- HoPJobTrinkets
+  - HoPJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 # Silicons
@@ -58,9 +60,10 @@
   - PassengerPDADelta # DeltaV
   - PassengerShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- PassengerJobTrinkets
+  - PassengerJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -74,6 +77,7 @@
   - BartenderOuterClothing
   - BartenderPDADelta # DeltaV
   - BartenderGlasses # DeltaV - replaces Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - BartenderJobTrinkets
@@ -88,9 +92,10 @@
   - ServiceWorkerJumpsuit # DeltaV, was BartenderJumpsuit
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- ServiceWorkerJobTrinkets
+  - ServiceWorkerJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -105,9 +110,10 @@
   - ChefPDADelta # DeltaV
   - ChefShoes # DeltaV - Adding group for chef shoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- ChefJobTrinkets
+  - ChefJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -118,9 +124,10 @@
   - LibrarianJumpsuit
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- LibrarianJobTrinkets
+  - LibrarianJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -131,9 +138,10 @@
   - LawyerJumpsuit
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- LawyerJobTrinkets
+  - LawyerJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -149,9 +157,10 @@
   - ChaplainOuterClothing
   - ChaplainBible
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- ChaplainJobTrinkets
+  - ChaplainJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -166,6 +175,7 @@
   - CommonBackpack
   - JanitorOuterClothing
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
   - JanitorJobTrinkets
@@ -181,9 +191,10 @@
   - BotanistBackpack
   - BotanistOuterClothing
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- BotanistJobTrinkets
+  - BotanistJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -200,6 +211,7 @@
   - ClownPDADelta # DeltaV
   - ClownShoes
   - Glasses
+  - AssistiveItems
   - SurvivalClown
   - Trinkets
   - ClownJobTrinkets
@@ -218,9 +230,10 @@
   - MimeBelt
   - MimeShoes # DeltaV
   - Glasses
+  - AssistiveItems
   - SurvivalMime
   - Trinkets
-  #- MimeJobTrinkets
+  - MimeJobTrinkets # DeltaV - Keep job plushies as job trinkets
 
 - type: roleLoadout
   id: JobMusician
@@ -230,11 +243,12 @@
   - MusicianJumpsuit
   - CommonBackpack
   - MusicianOuterClothing
+  - Instruments
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- MusicianJobTrinkets
-  - Instruments
+  - MusicianJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 # Cargo
@@ -249,9 +263,10 @@
   - QuartermasterOuterClothing
   - QuartermasterShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- QuartermasterJobTrinkets
+  - QuartermasterJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -266,9 +281,10 @@
   - CargoTechnicianShoes
   - CargoPDADelta # DeltaV - Was CargoTechnicianID
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- CargoTechnicianJobTrinkets
+  - CargoTechnicianJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -282,9 +298,10 @@
   - SalvagePDADelta # DeltaV
   - SalvageSpecialistShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- SalvageSpecialistJobTrinkets
+  - SalvageSpecialistJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 # Engineering
@@ -299,9 +316,10 @@
   - ChiefEngineerOuterClothing
   - ChiefEngineerGloves # DeltaV
   - ChiefEngineerShoes
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
-  #- ChiefEngineerJobTrinkets
+  - ChiefEngineerJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -312,9 +330,10 @@
   - TechnicalAssistantJumpsuit
   - StationEngineerBackpack
   - StationEngineerShoes # DeltaV
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
-  #- TechnicalAssistantJobTrinkets
+  - TechnicalAssistantJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -328,9 +347,10 @@
   - StationEngineerOuterClothing
   - StationEngineerShoes
   - StationEngineerID
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
-  #- StationEngineerJobTrinkets
+  - StationEngineerJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -344,9 +364,10 @@
   - AtmosphericTechnicianOuterClothing
   - AtmosPDADelta # DeltaV
   - AtmosphericTechnicianShoes
+  - AssistiveItems
   - SurvivalExtended
   - Trinkets
-  #- AtmosphericTechnicianJobTrinkets
+  - AtmosphericTechnicianJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 # Science
@@ -362,9 +383,10 @@
   - ScientistGloves
   - ResearchDirectorShoes
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- ResearchDirectorJobTrinkets
+  - ResearchDirectorJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -380,9 +402,10 @@
   - ScientistShoes
   - ScientistPDA
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- ScientistJobTrinkets
+  - ScientistJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -392,9 +415,10 @@
   - ResearchAssistantJumpsuit
   - ScientistBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- ResearchAssistantJobTrinkets
+  - ResearchAssistantJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 # Security
@@ -409,6 +433,7 @@
   - SecurityBelt
   - HeadofSecurityOuterClothingDeltaV # DeltaV - Was HeadofSecurityOuterClothing
   - HeadofSecurityShoes # DeltaV - Was SecurityShoes
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - HeadofSecurityJobTrinkets
@@ -429,6 +454,7 @@
   - WardenOuterClothingDeltaV # DeltaV - Was WardenOuterClothing
   - SecurityGloves # DeltaV - Security can start with gloves
   - SecurityShoes
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - WardenJobTrinkets
@@ -450,6 +476,7 @@
   - SecurityShoes
   - SecurityPDA
   - SecurityBelt
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - SecurityJobTrinkets
@@ -468,6 +495,7 @@
   - SecurityBackpack
   - DetectiveOuterClothingDeltaV # DeltaV - Was DetectiveOuterClothing
   - SecurityShoes
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
   - DetectiveJobTrinkets
@@ -484,9 +512,10 @@
   - SecurityGloves # DeltaV - Security can start with gloves
   - SecurityCadetJumpsuit
   - SecurityBackpack
+  - AssistiveItems
   - SurvivalSecurity
   - Trinkets
-  #- SecurityCadetJobTrinkets
+  - SecurityCadetJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathToolSecurity
 
 # Wildcards
@@ -499,9 +528,10 @@
   - ReporterOuterClothing
   - CommonBackpack
   - Glasses
+  - AssistiveItems
   - Survival
   - Trinkets
-  #- ReporterJobTrinkets
+  - ReporterJobTrinkets # DeltaV - Keep job plushies as job trinkets
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
@@ -519,9 +549,25 @@
   - PsychologistBelt
   # End DeltaV additions
   - Glasses
+  - AssistiveItems
   - SurvivalMedical # DeltaV - Was Survival
   - Trinkets
-  #- PsychologistJobTrinkets
+  - PsychologistJobTrinkets # DeltaV - Keep job plushies as job trinkets
+  - GroupSpeciesBreathTool
+
+- type: roleLoadout
+  id: JobTramDriver
+  groups:
+  - GroupTankHarness
+  - CommonBackpack
+  - TramDriverJumpsuit
+  - TramDriverOuterClothing #Vest and such
+  - TramDriverHat
+  - TramDriverGloves
+  - Glasses
+  - Survival
+  - Trinkets
+  #- TramDriverJobTrinkets
   - GroupSpeciesBreathTool
 
 # These loadouts are used for non-crew spawns, like off-station antags and event mobs

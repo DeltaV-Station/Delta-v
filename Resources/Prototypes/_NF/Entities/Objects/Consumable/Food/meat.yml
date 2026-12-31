@@ -14,12 +14,11 @@
     - Meat
   - type: Sprite
     state: corgi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: SalicylicAcid # Funkychem - no more bicaridine
-          Quantity: 20
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SalicylicAcid # Funkychem - no more bicaridine
+        Quantity: 20
   - type: StaticPrice
     price: 750
 #  - type: StealTarget

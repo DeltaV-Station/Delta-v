@@ -8,16 +8,10 @@ using Content.Shared.Alert.Components;
 namespace Content.Client._Mono.CorticalBorer;
 
 /// <inheritdoc/>
-public sealed class CorticalBorerSystem : SharedCorticalBorerSystem
+public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
 {
-    /// <inheritdoc/>
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<CorticalBorerComponent, GetGenericAlertCounterAmountEvent>(OnGetCounterAmount);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetCounterAmount(Entity<CorticalBorerComponent> ent, ref GetGenericAlertCounterAmountEvent args)
     {
         if (args.Handled)

@@ -101,7 +101,6 @@
   - type: TypingIndicator
     proto: Chitinid
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 5
@@ -115,10 +114,7 @@
 #      Brute:
 #        color: "#808A51"
   - type: Vocal
-    sounds:
-      Male: UnisexChitinid
-      Female: UnisexChitinid
-      Unsexed: UnisexChitinid
+    emoteSounds: UnisexChitinid
   - type: Fixtures
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:
@@ -132,8 +128,6 @@
         layer:
         - MobLayer
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
   - type: TemperatureDamage # Ants hate the cold
     heatDamageThreshold: 320
     coldDamageThreshold: 230
@@ -179,6 +173,13 @@
         Quantity: 3
       - ReagentId: Blood
         Quantity: 10
+
+- type: entity
+  abstract: true
+  id: OrganChitinidMetabolizer
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Animal ]
 
 - type: entity
   parent: OrganChitinid
@@ -276,31 +277,9 @@
       state: eyes
 
 - type: entity
-  parent: [ OrganAnimalStomach, OrganChitinidInternal ]
+  parent: [ OrganAnimalStomach, OrganChitinidInternal, OrganChitinidMetabolizer ]
   id: OrganChitinidStomach
-  components:
-  - type: Item
-    size: Small
-  - type: SolutionContainerManager
-    solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
-  - type: Metabolizer
-    # mm yummy
-    maxReagents: 3
-    metabolizerTypes: [Animal]
 
 - type: entity
   id: OrganChitinidLiver
-  parent: [ OrganAnimalLiver, OrganChitinidInternal ]
-  components:
-  - type: Metabolizer
-    maxReagents: 1
-    metabolizerTypes: [ Animal ]
-  - type: Item
-    size: Small
+  parent: [ OrganAnimalLiver, OrganChitinidInternal, OrganChitinidMetabolizer ]

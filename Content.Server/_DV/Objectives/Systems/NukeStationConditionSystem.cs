@@ -7,17 +7,11 @@ using Content.Shared.Station.Components;
 
 namespace Content.Server._DV.Objectives.Systems;
 
-public sealed class NukeStationConditionSystem : EntitySystem
+public sealed partial class NukeStationConditionSystem : EntitySystem
 {
-    [Dependency] private readonly CodeConditionSystem _codeCondition = default!;
+    [Dependency] private CodeConditionSystem _codeCondition = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NukeExplodedEvent>(OnNukeExploded);
-    }
-
+    [SubscribeLocalEvent]
     private void OnNukeExploded(NukeExplodedEvent ev)
     {
         var nukeOpsQuery = EntityQueryEnumerator<NukeopsRuleComponent>();

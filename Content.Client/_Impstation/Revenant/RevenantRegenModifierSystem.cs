@@ -8,20 +8,13 @@ using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Client.Revenant;
 
-public sealed class RevenantRegenModifierSystem : EntitySystem
+public sealed partial class RevenantRegenModifierSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!; // DV - Not used error
+    [Dependency] private SpriteSystem _sprite = default!; // DV - Not used error
 
     private readonly SpriteSpecifier _witnessIndicator = new SpriteSpecifier.Texture(new ResPath("Interface/Actions/scream.png"));
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevenantRegenModifierComponent, UpdateAlertSpriteEvent>(OnUpdateAlert);
-        SubscribeNetworkEvent<RevenantHauntWitnessEvent>(OnWitnesses);
-    }
-
+    [SubscribeNetworkEvent]
     private void OnWitnesses(RevenantHauntWitnessEvent args)
     {
         foreach (var witness in args.Witnesses)
@@ -41,15 +34,15 @@ public sealed class RevenantRegenModifierSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnUpdateAlert(Entity<RevenantRegenModifierComponent> ent, ref UpdateAlertSpriteEvent args)
     {
         if (args.Alert.ID != ent.Comp.Alert)
             return;
 
-        var sprite = args.SpriteViewEnt.Comp;
         var witnesses = Math.Clamp(ent.Comp.Witnesses.Count, 0, 99);
-        sprite.LayerSetState(RevenantVisualLayers.Digit1, $"{witnesses / 10}");
-        sprite.LayerSetState(RevenantVisualLayers.Digit2, $"{witnesses % 10}");
+        _sprite.LayerSetRsiState(args.SpriteViewEnt.AsNullable(), RevenantVisualLayers.Digit1, $"{witnesses / 10}");
+        _sprite.LayerSetRsiState(args.SpriteViewEnt.AsNullable(), RevenantVisualLayers.Digit2, $"{witnesses % 10}");
     }
 }
 

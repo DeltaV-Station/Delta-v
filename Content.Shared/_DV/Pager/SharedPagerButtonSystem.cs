@@ -4,17 +4,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._DV.Pager;
 
-public abstract class SharedPagerButtonSystem : EntitySystem
+public abstract partial class SharedPagerButtonSystem : EntitySystem
 {
-    [Dependency] private readonly PageSenderSystem _pageSender = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PagerButtonComponent, ActivateInWorldEvent>(OnActivated);
-    }
+    [Dependency] private PageSenderSystem _pageSender = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     protected virtual string Location(Entity<PagerButtonComponent> ent)
     {
@@ -25,6 +18,7 @@ public abstract class SharedPagerButtonSystem : EntitySystem
     {
     }
 
+    [SubscribeLocalEvent]
     private void OnActivated(Entity<PagerButtonComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled || !args.Complex)

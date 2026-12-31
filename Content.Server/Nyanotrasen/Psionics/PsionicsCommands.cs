@@ -16,10 +16,11 @@ public sealed class ListPsionicsCommand : IConsoleCommand
     public async void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         var entMan = IoCManager.Resolve<IEntityManager>();
-        foreach (var (actor, mob, psionic, meta) in entMan.EntityQuery<ActorComponent, MobStateComponent, PsionicComponent, MetaDataComponent>()){
+        var query = entMan.EntityQueryEnumerator<ActorComponent, MobStateComponent, PsionicComponent, MetaDataComponent>();
+        while (query.MoveNext(out var uid, out var actor, out _, out var psionic, out var meta)) {
             // filter out xenos, etc, with innate telepathy
             if (psionic.PsionicPowersActionEntities.Count == 0)
-                return;
+                continue;
 
             var psiPowerName = "";
             foreach (var power in psionic.PsionicPowersActionEntities)
@@ -27,7 +28,7 @@ public sealed class ListPsionicsCommand : IConsoleCommand
                 psiPowerName += power;
             }
 
-            shell.WriteLine(meta.EntityName + " (" + meta.Owner + ") - " + actor.PlayerSession.Name + Loc.GetString(psiPowerName));
+            shell.WriteLine(meta.EntityName + " (" + uid + ") - " + actor.PlayerSession.Name + Loc.GetString(psiPowerName));
         }
     }
 }

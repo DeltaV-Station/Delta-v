@@ -148,13 +148,15 @@
   id: MobVulpkanin
   name: Urist McArfArf
   components:
-  - type: DamageVisuals
-    damageOverlayGroups:
-      Brute:
-        sprite: Mobs/Effects/brute_damage.rsi
-        color: "#ccac1f"
-      Burn:
-        sprite: Mobs/Effects/burn_damage.rsi
+# DeltaV start - no vulp sulfur blood
+#  - type: DamageVisuals
+#    damageOverlayGroups:
+#      Brute:
+#        sprite: Mobs/Effects/brute_damage.rsi
+#        color: "#ccac1f"
+#      Burn:
+#        sprite: Mobs/Effects/burn_damage.rsi
+# DeltaV end - no vulp sulfur blood
   - type: MessyDrinker
     spillChance: 0.33
   - type: Speech
@@ -162,10 +164,7 @@
     speechVerb: Vulpkanin
     allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl', 'Yip' ] # DeltaV - Added Yip Emote
   - type: Vocal
-    sounds:
-      Male: MaleVulpkanin
-      Female: FemaleVulpkanin
-      Unsexed: MaleVulpkanin
+    emoteSounds: MaleVulpkanin
   - type: Damageable
     damageModifierSet: Vulpkanin
   - type: MeleeWeapon
@@ -176,8 +175,6 @@
       types:
         Piercing: 2
         Slash: 3
-  - type: Temperature
-    specificHeat: 44
   - type: TemperatureDamage
     heatDamageThreshold: 320
     coldDamageThreshold: 230
@@ -188,35 +185,31 @@
       types:
         Heat: 2.5 # Per second, scales with temperature & other constants
   - type: Wagging
-    # action: ActionToggleWaggingVulpkanin # DeltaV - We have no wagging action
-  - type: TemperatureProtection
-    heatingCoefficient: 1.2
-    coolingCoefficient: 0.3
-    # DV - No jumps for Vulpy
-#  - type: JumpAbility
-#    action: ActionVulpkaninGravityJump
-#    canCollide: true
-#    jumpDistance: 3
-#    jumpSound:
-#      path: /Audio/Weapons/punchmiss.ogg
-#      params:
-#        pitch: 1.33
-#        volume: -5
-#        variation: 0.05
-  - type: Bloodstream
-    bloodReferenceSolution:
-      reagents:
-      - ReagentId: SulfurBlood
-        Quantity: 300
-#  DeltaV Start - Different Vulpkanine facial structure
-#  - type: CreamPied
-#    sprite:
-#      sprite: Effects/creampie.rsi
-#      state: creampie_vulpkanin
-#  DeltaV End - Different Vulpkanine facial structure
+    # action: ActionToggleWaggingVulpkanin # DeltaV - We have no vulp wagging action, use default
+  - type: JumpAbility
+    action: ActionVulpkaninGravityJump
+    canCollide: true
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
+# DeltaV start - no vulp sulfur blood
+#  - type: Bloodstream
+#    bloodReferenceSolution:
+#      reagents:
+#      - ReagentId: SulfurBlood
+#        Quantity: 600
+# DeltaV end - no vulp sulfur blood
+  - type: CreamPied
+    sprite:
+      sprite: _DV/Effects/creampie.rsi # DeltaV - change to our sprites
+      state: creampie_vulpkanin
 
 - type: entity
-  parent: OrganBase
+  parent: OrganBaseOrganic
   id: OrganVulpkanin
   abstract: true
   suffix: vulpkanin
@@ -234,7 +227,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Vulpkanin/organs.rsi
+    sprite: Mobs/Species/Human/organs.rsi # DeltaV - Vulpkanin->Human (no sulfur blood)
 
 - type: entity
   id: OrganVulpkaninVisual
@@ -273,12 +266,14 @@
     dependentHidingLayers:
       enum.HumanoidVisualLayers.Snout:
       - enum.HumanoidVisualLayers.SnoutCover
-    markingsDisplacement:
-      Hair:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Vulpkanin/displacement.rsi
-            state: hair
+# DeltaV start - no hair displacement
+#    markingsDisplacement:
+#      Hair:
+#        sizeMaps:
+#          32:
+#            sprite: Mobs/Species/Vulpkanin/displacement.rsi
+#            state: hair
+# DeltaV end - no hair displacement
 
 - type: entity
   parent: [ OrganBaseArmLeft, OrganVulpkaninExternal ]

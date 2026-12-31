@@ -5,10 +5,10 @@
   suffix: empty
   description: A plastic jerry can with a spill-proof nozzle.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 200
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 200
   - type: Sprite
     sprite: _NF/Objects/Specific/Chemistry/jerrycan.rsi
     layers:
@@ -95,10 +95,10 @@
 #  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Label
-    currentLabel: reagent-name-welding-fuel
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 200
+    localizedLabel: reagent-name-welding-fuel
+  - type: Solution
+    id: tank
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 200

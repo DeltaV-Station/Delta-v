@@ -10,11 +10,11 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared.Clothing.EntitySystems;
 
-public abstract class ClothingSystem : EntitySystem
+public abstract partial class ClothingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedItemSystem _itemSys = default!;
-    [Dependency] private readonly InventorySystem _invSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedItemSystem _itemSys = default!;
+    [Dependency] private InventorySystem _invSystem = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
 
     public override void Initialize()
     {
@@ -179,16 +179,18 @@ public abstract class ClothingSystem : EntitySystem
     /// <summary>
     ///     Copy all clothing specific visuals from another item.
     /// </summary>
-    public void CopyVisuals(EntityUid uid, ClothingComponent otherClothing, ClothingComponent? clothing = null)
+    public void CopyVisuals(EntityUid uid, ClothingComponent otherClothing, ClothingComponent? clothing = null, bool notifyVisualsChanged = true)
     {
         if (!Resolve(uid, ref clothing))
             return;
 
         clothing.ClothingVisuals = otherClothing.ClothingVisuals;
+        clothing.RenderBelow = otherClothing.RenderBelow; // DeltaV
         clothing.EquippedPrefix = otherClothing.EquippedPrefix;
         clothing.RsiPath = otherClothing.RsiPath;
 
-        _itemSys.VisualsChanged(uid);
+        if (notifyVisualsChanged)
+            _itemSys.VisualsChanged(uid);
         Dirty(uid, clothing);
     }
 

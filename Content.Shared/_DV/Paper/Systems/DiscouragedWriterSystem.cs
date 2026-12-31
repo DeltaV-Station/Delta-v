@@ -9,18 +9,11 @@ namespace Content.Shared._DV.Paper.Systems;
 /// <summary>
 /// This discourages entities from writing by delaying their attempts with discouraging popups.
 /// </summary>
-public sealed class DiscouragedWriterSystem : EntitySystem
+public sealed partial class DiscouragedWriterSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DiscouragedWriterComponent, PaperWriteAttemptEvent>(OnPaperWriteAttempt);
-        SubscribeLocalEvent<DiscouragedWriterComponent, AACTabletOpenAttemptEvent>(OnAACTabletOpenAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPaperWriteAttempt(Entity<DiscouragedWriterComponent> writer, ref PaperWriteAttemptEvent args)
     {
         if (args.IsSavingText) // Saving text after opening the UI calls the same event.
@@ -31,6 +24,7 @@ public sealed class DiscouragedWriterSystem : EntitySystem
             args.FailReason = failReason;
     }
 
+    [SubscribeLocalEvent]
     private void OnAACTabletOpenAttempt(Entity<DiscouragedWriterComponent> writer, ref AACTabletOpenAttemptEvent args)
     {
         args.Cancelled = true;

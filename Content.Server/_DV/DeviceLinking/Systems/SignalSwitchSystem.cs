@@ -6,6 +6,7 @@ namespace Content.Server.DeviceLinking.Systems;
 
 public sealed partial class SignalSwitchSystem
 {
+    [SubscribeLocalEvent]
     private void OnTelekinesisUsed(Entity<SignalSwitchComponent> ent, ref TelekinesisUsedEvent args)
     {
         if (args.Handled)

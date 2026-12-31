@@ -4,12 +4,12 @@ using Robust.Client.ResourceManagement;
 
 namespace Content.Client._DV.Screens;
 
-public sealed class DVTextVisualsSystem : EntitySystem
+public sealed partial class DVTextVisualsSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IResourceCache _resource = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animationPlayer = default!;
+    [Dependency] private IOverlayManager _overlay = default!;
+    [Dependency] private IResourceCache _resource = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private AnimationPlayerSystem _animationPlayer = default!;
 
     private DVTextRenderingOverlay _textRendering = default!;
 
@@ -22,11 +22,6 @@ public sealed class DVTextVisualsSystem : EntitySystem
         _textRendering = new(_sprite, _animationPlayer);
         _overlay.AddOverlay(_textRendering);
         _font = new VectorFont(_resource.GetResource<FontResource>("/Fonts/_DV/TinyUnicode.ttf"), 12);
-
-        SubscribeLocalEvent<DVTextVisualsComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<DVTextVisualsComponent, ComponentShutdown>(OnComponentShutdown);
-
-        SubscribeLocalEvent<DVTextVisualsComponent, AnimationCompletedEvent>(OnAnimationComplete);
     }
 
     public override void Shutdown()
@@ -34,11 +29,13 @@ public sealed class DVTextVisualsSystem : EntitySystem
         _overlay.RemoveOverlay(_textRendering);
     }
 
+    [SubscribeLocalEvent]
     private void OnComponentInit(Entity<DVTextVisualsComponent> ent, ref ComponentInit args)
     {
         ent.Comp.Token = _textRendering.QueueRender(ent, _font);
     }
 
+    [SubscribeLocalEvent]
     private void OnComponentShutdown(Entity<DVTextVisualsComponent> ent, ref ComponentShutdown args)
     {
         foreach (var row in ent.Comp.Rows)
@@ -48,6 +45,7 @@ public sealed class DVTextVisualsSystem : EntitySystem
         ent.Comp.Token?.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnAnimationComplete(Entity<DVTextVisualsComponent> ent, ref AnimationCompletedEvent args)
     {
         if (args.Key != DVTextRenderingOverlay.MarqueeKey || !args.Finished || ent.Comp.Animation is not { } animation)

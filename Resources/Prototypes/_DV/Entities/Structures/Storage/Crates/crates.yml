@@ -1,8 +1,26 @@
+# Thresholds push-inherit (#44644), so the plasteel crates are split into threshold-free bases and an opt-in destructible,
+# otherwise the wooden crate's 15 and the plasteel crate's 75 would break the stronger ones early.
 - type: entity
-  parent: CrateLivestock
-  id: CrateLivestockSteel
+  parent: BaseCrate # Not CrateLivestock, its parts are copied below
+  id: BaseCrateLivestockSteel
+  abstract: true
   name: plasteel livestock crate
   components:
+  - type: EntityStorage
+    airtight: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 135
+        mask:
+        - CrateMask #this is so they can go under plastic flaps
+        layer:
+        - LargeMobLayer
   - type: Weldable
   - type: ResistLocker
   - type: Icon
@@ -25,6 +43,23 @@
     damageModifierSet: Metallic
   - type: Injurable
     damageContainer: StructuralInorganic
+  - type: Construction
+    graph: CrateLivestockSecure
+    node: cratelivestocksteel
+    containers:
+    - entity_storage
+  - type: Reflect
+    reflects:
+    - Energy
+    reflectProb: 0.2
+    spread: 90
+  - type: StaticPrice
+    price: 250
+
+- type: entity
+  abstract: true
+  id: CrateLivestockSteelDestructible
+  components:
   - type: Destructible
     thresholds:
     - trigger:
@@ -41,22 +76,15 @@
             max: 4
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: Construction
-    graph: CrateLivestockSecure
-    node: cratelivestocksteel
-    containers:
-    - entity_storage
-  - type: Reflect
-    reflects:
-    - Energy
-    reflectProb: 0.2
-    spread: 90
-  - type: StaticPrice
-    price: 250
 
 - type: entity
-  parent: CrateLivestockSteel
-  id: CrateLivestockSecure
+  parent: [ BaseCrateLivestockSteel, CrateLivestockSteelDestructible ]
+  id: CrateLivestockSteel
+
+- type: entity
+  parent: BaseCrateLivestockSteel
+  id: BaseCrateLivestockSecure
+  abstract: true
   name: secure plasteel livestock crate
   components:
   - type: Lock
@@ -90,7 +118,11 @@
     price: 500
 
 - type: entity
-  parent: CrateLivestockSecure
+  parent: [ BaseCrateLivestockSecure, CrateLivestockSteelDestructible ]
+  id: CrateLivestockSecure
+
+- type: entity
+  parent: BaseCrateLivestockSecure
   id: CrateLivestockSecureReinforced
   name: reinforced secure plasteel livestock crate
   components:

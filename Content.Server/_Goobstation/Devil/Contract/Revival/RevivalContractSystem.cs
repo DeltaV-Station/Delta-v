@@ -19,21 +19,14 @@ using Robust.Server.Player;
 namespace Content.Server._Goobstation.Devil.Contract.Revival;
 public sealed partial class PendingRevivalContractSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
-    [Dependency] private readonly DevilContractSystem _contract = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
+    [Dependency] private RejuvenateSystem _rejuvenate = default!;
+    [Dependency] private DevilContractSystem _contract = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RevivalContractComponent, AfterInteractEvent>(AfterInteract);
-        SubscribeLocalEvent<PendingRevivalContractComponent, RevivalContractMessage>(OnMessage);
-    }
-
+    [SubscribeLocalEvent]
     private void AfterInteract(Entity<RevivalContractComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Target is not { } target
@@ -93,6 +86,7 @@ public sealed partial class PendingRevivalContractSystem : EntitySystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnMessage(Entity<PendingRevivalContractComponent> ent, ref RevivalContractMessage args)
     {
         if (args.Accepted && ent.Comp.Contractee is { } contractee)

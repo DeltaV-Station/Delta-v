@@ -1,7 +1,7 @@
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.Actions;
 using Content.Server.Atmos.Components;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
@@ -17,34 +17,23 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicRiftSystem : EntitySystem
+public sealed partial class CosmicRiftSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+
+    [Dependency] private EntityQuery<CosmicCultComponent> _cultistsQuery = default!;
+    [Dependency] private EntityQuery<BibleUserComponent> _chaplainsQuery = default!;
+    [Dependency] private EntityQuery<CosmicColossusComponent> _colossiQuery = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _mobs = [];
 
-    private EntityQuery<CosmicCultComponent> _cultistsQuery;
-    private EntityQuery<BibleUserComponent> _chaplainsQuery;
-    private EntityQuery<CosmicColossusComponent> _colossiQuery;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<CosmicMalignRiftComponent, InteractHandEvent>(OnInteract);
-        SubscribeLocalEvent<CosmicCultComponent, EventAbsorbRiftDoAfter>(OnAbsorbDoAfter);
-        SubscribeLocalEvent<CosmicMalignRiftComponent, ComponentInit>(OnRiftStarted);
-
-        _cultistsQuery = GetEntityQuery<CosmicCultComponent>();
-        _chaplainsQuery = GetEntityQuery<BibleUserComponent>();
-        _colossiQuery = GetEntityQuery<CosmicColossusComponent>();
-    }
-
+    [SubscribeLocalEvent]
     private void OnRiftStarted(Entity<CosmicMalignRiftComponent> ent, ref ComponentInit args)
     {
         ent.Comp.NextPulseTime = _timing.CurTime + _random.Next(ent.Comp.MinPulseTime, ent.Comp.MaxPulseTime);
@@ -81,6 +70,7 @@ public sealed class CosmicRiftSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInteract(Entity<CosmicMalignRiftComponent> uid, ref InteractHandEvent args)
     {
         if (args.Handled || uid.Comp.Occupied)
@@ -89,9 +79,9 @@ public sealed class CosmicRiftSystem : EntitySystem
             return;
         }
 
-        if (!TryComp<CosmicCultComponent>(args.User, out var cultist))
+        if (!_cultistsQuery.TryComp(args.User, out var cultist))
         {
-            _popup.PopupEntity(Loc.GetString(HasComp<BibleUserComponent>(args.User) ? "cosmiccult-rift-chaplainoops" : "cosmiccult-rift-invaliduser"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString(_chaplainsQuery.HasComp(args.User) ? "cosmiccult-rift-chaplainoops" : "cosmiccult-rift-invaliduser"), args.User, args.User);
             return;
         }
 
@@ -117,6 +107,7 @@ public sealed class CosmicRiftSystem : EntitySystem
         _doAfter.TryStartDoAfter(doargs);
     }
 
+    [SubscribeLocalEvent]
     private void OnAbsorbDoAfter(Entity<CosmicCultComponent> uid, ref EventAbsorbRiftDoAfter args)
     {
         var comp = uid.Comp;

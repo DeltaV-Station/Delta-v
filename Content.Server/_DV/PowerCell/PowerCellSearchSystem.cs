@@ -4,17 +4,11 @@ using Content.Shared.PowerCell.Components;
 
 namespace Content.Server._DV.PowerCell;
 
-public sealed class PowerCellSearchSystem : EntitySystem
+public sealed partial class PowerCellSearchSystem : EntitySystem
 {
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PowerCellSlotComponent, SearchForBatteryEvent>(OnSearchForBattery);
-    }
-
+    [SubscribeLocalEvent]
     private void OnSearchForBattery(Entity<PowerCellSlotComponent> ent, ref SearchForBatteryEvent args)
     {
         if (_powerCell.TryGetBatteryFromSlot(ent.AsNullable(), out var battery))

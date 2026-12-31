@@ -1,5 +1,5 @@
 using Content.Server._DV.CosmicCult.Components;
-using Content.Server.Bible.Components;
+using Content.Shared.Bible.Components;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
@@ -11,19 +11,13 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicPurifiableSystem : EntitySystem
+public sealed partial class CosmicPurifiableSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<CosmicPurifiableComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<CosmicPurifiableComponent, EventPurgeRiftDoAfter>(OnPurgeDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<CosmicPurifiableComponent> uid, ref InteractUsingEvent args)
     {
         if (args.Handled || !HasComp<BibleComponent>(args.Used))
@@ -43,6 +37,7 @@ public sealed class CosmicPurifiableSystem : EntitySystem
         _doAfter.TryStartDoAfter(doargs);
     }
 
+    [SubscribeLocalEvent]
     private void OnPurgeDoAfter(Entity<CosmicPurifiableComponent> uid, ref EventPurgeRiftDoAfter args)
     {
         if (args.Args.Target == null || args.Cancelled || args.Handled)

@@ -34,52 +34,35 @@ using Content.Shared.Buckle;
 
 namespace Content.Shared._DV.Carrying;
 
-public sealed class CarryingSystem : EntitySystem
+public sealed partial class CarryingSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly CarryingSlowdownSystem _slowdown = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPseudoItemSystem _pseudoItem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StandingStateSystem _standingState = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private CarryingSlowdownSystem _slowdown = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPseudoItemSystem _pseudoItem = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StandingStateSystem _standingState = default!;
+    [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
-    private EntityQuery<PhysicsComponent> _physicsQuery;
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        _physicsQuery = GetEntityQuery<PhysicsComponent>();
-
-        SubscribeLocalEvent<CarriableComponent, GetVerbsEvent<AlternativeVerb>>(AddCarryVerb);
-        SubscribeLocalEvent<CarryingComponent, GetVerbsEvent<InnateVerb>>(AddInsertCarriedVerb);
-        SubscribeLocalEvent<CarryingComponent, VirtualItemDeletedEvent>(OnVirtualItemDeleted);
-        SubscribeLocalEvent<CarryingComponent, BeforeThrowEvent>(OnThrow);
-        SubscribeLocalEvent<CarryingComponent, EntParentChangedMessage>(OnParentChanged);
-        SubscribeLocalEvent<CarryingComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<CarryingComponent, DownedEvent>(OnDowned);
-        SubscribeLocalEvent<CarryingComponent, BeforePolymorphedEvent>(OnBeforePolymorphed);
-        SubscribeLocalEvent<BeingCarriedComponent, InteractionAttemptEvent>(OnInteractionAttempt);
-        SubscribeLocalEvent<BeingCarriedComponent, UpdateCanMoveEvent>(OnMoveAttempt);
-        SubscribeLocalEvent<BeingCarriedComponent, StandAttemptEvent>(OnStandAttempt);
-        SubscribeLocalEvent<BeingCarriedComponent, GettingInteractedWithAttemptEvent>(OnInteractedWith);
-        SubscribeLocalEvent<BeingCarriedComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<BeingCarriedComponent, StartClimbEvent>(OnDrop);
-        SubscribeLocalEvent<BeingCarriedComponent, BuckledEvent>(OnBuckle);
         SubscribeLocalEvent<BeingCarriedComponent, UnbuckledEvent>(OnDrop);
         SubscribeLocalEvent<BeingCarriedComponent, StrappedEvent>(OnDrop);
         SubscribeLocalEvent<BeingCarriedComponent, UnstrappedEvent>(OnDrop);
         SubscribeLocalEvent<BeingCarriedComponent, EscapeInventoryEvent>(OnDrop);
-        SubscribeLocalEvent<BeingCarriedComponent, ComponentRemove>(OnRemoved);
-        SubscribeLocalEvent<CarriableComponent, CarryDoAfterEvent>(OnDoAfter);
     }
 
+    [SubscribeLocalEvent]
     private void AddCarryVerb(Entity<CarriableComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         var user = args.User;
@@ -98,6 +81,7 @@ public sealed class CarryingSystem : EntitySystem
         });
     }
 
+    [SubscribeLocalEvent]
     private void AddInsertCarriedVerb(Entity<CarryingComponent> ent, ref GetVerbsEvent<InnateVerb> args)
     {
         // If the person is carrying someone, and the carried person is a pseudo-item, and the target entity is a storage,
@@ -128,6 +112,7 @@ public sealed class CarryingSystem : EntitySystem
     /// <summary>
     /// Since the carried entity is stored as 2 virtual items, when deleted we want to drop them.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnVirtualItemDeleted(Entity<CarryingComponent> ent, ref VirtualItemDeletedEvent args)
     {
         if (HasComp<CarriableComponent>(args.BlockingEntity))
@@ -138,6 +123,7 @@ public sealed class CarryingSystem : EntitySystem
     /// Basically using virtual item passthrough to throw the carried person. A new age!
     /// Maybe other things besides throwing should use virt items like this...
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnThrow(Entity<CarryingComponent> ent, ref BeforeThrowEvent args)
     {
         if (!TryComp<VirtualItemComponent>(args.ItemUid, out var virtItem) || !HasComp<CarriableComponent>(virtItem.BlockingEntity))
@@ -149,6 +135,7 @@ public sealed class CarryingSystem : EntitySystem
         args.ThrowSpeed = 5f * MassContest(ent, carried);
     }
 
+    [SubscribeLocalEvent]
     private void OnParentChanged(Entity<CarryingComponent> ent, ref EntParentChangedMessage args)
     {
         var xform = Transform(ent);
@@ -162,16 +149,19 @@ public sealed class CarryingSystem : EntitySystem
         DropCarried(ent, ent.Comp.Carried);
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(Entity<CarryingComponent> ent, ref MobStateChangedEvent args)
     {
         DropCarried(ent, ent.Comp.Carried);
     }
 
+    [SubscribeLocalEvent]
     private void OnDowned(Entity<CarryingComponent> ent, ref DownedEvent args)
     {
         DropCarried(ent, ent.Comp.Carried);
     }
 
+    [SubscribeLocalEvent]
     private void OnBeforePolymorphed(Entity<CarryingComponent> ent, ref BeforePolymorphedEvent args)
     {
         if (HasComp<MindContainerComponent>(ent.Comp.Carried))
@@ -181,6 +171,7 @@ public sealed class CarryingSystem : EntitySystem
     /// <summary>
     /// Only let the person being carried interact with their carrier and things on their person.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnInteractionAttempt(Entity<BeingCarriedComponent> ent, ref InteractionAttemptEvent args)
     {
         // Floofstation - no - this prevents the person from escaping and more.
@@ -194,16 +185,19 @@ public sealed class CarryingSystem : EntitySystem
         //     args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnMoveAttempt(Entity<BeingCarriedComponent> ent, ref UpdateCanMoveEvent args)
     {
         args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnStandAttempt(Entity<BeingCarriedComponent> ent, ref StandAttemptEvent args)
     {
         args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractedWith(Entity<BeingCarriedComponent> ent, ref GettingInteractedWithAttemptEvent args)
     {
         // Floofstation - why?
@@ -211,6 +205,7 @@ public sealed class CarryingSystem : EntitySystem
         //     args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPullAttempt(Entity<BeingCarriedComponent> ent, ref PullAttemptEvent args)
     {
         args.Cancelled = true;
@@ -221,6 +216,7 @@ public sealed class CarryingSystem : EntitySystem
         DropCarried(ent.Comp.Carrier, ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnBuckle(Entity<BeingCarriedComponent> ent, ref BuckledEvent args)
     {
         // Buckling to a bed already handles the reparenting to the entity that the carried
@@ -228,6 +224,7 @@ public sealed class CarryingSystem : EntitySystem
         DropCarried(ent.Comp.Carrier, ent, attachToGrid: false);
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoved(Entity<BeingCarriedComponent> ent, ref ComponentRemove args)
     {
         /*
@@ -241,6 +238,7 @@ public sealed class CarryingSystem : EntitySystem
         CleanupCarrier(ent.Comp.Carrier, ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<CarriableComponent> ent, ref CarryDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled)
@@ -260,7 +258,7 @@ public sealed class CarryingSystem : EntitySystem
 
         if (length.TotalSeconds >= 9f)
         {
-            _popup.PopupClient(Loc.GetString("carry-too-heavy"), carried, carrier, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString("carry-too-heavy"), carried, carrier, PopupType.SmallCaution);
             return;
         }
 

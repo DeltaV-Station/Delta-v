@@ -114,11 +114,11 @@
           tags:
           - Bottle
           - PillCanister
-  - type: SolutionContainerManager
-    solutions:
-      buffer:
-        maxVol: 400
-        canReact: false     # added becuse there where instances that the chemicals can mix on transfer
+  - type: Solution
+    id: buffer
+    solution:
+      maxVol: 400
+      canReact: false     # added becuse there where instances that the chemicals can mix on transfer
   - type: DumpableSolution
     solution: buffer
   - type: GuideHelp

@@ -8,11 +8,11 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Nyanotrasen.Psionics.Dreams
 {
-    public sealed class DreamsSystem : EntitySystem
+    public sealed partial class DreamsSystem : EntitySystem
     {
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private IChatManager _chatManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
         private float _accumulator = 0f;
         private float _updateRate = 15f;
 
@@ -33,9 +33,10 @@ namespace Content.Server.Nyanotrasen.Psionics.Dreams
             _accumulator -= _updateRate;
             _updateRate = _random.NextFloat(10f, 30f);
 
-            foreach (var sleeper in EntityQuery<SleepingComponent>())
+            var query = EntityQueryEnumerator<SleepingComponent>();
+            while (query.MoveNext(out var sleeper, out _))
             {
-                if (!TryComp<ActorComponent>(sleeper.Owner, out var actor))
+                if (!TryComp<ActorComponent>(sleeper, out var actor))
                     continue;
 
                 var setName = _random.Pick(DreamSetPrototypes);
@@ -49,7 +50,7 @@ namespace Content.Server.Nyanotrasen.Psionics.Dreams
                     ("telepathicChannelName", Loc.GetString("chat-manager-telepathic-channel-name")), ("message", msg));
 
                 _chatManager.ChatMessageToOne(Shared.Chat.ChatChannel.Telepathic,
-                msg, messageWrap, sleeper.Owner, false, actor.PlayerSession.Channel, Color.PaleVioletRed);
+                msg, messageWrap, sleeper, false, actor.PlayerSession.Channel, Color.PaleVioletRed);
             }
         }
     }

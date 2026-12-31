@@ -7,23 +7,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Forensics;
 
-public sealed class DVSeenInsertedItemSystem : EntitySystem
+public sealed partial class DVSeenInsertedItemSystem : EntitySystem
 {
-    [Dependency] private readonly NameModifierSystem _nameModifier = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
+    [Dependency] private NameModifierSystem _nameModifier = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedItemSystem _item = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, RefreshNameModifiersEvent>(OnRefreshModifiers);
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, EntInsertedIntoContainerMessage>(OnItemInserted);
-        SubscribeLocalEvent<DVSeenInsertedItemComponent, EntRemovedFromContainerMessage>(OnItemRemoved);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<DVSeenInsertedItemComponent> ent, ref ExaminedEvent args)
     {
         var slot = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ItemSlot);
@@ -37,6 +28,7 @@ public sealed class DVSeenInsertedItemSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnRefreshModifiers(Entity<DVSeenInsertedItemComponent> ent, ref RefreshNameModifiersEvent args)
     {
         var slot = _container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ItemSlot);
@@ -62,6 +54,7 @@ public sealed class DVSeenInsertedItemSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnItemInserted(Entity<DVSeenInsertedItemComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot || _timing.ApplyingState)
@@ -70,6 +63,7 @@ public sealed class DVSeenInsertedItemSystem : EntitySystem
         Refresh(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnItemRemoved(Entity<DVSeenInsertedItemComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.ItemSlot || _timing.ApplyingState)

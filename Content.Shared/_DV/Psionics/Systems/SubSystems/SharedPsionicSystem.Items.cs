@@ -15,24 +15,19 @@ namespace Content.Shared._DV.Psionics.Systems;
 
 public abstract partial class SharedPsionicSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
-    [Dependency] private readonly SharedMindSwapPowerSystem _mindSwapPowerSystem = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] private SharedMindSwapPowerSystem _mindSwapPowerSystem = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     private void InitializeItems()
     {
-        SubscribeLocalEvent<PsionicallyInsulativeComponent, GotEquippedEvent>(OnInsulativeGearEquipped);
-        SubscribeLocalEvent<PsionicallyInsulativeComponent, GotUnequippedEvent>(OnInsulativeGearUnequipped);
-
 
         SubscribeLocalEvent<PsionicallyInsulativeComponent, InventoryRelayedEvent<PsionicPowerUseAttemptEvent>>(OnPowerUseAttempt);
         SubscribeLocalEvent<PsionicallyInsulativeComponent, InventoryRelayedEvent<TargetedByPsionicPowerEvent>>(OnTargetedByPsionicPower);
-
-        SubscribeLocalEvent<AntiPsionicWeaponComponent, MeleeHitEvent>(OnAntiPsionicMeleeHit);
-        SubscribeLocalEvent<AntiPsionicWeaponComponent, StaminaMeleeHitEvent>(OnAntiPsionicStamHit);
     }
 
+    [SubscribeLocalEvent]
     private void OnInsulativeGearEquipped(Entity<PsionicallyInsulativeComponent> gear, ref GotEquippedEvent args)
     {
         if (_timing.ApplyingState)
@@ -50,6 +45,7 @@ public abstract partial class SharedPsionicSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnInsulativeGearUnequipped(Entity<PsionicallyInsulativeComponent> gear, ref GotUnequippedEvent args)
     {
         if (_timing.ApplyingState)
@@ -82,11 +78,12 @@ public abstract partial class SharedPsionicSystem
     #endregion
 
     #region AntiPsionicWeaponry
+    [SubscribeLocalEvent]
     private void OnAntiPsionicMeleeHit(Entity<AntiPsionicWeaponComponent> weapon, ref MeleeHitEvent args)
     {
         foreach (var target in args.HitEntities)
         {
-            if (HasComp<PsionicComponent>(target))
+            if (PsionicQuery.HasComp(target))
             {
                 Audio.PlayPredicted(weapon.Comp.HitSound, target, args.User);
                 args.ModifiersList.Add(weapon.Comp.Modifiers);
@@ -102,8 +99,8 @@ public abstract partial class SharedPsionicSystem
             }
 
             if (!weapon.Comp.Punish
-                || !HasComp<PotentialPsionicComponent>(target)
-                || HasComp<PsionicComponent>(target)
+                || !PotentialQuery.HasComp(target)
+                || PsionicQuery.HasComp(target)
                 || !Random.Prob(weapon.Comp.PunishChance))
                 continue;
 
@@ -113,9 +110,10 @@ public abstract partial class SharedPsionicSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnAntiPsionicStamHit(Entity<AntiPsionicWeaponComponent> weapon, ref StaminaMeleeHitEvent args)
     {
-        if (args.HitList.Any(targetStamina => HasComp<PsionicComponent>(targetStamina.Entity)))
+        if (args.HitList.Any(targetStamina => PsionicQuery.HasComp(targetStamina.Entity)))
         {
             args.Multiplier *= weapon.Comp.StaminaDamageMultiplier;
         }
