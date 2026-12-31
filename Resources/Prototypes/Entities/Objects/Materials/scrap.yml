@@ -36,6 +36,7 @@
   description: Worthless junk. You could probably get some materials out of it though.
   suffix: Scrap
   components:
+  - type: Anchorable # DeltaV - Large scrap items are now valid fulton targets
   - type: InteractionOutline
   - type: Damageable
     damageModifierSet: FlimsyMetallic
