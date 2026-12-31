@@ -10,12 +10,10 @@
   - type: CartridgeAmmo
     proto: PelletShotgunSoulbreaker
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
-    solutions:
-      ammo:
-        reagents:
-        - ReagentId: SoulbreakerToxin
-          Quantity: 15
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 15
   - type: SolutionTransfer
     maxTransferAmount: 15
   - type: SpentAmmoVisuals

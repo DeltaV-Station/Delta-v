@@ -381,10 +381,10 @@
         restitution: 0.3
         friction: 0.2
   # DeltaV additions begin - add dipping chemicals
-  - type: SolutionContainerManager
-    solutions:
-      melee:
-        maxVol: 2
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 2
   - type: MeleeChemicalInjector
     solution: melee
   - type: RefillableSolution
