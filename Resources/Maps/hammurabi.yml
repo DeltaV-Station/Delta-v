@@ -4,7 +4,7 @@ meta:
   engineVersion: 284.0.12
   forkId: ""
   forkVersion: ""
-  time: 12/31/2026 22:19:57
+  time: 12/31/2026 22:53:12
   entityCount: 49433
 maps:
 - 34785
@@ -25435,7 +25435,7 @@ entities:
       pos: -54.5,-4.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -307434.72
+      secondsUntilStateChange: -309410.5
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -281970,13 +281970,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 20.5,-23.5
-- proto: Turnstile
-  entities:
-  - uid: 12787
-    components:
-    - type: Transform
-      parent: 1
-      pos: -12.5,-16.5
 - proto: TurnstileGenpopLeave
   entities:
   - uid: 2888
@@ -281984,6 +281977,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -16.5,-24.5
+  - uid: 12787
+    components:
+    - type: Transform
+      parent: 1
+      pos: -12.5,-16.5
 - proto: TwoWayLever
   entities:
   - uid: 19555
