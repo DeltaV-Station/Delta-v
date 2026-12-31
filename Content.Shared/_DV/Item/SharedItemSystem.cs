@@ -11,6 +11,7 @@ public abstract partial class SharedItemSystem
     [Dependency] private readonly ThrowingSystem _throwing = default!;
     [Dependency] private readonly StatusEffectsSystem _status = default!;
 
+    [SubscribeLocalEvent]
     private void OnTelekinesisUsed(Entity<ItemComponent> ent, ref TelekinesisUsedEvent args)
     {
         if (args.Handled || !TryComp<HandsComponent>(args.User, out var hands) || !_handsSystem.CanPickupAnyHand(args.User, ent.Owner, handsComp: hands, item: ent.Comp))

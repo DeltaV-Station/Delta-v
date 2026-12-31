@@ -5,6 +5,7 @@ namespace Content.Shared.DeviceLinking.Systems;
 
 public sealed partial class TwoWayLeverSystem
 {
+    [SubscribeLocalEvent]
     private void OnTelekinesisUsed(Entity<TwoWayLeverComponent> ent, ref TelekinesisUsedEvent args) // Delta-V
     {
 

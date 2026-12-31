@@ -236,9 +236,12 @@
   description: Pull an item towards you with an invisible force.
   components:
   - type: Action
-    icon: { sprite: _DV/Effects/arcs.rsi, state: skiaswipe }
     useDelay: 30
     checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Effects/arcs.rsi
+    layers:
+    - state: skiaswipe
   - type: TargetAction
     range: 0
     checkCanAccess: false

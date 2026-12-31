@@ -27,8 +27,6 @@ public abstract partial class SharedItemSystem : EntitySystem
         SubscribeLocalEvent<ItemComponent, ExaminedEvent>(OnExamine);
 
         SubscribeLocalEvent<ItemToggleSizeComponent, ItemToggledEvent>(OnItemToggle);
-
-        SubscribeLocalEvent<ItemComponent, TelekinesisUsedEvent>(OnTelekinesisUsed); // Delta-V - Telekinesis
     }
 
     private void OnItemAutoState(EntityUid uid, ItemComponent component, ref AfterAutoHandleStateEvent args)

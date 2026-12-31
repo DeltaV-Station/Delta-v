@@ -8,6 +8,7 @@ namespace Content.Shared.Throwing;
 
 public sealed partial class CatchableSystem
 {
+    [SubscribeLocalEvent]
     private void OnGotHit(Entity<CatcherStatusEffectComponent> ent, ref StatusEffectRelayedEvent<ThrowHitByEvent> args)
     {
         if (!ent.Comp.Catchable.Contains(args.Args.Thrown))
