@@ -28,3 +28,68 @@
           Quantity: 100
         - ReagentId: Saline
           Quantity: 100
+
+- type: entity
+  parent: Jug
+  id: JugBleach
+  suffix: Bleach
+  components:
+  - type: Label
+    localizedLabel: reagent-name-salbutamol-saline #here
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bleach
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugSpaceCleaner
+  suffix: Space Cleaner
+  components:
+  - type: Label
+    localizedLabel: reagent-name-salbutamol-saline #here
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SpaceCleaner
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugSoapReagent
+  suffix: Soap
+  components:
+  - type: Label
+    localizedLabel: reagent-name-salbutamol-saline #here
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SoapReagent
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugRobustHarvest
+  suffix: Robust Harvest
+  components:
+  - type: Label
+    localizedLabel: reagent-name-salbutamol-saline #here
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: RobustHarvest
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugAmmonia
+  suffix: Ammonia
+  components:
+  - type: Label
+    localizedLabel: reagent-name-salbutamol-saline #here
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ammonia
+        Quantity: 240

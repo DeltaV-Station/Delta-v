@@ -1,0 +1,235 @@
+- type: entity
+  parent: MarkerBase
+  id: RandomMaintStructureSpawner
+  name: random maintenance structure
+  components:
+  - type: Sprite
+    layers:
+      - state: red
+      - state: fueltank
+        sprite: Structures/Storage/tanks.rsi
+  - type: EntityTableSpawner
+    table: !type:AllSelector
+      prob: 0.95
+      children:
+      - !type:GroupSelector
+        children:
+        # Obstruction
+        - !type:GroupSelector
+          children:
+          - id: Barricade
+          - id: Girder
+          - id: ReinforcedGirder
+          - id: InflatableWall
+          - id: InflatableDoor
+        # Chairs
+        - !type:GroupSelector
+          children:
+          - id: Chair
+          - id: ChairGreyscale
+          - id: Stool
+          - id: ChairOfficeLight
+          - id: ChairOfficeDark
+          - id: ChairWood
+          - id: ChairFolding
+          - id: ChairFoldingSpawnFolded
+          - id: SteelBench
+        # Crates
+        - !type:GroupSelector
+          children:
+          - id: CrateEmptySpawner
+          - id: CrateFilledSpawner
+          - id: LootSpawnerRandomCrateEngineering
+            weight: 0.3
+          - id: CrateFilledSpawner
+          #freezer
+        # Lockers
+        - !type:GroupSelector
+          children:
+          - id: ClosetMaintenanceFilledRandom
+            weight: 1.5
+          #Engineering
+          - !type:GroupSelector
+            children:
+            - id: ClosetToolFilled
+            - id: LockerElectricalSuppliesFilled
+            - id: LockerWeldingSuppliesFilled
+            - id: ClosetRadiationSuitFilled
+          #Emergency
+          - !type:GroupSelector
+            children:
+            - id: ClosetEmergencyFilledRandom
+            - id: ClosetEmergencyN2FilledRandom
+            - id: ClosetFireFilled
+          #Misc
+          - !type:GroupSelector
+            children:
+            - id: WardrobeGreyFilled
+            - id: WardrobeMixedFilled
+            - id: WardrobeYellowFilled
+            - id: WardrobeWhiteFilled
+            - id: WardrobeBlueFilled
+            - id: WardrobePinkFilled
+            - id: WardrobeBlackFilled
+            - id: WardrobeGreenFilled
+            #freezer
+          #Rare
+          - !type:GroupSelector
+            weight: 0.25
+            children:
+            - id: ClosetL3Filled
+            - id: PortableGeneratorPacman
+            - id: ThrusterUnanchored
+              weight: 0.25
+            - id: LockerOldAISat
+              weight: 0.05
+        # Useful
+        - !type:GroupSelector
+          children:
+          - id: HydroponicsTrayEmpty
+            weight: 3
+          - id: hydroponicsTray
+          - id: OperatingTable
+          - id: CheapRollerBed
+          - id: SalvageCanisterSpawner
+          - id: PortableGeneratorJrPacman
+          - id: SMESBasicEmpty
+          - id: WaterVaporCanister
+          - id: StorageCanister
+        # Tables/Racks
+        - !type:AllSelector
+          children:
+          - id: PowerCellRecharger
+          - !type:GroupSelector
+            children:
+            - id: Table
+            - id: TableReinforced
+            - id: TableCounterMetal
+        - !type:AllSelector
+          children:
+          - !type:GroupSelector
+            children:
+            - id: Table
+            - id: TableReinforced
+            - id: TableGlass
+            - id: TableCard
+            - id: TableWood
+            - id: TableCarpet
+            - id: FancyTableSpawner
+            - id: Rack
+              weight: 4
+          #Items on top
+          - !type:GroupSelector
+            prob: 0.9
+            children:
+            - id: RandomDrinkBottle
+            - id: RandomSnacks
+            - id: RandomDrinkSoda
+            - id: RandomSpawner100
+            - id: ToySpawner90
+            - id: RandomBoard
+            - id: RandomSoap
+            - id: RandomSmokables
+            - id: LootSpawnerMaterials
+            - id: LootSpawnerMaterialsSupplementary
+            - id: LootSpawnerMaterialsHighValueConstruction
+            - id: LootSpawnerMaterialsHighValue
+            - id: LootSpawnerMaterialsSurplus
+            - id: LootSpawnerCableCoil
+            - id: MaintenanceFluffSpawner
+            - id: RandomInstruments
+            - id: LootSpawnerIndustrialFluff
+            - id: LootSpawnerIndustrial
+            - id: FolderSpawner
+            - id: ComplexXenoArtifactItem
+              weight: 0.1
+            - id: TowelSpawner
+            - id: SalvageSeedSpawnerLow
+            - id: RandomItem
+            - id: MicroManipulatorStockPart
+            - id: RandomBoards
+            - id: CondimentSpawner
+            - id: SpaceCash
+              amount: !type:RangeNumberSelector
+                range: 1, 9
+            - id: SpaceCash10
+              amount: !type:RangeNumberSelector
+                range: 1, 3
+        # Misc
+        - !type:GroupSelector
+          children:
+          - id: Mannequin
+          - id: RandomMaintsBrokenMachineSpawner
+          - id: Mattress
+          - id: AltarSpawner
+          - id: Bonfire
+            weight: 0.25
+      #Cobwebs
+      - !type:GroupSelector
+        prob: 0.12
+        children:
+        - id: SpiderWeb
+        - id: Cobweb1
+        - id: Cobweb2
+      #Puddles
+      - id: PuddleRandomAll
+        prob: 0.05
+
+- type: entity
+  parent: MarkerBase
+  id: RandomMaintsBrokenMachineSpawner
+  name: random broken machine
+  components:
+  - type: Sprite
+    layers:
+      - state: red
+      - state: fueltank
+        sprite: Structures/Storage/tanks.rsi #here
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: ComputerBroken
+      - id: WoodenSupportWallBroken
+      - id: ComputerBroken
+      - id: ComputerBroken
+      - id: ComputerBroken
+      #
+      - id: StorageCanisterBroken
+      - id: AirCanisterBroken
+      - id: OxygenCanisterBroken
+      - id: NitrogenCanisterBroken
+      - id: CarbonDioxideCanisterBroken
+      - id: PlasmaCanisterBroken
+      - id: TritiumCanisterBroken
+      - id: WaterVaporCanisterBroken
+      - id: AmmoniaCanisterBroken
+      - id: NitrousOxideCanisterBroken
+      - id: FrezonCanisterBroken
+
+- type: entity
+  parent: MarkerBase
+  id: RandomGasTankSpawner
+  name: random gas tank
+  components:
+  - type: Sprite
+    layers:
+      - state: red
+      - state: fueltank
+        sprite: Structures/Storage/tanks.rsi #here
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: OxygenTankFilled
+      - id: EmergencyOxygenTankFilled
+      - id: EmergencyNitrogenTankFilled
+      - id: ExtendedEmergencyOxygenTankFilled
+      - id: ExtendedEmergencyNitrogenTankFilled
+      - id: DoubleEmergencyOxygenTankFilled
+      - id: DoubleEmergencyNitrogenTankFilled
+      - id: EmergencyFunnyOxygenTankFilled
+      - id: AirTankFilled
+      - id: NitrogenTankFilled
+      - id: OxygenTankFilled
+      - id: OxygenTankFilled
+      - id: OxygenTankFilled
+      - id: OxygenTankFilled
