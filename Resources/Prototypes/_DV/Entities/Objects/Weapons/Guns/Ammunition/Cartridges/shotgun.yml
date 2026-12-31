@@ -1,5 +1,6 @@
+# MARK: Syndicate
 - type: entity
-  parent: [ ShellShotgun ]
+  parent: [ ShellShotgun, BaseSyndicateContraband ]
   id: ShellShotgunCaseless
   name: caseless shell (.50 pellet)
   description: An advanced caseless cartridge used by most modern shotguns. Leaves no trace behind while firing standard kinetic ammunition.
@@ -12,3 +13,34 @@
     layers:
     - state: base
       map: [ "enum.AmmoVisualLayers.Base" ]
+
+# MARK: Security
+- type: entity
+  parent: [ SolutionAmmo, SolutionToolVeryTiny, BaseShellShotgun, BaseSecurityContraband ]
+  id: ShellSoulbreaker
+  name: shell (.50 soulbreaker)
+  description: The special cartridge able to be used by most modern shotguns. Soulbreaker ammunition contains a single ballistic syringe loaded with a soulbreaker toxin that tears apart the target's psionic connection.
+  components:
+  - type: Tag
+    tags:
+    - ShellShotgun
+    - ShellShotgunLight
+  - type: Sprite
+    layers:
+      - state: practice
+        map: [ "enum.AmmoVisualLayers.Base" ]
+  - type: CartridgeAmmo
+    proto: PelletShotgunSoulbreaker
+  - type: ChemicalAmmo
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SoulbreakerToxin
+        Quantity: 15
+  - type: SolutionTransfer
+    maxTransferAmount: 15
+  - type: SpentAmmoVisuals
+    state: "practice"
+  - type: GuideHelp
+    guides:
+    - Psionics

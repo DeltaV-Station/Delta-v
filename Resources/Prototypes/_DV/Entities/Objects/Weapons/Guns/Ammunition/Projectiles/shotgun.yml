@@ -1,0 +1,13 @@
+- type: entity
+  parent: [SolutionAmmo, SolutionToolVeryTiny, BaseBulletPractice, BaseSecurityContraband]
+  id: PelletShotgunSoulbreaker
+  categories: [ HideSpawnMenu ]
+  name: pellet (.50 soulbreaker)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 1
+  - type: SolutionInjectOnProjectileHit
+    transferAmount: 15
+    solution: ammo

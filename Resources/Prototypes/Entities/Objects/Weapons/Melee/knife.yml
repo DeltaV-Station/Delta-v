@@ -331,7 +331,7 @@
 
 - type: entity
   name: throwing knife
-  parent: [BaseKnife, BaseSyndicateContraband]
+  parent: [BaseKnife, SolutionDart, BaseSyndicateContraband] # DeltaV - add dipping chemicals
   id: ThrowingKnife
   description: This blood-red knife is very aerodynamic and easy to throw, but good luck trying to fight someone hand-to-hand.
   components:
@@ -381,10 +381,6 @@
         restitution: 0.3
         friction: 0.2
   # DeltaV additions begin - add dipping chemicals
-  - type: Solution
-    id: melee
-    solution:
-      maxVol: 2
   - type: MeleeChemicalInjector
     solution: melee
   - type: RefillableSolution
