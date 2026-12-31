@@ -8,11 +8,11 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 
-public sealed class TelekinesisPowerSystem : BasePsionicPowerSystem<TelekinesisPowerComponent, TelekinesisPowerActionEvent>
+public sealed partial class TelekinesisPowerSystem : BasePsionicPowerSystem<TelekinesisPowerComponent, TelekinesisPowerActionEvent>
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
 
     // We love magic numbers!!!!!
     // This is provided to make the pull strength noticeable.

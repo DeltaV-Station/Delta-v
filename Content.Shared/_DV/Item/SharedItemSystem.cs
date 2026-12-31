@@ -8,8 +8,8 @@ namespace Content.Shared.Item;
 
 public abstract partial class SharedItemSystem
 {
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
 
     [SubscribeLocalEvent]
     private void OnTelekinesisUsed(Entity<ItemComponent> ent, ref TelekinesisUsedEvent args)
