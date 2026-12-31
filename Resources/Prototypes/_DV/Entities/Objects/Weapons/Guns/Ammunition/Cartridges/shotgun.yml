@@ -16,7 +16,7 @@
 
 # MARK: Security
 - type: entity
-  parent: [ SolutionAmmo, SolutionToolVeryTiny, BaseShellShotgun, BaseSecurityContraband ]
+  parent: [ SolutionAmmo, SolutionToolTiny, BaseShellShotgun, BaseSecurityContraband ]
   id: ShellSoulbreaker
   name: shell (.50 soulbreaker)
   description: The special cartridge able to be used by most modern shotguns. Soulbreaker ammunition contains a single ballistic syringe loaded with a soulbreaker toxin that tears apart the target's psionic connection.
