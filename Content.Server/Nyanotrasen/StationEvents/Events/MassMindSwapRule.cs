@@ -27,7 +27,7 @@ internal sealed partial class MassMindSwapRule : StationEventSystem<MassMindSwap
     [Dependency] private SharedPsionicSystem _psionic = default!;
 
     private TimeSpan _warningSoundLength;
-    private ResolvedSoundSpecifier _resolvedWarningSound = String.Empty;
+    private ResolvedSoundSpecifier _resolvedWarningSound = new ResolvedPathSpecifier(string.Empty);
     protected override void Started(EntityUid uid, MassMindSwapRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);

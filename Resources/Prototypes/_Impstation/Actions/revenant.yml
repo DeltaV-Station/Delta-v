@@ -6,10 +6,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: Mobs/Ghosts/revenant.rsi
-      state: icon
     useDelay: 20
+  - type: Sprite
+    sprite: Mobs/Ghosts/revenant.rsi
+    layers:
+    - state: icon
   - type: InstantAction
     event: !type:RevenantHauntActionEvent
 
@@ -21,8 +22,10 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon: Interface/Actions/blood-writing.png
     useDelay: 1
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/blood-writing.png
   - type: InstantAction
     event: !type:RevenantBloodWritingEvent
 
@@ -34,8 +37,10 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon: Interface/Actions/animate.png
     useDelay: 1
+  - type: Sprite
+    layers:
+    - texture: Interface/Actions/animate.png
   - type: TargetAction
   - type: EntityTargetAction
     whitelist:

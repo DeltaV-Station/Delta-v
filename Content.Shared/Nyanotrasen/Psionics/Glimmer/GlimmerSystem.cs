@@ -29,11 +29,11 @@ namespace Content.Shared.Psionics.Glimmer
         public override void Initialize()
         {
             base.Initialize();
-            SubscribeLocalEvent<RoundRestartCleanupEvent>(Reset);
             _enabled = _cfg.GetCVar(DCCVars.GlimmerEnabled);
             _cfg.OnValueChanged(DCCVars.GlimmerEnabled, value => _enabled = value, true);
         }
 
+        [SubscribeLocalEvent]
         private void Reset(RoundRestartCleanupEvent args)
         {
             Glimmer = 0;
@@ -57,6 +57,25 @@ namespace Content.Shared.Psionics.Glimmer
                 >= 500 and <= 899 => GlimmerTier.Dangerous,
                 _ => GlimmerTier.Critical,
             };
+        }
+
+        /// <summary>
+        /// Gets the current research points multiplier due to glimmer level
+        /// </summary>
+        public float GetGlimmerResearchMultiplier()
+        {
+            var normalizedGlimmer = Math.Clamp(_glimmer / 1000f, 0, 1);
+            // Prevents extreme glimmer multipliers
+            return (float)(.5f + Math.Clamp(Math.Pow(normalizedGlimmer, 0.5f) + 1.5f * Math.Pow(normalizedGlimmer, 10f), 0f, 2.5f));
+        }
+
+        /// <summary>
+        /// Updates glimmer on the client after being changed on the server
+        /// </summary>
+        [SubscribeNetworkEvent]
+        private void OnGlimmerChanged(GlimmerChangedEvent args)
+        {
+            _glimmer = args.Glimmer;
         }
     }
 

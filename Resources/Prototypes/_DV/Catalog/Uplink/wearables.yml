@@ -105,3 +105,14 @@
     Telecrystal: 4
   categories:
   - UplinkWearables
+
+# Moved from the upstream uplink catalog in the #44806 split
+- type: listing
+  id: UplinkHolster
+  name: uplink-holster-name
+  description: uplink-holster-desc
+  productEntity: ClothingBeltSyndieHolster
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkWearables

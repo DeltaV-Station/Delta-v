@@ -5,7 +5,7 @@
   description: It's a switch for toggling power to things.
   components:
   - type: WallMount
-    arc: 360
+    arc: 175 # DeltaV - was 360, visible through walls
   - type: StationAiWhitelist
   - type: Sprite
     drawdepth: SmallObjects
@@ -52,7 +52,7 @@
   description: It's a button for activating something.
   components:
   - type: WallMount
-    arc: 360
+    arc: 175 # DeltaV - was 360, visible through walls
   - type: StationAiWhitelist
   - type: Sprite
     drawdepth: SmallObjects
@@ -98,7 +98,7 @@
   description: It's a switch for toggling lights that are connected to the same apc.
   components:
   - type: WallMount
-    arc: 360
+    arc: 175 # DeltaV - was 360, visible through walls
   - type: Sprite
     drawdepth: SmallObjects
     sprite: Structures/Wallmounts/switch.rsi
@@ -438,7 +438,7 @@
   components:
   - type: Clickable
   - type: WallMount
-    arc: 360
+    arc: 175 # DeltaV - was 360, visible through walls
   - type: Physics
     canCollide: false
   - type: Sprite

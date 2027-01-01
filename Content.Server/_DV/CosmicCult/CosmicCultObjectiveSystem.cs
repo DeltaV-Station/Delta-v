@@ -21,15 +21,13 @@ public sealed partial class CosmicCultObjectiveSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CosmicEffigyConditionComponent, RequirementCheckEvent>(OnEffigyRequirementCheck);
-        SubscribeLocalEvent<CosmicEffigyConditionComponent, ObjectiveAfterAssignEvent>(OnEffigyAfterAssign);
-
         SubscribeLocalEvent<CosmicEntropyConditionComponent, ObjectiveGetProgressEvent>(OnGetEntropyProgress);
         SubscribeLocalEvent<CosmicConversionConditionComponent, ObjectiveGetProgressEvent>(OnGetConversionProgress);
         SubscribeLocalEvent<CosmicTierConditionComponent, ObjectiveGetProgressEvent>(OnGetTierProgress);
         SubscribeLocalEvent<CosmicVictoryConditionComponent, ObjectiveGetProgressEvent>(OnGetVictoryProgress);
     }
 
+    [SubscribeLocalEvent]
     private void OnEffigyRequirementCheck(EntityUid uid, CosmicEffigyConditionComponent comp, ref RequirementCheckEvent args)
     {
         if (args.Cancelled || !_roles.MindHasRole<CosmicColossusRoleComponent>(args.MindId))
@@ -44,15 +42,18 @@ public sealed partial class CosmicCultObjectiveSystem : EntitySystem
         var warps = new List<EntityUid>();
         var query = EntityQueryEnumerator<WarpPointComponent>();
         var effigyBlacklist = comp.Blacklist;
+        var effigyWhitelist = comp.Whitelist;
 
-        // TODO: Add a blacklist comp to this like ninja now has from upstream #40726
+        // Same target selection as ninja bombing (upstream #40758)
         while (query.MoveNext(out var warpUid, out var warp))
         {
-            if (_whitelist.IsWhitelistFail(effigyBlacklist, warpUid)
-                && !string.IsNullOrWhiteSpace(warp?.Location))
-            {
-                warps.Add(warpUid);
-            }
+            if (string.IsNullOrWhiteSpace(warp.Location))
+                continue;
+
+            if (!_whitelist.CheckBoth(warpUid, effigyBlacklist, effigyWhitelist))
+                continue;
+
+            warps.Add(warpUid);
         }
 
         if (warps.Count <= 0)
@@ -62,19 +63,21 @@ public sealed partial class CosmicCultObjectiveSystem : EntitySystem
 
         var newWarp = _random.Pick(warps);
         var warpComp = Comp<WarpPointComponent>(newWarp);
+        var location = warpComp.Location is { } locId ? Loc.GetString(locId) : null;
 
         comp.EffigyTarget = newWarp;
 
         if (setDescription)
         {
             _metaData.SetEntityDescription(uid,
-                warpComp.Location != null
-                    ? Loc.GetString("objective-condition-effigy", ("location", warpComp.Location))
+                location != null
+                    ? Loc.GetString("objective-condition-effigy", ("location", location))
                     : Loc.GetString("objective-condition-effigy-no-target"));
         }
-        return warpComp.Location;
+        return location;
     }
 
+    [SubscribeLocalEvent]
     private void OnEffigyAfterAssign(EntityUid uid, CosmicEffigyConditionComponent comp, ref ObjectiveAfterAssignEvent args)
     {
         string description;
@@ -85,7 +88,7 @@ public sealed partial class CosmicCultObjectiveSystem : EntitySystem
         }
         else
         {
-            description = Loc.GetString("objective-condition-effigy", ("location", warp.Location));
+            description = Loc.GetString("objective-condition-effigy", ("location", Loc.GetString(warp.Location)));
         }
         _metaData.SetEntityDescription(uid, description, args.Meta);
     }

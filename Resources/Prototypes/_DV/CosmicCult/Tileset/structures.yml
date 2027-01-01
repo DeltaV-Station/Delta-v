@@ -18,6 +18,9 @@
     requireSpace: false
     thrust: 4000
     machinePartThrust: Manipulator
+    basePowerLoad: 0
+  - type: ApcPowerReceiver # thrusters expect a receiver to set their load on, this one never needs power
+    needsPower: false
   - type: ShuttleConsole
   - type: ActivatableUI
     key: enum.ShuttleConsoleUiKey.Key
@@ -37,7 +40,7 @@
     radius: 1.5
     energy: 1.6
     enabled: true # Test fail if false
-    mask: /Textures/Effects/LightMasks/cone.png
+    lightMask: ConeSingle
     autoRot: true
     offset: "0, 0.4"
     castShadows: false
@@ -161,9 +164,12 @@
   - type: Rotatable
     rotateWhileAnchored: true
   - type: Thruster
+    basePowerLoad: 0
     damage:
       types:
         Cold: 40
+  - type: ApcPowerReceiver # thrusters expect a receiver to set their load on, this one never needs power
+    needsPower: false
   - type: InteractionOutline
   - type: Appearance
   - type: Sprite

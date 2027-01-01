@@ -1,6 +1,6 @@
 - type: entity
   name: Wisp
-  parent: [ BaseSimpleMob, FlyingMobBase ]
+  parent: [BaseSimpleMob, FlyingMobBase, BaseMobDestructible]
   id: MobCosmicWisp
   components:
   - type: AntagImmune

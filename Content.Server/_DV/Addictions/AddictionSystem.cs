@@ -10,7 +10,6 @@ namespace Content.Server._DV.Addictions;
 public sealed partial class AddictionSystem : SharedAddictionSystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -27,13 +26,6 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
     [Dependency] private EntityQuery<AddictedComponent> _addicted = default!;
 
     private readonly ProtoId<LocalizedDatasetPrototype> _datasetId = "AddictionEffects";
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AddictedComponent, ComponentStartup>(OnInit);
-    }
 
     protected override void UpdateAddictionSuppression(Entity<AddictedComponent> ent, float duration)
     {
@@ -73,6 +65,7 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
     }
 
     // Make sure we don't get a popup on the first update
+    [SubscribeLocalEvent]
     private void OnInit(Entity<AddictedComponent> ent, ref ComponentStartup args)
     {
         var curTime = _timing.CurTime;
@@ -86,7 +79,7 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
 
     private string GetRandomPopup()
     {
-        return Loc.GetString(_random.Pick(_prototypeManager.Index(_datasetId).Values));
+        return Loc.GetString(_random.Pick(ProtoMan.Index(_datasetId).Values));
     }
 
     private void DoAddictionEffect(EntityUid uid)

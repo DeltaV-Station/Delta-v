@@ -26,7 +26,6 @@ namespace Content.Server._DV.Ghost.Roles;
 public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
 {
     [Dependency] private MindSystem _mind = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -48,9 +47,6 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
 
         Subs.CVar(_cfg, DCCVars.VentCritterGhostRoleSpawnCooldown, value => _spawnCooldown = value < TimeSpan.Zero ? TimeSpan.Zero : value, true);
-
-        SubscribeNetworkEvent<DVSpawnableGhostRoleRequestEvent>(OnSpawnRequest);
-        SubscribeNetworkEvent<DVSpawnableGhostRoleCooldownRequestEvent>(OnCooldownRequest);
     }
 
     public override void Shutdown()
@@ -68,6 +64,7 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
         }
     }
 
+    [SubscribeNetworkEvent]
     private void OnSpawnRequest(DVSpawnableGhostRoleRequestEvent msg, EntitySessionEventArgs args)
     {
         var session = args.SenderSession;
@@ -86,8 +83,8 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
             return;
         }
 
-        if (!_prototype.TryIndex(msg.Prototype, out var role)
-            || !_prototype.TryIndex<EntityPrototype>(role.Entity, out _))
+        if (!ProtoMan.TryIndex(msg.Prototype, out var role)
+            || !ProtoMan.TryIndex<EntityPrototype>(role.Entity, out _))
         {
             _adminLog.Add(LogType.Action, LogImpact.Medium, $"{session:player} tried to spawn as invalid {nameof(DVSpawnableGhostRoleRequestEvent)} prototype {msg.Prototype}.");
             return;
@@ -120,6 +117,7 @@ public sealed partial class DVSpawnableGhostRoleSystem : EntitySystem
         _adminLog.Add(LogType.Action, LogImpact.Low, $"{session:player} spawned as a vent critter {msg.Prototype}");
     }
 
+    [SubscribeNetworkEvent]
     private void OnCooldownRequest(DVSpawnableGhostRoleCooldownRequestEvent msg, EntitySessionEventArgs args)
     {
         SendCooldownUpdate(args.SenderSession);

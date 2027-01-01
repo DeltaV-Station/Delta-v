@@ -2,7 +2,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Actions;
 using Content.Server.Chat.Managers;
-using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Dataset;
 using Content.Shared.Emag.Systems;
@@ -23,7 +22,6 @@ namespace Content.Server._Impstation.Thaven;
 
 public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private IConfigurationManager _config = default!;
@@ -47,10 +45,6 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 
         NewSharedMoods();
 
-        SubscribeLocalEvent<ThavenMoodsComponent, ComponentStartup>(OnThavenMoodInit);
-        SubscribeLocalEvent<ThavenMoodsComponent, ComponentShutdown>(OnThavenMoodShutdown);
-        SubscribeLocalEvent<ThavenMoodsComponent, ToggleMoodsScreenEvent>(OnToggleMoodsScreen);
-        SubscribeLocalEvent<ThavenMoodsComponent, BoundUIOpenedEvent>(OnBoundUIOpened);
         SubscribeLocalEvent<RoundRestartCleanupEvent>((_) => NewSharedMoods());
     }
 
@@ -92,11 +86,13 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnBoundUIOpened(EntityUid uid, ThavenMoodsComponent component, BoundUIOpenedEvent args)
     {
         UpdateBUIState(uid, component);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggleMoodsScreen(EntityUid uid, ThavenMoodsComponent component, ToggleMoodsScreenEvent args)
     {
         if (args.Handled || !TryComp<ActorComponent>(uid, out var actor))
@@ -106,9 +102,9 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         _bui.TryToggleUi(uid, ThavenMoodsUiKey.Key, actor.PlayerSession);
     }
 
-    private bool TryPick(string datasetProto, [NotNullWhen(true)] out ThavenMoodPrototype? proto, IEnumerable<ThavenMood>? currentMoods = null, HashSet<string>? conflicts = null)
+    private bool TryPick(string datasetProto, [NotNullWhen(true)] out ThavenMoodPrototype? proto, IEnumerable<ThavenMood>? currentMoods = null, HashSet<ProtoId<ThavenMoodPrototype>>? conflicts = null)
     {
-        var dataset = _proto.Index<DatasetPrototype>(datasetProto);
+        var dataset = ProtoMan.Index<DatasetPrototype>(datasetProto);
         var choices = dataset.Values.ToList();
 
         if (currentMoods == null)
@@ -124,7 +120,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
             if (conflicts.Contains(moodId))
                 continue; // Skip proto if an existing mood conflicts with it
 
-            var moodProto = _proto.Index<ThavenMoodPrototype>(moodId);
+            var moodProto = ProtoMan.Index<ThavenMoodPrototype>(moodId);
             if (moodProto.Conflicts.Overlaps(currentMoodProtos))
                 continue; // Skip proto if it conflicts with an existing mood
 
@@ -189,7 +185,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
 
         foreach (var (name, datasetID) in proto.MoodVarDatasets)
         {
-            var dataset = _proto.Index<DatasetPrototype>(datasetID);
+            var dataset = ProtoMan.Index<DatasetPrototype>(datasetID);
 
             if (proto.AllowDuplicateMoodVars)
             {
@@ -214,7 +210,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
             if (!foundChoice)
             {
                 Log.Warning($"Ran out of choices for moodvar \"{name}\" in \"{proto.ID}\"! Picking a duplicate...");
-                mood.MoodVars.Add(name, _random.Pick(_proto.Index<DatasetPrototype>(dataset)));
+                mood.MoodVars.Add(name, _random.Pick(ProtoMan.Index<DatasetPrototype>(dataset)));
             }
         }
 
@@ -256,7 +252,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         if (!Resolve(uid, ref comp))
             return false;
 
-        var datasetProto = _proto.Index<WeightedRandomPrototype>(RandomThavenMoodDataset).Pick();
+        var datasetProto = ProtoMan.Index<WeightedRandomPrototype>(RandomThavenMoodDataset).Pick();
 
         return TryAddRandomMood(uid, datasetProto, comp);
     }
@@ -273,9 +269,9 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         UpdateBUIState(uid, comp);
     }
 
-    public HashSet<string> GetConflicts(IEnumerable<ThavenMood> moods)
+    public HashSet<ProtoId<ThavenMoodPrototype>> GetConflicts(IEnumerable<ThavenMood> moods)
     {
-        var conflicts = new HashSet<string>();
+        var conflicts = new HashSet<ProtoId<ThavenMoodPrototype>>();
 
         foreach (var mood in moods)
         {
@@ -286,7 +282,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         return conflicts;
     }
 
-    public HashSet<string> GetConflicts(EntityUid uid, ThavenMoodsComponent? moods = null)
+    public HashSet<ProtoId<ThavenMoodPrototype>> GetConflicts(EntityUid uid, ThavenMoodsComponent? moods = null)
     {
         // TODO: Should probably cache this when moods get updated
 
@@ -298,9 +294,9 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         return conflicts;
     }
 
-    public HashSet<string> GetMoodProtoSet(IEnumerable<ThavenMood> moods)
+    public HashSet<ProtoId<ThavenMoodPrototype>> GetMoodProtoSet(IEnumerable<ThavenMood> moods)
     {
-        var moodProtos = new HashSet<string>();
+        var moodProtos = new HashSet<ProtoId<ThavenMoodPrototype>>();
         foreach (var mood in moods)
             if (!string.IsNullOrEmpty(mood.ProtoId))
                 moodProtos.Add(mood.ProtoId);
@@ -325,6 +321,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnThavenMoodInit(EntityUid uid, ThavenMoodsComponent comp, ComponentStartup args)
     {
         if (comp.LifeStage != ComponentLifeStage.Starting)
@@ -341,6 +338,7 @@ public sealed partial class ThavenMoodsSystem : SharedThavenMoodSystem
         comp.Action = _actions.AddAction(uid, ActionViewMoods);
     }
 
+    [SubscribeLocalEvent]
     private void OnThavenMoodShutdown(EntityUid uid, ThavenMoodsComponent comp, ComponentShutdown args)
     {
         _actions.RemoveAction(uid, comp.Action);

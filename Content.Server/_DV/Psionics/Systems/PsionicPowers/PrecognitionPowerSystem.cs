@@ -21,7 +21,6 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -34,9 +33,6 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     {
         base.Initialize();
 
-        SubscribeLocalEvent<PrecognitionPowerComponent, PrecognitionDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-
         CachePrecognitionResults();
     }
 
@@ -45,6 +41,7 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     /// </summary>
     /// <param name="psionic">The source of the psionic usage.</param>
     /// <param name="args">The doAfter event.</param>
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<PrecognitionPowerComponent> psionic, ref PrecognitionDoAfterEvent args)
     {
         if (args.Handled)
@@ -171,6 +168,7 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     }
 
 
+    [SubscribeLocalEvent]
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (!args.WasModified<EntityPrototype>())
@@ -182,10 +180,10 @@ public sealed partial class PrecognitionPowerSystem : SharedPrecognitionPowerSys
     private void CachePrecognitionResults()
     {
         Results.Clear();
-        foreach (var prototype in _prototype.EnumeratePrototypes<EntityPrototype>())
+        foreach (var prototype in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
             if (prototype.Abstract
-                || !prototype.TryGetComponent<PrecognitionResultComponent>(out var precognitionResult, _factory))
+                || !prototype.TryComp<PrecognitionResultComponent>(out var precognitionResult, _factory))
                 continue;
 
             Results.Add(prototype.ID, precognitionResult);

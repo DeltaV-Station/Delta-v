@@ -28,10 +28,10 @@ namespace Content.IntegrationTests.Tests.Oracle
             // Per RobustIntegrationTest.cs, wait until state is settled to access it.
             await server.WaitIdleAsync();
 
-            var mapManager = server.ResolveDependency<IMapManager>();
             var prototypeManager = server.ResolveDependency<IPrototypeManager>();
             var entityManager = server.ResolveDependency<IEntityManager>();
             var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
+            var mapSystem = entitySystemManager.GetEntitySystem<SharedMapSystem>();
 
             var oracleSystem = entitySystemManager.GetEntitySystem<OracleSystem>();
             var oracleComponent = new OracleComponent();
@@ -63,7 +63,7 @@ namespace Content.IntegrationTests.Tests.Oracle
                 // need to clean up anything that might affect other tests,
                 // otherwise this pair cannot be considered clean, and the
                 // CleanReturnAsync call would need to be removed.
-                mapManager.DeleteMap(testMap.MapId);
+                mapSystem.DeleteMap(testMap.MapId);
             });
 
             await pairTracker.CleanReturnAsync();

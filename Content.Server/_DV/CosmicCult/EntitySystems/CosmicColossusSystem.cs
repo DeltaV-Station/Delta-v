@@ -37,14 +37,6 @@ public sealed partial class CosmicColossusSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrowingSystem _throw = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<CosmicColossusComponent, ComponentInit>(OnSpawn);
-        SubscribeLocalEvent<CosmicColossusComponent, MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<CosmicColossusComponent, MeleeHitEvent>(OnMeleeHit);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -83,6 +75,7 @@ public sealed partial class CosmicColossusSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnSpawn(Entity<CosmicColossusComponent> ent, ref ComponentInit args) // I WANT THIS BIG GUY HURLED TOWARDS THE STATION
     {
         ent.Comp.DeathTimer = _timing.CurTime + ent.Comp.DeathWaitSpawn;
@@ -96,6 +89,7 @@ public sealed partial class CosmicColossusSystem : EntitySystem
             _actions.AddAction(ent, ref ent.Comp.EffigyPlaceActionEntity, ent.Comp.EffigyPlaceAction, ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(Entity<CosmicColossusComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.NewMobState == MobState.Alive)
@@ -119,6 +113,7 @@ public sealed partial class CosmicColossusSystem : EntitySystem
         RemComp<CosmicCorruptingComponent>(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnMeleeHit(Entity<CosmicColossusComponent> colossus, ref MeleeHitEvent args)
     {
         args.BonusDamage += colossus.Comp.BonusDamage;

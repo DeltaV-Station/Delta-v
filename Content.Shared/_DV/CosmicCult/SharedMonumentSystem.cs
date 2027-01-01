@@ -3,7 +3,6 @@ using Content.Shared._DV.CosmicCult.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.UserInterface;
 using Robust.Shared.Physics.Events;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 
@@ -13,21 +12,12 @@ public abstract partial class SharedMonumentSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedCosmicCultSystem _cosmicCult = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<MonumentComponent, BoundUIOpenedEvent>(OnUIOpened);
-        SubscribeLocalEvent<MonumentComponent, InfluenceSelectedMessage>(OnInfluenceSelected);
-        SubscribeLocalEvent<MonumentOnDespawnComponent, TimedDespawnEvent>(OnTimedDespawn);
-        SubscribeLocalEvent<MonumentCollisionComponent, PreventCollideEvent>(OnPreventCollide);
-    }
-
+    [SubscribeLocalEvent]
     private void OnTimedDespawn(Entity<MonumentOnDespawnComponent> ent, ref TimedDespawnEvent args)
     {
         if (!TryComp(ent, out TransformComponent? xform))
@@ -54,12 +44,14 @@ public abstract partial class SharedMonumentSystem : EntitySystem
     /// <summary>
     /// Ensures that Cultists can't walk through The Monument and allows non-cultists to walk through the space.
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnPreventCollide(EntityUid uid, MonumentCollisionComponent comp, ref PreventCollideEvent args)
     {
         if (!_cosmicCult.EntitySeesCult(args.OtherEntity) && !comp.HasCollision)
             args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnUIOpened(Entity<MonumentComponent> ent, ref BoundUIOpenedEvent args)
     {
         if (!_ui.IsUiOpen(ent.Owner, MonumentKey.Key))
@@ -72,9 +64,10 @@ public abstract partial class SharedMonumentSystem : EntitySystem
     }
 
     #region UI listeners
+    [SubscribeLocalEvent]
     private void OnInfluenceSelected(Entity<MonumentComponent> ent, ref InfluenceSelectedMessage args)
     {
-        if (!_prototype.TryIndex(args.InfluenceProtoId, out var proto) || !TryComp<ActivatableUIComponent>(ent, out var uiComp) || !TryComp<CosmicCultComponent>(args.Actor, out var cultComp))
+        if (!ProtoMan.TryIndex(args.InfluenceProtoId, out var proto) || !TryComp<ActivatableUIComponent>(ent, out var uiComp) || !TryComp<CosmicCultComponent>(args.Actor, out var cultComp))
             return;
 
         if (cultComp.EntropyBudget < proto.Cost || cultComp.OwnedInfluences.Contains(proto))

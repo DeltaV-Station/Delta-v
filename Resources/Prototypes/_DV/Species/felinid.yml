@@ -3,6 +3,13 @@
   name: species-name-felinid
   roundStart: true
   prototype: MobFelinid
+  defaultSoundsBySex:
+  - MaleFelinid
+  - FemaleFelinid
+  - MaleFelinid
+  voices:
+  - MaleFelinid
+  - FemaleFelinid
   dollPrototype: AppearanceFelinid
   skinColoration: Hues
   baseScale: 0.8, 0.8

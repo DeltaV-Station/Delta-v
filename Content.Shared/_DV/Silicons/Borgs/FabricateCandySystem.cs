@@ -14,14 +14,7 @@ public sealed partial class FabricateCandySystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FabricateCandyComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<FabricateCandyComponent, FabricateCandyActionEvent>(OnFabricate);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<FabricateCandyComponent> ent, ref MapInitEvent args)
     {
         var (uid, comp) = ent;
@@ -31,6 +24,7 @@ public sealed partial class FabricateCandySystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnFabricate(Entity<FabricateCandyComponent> ent, ref FabricateCandyActionEvent args)
     {
         _audio.PlayPredicted(ent.Comp.FabricationSound, ent, ent);

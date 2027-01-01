@@ -16,7 +16,6 @@ public sealed partial class MiningPointsSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MiningPointsLatheComponent, LatheStartPrintingEvent>(OnStartPrinting);
         Subs.BuiEvents<MiningPointsLatheComponent>(LatheUiKey.Key, subs =>
         {
             subs.Event<LatheClaimMiningPointsMessage>(OnClaimMiningPoints);
@@ -25,6 +24,7 @@ public sealed partial class MiningPointsSystem : EntitySystem
 
     #region Event Handlers
 
+    [SubscribeLocalEvent]
     private void OnStartPrinting(Entity<MiningPointsLatheComponent> ent, ref LatheStartPrintingEvent args)
     {
         var points = args.Recipe.MiningPoints;

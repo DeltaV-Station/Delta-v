@@ -59,6 +59,7 @@
     sprite: _DV/Clothing/OuterClothing/Vests/advcarrier.rsi
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/Vests/advcarrier.rsi
+    renderBelow: belt # so chest rigs go on top
   - type: Armor
     modifiers:
       coefficients:

@@ -114,10 +114,7 @@
 #      Brute:
 #        color: "#808A51"
   - type: Vocal
-    sounds:
-      Male: UnisexChitinid
-      Female: UnisexChitinid
-      Unsexed: UnisexChitinid
+    emoteSounds: UnisexChitinid
   - type: Fixtures
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:
@@ -131,8 +128,6 @@
         layer:
         - MobLayer
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
   - type: TemperatureDamage # Ants hate the cold
     heatDamageThreshold: 320
     coldDamageThreshold: 230

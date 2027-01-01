@@ -5,7 +5,6 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Salvage.Systems;
@@ -15,7 +14,6 @@ public sealed partial class MiningVoucherSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
@@ -24,13 +22,13 @@ public sealed partial class MiningVoucherSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MiningVoucherComponent, AfterInteractEvent>(OnAfterInteract);
         Subs.BuiEvents<MiningVoucherComponent>(MiningVoucherUiKey.Key, subs =>
         {
             subs.Event<MiningVoucherSelectMessage>(OnSelect);
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<MiningVoucherComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Target is not {} target)
@@ -44,13 +42,13 @@ public sealed partial class MiningVoucherSystem : EntitySystem
 
         if (ent.Comp.Selected is not {} index)
         {
-            _popup.PopupClient(Loc.GetString("mining-voucher-select-first"), target, user);
+            _popup.PopupEntity(Loc.GetString("mining-voucher-select-first"), target, user);
             return;
         }
 
         if (!_power.IsPowered(target))
         {
-            _popup.PopupClient(Loc.GetString("mining-voucher-vendor-unpowered", ("vendor", target)), target, user);
+            _popup.PopupEntity(Loc.GetString("mining-voucher-vendor-unpowered", ("vendor", target)), target, user);
             return;
         }
 
@@ -68,7 +66,7 @@ public sealed partial class MiningVoucherSystem : EntitySystem
             return;
 
         var user = args.Actor;
-        var kit = _proto.Index(ent.Comp.Kits[index]);
+        var kit = ProtoMan.Index(ent.Comp.Kits[index]);
         var name = Loc.GetString(kit.Name);
         _popup.PopupEntity(Loc.GetString("mining-voucher-selected", ("kit", name)), user, user);
 
@@ -81,7 +79,7 @@ public sealed partial class MiningVoucherSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var kit = _proto.Index(ent.Comp.Kits[index]);
+        var kit = ProtoMan.Index(ent.Comp.Kits[index]);
         var xform = Transform(ent);
         foreach (var id in kit.Content)
         {

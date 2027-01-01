@@ -33,20 +33,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
 
     private readonly Dictionary<KeyValuePair<EntityUid, EntityUid>, LogData> _logQueue = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, MapInitEvent>(OnMapInit);
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, PortDisconnectedEvent>(OnPortDisconnected);
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, ReactorControlRodModifyMessage>(OnControlRodMessage);
-
-        SubscribeLocalEvent<NuclearReactorMonitorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, NuclearReactorMonitorComponent comp, ref MapInitEvent args)
     {
         if (!_entityManager.TryGetComponent<DeviceLinkSinkComponent>(uid, out var sink))
@@ -63,6 +50,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnNewLink(EntityUid uid, NuclearReactorMonitorComponent comp, ref NewLinkEvent args)
     {
         if (!HasComp<NuclearReactorComponent>(args.Source))
@@ -72,6 +60,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnPortDisconnected(EntityUid uid, NuclearReactorMonitorComponent comp, ref PortDisconnectedEvent args)
     {
         if (args.Port != comp.LinkingPort)
@@ -137,6 +126,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnControlRodMessage(EntityUid uid, NuclearReactorMonitorComponent comp, ref ReactorControlRodModifyMessage args)
     {
         if (!TryGetReactorComp(comp, out var reactor))
@@ -160,6 +150,7 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
     }
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(EntityUid uid, NuclearReactorMonitorComponent comp, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)

@@ -46,11 +46,13 @@
   - type: TargetObjective
     title: objective-condition-frame-person-title
   - type: PickRandomPerson
-    filters:
-    - !type:ObjectiveImmuneFilter
+    conditions:
+    - !type:ObjectiveImmuneCondition
+      inverted: true
     # Can't have multiple objectives to kill the same person.
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
 
@@ -69,11 +71,13 @@
   - type: TargetObjective
     title: objective-condition-fired-person-title
   - type: PickRandomPerson
-    filters:
-    - !type:ObjectiveImmuneFilter
+    conditions:
+    - !type:ObjectiveImmuneCondition
+      inverted: true
     # Can't have multiple objectives to kill the same person.
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
 

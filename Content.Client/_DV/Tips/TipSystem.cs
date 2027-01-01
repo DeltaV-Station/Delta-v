@@ -34,13 +34,7 @@ public sealed partial class TipSystem : SharedTipSystem
     /// </summary>
     private ProtoId<TipPrototype>? _currentTipId;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeNetworkEvent<ShowTipEvent>(OnShowTip);
-    }
-
+    [SubscribeNetworkEvent]
     private void OnShowTip(ShowTipEvent ev)
     {
         // Return if tips are disabled globally
@@ -67,7 +61,7 @@ public sealed partial class TipSystem : SharedTipSystem
 
             var tipEvent = _tipQueue.Dequeue();
 
-            if (!Prototype.TryIndex(tipEvent.TipId, out var tipProto))
+            if (!ProtoMan.TryIndex(tipEvent.TipId, out var tipProto))
             {
                 Log.Warning($"Received tip event for unknown prototype: {tipEvent.TipId}");
                 continue;

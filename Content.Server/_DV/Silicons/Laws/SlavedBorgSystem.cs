@@ -12,7 +12,6 @@ namespace Content.Server._DV.Silicons.Laws;
 /// </summary>
 public sealed partial class SlavedBorgSystem : SharedSlavedBorgSystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedSiliconLawSystem _siliconLaws = default!;
 
     public override void Initialize()
@@ -38,7 +37,7 @@ public sealed partial class SlavedBorgSystem : SharedSlavedBorgSystem
     /// </summary>
     public void AddLaw(SiliconLawset lawset, ProtoId<SiliconLawPrototype> law)
     {
-        lawset.Laws.Insert(0, _proto.Index(law).ShallowClone());
+        lawset.Laws.Insert(0, ProtoMan.Index(law).ShallowClone());
     }
 
     /// <summary>
@@ -56,13 +55,13 @@ public sealed partial class SlavedBorgSystem : SharedSlavedBorgSystem
         {
             AddLaw(lawset, ent.Comp.Law);
             ent.Comp.HasBeenAdded = true;
-            _siliconLaws.NotifyLawsChanged(ent);
+            _siliconLaws.NotifyLawsChanged((ent, provider));
         }
         else if (ent.Comp.ShouldBeAdded && !active)
         {
-            lawset.Laws.Remove(_proto.Index(ent.Comp.Law));
+            lawset.Laws.Remove(ProtoMan.Index(ent.Comp.Law));
             ent.Comp.HasBeenAdded = false;
-            _siliconLaws.NotifyLawsChanged(ent);
+            _siliconLaws.NotifyLawsChanged((ent, provider));
         }
         ent.Comp.ShouldBeAdded = active;
     }

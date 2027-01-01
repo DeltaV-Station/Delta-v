@@ -9,8 +9,13 @@ public sealed partial class CosmicEffigyConditionComponent : Component
     public EntityUid? EffigyTarget;
 
     /// <summary>
-    /// Tags that should be used to exclude Warp Points
-    /// from the list of valid effigy targets
+    /// Which warp points are in the list of valid effigy targets
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? Whitelist;
+
+    /// <summary>
+    /// Which warp points are excluded from the list of valid effigy targets
     /// </summary>
     [DataField]
     public EntityWhitelist? Blacklist;

@@ -29,6 +29,7 @@
       - id: MobFox
       - id: MobArcticFox
       - id: MobCat
+      - id: MobSheep
       - !type:GroupSelector
         weight: 0.2
         children:
@@ -51,3 +52,4 @@
         - id: MobMothroach
         - id: MobArcticFox
         - id: MobPitbull
+        - id: MobSheepRainbow

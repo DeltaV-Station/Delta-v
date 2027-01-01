@@ -49,14 +49,7 @@ public sealed partial class SophicScribeSystem : EntitySystem
         }
     }
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SophicScribeComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<GlimmerEventEndedEvent>(OnGlimmerEventEnded);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInteractHand(EntityUid uid, SophicScribeComponent component, InteractHandEvent args)
     {
         //TODO: the update function should be removed eventually too.
@@ -68,6 +61,7 @@ public sealed partial class SophicScribeSystem : EntitySystem
         _chat.TrySendInGameICMessage(uid, Loc.GetString("glimmer-report", ("level", _glimmerSystem.Glimmer)), InGameICChatType.Speak, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnGlimmerEventEnded(ref GlimmerEventEndedEvent args)
     {
         var query = EntityQueryEnumerator<SophicScribeComponent>();

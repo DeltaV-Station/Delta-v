@@ -10,13 +10,7 @@ public sealed partial class KitsuneFoxSystem : EntitySystem
 {
     [Dependency] private PolymorphSystem _polymorph = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<KitsuneFoxComponent, StunnedEvent>(OnStunned);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStunned(Entity<KitsuneFoxComponent> ent, ref StunnedEvent args)
     {
         if (!HasComp<PolymorphedEntityComponent>(ent))

@@ -11,14 +11,7 @@ public sealed partial class DVInnateToolsSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DVInnateToolsComponent, MapInitEvent>(OnInnateToolsInit);
-        SubscribeLocalEvent<DVInnateToolsComponent, ComponentShutdown>(OnInnateToolsShutdown);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInnateToolsInit(Entity<DVInnateToolsComponent> ent, ref MapInitEvent args)
     {
         var items = _entityTable.GetSpawns(ent.Comp.Tools).ToList();
@@ -46,6 +39,7 @@ public sealed partial class DVInnateToolsSystem : EntitySystem
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnInnateToolsShutdown(Entity<DVInnateToolsComponent> ent, ref ComponentShutdown args)
     {
         for (var i = 0; i < ent.Comp.Provided; i++)

@@ -22,19 +22,13 @@ public sealed partial class DamageOnShootSystem : EntitySystem
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DamageOnShootComponent, GunShotEvent>(OnGunShot);
-    }
-
     /// <summary>
     /// Damages the user that fires this weapon. If the user does not have
     /// proper protection, the user will be damaged when firing.
     /// </summary>
     /// <param name="entity">The entity being interacted with</param>
     /// <param name="args">Contains the user that interacted with the entity</param>
+    [SubscribeLocalEvent]
     private void OnGunShot(Entity<DamageOnShootComponent> entity, ref GunShotEvent args)
     {
         // Stop the interaction if the user attempts to interact with the object before the timer is finished
@@ -74,7 +68,7 @@ public sealed partial class DamageOnShootSystem : EntitySystem
             _audioSystem.PlayPredicted(entity.Comp.DamageSound, entity, args.User);
 
             if (entity.Comp.PopupText != null)
-                _popupSystem.PopupClient(Loc.GetString(entity.Comp.PopupText), args.User, args.User);
+                _popupSystem.PopupEntity(Loc.GetString(entity.Comp.PopupText), args.User, args.User);
 
             // Attempt to paralyze the user after they have taken damage
             if (_random.Prob(entity.Comp.StunChance))

@@ -13,14 +13,8 @@ public sealed partial class TeachLessonConditionSystem : EntitySystem
 {
     [Dependency] private CodeConditionSystem _codeCondition = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
-    }
-
     // TODO: subscribe by ref at some point in the future
+    [SubscribeLocalEvent]
     private void OnMobStateChanged(MobStateChangedEvent args)
     {
         if (args.NewMobState != MobState.Dead)

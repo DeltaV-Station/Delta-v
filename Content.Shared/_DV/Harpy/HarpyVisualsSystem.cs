@@ -12,14 +12,7 @@ public sealed partial class HarpyVisualsSystem : EntitySystem
 
     private readonly ProtoId<TagPrototype> HarpyWingsTag = "HidesHarpyWings";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HarpySingerComponent, DidEquipEvent>(OnDidEquipEvent);
-        SubscribeLocalEvent<HarpySingerComponent, DidUnequipEvent>(OnDidUnequipEvent);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDidEquipEvent(EntityUid uid, HarpySingerComponent component, DidEquipEvent args)
     {
         if (args.Slot == "outerClothing" && _tagSystem.HasTag(args.Equipment, HarpyWingsTag))
@@ -29,6 +22,7 @@ public sealed partial class HarpyVisualsSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnDidUnequipEvent(EntityUid uid, HarpySingerComponent component, DidUnequipEvent args)
     {
         if (args.Slot == "outerClothing" && _tagSystem.HasTag(args.Equipment, HarpyWingsTag))

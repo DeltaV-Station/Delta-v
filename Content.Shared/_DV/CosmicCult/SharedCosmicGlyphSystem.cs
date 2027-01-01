@@ -12,9 +12,9 @@ public abstract partial class SharedCosmicGlyphSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<CosmicGlyphComponent, ExaminedEvent>(OnExamine);
     }
 
+    [SubscribeLocalEvent]
     private void OnExamine(Entity<CosmicGlyphComponent> uid, ref ExaminedEvent args)
     {
         if (_cosmicCult.EntityIsCultist(args.Examiner))

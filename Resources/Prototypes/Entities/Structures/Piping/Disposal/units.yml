@@ -40,11 +40,11 @@
       enum.DisposalUnitVisuals.IsReady:
         enum.DisposalUnitVisualLayers.Base:
           True: { state: disposal }
-          False: { state: disposal-charging }         
+          False: { state: disposal-charging }
       enum.DisposalUnitVisuals.IsFlushing:
         enum.DisposalUnitVisualLayers.OverlayFlushing:
           True: { visible: true }
-          False: { visible: false }      
+          False: { visible: false }
       enum.DisposalUnitVisuals.IsEngaged:
         enum.DisposalUnitVisualLayers.OverlayEngaged:
           True: { visible: true }
@@ -67,7 +67,7 @@
           True: { state: disposal }
           False: { state: condisposal }
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          False: { visible: false } 
+          False: { visible: false }
         enum.DisposalUnitVisualLayers.OverlayCharging:
           False: { visible: false }
         enum.DisposalUnitVisualLayers.OverlayFull:
@@ -85,6 +85,9 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -103,6 +106,9 @@
           SheetSteel1:
             min: 1
             max: 1
+      - !type:EmptyContainersBehaviour
+        containers:
+        - DisposalUnitComponent
   - type: Appearance
   - type: UserInterface
     interfaces:
@@ -128,6 +134,11 @@
       - DisposalEject
       sources:
       - DisposalReady
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 1000
 
 - type: entity
   id: DisposalUnit
@@ -159,7 +170,7 @@
   description: A pneumatic mail delivery unit.
   components:
   - type: Sprite
-    sprite: _DV/Structures/Piping/disposal.rsi # DeltaV - Use old sprites
+    sprite: _DV/Structures/Piping/disposal.rsi # DeltaV - Use old sprites (and their pre-#44350 layers/visuals)
     layers:
     - map: [ "enum.DisposalUnitVisualLayers.Base" ]
       state: mailing
@@ -199,7 +210,7 @@
           True: { state: mailing }
           False: { state: conmailing }
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          False: { visible: false } 
+          False: { visible: false }
         enum.DisposalUnitVisualLayers.OverlayCharging:
           False: { visible: false }
         enum.DisposalUnitVisualLayers.OverlayFull:

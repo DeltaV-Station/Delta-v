@@ -1,4 +1,6 @@
+using Content.Shared.AlertLevel;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._DV.Screens;
@@ -8,7 +10,7 @@ namespace Content.Shared._DV.Screens;
 public sealed partial class DVScreenComponent : Component
 {
     [DataField, AutoNetworkedField]
-    public string? AlertLevel; // I don't like this but uhhh the prototype isn't client-accessible
+    public ProtoId<AlertLevelPrototype>? AlertLevel;
 
     [DataField, AutoNetworkedField]
     public bool ShowAlertBorder;

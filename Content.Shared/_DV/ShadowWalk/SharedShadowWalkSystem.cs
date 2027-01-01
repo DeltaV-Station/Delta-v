@@ -36,13 +36,6 @@ public sealed partial class SharedShadowWalkSystem : EntitySystem
 
     private readonly List<EntityUid> _toRemove = [];
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ShadowWalkerComponent, PreventCollideEvent>(OnPreventCollide);
-    }
-
     public override void Update(float frameTime)
     {
         var query = EntityQueryEnumerator<ShadowWalkerComponent>();
@@ -77,6 +70,7 @@ public sealed partial class SharedShadowWalkSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnPreventCollide(Entity<ShadowWalkerComponent> ent, ref PreventCollideEvent args)
     {
         if (args.Cancelled)
