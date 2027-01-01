@@ -6,3 +6,6 @@ uplink-reinforcement-radio-nukie-spider-desc = Calls in a specially trained arac
 
 uplink-reinforcement-radio-cyborg-saboteur-name = Saboteur Cyborg Reinforcement Teleporter
 uplink-reinforcement-radio-cyborg-saboteur-desc = Calls in a lightly armored cyborg specializing in sabotage and assassinations.
+
+uplink-reinforcement-radio-cyborg-medical-name = Medical Cyborg Reinforcement Teleporter
+uplink-reinforcement-radio-cyborg-medical-desc = Calls in a lightly armored cyborg specializing in healing and kidnappings.
