@@ -37,7 +37,7 @@ public sealed partial class AfkConfirmSystem : EntitySystem
         base.Initialize();
 
         // Unafking does NOT clear it, require them to confirm via the window so they don't just random mash buttons.
-        // SubscribeLocalEvent<AFKEvent>(OnAfk); // DeltaV - Handled by DVAfkConfirmSlotThresholdSystem
+        // SubscribeLocalEvent<AFKEvent>(OnAfk); // DeltaV - Handled by AfkConfirmSlotThresholdSystem
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
         _cfg.OnValueChanged(CCVars.AfkTime, OnAfkTimeChanged);
     }
