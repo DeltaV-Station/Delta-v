@@ -1,0 +1,23 @@
+light_mode unshaded;
+
+// gaussian blur in one direction, run it twice (horizontal + vertical)
+
+// distance between samples in uv
+uniform highp vec2 direction;
+// anything darker than this doesnt really glow
+uniform highp float threshold;
+
+void fragment() {
+    highp vec3 acc = vec3(0.0);
+    highp float total = 0.0;
+    for (int i = -8; i <= 8; i++)
+    {
+        highp float x = float(i);
+        highp float weight = exp(-x * x / 18.0);
+        highp vec3 light = zTexture(UV + direction * x).rgb;
+        acc += light * smoothstep(0.0, max(threshold, 0.0001), zGrayscale(light)) * weight;
+        total += weight;
+    }
+
+    COLOR = vec4(acc / total, 1.0);
+}

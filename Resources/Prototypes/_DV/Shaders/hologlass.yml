@@ -1,0 +1,25 @@
+- type: shader
+  id: DVHologlassScreen
+  kind: source
+  path: "/Textures/_DV/Shaders/hologlass_screen.swsl"
+  params:
+    cornerRadius: 14
+    glowStrength: 0.6
+    sheenStrength: 0.022
+
+- type: shader
+  id: DVHologlassHologram
+  kind: source
+  path: "/Textures/_DV/Shaders/hologlass_hologram.swsl"
+  params:
+    tint: 0.7
+
+- type: shader
+  id: DVGlowBlur
+  kind: source
+  path: "/Textures/_DV/Shaders/glow_blur.swsl"
+
+- type: shader
+  id: DVDeviceSurface
+  kind: source
+  path: "/Textures/_DV/Shaders/device_surface.swsl"

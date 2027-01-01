@@ -1,0 +1,51 @@
+light_mode unshaded;
+
+// plastic for the casing and buttons, light comes from above
+
+uniform highp float uiScale;
+uniform highp vec4 surfaceColor;
+uniform highp vec4 glowColor;
+
+uniform highp float cornerRadius;
+uniform highp float bevel;
+// 1 = sticks out, -1 = sunk in
+uniform highp float raised;
+uniform highp float glow;
+
+void fragment() {
+#ifdef HAS_DFDX
+    highp vec2 size = 1.0 / max(fwidth(UV2), vec2(0.00001)) / uiScale;
+#else
+    highp vec2 size = vec2(200.0);
+#endif
+    highp vec2 p = (UV2 - 0.5) * size;
+#ifdef HAS_DFDX
+    // UV2 can be flipped, FRAGCOORD always goes up so use that to check
+    p.y *= -sign(dFdy(UV2.y));
+#endif
+    highp float down = p.y / size.y + 0.5;
+
+    highp vec2 q = abs(p) - size * 0.5 + vec2(cornerRadius);
+    highp float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - cornerRadius;
+
+    // direction of the closest edge
+    highp vec2 normal = q.x > 0.0 && q.y > 0.0 ? normalize(q) : (q.x > q.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0));
+    normal *= sign(p);
+
+    highp float slope = 1.0 - smoothstep(0.0, bevel, -d);
+    highp float light = dot(normal, normalize(vec2(-0.35, -1.0))) * slope * raised;
+
+    highp vec3 col = surfaceColor.rgb;
+    col *= 1.0 + (0.5 - down) * 0.7 * raised;
+    col += light > 0.0 ? vec3(light * 0.11) : col * light * 0.75;
+    col *= 0.94 + 0.12 * zRandom(floor(FRAGCOORD.xy / max(uiScale, 1.0))).x;
+
+    // backlight, leaks out around the edges a bit
+    highp float center = exp(-dot(p / size, p / size) * 5.0);
+    col += glowColor.rgb * glow * (center * 0.75 + exp(d / 1.5) * 0.5);
+
+    // dark seam around the whole thing
+    col *= mix(0.25, 1.0, smoothstep(0.0, 1.5, -d));
+
+    COLOR = vec4(col, surfaceColor.a * (1.0 - smoothstep(-0.7, 0.3, d)));
+}
