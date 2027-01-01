@@ -52,6 +52,12 @@
   - Syndicate # obviously nukies can have syndicate gear
 
 - type: mapCategories
+  id: NukieWorld
+  map: /Maps/_DV/Nonstations/nukieworld.yml
+  allowed:
+  - Syndicate # obviously nukies can have syndicate gear
+
+- type: mapCategories
   id: ListeningPost
   map: /Maps/_DV/Nonstations/listening_post.yml
   allowed:
@@ -383,3 +389,11 @@
   allowed:
   - Centcomm
   - Stamps # CC stamp
+
+# Nukie Shuttles
+
+- type: mapCategories
+  id: Bootlegger
+  map: ‎/Maps/_DV/Shuttles/Nukie/bootlegger.yml
+  allowed:
+  - Syndicate
