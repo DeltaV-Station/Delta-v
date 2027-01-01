@@ -84,7 +84,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             if (_category != null && !vessel.Categories.Contains(_category.Value.Id))
                 continue;
 
-            var vesselEntry = new VesselRow(vessel, access, isFree: !entity.Comp.UseStationFunds, useTokens: entity.Comp.UseTokens);
+            var vesselEntry = new VesselRow(vessel, access, isFree: entity.Comp.IsFree, useTokens: entity.Comp.UseTokens);
             vesselEntry.OnPurchasePressed += () => OnPurchased?.Invoke(vessel.ID);
             Vessels.AddChild(vesselEntry);
         }

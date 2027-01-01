@@ -50,7 +50,7 @@
   components:
   - type: ShipyardConsole
     channel: CentCom
-    useStationFunds: false
+    isFree: true
     categories:
     - CentComm
     - ERT
@@ -265,7 +265,6 @@
       - NukeOpsToken
     singleUse: true
     channel: Syndicate
-    useStationFunds: false
     categories:
     - NuclearOperative
     defaultCategory: NuclearOperative

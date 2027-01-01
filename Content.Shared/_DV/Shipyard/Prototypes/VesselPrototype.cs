@@ -25,7 +25,7 @@ public sealed partial class VesselPrototype : IPrototype
     /// <summary>
     /// How much the vessel costs to purchase.
     /// </summary>
-    [DataField(required: true)]
+    [DataField]
     public int Price;
 
     /// <summary>

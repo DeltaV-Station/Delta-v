@@ -32,10 +32,10 @@ public sealed partial class ShipyardConsoleComponent : Component
     public ProtoId<RadioChannelPrototype> Channel = "Command";
 
     /// <summary>
-    /// If false, shuttles won't use the station's bank and will be available at no cost.
+    /// If false, shuttles won't use the station's bank or tokens and will be available at no cost.
     /// </summary>
     [DataField]
-    public bool UseStationFunds = true;
+    public bool IsFree = false;
 
     /// <summary>
     /// The list of selectable categories. Note that this does not filter ships, just allows some categories to be hidden from crew (e.g. CentComm, ERT). Does not need to include All.

@@ -48,7 +48,7 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
 
         var purchasingGrid = Transform(ent).GridUid;
         Entity<StationBankAccountComponent>? bankAccount = null;
-        if (ent.Comp.UseStationFunds)
+        if (ent.Comp.IsFree && !ent.Comp.UseTokens)
         {
             bankAccount = GetBankAccount(ent);
             if (!bankAccount.HasValue)

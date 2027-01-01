@@ -24,10 +24,10 @@ public sealed partial class VesselRow : PanelContainer
         Purchase.Disabled = !access;
         Purchase.OnPressed += _ => OnPurchasePressed?.Invoke();
 
-        if (useTokens)
-            Purchase.Text = Loc.GetString("shipyard-console-menu-tokens-amount", ("amount", vessel.TokenPrice));
-        else if (isFree)
+        if (isFree)
             Purchase.Text = Loc.GetString("shipyard-console-price-free");
+        else if (useTokens)
+            Purchase.Text = Loc.GetString("shipyard-console-menu-tokens-amount", ("amount", vessel.TokenPrice));
         else
             Purchase.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", vessel.Price));
     }

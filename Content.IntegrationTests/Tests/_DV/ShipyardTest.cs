@@ -39,8 +39,11 @@ public sealed class ShipyardTest : GameTest
                         Assert.That(HasChild<ShuttleConsoleComponent>(grid), Is.True, $"Shuttle {vessel.ID} had no shuttle console!");
                         Assert.That(HasChild<DockingComponent>(grid), Is.True, $"Shuttle {vessel.ID} had no shuttle dock!");
 
-                        var value = pricing.AppraiseGrid(grid);
-                        Assert.That(value, Is.AtMost(vessel.Price), $"Found arbitrage on shuttle {vessel.ID}! Price is {vessel.Price} but value is {value}!");
+                        if (vessel.Price != 0)
+                        {
+                            var value = pricing.AppraiseGrid(grid);
+                            Assert.That(value, Is.AtMost(vessel.Price), $"Found arbitrage on shuttle {vessel.ID}! Price is {vessel.Price} but value is {value}!");
+                        }
                     }
                     finally
                     {
