@@ -14,9 +14,8 @@ namespace Content.Shared.Shipyard;
 /// </summary>
 public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 {
-    [Dependency] private INetManager _net = default!;
-    [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] protected SharedAudioSystem Audio = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
@@ -24,8 +23,6 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<ShipyardConsoleComponent, InteractUsingEvent>(OnInteractUsing);
 
         Subs.BuiEvents<ShipyardConsoleComponent>(ShipyardConsoleUiKey.Key,
             subs =>
@@ -44,7 +41,7 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
             return;
         }
 
-        if (!ProtoMan.TryIndex(msg.Vessel, out var vessel) || _whitelistSystem.IsWhitelistFail(vessel.Whitelist, ent))
+        if (!_proto.TryIndex(msg.Vessel, out var vessel) || _whitelistSystem.IsWhitelistFail(vessel.Whitelist, ent))
             return;
 
         TryPurchase(ent, user, vessel);
@@ -54,6 +51,7 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
     {
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<ShipyardConsoleComponent> ent, ref InteractUsingEvent args)
     {
         if (!TryComp<ShipTokenComponent>(args.Used, out var token))
