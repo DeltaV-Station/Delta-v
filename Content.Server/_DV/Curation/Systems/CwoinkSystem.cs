@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.Afk;
-using Content.Server.Afk.Events;
 using Content.Server.Database;
 using Content.Server.Discord;
 using Content.Server.GameTicking;
@@ -37,22 +36,24 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
 {
     private const string RateLimitKey = "CuratorHelp";
 
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IBanManager _banManager = default!; // Starlight
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerLocator _playerLocator = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly SharedMindSystem _minds = default!;
-    [Dependency] private readonly IAfkManager _afkManager = default!;
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
-    [Dependency] private readonly PlayerRateLimitManager _rateLimit = default!;
-    [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!; // Frontier
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private IBanManager _banManager = default!; // Starlight
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerLocator _playerLocator = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private SharedMindSystem _minds = default!;
+    [Dependency] private IAfkManager _afkManager = default!;
+    [Dependency] private IServerDbManager _dbManager = default!;
+    [Dependency] private PlayerRateLimitManager _rateLimit = default!;
+    [Dependency] private IServerPreferencesManager _preferencesManager = default!; // Frontier
 
-    [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")] // Frontier: support alt discords
+    // Matches any host ending in /{id}/{token}, so webhooks can go through a proxy
+    [GeneratedRegex(@"^https?://.+/(\d+)/([^/]+)$")]
     private static partial Regex DiscordRegex();
 
+    private string _channelLinkUrl = string.Empty; // base for message jump links, see discord.channel_link_url
     private string _webhookUrl = string.Empty;
     private WebhookData? _webhookData = null;
 
@@ -97,10 +98,6 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
     private string _adminBwoinkColor = "#9552cc";
     private string _discordReplyColor = string.Empty;
 
-    // CHelp admin cache
-    private readonly HashSet<INetChannel> _activeCurators = [];
-    private readonly HashSet<INetChannel> _nonAfkCurators = [];
-
     public override void Initialize()
     {
         base.Initialize();
@@ -110,6 +107,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         Subs.CVar(_config, DCCVars.DiscordCHelpWebhook, OnWebhookChanged, true);
         Subs.CVar(_config, DCCVars.DiscordCHelpFooterIcon, OnFooterIconChanged, true);
         Subs.CVar(_config, DCCVars.DiscordCHelpAvatar, OnAvatarChanged, true);
+        Subs.CVar(_config, DCCVars.DiscordChannelLinkUrl, url => _channelLinkUrl = url.TrimEnd('/'), true);
 
         Subs.CVar(_config, DCCVars.CuratorChelpOverrideClientName, OnOverrideChanged, true);
         Subs.CVar(_config, DCCVars.UseAdminOOCColorInCwoinks, OnUseAdminOOCColorInBwoinksChanged, true);
@@ -130,13 +128,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         _maxAdditionalChars = GenerateAHelpMessage(defaultParams, _discordReplyPrefix).Message.Length;
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
-        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnGameRunLevelChanged);
-        SubscribeNetworkEvent<CwoinkClientTypingUpdated>(OnClientTypingUpdated);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _activeConversations.Clear());
-        SubscribeLocalEvent<AFKEvent>(OnAFK);
-        SubscribeLocalEvent<UnAFKEvent>(OnUnAFK);
-
-        _adminManager.OnPermsChanged += OnAdminPermsChanged;
 
         _rateLimit.Register(
             RateLimitKey,
@@ -144,49 +136,17 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
                 CCVars.AhelpRateLimitCount,
                 PlayerRateLimitedAction)
         );
-
-        ResetCache();
     }
 
-    private void ResetCache()
+    private IEnumerable<ICommonSession> GetTargetCurators()
     {
-        _activeCurators.Clear();
-        _nonAfkCurators.Clear();
-
-        foreach (var admin in _adminManager.ActiveAdmins)
-        {
-            if (!(_adminManager.GetAdminData(admin)?.HasFlag(AdminFlags.CuratorHelp) ?? false))
-                continue;
-
-            _activeCurators.Add(admin.Channel);
-
-            if (_afkManager.IsAfk(admin))
-                continue;
-
-            _nonAfkCurators.Add(admin.Channel);
-        }
+        return _adminManager.ActiveAdmins
+            .Where(p => _adminManager.GetAdminData(p)?.HasFlag(AdminFlags.CuratorHelp) ?? false);
     }
 
-    private void OnAFK(ref AFKEvent ev)
+    private bool HasNonAfkCurators()
     {
-        _nonAfkCurators.Remove(ev.Session.Channel);
-    }
-
-    private void OnUnAFK(ref UnAFKEvent ev)
-    {
-        if (_activeCurators.Contains(ev.Session.Channel))
-            _nonAfkCurators.Add(ev.Session.Channel);
-    }
-
-    private void OnAdminPermsChanged(AdminPermsChangedEventArgs args)
-    {
-        if (((args.Flags ?? 0) & AdminFlags.CuratorHelp) != 0)
-            _activeCurators.Add(args.Player.Channel);
-        else
-        {
-            _activeCurators.Remove(args.Player.Channel);
-            _nonAfkCurators.Remove(args.Player.Channel);
-        }
+        return GetTargetCurators().Any(p => !_afkManager.IsAfk(p));
     }
 
     private void OnDiscordReplyColorChanged(string newValue)
@@ -336,10 +296,9 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
             playSound: false
         );
 
-        var admins = _activeCurators;
-        foreach (var admin in admins)
+        foreach (var admin in GetTargetCurators())
         {
-            RaiseNetworkEvent(cwoinkMessage, admin);
+            RaiseNetworkEvent(cwoinkMessage, admin.Channel);
         }
 
         // Enqueue the message for Discord relay
@@ -353,6 +312,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnGameRunLevelChanged(GameRunLevelChangedEvent args)
     {
         // Don't make a new embed if we
@@ -378,6 +338,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         _relayMessages.Clear();
     }
 
+    [SubscribeNetworkEvent]
     private void OnClientTypingUpdated(CwoinkClientTypingUpdated msg, EntitySessionEventArgs args)
     {
         if (_typingUpdateTimestamps.TryGetValue(args.SenderSession.UserId, out var tuple) &&
@@ -394,12 +355,12 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         var channel = isAdmin ? msg.Channel : args.SenderSession.UserId;
         var update = new CwoinkPlayerTypingUpdated(channel, args.SenderSession.Name, msg.Typing);
 
-        foreach (var admin in _activeCurators)
+        foreach (var admin in GetTargetCurators())
         {
             if (admin.UserId == args.SenderSession.UserId)
                 continue;
 
-            RaiseNetworkEvent(update, admin);
+            RaiseNetworkEvent(update, admin.Channel);
         }
     }
 
@@ -493,12 +454,12 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
                 if (tooLong && existingEmbed?.Id != null)
                 {
                     linkToPrevious =
-                        $"**[Go to previous embed of this round](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**\n";
+                        $"**[Go to previous embed of this round]({_channelLinkUrl}/{guildId}/{channelId}/{existingEmbed.Id})**\n";
                 }
                 else if (_oldMessageIds.TryGetValue(userId, out var id) && !string.IsNullOrEmpty(id))
                 {
                     linkToPrevious =
-                        $"**[Go to last round's conversation with this player](https://discord.com/channels/{guildId}/{channelId}/{id})**\n";
+                        $"**[Go to last round's conversation with this player]({_channelLinkUrl}/{guildId}/{channelId}/{id})**\n";
                 }
             }
 
@@ -602,7 +563,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
             username += $" ({characterName})";
 
         // If no admins are online, set embed color to red. Otherwise green
-        var color = _nonAfkCurators.Count > 0 ? 0x41F097 : 0xFF0000;
+        var color = HasNonAfkCurators() ? 0x41F097 : 0xFF0000;
 
         // Limit server name to 1500 characters, in case someone tries to be a little funny
         var serverName = _serverName[..Math.Min(_serverName.Length, 1500)];
@@ -683,7 +644,12 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
             return;
 
         if (IsSpam(message.UserId, message.Text))
-            _banManager.CreateServerBan(senderSession.UserId, senderSession.Name, null, null, null, 0, NoteSeverity.High, "Automatic AHELP Antispam system Ban, If this ban is wrong, file an appeal.");
+        {
+            var ban = new CreateServerBanInfo("Automatic AHELP Antispam system Ban, If this ban is wrong, file an appeal.");
+            ban.AddUser(senderSession.UserId, senderSession.Name);
+            ban.WithSeverity(NoteSeverity.High);
+            _banManager.CreateServerBan(ban);
+        }
 
         AddToRecentMessages(message.UserId, message.Text, currentTime);
         // End Starlight Changes
@@ -767,14 +733,14 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
 
         LogCwoink(msg);
 
-        var admins = _activeCurators;
+        var admins = GetTargetCurators().ToArray();
 
         // Notify all admins
         if (!userOnly)
         {
-            foreach (var channel in admins)
+            foreach (var admin in admins)
             {
-                RaiseNetworkEvent(msg, channel);
+                RaiseNetworkEvent(msg, admin.Channel);
             }
         }
 
@@ -788,7 +754,7 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
         // Notify player
         if (_playerManager.TryGetSessionById(message.UserId, out var session) && !message.AdminOnly)
         {
-            if (!admins.Contains(session.Channel))
+            if (!admins.Contains(session))
             {
                 // If _overrideClientName is set, we generate a new message with the override name. The admins name will still be the original name for the webhooks.
                 if (_overrideClientName != string.Empty)
@@ -830,7 +796,6 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
                 str = str[..(DescriptionMax - _maxAdditionalChars - unameLength)];
             }
 
-            var nonAfkAdmins = _nonAfkCurators;
             var messageParams = new CHelpMessageParams(
                 senderName,
                 str,
@@ -840,20 +805,9 @@ public sealed partial class CwoinkSystem : SharedCwoinkSystem
                 playedSound: playSound,
                 isDiscord: fromWebhook, // DeltaV
                 curatorOnly: message.AdminOnly,
-                noReceivers: nonAfkAdmins.Count == 0
+                noReceivers: !HasNonAfkCurators()
             );
             _messageQueues[msg.UserId].Enqueue(GenerateAHelpMessage(messageParams, _discordReplyPrefix));
-        }
-
-        if (admins.Count != 0 || sendsWebhook)
-            return;
-
-        // No admin online, let the player know
-        if (senderChannel != null)
-        {
-            var systemText = Loc.GetString("cwoink-system-starmute-message-no-other-users");
-            var starMuteMsg = new CwoinkTextMessage(message.UserId, SystemUserId, systemText);
-            RaiseNetworkEvent(starMuteMsg, senderChannel);
         }
     }
 

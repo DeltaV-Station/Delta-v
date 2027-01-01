@@ -2,15 +2,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Effect;
 
-public abstract class SharedRMCEffectSystem : EntitySystem
+public abstract partial class SharedRMCEffectSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<EffectAlphaAnimationComponent, MapInitEvent>(OnAlphaAnimationMapInit);
     }
 
+    [SubscribeLocalEvent]
     private void OnAlphaAnimationMapInit(Entity<EffectAlphaAnimationComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.SpawnedAt = _timing.CurTime;

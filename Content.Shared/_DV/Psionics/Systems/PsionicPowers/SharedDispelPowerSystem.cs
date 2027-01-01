@@ -15,12 +15,12 @@ namespace Content.Shared._DV.Psionics.Systems.PsionicPowers;
 /// <summary>
 /// This enables psionic users to dispel noospheric beings and actions.
 /// </summary>
-public abstract class SharedDispelPowerSystem : BasePsionicPowerSystem<DispelPowerComponent, DispelPowerActionEvent>
+public abstract partial class SharedDispelPowerSystem : BasePsionicPowerSystem<DispelPowerComponent, DispelPowerActionEvent>
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!;
 
 
     public override void Initialize()
@@ -97,7 +97,7 @@ public abstract class SharedDispelPowerSystem : BasePsionicPowerSystem<DispelPow
     {
         QueueDel(dispellable);
         Spawn("Ash", Transform(dispellable).Coordinates);
-        Popup.PopupPredicted(Loc.GetString("psionic-burns-up", ("item", dispellable)), dispellable, args.Dispeller, PopupType.MediumCaution);
+        Popup.PopupEntity(Loc.GetString("psionic-burns-up", ("item", dispellable)), dispellable, PopupType.MediumCaution);
         _audio.PlayPredicted(dispellable.Comp.DispelSound, dispellable.Owner, args.Dispeller);
         args.Handled = true;
     }
@@ -125,7 +125,7 @@ public abstract class SharedDispelPowerSystem : BasePsionicPowerSystem<DispelPow
         if (Deleted(dispelled))
             return;
 
-        Popup.PopupPredicted(Loc.GetString("psionic-burn-resist", ("item", dispelled)), dispelled, dispeller, PopupType.SmallCaution);
+        Popup.PopupEntity(Loc.GetString("psionic-burn-resist", ("item", dispelled)), dispelled, PopupType.SmallCaution);
         _audio.PlayPredicted(sound, dispelled, dispeller);
 
         if (damage == null)

@@ -5,20 +5,17 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._DV.Weapons.Ranged.Upgrades;
 
-public sealed class GunUpgradeCostSystem : EntitySystem
+public sealed partial class GunUpgradeCostSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<GunUpgradeCostComponent, ExaminedEvent>(OnUpgradeExamined);
-        SubscribeLocalEvent<GunUpgradeCostComponent, GunUpgradeAttemptEvent>(OnUpgradeAttempt);
-        SubscribeLocalEvent<GunUpgradeCostComponent, GunUpgradeInstalledEvent>(OnUpgradeInstalled);
 
         SubscribeLocalEvent<UpgradeableGunCostComponent, ExaminedEvent>(OnGunExamined);
-        SubscribeLocalEvent<UpgradeableGunCostComponent, EntRemovedFromContainerMessage>(OnGunRemoved);
     }
 
     private void OnUpgradeExamined(Entity<GunUpgradeCostComponent> ent, ref ExaminedEvent args)
@@ -30,6 +27,7 @@ public sealed class GunUpgradeCostSystem : EntitySystem
         args.PushMarkup(Loc.GetString("gun-upgrade-cost-examine", ("cost", ent.Comp.Cost)));
     }
 
+    [SubscribeLocalEvent]
     private void OnUpgradeAttempt(Entity<GunUpgradeCostComponent> ent, ref GunUpgradeAttemptEvent args)
     {
         if (args.Cancelled)
@@ -42,10 +40,11 @@ public sealed class GunUpgradeCostSystem : EntitySystem
         if (comp.UsedCost + ent.Comp.Cost <= comp.MaxCost)
             return;
 
-        _popup.PopupClient(Loc.GetString("upgradeable-gun-popup-insufficient-cost"), gun, args.User);
+        _popup.PopupEntity(Loc.GetString("upgradeable-gun-popup-insufficient-cost"), gun, args.User);
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnUpgradeInstalled(Entity<GunUpgradeCostComponent> ent, ref GunUpgradeInstalledEvent args)
     {
         var gun = args.Gun;
@@ -66,6 +65,7 @@ public sealed class GunUpgradeCostSystem : EntitySystem
         args.PushMarkup(Loc.GetString("upgradeable-gun-cost-examine", ("remaining", remaining)));
     }
 
+    [SubscribeLocalEvent]
     private void OnGunRemoved(Entity<UpgradeableGunCostComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (!TryComp<UpgradeableGunComponent>(ent, out var upgradeable))

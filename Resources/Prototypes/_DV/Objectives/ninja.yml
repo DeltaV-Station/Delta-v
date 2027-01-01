@@ -19,8 +19,8 @@
   id: NinjaTeachLessonRandomHeadObjective
   components:
   - type: PickRandomPerson
-    filters:
-    - !type:BodyMindFilter
+    conditions:
+    - !type:BodyWhitelistCondition
       whitelist:
         components:
         - CommandStaff
@@ -30,6 +30,7 @@
   id: NinjaTeachLessonRandomPersonObjective
   components:
   - type: PickRandomPerson
+    conditions: []
 
 - type: entity
   parent: [ BaseNinjaObjective, BaseKillObjective ]
@@ -43,8 +44,8 @@
   - type: TargetObjective
     title: objective-ninja-kill-head-title
   - type: PickRandomPerson
-    filters:
-    - !type:BodyMindFilter
+    conditions:
+    - !type:BodyWhitelistCondition
       whitelist:
         components:
         - CommandStaff

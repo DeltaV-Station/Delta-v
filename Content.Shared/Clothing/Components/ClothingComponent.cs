@@ -25,6 +25,13 @@ public sealed partial class ClothingComponent : Component
     [DataField]
     public string? MappedLayer;
 
+    /// <summary>
+    /// DeltaV - Name of another slot to draw this clothing right below, instead of at the layer of the slot it is in.
+    /// Falls back to its own slot's layer if the wearer doesn't have a layer for this one.
+    /// </summary>
+    [DataField]
+    public string? RenderBelow;
+
     [DataField]
     public bool QuickEquip = true;
 

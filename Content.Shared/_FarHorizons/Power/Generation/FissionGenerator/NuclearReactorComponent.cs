@@ -1,3 +1,4 @@
+using Content.Shared.AlertLevel;
 using Robust.Shared.GameStates;
 using Robust.Shared.Audio;
 using Content.Shared.Containers.ItemSlots;
@@ -138,7 +139,7 @@ public sealed partial class NuclearReactorComponent : Component
     /// Alert level to set after meltdown
     /// </summary>
     [DataField]
-    public string MeltdownAlertLevel = "yellow";
+    public ProtoId<AlertLevelPrototype> MeltdownAlertLevel = "Yellow";
 
     /// <summary>
     /// The minimum radiation from the melted reactor

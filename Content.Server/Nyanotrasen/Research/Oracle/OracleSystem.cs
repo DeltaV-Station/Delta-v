@@ -24,23 +24,24 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Research.Oracle;
 
-public sealed class OracleSystem : EntitySystem
+public sealed partial class OracleSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionSystem = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly GlimmerSystem _glimmerSystem = default!;
-    [Dependency] private readonly PuddleSystem _puddleSystem = default!;
-    [Dependency] private readonly SharedResearchSystem _research = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private ISharedPlayerManager _playerManager = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionSystem = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private GlimmerSystem _glimmerSystem = default!;
+    [Dependency] private PuddleSystem _puddleSystem = default!;
+    [Dependency] private SharedResearchSystem _research = default!;
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        foreach (var oracle in EntityQuery<OracleComponent>())
+        var query = EntityQueryEnumerator<OracleComponent>();
+        while (query.MoveNext(out var uid, out var oracle))
         {
             oracle.Accumulator += frameTime;
             oracle.RejectAccumulator += frameTime;
@@ -51,32 +52,25 @@ public sealed class OracleSystem : EntitySystem
                 if (oracle.BarkAccumulator >= oracle.BarkTime.TotalSeconds)
                 {
                     oracle.BarkAccumulator = 0;
-                    SendBark(oracle);
+                    SendBark((uid, oracle));
                 }
             }
 
             if (oracle.Accumulator >= oracle.ResetTime.TotalSeconds)
             {
                 oracle.LastDesiredPrototype = oracle.DesiredPrototype;
-                NextItem(oracle);
+                NextItem((uid, oracle));
             }
         }
     }
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<OracleComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<OracleComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<OracleComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<OracleComponent, GetVerbsEvent<Verb>>(AddInsertDesiredItemVerb);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInit(EntityUid uid, OracleComponent component, ComponentInit args)
     {
-        NextItem(component);
+        NextItem((uid, component));
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractHand(Entity<OracleComponent> oracle, ref InteractHandEvent args)
     {
         if (!HasComp<PotentialPsionicComponent>(args.User)
@@ -103,6 +97,7 @@ public sealed class OracleSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void AddInsertDesiredItemVerb(Entity<OracleComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!args.CanAccess
@@ -130,6 +125,7 @@ public sealed class OracleSystem : EntitySystem
         args.Verbs.Add(insertVerb);
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractUsing(EntityUid uid, OracleComponent component, InteractUsingEvent args)
     {
         args.Handled = DoOnInteractUsing((uid, component), args.User, args.Used);
@@ -186,7 +182,7 @@ public sealed class OracleSystem : EntitySystem
         }
 
         if (nextItem)
-            NextItem(oracle.Comp);
+            NextItem(oracle);
 
         return true;
     }
@@ -231,8 +227,9 @@ public sealed class OracleSystem : EntitySystem
             _puddleSystem.TrySpillAt(uid, overflowing, out var _);
     }
 
-    private void NextItem(OracleComponent component)
+    private void NextItem(Entity<OracleComponent> ent)
     {
+        var component = ent.Comp;
         component.Accumulator = 0;
         component.BarkAccumulator = 0;
         component.RejectAccumulator = 0;
@@ -240,18 +237,18 @@ public sealed class OracleSystem : EntitySystem
         if (_prototypeManager.TryIndex<EntityPrototype>(protoString, out var proto))
             component.DesiredPrototype = proto;
         else
-            Logger.Error("Oracle can't index prototype " + protoString);
+            Log.Error("Oracle can't index prototype " + protoString);
 
         if (component.BarkType == OracleBarkType.NewDemand)
         {
-            SendBark(component);
+            SendBark(ent);
         }
     }
 
-    private void SendBark(OracleComponent component) {
-        var message = Loc.GetString(_random.Pick(component.DemandMessages), ("item", component.DesiredPrototype.Name))
+    private void SendBark(Entity<OracleComponent> ent) {
+        var message = Loc.GetString(_random.Pick(ent.Comp.DemandMessages), ("item", ent.Comp.DesiredPrototype.Name))
             .ToUpper();
-        _chat.TrySendInGameICMessage(component.Owner, message, InGameICChatType.Speak, false);
+        _chat.TrySendInGameICMessage(ent, message, InGameICChatType.Speak, false);
     }
 
     private string GetDesiredItem(OracleComponent component)

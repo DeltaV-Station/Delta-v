@@ -8,37 +8,27 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Silicons;
 
-public abstract class SharedStationAiShopSystem : EntitySystem
+public abstract partial class SharedStationAiShopSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<StationAiShopComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<StationAiShopComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<StationAiShopComponent, StationAiRgbLightingActionEvent>(OnRgbLighting);
-        SubscribeLocalEvent<StationAiShopComponent, StationAiPlaySoundActionEvent>(OnPlaySound);
-        SubscribeLocalEvent<StationAiShopComponent, StationAiHealthChangeActionEvent>(OnHealthChange);
-        SubscribeLocalEvent<StationAiShopComponent, StationAiSpawnEntityActionEvent>(OnHolopointer);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<StationAiShopComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent, ref ent.Comp.ShopAction, ent.Comp.ShopActionId);
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<StationAiShopComponent> ent, ref ComponentShutdown args)
     {
         _actions.RemoveAction(ent.Owner, ent.Comp.ShopAction);
     }
 
+    [SubscribeLocalEvent]
     private void OnRgbLighting(Entity<StationAiShopComponent> ent, ref StationAiRgbLightingActionEvent args)
     {
         if (!RemComp<RgbLightControllerComponent>(args.Target))
@@ -47,18 +37,21 @@ public abstract class SharedStationAiShopSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPlaySound(Entity<StationAiShopComponent> ent, ref StationAiPlaySoundActionEvent args)
     {
         _audio.PlayPredicted(args.Sound, args.Target, ent);
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnHealthChange(Entity<StationAiShopComponent> ent, ref StationAiHealthChangeActionEvent args)
     {
         _damage.TryChangeDamage(args.Target, args.Damage, origin: ent);
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnHolopointer(Entity<StationAiShopComponent> ent, ref StationAiSpawnEntityActionEvent args)
     {
         if (!_timing.IsFirstTimePredicted)

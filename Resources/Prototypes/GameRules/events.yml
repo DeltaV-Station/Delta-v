@@ -16,7 +16,6 @@
     - id: IonStorm # its calm like 90% of the time smh
     - id: KudzuGrowth
     - id: MassHallucinations
-    #- id: MimicVendorRule # DeltaV - disabled, see below
     - id: MouseMigration
     - id: PowerGridCheck
     #- id: RandomSentience # DeltaV - replaced with RandomSentienceGlimmer
@@ -207,6 +206,7 @@
   - type: StationEvent
     weight: 5
     duration: 1
+    occursDuringRoundEnd: false
     minimumPlayers: 10
   - type: PrecognitionResult # DeltaV - Precogniton
     message: psionic-power-precognition-closet-skeleton-result-message
@@ -223,6 +223,7 @@
     reoccurrenceDelay: 20
     minimumPlayers: 45 # DeltaV - was 20
     duration: null
+    occursDuringRoundEnd: false
   - type: PrecognitionResult # DeltaV - Precogniton
     message: psionic-power-precognition-dragon-spawn-result-message
   - type: SpaceSpawnRule
@@ -249,6 +250,7 @@
   - type: StationEvent
     weight: 5 # DeltaV - was 6
     duration: null
+    occursDuringRoundEnd: false
     earliestStart: 30
     reoccurrenceDelay: 60 # DeltaV - was 20
     minimumPlayers: 40 # DeltaV - was 30
@@ -286,6 +288,7 @@
   - type: StationEvent
     weight: 7 # DeltaV - was 4
     duration: null
+    occursDuringRoundEnd: false
     earliestStart: 25 # DeltaV - was 20
     reoccurrenceDelay: 5 # DeltaV - was 20
     minimumPlayers: 20
@@ -314,6 +317,7 @@
   - type: StationEvent
     weight: 2 # DeltaV - was 7.5, lowered because of GlimmerRevenantSpawn event
     duration: 1
+    occursDuringRoundEnd: false
     earliestStart: 45
     minimumPlayers: 20
   - type: PrecognitionResult # DeltaV - Precogniton
@@ -328,6 +332,7 @@
   - type: StationEvent
     weight: 1 # rare
     duration: null
+    occursDuringRoundEnd: false
     earliestStart: 30
     reoccurrenceDelay: 60
     minimumPlayers: 30
@@ -553,7 +558,8 @@
     weight: 3 # DeltaV - was 5.5
     minimumPlayers: 30 # DeltaV - was 20
     reoccurrenceDelay: 30 # DeltaV
-    duration: null # LoneOpsSpawn needs an infinite duration so that it inherits the NukeOpsRule things of an actually appropriate end scrreen (not always "Neutral outcome!") and... ending the game if the station is nuked.
+    duration: null # LoneOpsSpawn needs an infinite duration so that it inherits the NukeOpsRule things of an actually appropriate end screen (not always "Neutral outcome!") and... ending the game if the station is nuked.
+    occursDuringRoundEnd: false
   - type: PrecognitionResult # DeltaV - Precogniton
     message: psionic-power-precognition-lone-ops-spawn-result-message
   - type: RuleGrids
@@ -622,18 +628,6 @@
     message: psionic-power-precognition-ion-storm-result-message
   - type: IonStormRule
 
-# DeltaV - Disable Mimic event. It causes a ton of heisentests, and does practially nothing in game
-#- type: entity
-#  id: MimicVendorRule
-#  parent: BaseGameRule
-#  components:
-#    - type: StationEvent
-#      earliestStart: 0
-#      minimumPlayers: 20
-#      maxOccurrences: 1 # this event has diminishing returns on interesting-ness, so we cap it
-#      weight: 5
-#    - type: MobReplacementRule
-# Greytide virus
 - type: entity
   id: GreytideVirus
   parent: BaseStationEventShortDelay
@@ -679,6 +673,7 @@
     reoccurrenceDelay: 20
     minimumPlayers: 4
     duration: null
+    occursDuringRoundEnd: false
   - type: SpaceSpawnRule
     spawnDistance: 0
 

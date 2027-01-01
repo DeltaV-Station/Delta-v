@@ -5,18 +5,12 @@ using Content.Shared.Item.ItemToggle;
 
 namespace Content.Server._DV.DeviceLinking.Systems;
 
-public sealed class DeadMansSignallerSystem : EntitySystem
+public sealed partial class DeadMansSignallerSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _link = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
+    [Dependency] private DeviceLinkSystem _link = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DeadMansSignallerComponent, GotUnequippedHandEvent>(DeadMans);
-    }
-
+    [SubscribeLocalEvent]
     private void DeadMans(Entity<DeadMansSignallerComponent> ent, ref GotUnequippedHandEvent args)
     {
         if (_toggle.IsActivated(ent.Owner))

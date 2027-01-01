@@ -16,11 +16,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.Station.Systems;
 
-public sealed class AutomaticSpareIdSystem : EntitySystem
+public sealed partial class AutomaticSpareIdSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private bool _autoUnlock;
     private TimeSpan _alertDelay;
@@ -29,11 +29,6 @@ public sealed class AutomaticSpareIdSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<AutomaticSpareIdComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<AutomaticSpareIdComponent, PlayerJobAddedEvent>(OnPlayerJobAdded);
-        SubscribeLocalEvent<AutomaticSpareIdComponent, PlayerJobsRemovedEvent>(OnPlayerJobsRemoved);
-        SubscribeLocalEvent<WarDeclaredEvent>(OnWarDeclared);
 
         Subs.CVar(_cfg, DCCVars.SpareIdAutoUnlock, a => _autoUnlock = a, true);
         Subs.CVar(_cfg, DCCVars.SpareIdAlertDelay, a => _alertDelay = a, true);
@@ -100,17 +95,20 @@ public sealed class AutomaticSpareIdSystem : EntitySystem
         ent.Comp.Timeout = null;
     }
 
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<AutomaticSpareIdComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.Timeout = _timing.CurTime + _alertDelay;
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerJobAdded(Entity<AutomaticSpareIdComponent> ent, ref PlayerJobAddedEvent args)
     {
         if (args.JobPrototypeId == ent.Comp.CaptainJob)
             MoveToCaptainPresent(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnPlayerJobsRemoved(Entity<AutomaticSpareIdComponent> ent, ref PlayerJobsRemovedEvent args)
     {
         if (!args.PlayerJobs.Contains(ent.Comp.CaptainJob) || HasCaptain(ent))
@@ -119,11 +117,13 @@ public sealed class AutomaticSpareIdSystem : EntitySystem
         MoveToAlerted(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnWarDeclared(ref WarDeclaredEvent args)
     {
         if (args.Status == WarConditionStatus.YesWar)
         {
-            foreach (var spareId in EntityQuery<AutomaticSpareIdComponent>())
+            var query = EntityQueryEnumerator<AutomaticSpareIdComponent>();
+            while (query.MoveNext(out _, out var spareId))
             {
                 spareId.Timeout = _timing.CurTime + spareId.WarOpsUnlockDelay;
                 spareId.State = AutomaticSpareIdState.WarOps;

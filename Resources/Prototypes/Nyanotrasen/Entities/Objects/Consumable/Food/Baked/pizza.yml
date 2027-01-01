@@ -1,5 +1,5 @@
 - type: entity
-  parent: FoodPizzaBase
+  parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaCorncob
   name: corncob crust pizza
   description: Cobbled together as a sick joke. Best served with liquid butter.
@@ -10,8 +10,10 @@
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/Baked/pizza.rsi
     state: corncob
-  - type: SliceableFood
-    slice: FoodPizzaCorncobSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodPizzaCorncobSlice
+      amount: 8
   - type: Solution
     solution:
       reagents:
@@ -47,7 +49,7 @@
     - Pizza
 
 - type: entity
-  parent: FoodPizzaBase
+  parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodMothPizzaFirecracker
   name: firecracker pizza
   description: They're not kidding when they call this a hot pizza pie.
@@ -58,8 +60,10 @@
     - spicy
     - corn
     - cheesy
-  - type: SliceableFood
-    slice: FoodMothPizzaFirecrackerSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothPizzaFirecrackerSlice
+      amount: 8
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/Baked/pizza.rsi
     state: firecracker
@@ -112,7 +116,7 @@
 # Tastes like crust, chili, corn, cheese
 
 - type: entity
-  parent: FoodPizzaBase
+  parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodMothPizzaFiveCheese
   name: quattro formaggi pizza
   description: For centuries, scholars have asked; how much cheese is too much cheese?
@@ -122,8 +126,10 @@
     - bread
     - oily
     - cheesy
-  - type: SliceableFood
-    slice: FoodMothPizzaFiveCheeseSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothPizzaFiveCheeseSlice
+      amount: 8
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/Baked/pizza.rsi
     state: fivecheese
@@ -153,7 +159,7 @@
 # Tastes like crust, cheese, more cheese, excessive amount of cheese
 
 - type: entity
-  parent: FoodPizzaBase
+  parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodMothPizzaPesto
   name: pesto pizza
   description: Pesto is a popular pizza topping for moths, quite possibly because it exemplifies their favourite flavours; cheese, herbs, and veggies.
@@ -164,8 +170,10 @@
     - garlic
     - nutty
     - cheesy
-  - type: SliceableFood
-    slice: FoodMothPizzaPestoSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothPizzaPestoSlice
+      amount: 8
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/Baked/pizza.rsi
     state: pesto
@@ -213,7 +221,7 @@
 # Tastes like crust, pesto, cheese
 
 - type: entity
-  parent: FoodPizzaBase
+  parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodMothPizzaCotton
   name: cotton pizza
   description: A crime to some, a delicious pizza to others. Cotton and cheese.
@@ -223,8 +231,10 @@
     - bread
     - cotton
     - cheesy
-  - type: SliceableFood
-    slice: FoodMothPizzaCottonSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMothPizzaCottonSlice
+      amount: 8
   - type: Sprite
     sprite: Nyanotrasen/Objects/Consumable/Food/Baked/pizza.rsi
     state: cotton

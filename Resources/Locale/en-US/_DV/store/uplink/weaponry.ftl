@@ -7,7 +7,7 @@ uplink-foam-sabre-name = Sharp Foam Sabre
 uplink-foam-sabre-desc = A blade disguised as a toy foam sabre. Perfect for assassins that pretend playing around.
 
 uplink-rigged-laser-tag-gun-name = Rigged Laser Tag Gun
-uplink-rigged-laser-tag-gun-desc = This laser tag gun has been tampered with to fire a much more harmful laser and can switch modes to be more covert and look like a regular laser tag gun.
+uplink-rigged-laser-tag-gun-desc = This laser tag gun has been tampered with to fire a disabler bolt and can switch modes to be more covert and look like a regular laser tag gun.
 
 uplink-desword-name = Double-Bladed Energy Sword
 uplink-desword-desc = Now with twice as much energy per sword! Not the most practical design, but at least you can swing it faster now, albeit at a cost of lower damage per hit. Good luck blocking any bullets with it.
@@ -29,3 +29,10 @@ uplink-pacifier-bundle-desc = A compact grenade launcher that fires cluster bomb
 
 uplink-akm-bundle-name = AKM Bundle
 uplink-akm-bundle-desc = An ancient relic of a rifle that can still take a beating. Comes bundled with 2 spare .30 rifle magazines.
+
+# Moved from the upstream uplink catalog in the #44806 split
+uplink-revolver-python-name = Python
+uplink-revolver-python-desc = A brutally simple, effective, and loud Syndicate revolver. Comes loaded with armor-piercing rounds. Uses .45 magnum.
+
+uplink-hypereutactic-blade-name = Hypereutactic Blade
+uplink-hypereutactic-blade-desc = A gigantic energy sword with power that matches its looks. Requires two hands. Slow and unwieldy, yet pretty adept at reflecting. Previously made infamous by an operative wearing a joy mask. You wouldn't want to see this coming at you down the hall!

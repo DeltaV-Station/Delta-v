@@ -9,24 +9,17 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._DV.Footprints.EntitySystems;
 
-public sealed class DecalScrubberSystem : EntitySystem
+public sealed partial class DecalScrubberSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDecalSystem _decal = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SharedDecalSystem _decal = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private EntityManager _entityManager = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<DecalScrubberComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<DecalScrubberComponent, DecalScrubberDoAfterEvent>(OnDoAfter);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDoAfter(Entity<DecalScrubberComponent> ent, ref DecalScrubberDoAfterEvent args)
     {
         if (args.Cancelled
@@ -43,7 +36,7 @@ public sealed class DecalScrubberSystem : EntitySystem
             var toRemove = new ReagentQuantity(ent.Comp.CleaningReagent.Id, ent.Comp.CleaningReagentCost);
             if (solution.GetReagentQuantity(toRemove.Reagent) <= ent.Comp.CleaningReagentCost)
             {
-                _popup.PopupPredicted(Loc.GetString("decal-scrubber-dry-popup", ("user", args.User)), ent.Owner, args.User);
+                _popup.PopupEntity(Loc.GetString("decal-scrubber-dry-popup", ("user", args.User)), ent.Owner);
                 return;
             }
 
@@ -60,6 +53,7 @@ public sealed class DecalScrubberSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.ScrubSound, loc, args.User);
     }
 
+    [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<DecalScrubberComponent> ent, ref AfterInteractEvent args)
     {
         if (!args.CanReach || args.Handled || args.Target != null)
@@ -77,6 +71,6 @@ public sealed class DecalScrubberSystem : EntitySystem
         };
 
         if (_doAfter.TryStartDoAfter(doArgs))
-            _popup.PopupPredicted(Loc.GetString("decal-scrubber-popup", ("user", args.User)), ent.Owner, args.User);
+            _popup.PopupEntity(Loc.GetString("decal-scrubber-popup", ("user", args.User)), ent.Owner);
     }
 }

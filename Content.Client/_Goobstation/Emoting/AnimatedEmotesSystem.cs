@@ -4,7 +4,6 @@ using Robust.Shared.GameStates;
 using Robust.Client.GameObjects;
 using Content.Shared.Emoting;
 using System.Numerics;
-using Robust.Shared.Prototypes;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Rotation;
 
@@ -12,20 +11,8 @@ namespace Content.Client.Emoting;
 
 public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _anim = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly IPrototypeManager _prot = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<AnimatedEmotesComponent, ComponentHandleState>(OnHandleState);
-
-        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationFlipEmoteEvent>(OnFlip);
-        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationSpinEmoteEvent>(OnSpin);
-        SubscribeLocalEvent<AnimatedEmotesComponent, AnimationJumpEmoteEvent>(OnJump);
-    }
+    [Dependency] private AnimationPlayerSystem _anim = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
 
     public void PlayEmote(EntityUid uid, Animation anim, string animationKey = "emoteAnimKeyId")
     {
@@ -35,16 +22,18 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         _anim.Play(uid, anim, animationKey);
     }
 
+    [SubscribeLocalEvent]
     private void OnHandleState(EntityUid uid, AnimatedEmotesComponent component, ref ComponentHandleState args)
     {
         if (args.Current is not AnimatedEmotesComponentState state
-        || !_prot.TryIndex<EmotePrototype>(state.Emote, out var emote))
+        || !ProtoMan.TryIndex(state.Emote, out var emote))
             return;
 
         if (emote.Event != null)
             RaiseLocalEvent(uid, emote.Event);
     }
 
+    [SubscribeLocalEvent]
     private void OnFlip(Entity<AnimatedEmotesComponent> ent, ref AnimationFlipEmoteEvent args)
     {
         var angle = Angle.Zero;
@@ -82,6 +71,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         };
         PlayEmote(ent, a);
     }
+    [SubscribeLocalEvent]
     private void OnSpin(Entity<AnimatedEmotesComponent> ent, ref AnimationSpinEmoteEvent args)
     {
         var a = new Animation
@@ -111,6 +101,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         };
         PlayEmote(ent, a, "emoteAnimSpin");
     }
+    [SubscribeLocalEvent]
     private void OnJump(Entity<AnimatedEmotesComponent> ent, ref AnimationJumpEmoteEvent args)
     {
         var a = new Animation

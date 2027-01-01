@@ -10,24 +10,22 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.UserInterface;
 using Content.Shared.VendingMachines;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.VendingMachines;
 
-public abstract class SharedShopVendorSystem : EntitySystem
+public abstract partial class SharedShopVendorSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly MiningPointsSystem _points = default!;
-    [Dependency] private readonly FishingPointsSystem _fishingPoints = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
-    [Dependency] private readonly SharedSpeakOnUIClosedSystem _speakOnUIClosed = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private MiningPointsSystem _points = default!;
+    [Dependency] private FishingPointsSystem _fishingPoints = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!;
+    [Dependency] private SharedSpeakOnUIClosedSystem _speakOnUIClosed = default!;
 
     public override void Initialize()
     {
@@ -39,9 +37,6 @@ public abstract class SharedShopVendorSystem : EntitySystem
         SubscribeLocalEvent<FishingPointsVendorComponent, ShopVendorBalanceEvent>(OnFishingPointsBalance);
         SubscribeLocalEvent<FishingPointsVendorComponent, ShopVendorPurchaseEvent>(OnFishingPointsPurchase);
 
-        SubscribeLocalEvent<ShopVendorComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<ShopVendorComponent, BreakageEventArgs>(OnBreak);
-        SubscribeLocalEvent<ShopVendorComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
         Subs.BuiEvents<ShopVendorComponent>(VendingMachineUiKey.Key, subs =>
         {
             subs.Event<ShopVendorPurchaseMessage>(OnPurchase);
@@ -85,17 +80,20 @@ public abstract class SharedShopVendorSystem : EntitySystem
 
     #endregion
 
+    [SubscribeLocalEvent]
     private void OnPowerChanged(Entity<ShopVendorComponent> ent, ref PowerChangedEvent args)
     {
         UpdateVisuals(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnBreak(Entity<ShopVendorComponent> ent, ref BreakageEventArgs args)
     {
         ent.Comp.Broken = true;
         UpdateVisuals(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnOpenAttempt(Entity<ShopVendorComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
         if (ent.Comp.Broken)
@@ -107,7 +105,7 @@ public abstract class SharedShopVendorSystem : EntitySystem
         if (ent.Comp.Ejecting != null || ent.Comp.Broken || !_power.IsPowered(ent.Owner))
             return;
 
-        var pack = _proto.Index(ent.Comp.Pack);
+        var pack = ProtoMan.Index(ent.Comp.Pack);
         if (args.Index < 0 || args.Index >= pack.Listings.Count)
             return;
 
@@ -142,7 +140,7 @@ public abstract class SharedShopVendorSystem : EntitySystem
 
     private void Deny(Entity<ShopVendorComponent> ent, EntityUid user)
     {
-        _popup.PopupClient(Loc.GetString("vending-machine-component-try-eject-access-denied"), ent, user);
+        _popup.PopupEntity(Loc.GetString("vending-machine-component-try-eject-access-denied"), ent, user);
         if (ent.Comp.Denying)
             return;
 

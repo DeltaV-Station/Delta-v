@@ -41,6 +41,12 @@
   id: TraitorSleeper
   prefRoles:
   - TraitorSleeper
+  # DeltaV - Mind Shielded people are immune to becoming syndicate
+  blacklist:
+    components:
+    - MindShield
+    - AntagImmune
+  # DeltaV end
   mindRoles:
   - MindRoleTraitorSleeper
 

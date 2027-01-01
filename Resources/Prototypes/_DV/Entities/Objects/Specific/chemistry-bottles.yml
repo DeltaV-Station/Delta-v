@@ -4,7 +4,7 @@
   suffix: napalm
   components:
   - type: Label
-    currentLabel: reagent-name-napalm
+    localizedLabel: reagent-name-napalm
   - type: Solution
     solution:
       reagents:
@@ -17,7 +17,7 @@
   suffix: chloral hydrate
   components:
   - type: Label
-    currentLabel: reagent-name-chloral-hydrate
+    localizedLabel: reagent-name-chloral-hydrate
   - type: Solution
     solution:
       reagents:
@@ -30,7 +30,7 @@
   suffix: firebug's friend
   components:
   - type: Label
-    currentLabel: chemistry-bottle-firebugs-friend
+    localizedLabel: chemistry-bottle-firebugs-friend
   - type: Solution
     solution:
       reagents:
@@ -45,7 +45,7 @@
   suffix: revivopine
   components:
   - type: Label
-    currentLabel: chemistry-bottle-revivopine
+    localizedLabel: chemistry-bottle-revivopine
   - type: Solution
     solution:
       reagents:

@@ -81,6 +81,22 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
         });
     }
 
+    // Begin DeltaV Additions - start both sides at once, remove when the engine has RT #6936 (v288.0.0)
+    private Task<RobustIntegrationTest.ServerIntegrationInstance>? _serverStartup;
+
+    protected override Task<RobustIntegrationTest.ClientIntegrationInstance> GenerateClient()
+    {
+        // the engine awaits the client before asking for the server, so get the server going early
+        _serverStartup = Task.Run(base.GenerateServer);
+        return base.GenerateClient();
+    }
+
+    protected override Task<RobustIntegrationTest.ServerIntegrationInstance> GenerateServer()
+    {
+        return _serverStartup ?? base.GenerateServer();
+    }
+    // End DeltaV Additions
+
     protected override RobustIntegrationTest.ClientIntegrationOptions ClientOptions()
     {
         var opts = base.ClientOptions();

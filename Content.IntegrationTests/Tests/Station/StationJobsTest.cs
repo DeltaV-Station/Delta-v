@@ -79,9 +79,9 @@ public sealed class StationJobsTest : GameTest
   playTimeTracker: PlayTimeDummyChaplain
 ";
 
-    private const int StationCount = 100;
+    private const int StationCount = 10; // DeltaV - was 100, adding 2100 dummy sessions took 30 seconds
     private const int CaptainCount = StationCount;
-    private const int PlayerCount = 2000;
+    private const int PlayerCount = 200; // DeltaV - was 2000
     private const int TotalPlayers = PlayerCount + CaptainCount;
 
     [Test]
