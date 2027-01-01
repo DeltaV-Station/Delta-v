@@ -25,7 +25,7 @@ public sealed partial class DVCallShuttleNoRecallCommand : LocalizedEntityComman
                 // One argument = time passed in
                 if (!TimeSpan.TryParseExact(args[0], ContentLocalizationManager.TimeSpanMinutesFormats, LocalizationManager.DefaultCulture, out var timeSpan))
                 {
-                    shell.WriteLine(Loc.GetString("shell-timespan-minutes-must-be-correct"));
+                    shell.WriteLine(Loc.GetString("shell-timespan-minutes-must-be-correct", ("span", args[0])));
                     return;
                 }
 
@@ -35,12 +35,6 @@ public sealed partial class DVCallShuttleNoRecallCommand : LocalizedEntityComman
                 // More than one = error
                 shell.WriteLine(Loc.GetString("shell-wrong-arguments-number"));
                 break;
-        }
-        // No arguments = default shuttle call
-        if (args.Length == 0)
-        {
-            _roundEndSystem.RequestRoundEnd(shell.Player?.AttachedEntity, checkCooldown: false, cantRecall: true);
-            return;
         }
     }
 }

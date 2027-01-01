@@ -25,24 +25,32 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
 
     private TimeSpan? _expectedTurningPoint = null;
 
-     public override void Update(float frameTime)
-     {
+    public override void Update(float frameTime)
+    {
         base.Update(frameTime);
 
         if (_expectedTurningPoint is not { } expectedTurningPoint)
             return;
 
-        if (_timing.CurTime >= expectedTurningPoint)
+        if (_timing.CurTime < expectedTurningPoint)
+            return;
+
+        _expectedTurningPoint = null;
+        UpdateShuttlesCallable();
+    }
+
+    private void UpdateShuttlesCallable()
+    {
+        var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();
+        var shuttlesCallable = ShuttlesCallable();
+        while (query.MoveNext(out var uid, out var comp))
         {
-            _expectedTurningPoint = null;
-            var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();
-            while (query.MoveNext(out var uid, out var comp))
-            {
-                comp.ShuttlesCallable = ShuttlesCallable();
-                Dirty(uid, comp);
-            }
+            comp.ExpectedEvacuationArrival = _roundEnd.ExpectedCountdownEnd;
+            comp.ExpectedEvacuationDuration = _roundEnd.ExpectedShuttleLength;
+            comp.ShuttlesCallable = shuttlesCallable;
+            Dirty(uid, comp);
         }
-     }
+    }
 
     [SubscribeLocalEvent]
     private void OnAlertLevelChanged(ref AlertLevelChangedEvent ev)
@@ -76,27 +84,22 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
     [SubscribeLocalEvent]
     private void OnRoundEndChanged(RoundEndSystemChangedEvent ev)
     {
-        var query = EntityQueryEnumerator<DVCommunicationsConsoleComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            comp.ExpectedEvacuationArrival = _roundEnd.ExpectedCountdownEnd;
-            comp.ExpectedEvacuationDuration = _roundEnd.ExpectedShuttleLength;
-            comp.ShuttlesCallable = ShuttlesCallable();
-            Dirty(uid, comp);
-        }
-
         var recallThreshold = _configuration.GetCVar(CCVars.EmergencyRecallTurningPoint);
         _expectedTurningPoint = null;
 
         // Is the shuttle called?
-        if (_roundEnd.LastCountdownStart is { } start && _roundEnd.ExpectedShuttleLength is { } expected)
+        if (_roundEnd.ExpectedCountdownEnd is { } end && _roundEnd.ExpectedShuttleLength is { } length)
         {
             // Check if the point of no return has not yet been reached
-            TimeSpan expectedTurningPoint = start + (expected * (1f - recallThreshold));
+            TimeSpan expectedTurningPoint = end - length * recallThreshold;
             if (_timing.CurTime < expectedTurningPoint)
+            {
                 // If it has not been reached, we set the expected turning point to be used in the Update() method
                 _expectedTurningPoint = expectedTurningPoint;
+            }
         }
+
+        UpdateShuttlesCallable();
     }
 
     protected override void OnMapInit(Entity<DVCommunicationsConsoleComponent> ent, ref MapInitEvent args)
@@ -128,19 +131,12 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         if (_emergencyShuttle.EmergencyShuttleArrived || !_roundEnd.CanCallOrRecall())
             return false;
 
-        // Calling shuttle checks
+        // Is the shuttle not called? If so, it is callable.
         if (_roundEnd.ExpectedCountdownEnd is null)
             return true;
 
-        // Recalling shuttle checks
-        var recallThreshold = _configuration.GetCVar(CCVars.EmergencyRecallTurningPoint);
-
-        // shouldn't really be happening if we got here
-        if (_roundEnd.ShuttleTimeLeft is not { } left
-            || _roundEnd.ExpectedShuttleLength is not { } expected)
-            return false;
-
-        return !((int) left.TotalSeconds / expected.TotalSeconds <= recallThreshold);
+        // If the shuttle is called, check if we are still before the turning point.
+        return _expectedTurningPoint is not null;
     }
 
     private TimeSpan? GetCanSetAlertAt(Entity<AlertLevelComponent?> station)
@@ -182,6 +178,10 @@ public sealed partial class DVCommunicationsConsoleSystem : SharedDVCommunicatio
         }
         else
         {
+            // Verify if the shuttle can be recalled before doing so
+            if (!ShuttlesCallable())
+                return;
+
             _roundEnd.CancelRoundEndCountdown(args.Actor);
             AdminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(args.Actor):player} has recalled the evacuation shuttle using {ToPrettyString(ent):console}");
         }

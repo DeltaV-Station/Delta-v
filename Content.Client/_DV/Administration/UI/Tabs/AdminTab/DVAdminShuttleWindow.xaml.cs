@@ -9,30 +9,39 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
 using Robust.Shared.Localization;
 
-namespace Content.Client._DV.Administration.UI.Tabs.AdminTab
+namespace Content.Client._DV.Administration.UI.Tabs.AdminTab;
+
+[GenerateTypedNameReferences]
+public sealed partial class DVAdminShuttleWindow : DefaultWindow
 {
-    [GenerateTypedNameReferences]
-    public sealed partial class DVAdminShuttleWindow : DefaultWindow
+    [Dependency] private IClientConsoleHost _console = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
+
+    public DVAdminShuttleWindow()
     {
-        public DVAdminShuttleWindow()
-        {
-            RobustXamlLoader.Load(this);
-            IoCManager.InjectDependencies(this);
+        RobustXamlLoader.Load(this);
+        IoCManager.InjectDependencies(this);
 
-            _callShuttleButton.OnPressed += OnPressed;
-        }
+        CallShuttleTime.OnTextChanged += OnTextChanged;
+        CallShuttleButton.OnPressed += OnPressed;
+    }
 
-        private void OnPressed(EventArgs obj) {
-            var console = IoCManager.Resolve<IClientConsoleHost>();
-            var loc = IoCManager.Resolve<ILocalizationManager>();
+    private void OnTextChanged(LineEdit.LineEditEventArgs obj)
+    {
+        if (!TimeSpan.TryParseExact(CallShuttleTime.Text, ContentLocalizationManager.TimeSpanMinutesFormats, _loc.DefaultCulture, out _))
+            CallShuttleButton.Disabled = true;
+        else
+            CallShuttleButton.Disabled = false;
+    }
 
-            if (!TimeSpan.TryParseExact(_callShuttleTime.Text, ContentLocalizationManager.TimeSpanMinutesFormats, loc.DefaultCulture, out _))
-                return;
+    private void OnPressed(EventArgs obj)
+    {
+        if (!TimeSpan.TryParseExact(CallShuttleTime.Text, ContentLocalizationManager.TimeSpanMinutesFormats, _loc.DefaultCulture, out _))
+            return;
 
-            if (_callShuttleRecallable.Pressed)
-                console.ExecuteCommand($"callshuttle {_callShuttleTime.Text}");
-            else
-                console.ExecuteCommand($"callshuttlenorecall {_callShuttleTime.Text}");
-        }
+        if (CallShuttleRecallable.Pressed)
+            _console.ExecuteCommand($"callshuttle {CallShuttleTime.Text}");
+        else
+            _console.ExecuteCommand($"callshuttlenorecall {CallShuttleTime.Text}");
     }
 }
