@@ -248,10 +248,18 @@ public sealed partial class DVCommunicationsConsoleMenu : FancyWindow
                       && _entity.HasComponent<HumanoidProfileComponent>(user) // Can't be AI or a borg
                       && station.Comp.AccessibleAfter <= _timing.CurTime;
 
-        CallZeta.ForceDisabled = !(canCall && station.Comp.SwipingFor is null or DVStationKeycardAction.Mayday);
-        CallZeta.Disabled = CallZeta.ForceDisabled;
-        RequestCodes.ForceDisabled = !(canCall && station.Comp.SwipingFor is null or DVStationKeycardAction.Scuttling);
-        RequestCodes.Disabled = RequestCodes.ForceDisabled;
+        var zetaDisabled = !(canCall && station.Comp.SwipingFor is null or DVStationKeycardAction.Mayday);
+        var scuttlingDisabled = !(canCall && station.Comp.SwipingFor is null or DVStationKeycardAction.Scuttling);
+
+        CallZeta.ForceDisabled = zetaDisabled;
+        // Do not set disabled state if the button is currently confirming, otherwise the confirming state will be cancelled.
+        if (zetaDisabled || (!CallZeta.IsConfirming && CallZeta.Disabled))
+            CallZeta.Disabled = zetaDisabled;
+
+        RequestCodes.ForceDisabled = scuttlingDisabled;
+        // Do not set disabled state if the button is currently confirming, otherwise the confirming state will be cancelled.
+        if (scuttlingDisabled || (!RequestCodes.IsConfirming && RequestCodes.Disabled))
+            RequestCodes.Disabled = scuttlingDisabled;
 
         if (CallZeta.IsConfirming || RequestCodes.IsConfirming)
             return;
