@@ -8,7 +8,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Content.Server.Shipyard;
+namespace Content.Server._DV.Shipyard;
 
 /// <summary>
 /// Handles spawning and ftling ships.

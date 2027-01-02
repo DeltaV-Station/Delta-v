@@ -1,4 +1,4 @@
-namespace Content.Shared.Shipyard;
+namespace Content.Shared._DV.Shipyard;
 
 [RegisterComponent]
 public sealed partial class ShipTokenComponent : Component

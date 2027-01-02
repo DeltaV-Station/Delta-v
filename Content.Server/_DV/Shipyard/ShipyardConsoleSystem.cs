@@ -4,12 +4,12 @@ using Content.Server.Radio.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Popups;
-using Content.Shared.Shipyard;
-using Content.Shared.Shipyard.Prototypes;
+using Content.Shared._DV.Shipyard;
+using Content.Shared._DV.Shipyard.Prototypes;
 using Content.Shared.Whitelist;
 using Robust.Shared.Random;
 
-namespace Content.Server.Shipyard;
+namespace Content.Server._DV.Shipyard;
 
 public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
 {
@@ -57,33 +57,8 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
 
         var purchasingGrid = Transform(ent).GridUid;
         Entity<StationBankAccountComponent>? bankAccount = null;
-        if (ent.Comp.IsFree && !ent.Comp.UseTokens)
-        {
-            bankAccount = GetBankAccount(ent);
-            if (!bankAccount.HasValue)
-            {
-                var popup = Loc.GetString("shipyard-console-error-bank");
-                Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
-                Audio.PlayPvs(ent.Comp.DenySound, ent);
-                return;
-            }
-
-            if (bankAccount.Value.Comp.Accounts[bankAccount.Value.Comp.PrimaryAccount] < vessel.Price)
-            {
-                var popup = Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price));
-                Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
-                Audio.PlayPvs(ent.Comp.DenySound, ent);
-                return;
-            }
-        }
-
-        if (ent.Comp.UseTokens && ent.Comp.Tokens < vessel.TokenPrice)
-        {
-            var popup = Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.TokenPrice));
-            Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
-            Audio.PlayPvs(ent.Comp.DenySound, ent);
+        if (!CanBuyVessel(ent, bankAccount, user, vessel))
             return;
-        }
 
         if (purchasingGrid is not { } grid
             || !_shipyard.TrySendShuttle(grid, vessel.Path, out var shuttle))
@@ -100,8 +75,7 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
             UpdateUI(ent.Owner);
             Dirty(ent);
         }
-
-        else if (bankAccount.HasValue)
+        else if (bankAccount.HasValue && !ent.Comp.IsFree)
         {
             _cargo.UpdateBankAccount(bankAccount.Value.Owner, -vessel.Price, _cargo.CreateAccountDistribution(bankAccount.Value));
         }
@@ -131,11 +105,6 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
     }
 
     private void OnOpened(Entity<ShipyardConsoleComponent> ent, ref BoundUIOpenedEvent args)
-    {
-        UpdateUI(ent);
-    }
-
-    private void UpdateUI(Entity<ShipyardConsoleComponent> ent)
     {
         if (GetBankAccount(ent) is { } bank)
             UpdateUI(ent, bank.Comp.Accounts[bank.Comp.PrimaryAccount]);
@@ -167,5 +136,38 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
     private void OnWarDeclared(Entity<ShipyardConsoleComponent> ent, ref WarDeclaredEvent args)
     {
         ent.Comp.WarDeclared = true;
+    }
+
+    private bool CanBuyVessel(Entity<ShipyardConsoleComponent> ent, Entity<StationBankAccountComponent>? bankAccount, EntityUid user, VesselPrototype vessel)
+    {
+        if (!ent.Comp.IsFree && !ent.Comp.UseTokens)
+        {
+            bankAccount = GetBankAccount(ent);
+            if (!bankAccount.HasValue)
+            {
+                var popup = Loc.GetString("shipyard-console-error-bank");
+                Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
+                Audio.PlayPvs(ent.Comp.DenySound, ent);
+                return false;
+            }
+
+            if (bankAccount.Value.Comp.Accounts[bankAccount.Value.Comp.PrimaryAccount] < vessel.Price)
+            {
+                var popup = Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price));
+                Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
+                Audio.PlayPvs(ent.Comp.DenySound, ent);
+                return false;
+            }
+        }
+
+        if (ent.Comp.UseTokens && ent.Comp.Tokens < vessel.TokenPrice)
+        {
+            var popup = Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.TokenPrice));
+            Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
+            Audio.PlayPvs(ent.Comp.DenySound, ent);
+            return false;
+        }
+
+        return true;
     }
 }

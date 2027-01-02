@@ -1,11 +1,11 @@
 using Content.Shared.Radio;
-using Content.Shared.Shipyard.Prototypes;
+using Content.Shared._DV.Shipyard.Prototypes;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared.Shipyard;
+namespace Content.Shared._DV.Shipyard;
 
 /// <summary>
 /// Component for the shipyard console.
