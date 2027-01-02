@@ -1,0 +1,22 @@
+- type: entity
+  parent: [ClothingShoesBootsMagBase, BaseCargoContraband]
+  id: ClothingShoesBootsMagSharkminnow
+  name: Sharkminnow magboots
+  description: A pair of magboots utilizing the friction-reducing properties of Sharkminnow hide. Until the hide wears through, they keep the wearer firmly attached while barely slowing them down.
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Clothing/Shoes/magboots-sharkminnow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Moffstation/Clothing/Shoes/magboots-sharkminnow.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: Item
+    sprite: null
+    size: Normal
+  - type: StaticPrice
+    price: 5000
+  - type: Construction
+    graph: ClothingShoesBootsMagSharkminnow
+    node: shoes
