@@ -1186,7 +1186,7 @@
   - type: Ammo
     muzzleFlash: MuzzleFlashEffectOmnilaser # imp
   - type: StaminaDamageOnCollide
-    damage: 15
+    damage: 11 # DeltaV - was 15, 10 hits to stun
   - type: Projectile
     impactEffect: BulletImpactEffectDisabler
     damage:

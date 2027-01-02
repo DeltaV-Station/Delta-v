@@ -63,7 +63,7 @@
     soundHit:
       path: /Audio/Weapons/Guns/Hits/snap.ogg
   - type: StaminaDamageOnCollide
-    damage: 22 # 5 hits to stun sounds reasonable
+    damage: 19 # honestly 6 hits to stun sounds reasonable gulp
 
 - type: entity
   parent: BulletPistolIncendiary
