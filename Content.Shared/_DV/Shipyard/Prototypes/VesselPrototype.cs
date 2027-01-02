@@ -2,7 +2,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
-namespace Content.Shared.Shipyard.Prototypes;
+namespace Content.Shared._DV.Shipyard.Prototypes;
 
 [Prototype]
 public sealed partial class VesselPrototype : IPrototype
@@ -25,7 +25,7 @@ public sealed partial class VesselPrototype : IPrototype
     /// <summary>
     /// How much the vessel costs to purchase.
     /// </summary>
-    [DataField(required: true)]
+    [DataField]
     public int Price;
 
     /// <summary>
@@ -45,4 +45,16 @@ public sealed partial class VesselPrototype : IPrototype
     /// </summary>
     [DataField]
     public EntityWhitelist? Whitelist;
+
+    /// <summary>
+    /// How many tokens the vessel costs to purchase.
+    /// </summary>
+    [DataField]
+    public int TokenPrice;
+
+    /// <summary>
+    /// Can this ship only be bought during war.
+    /// </summary>
+    [DataField]
+    public bool WarOnly;
 }

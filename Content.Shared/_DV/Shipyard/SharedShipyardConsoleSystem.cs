@@ -1,10 +1,12 @@
 using Content.Shared.Access.Systems;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
-using Content.Shared.Shipyard.Prototypes;
+using Content.Shared._DV.Shipyard.Prototypes;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 
-namespace Content.Shared.Shipyard;
+namespace Content.Shared._DV.Shipyard;
 
 /// <summary>
 /// Handles shipyard console interaction.
@@ -12,6 +14,7 @@ namespace Content.Shared.Shipyard;
 /// </summary>
 public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 {
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] protected SharedAudioSystem Audio = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
@@ -38,7 +41,7 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
             return;
         }
 
-        if (!ProtoMan.TryIndex(msg.Vessel, out var vessel) || _whitelistSystem.IsWhitelistFail(vessel.Whitelist, ent))
+        if (!_proto.TryIndex(msg.Vessel, out var vessel) || _whitelistSystem.IsWhitelistFail(vessel.Whitelist, ent))
             return;
 
         TryPurchase(ent, user, vessel);
@@ -46,5 +49,21 @@ public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 
     protected virtual void TryPurchase(Entity<ShipyardConsoleComponent> ent, EntityUid user, VesselPrototype vessel)
     {
+    }
+
+    [SubscribeLocalEvent]
+    private void OnInteractUsing(Entity<ShipyardConsoleComponent> ent, ref InteractUsingEvent args)
+    {
+        if (!TryComp<ShipTokenComponent>(args.Used, out var token))
+            return;
+
+        if (_whitelistSystem.IsWhitelistFail(ent.Comp.TokenWhitelist, args.Used))
+            return;
+
+        Audio.PlayPredicted(ent.Comp.ConfirmSound, ent, args.User);
+        ent.Comp.Tokens += token.Tokens;
+        PredictedQueueDel(args.Used);
+        Dirty(ent);
+        args.Handled = true;
     }
 }

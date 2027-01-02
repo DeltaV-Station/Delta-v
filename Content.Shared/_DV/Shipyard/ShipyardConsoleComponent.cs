@@ -1,15 +1,16 @@
 using Content.Shared.Radio;
-using Content.Shared.Shipyard.Prototypes;
+using Content.Shared._DV.Shipyard.Prototypes;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared.Shipyard;
+namespace Content.Shared._DV.Shipyard;
 
 /// <summary>
 /// Component for the shipyard console.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ShipyardConsoleComponent : Component
 {
     /// <summary>
@@ -31,10 +32,10 @@ public sealed partial class ShipyardConsoleComponent : Component
     public ProtoId<RadioChannelPrototype> Channel = "Command";
 
     /// <summary>
-    /// If false, shuttles won't use the station's bank and will be available at no cost.
+    /// If false, shuttles won't use the station's bank or tokens and will be available at no cost.
     /// </summary>
     [DataField]
-    public bool UseStationFunds = true;
+    public bool IsFree = false;
 
     /// <summary>
     /// The list of selectable categories. Note that this does not filter ships, just allows some categories to be hidden from crew (e.g. CentComm, ERT). Does not need to include All.
@@ -47,4 +48,40 @@ public sealed partial class ShipyardConsoleComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<VesselCategoryPrototype>? DefaultCategory = null;
+
+    /// <summary>
+    /// If true, shuttles won't use money and will use tokens instead.
+    /// </summary>
+    [DataField]
+    public bool UseTokens = false;
+
+    /// <summary>
+    /// The number of tokens in the console.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int Tokens = 0;
+
+    /// <summary>
+    /// If true, you can only use it to buy one shuttle.
+    /// </summary>
+    [DataField]
+    public bool SingleUse = false;
+
+    /// <summary>
+    /// Stores if the console has been used or not.
+    /// </summary>
+    [DataField]
+    public bool Used = false;
+
+    /// <summary>
+    /// Stores what tokens the console uses.
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? TokenWhitelist;
+
+    /// <summary>
+    /// Stores if war has been declared.
+    /// </summary>
+    [DataField]
+    public bool WarDeclared = false;
 }

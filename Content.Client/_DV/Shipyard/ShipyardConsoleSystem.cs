@@ -1,4 +1,4 @@
-using Content.Shared.Shipyard;
+using Content.Shared._DV.Shipyard;
 
 namespace Content.Client.Shipyard;
 
