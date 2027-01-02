@@ -101,15 +101,17 @@ public sealed partial class GasTankSystem : SharedGasTankSystem
     {
         var environment = _atmosphereSystem.GetContainingMixture(entity.Owner, false, true);
 
-        var deltaP = environment == null
-            ? entity.Comp.Air.Pressure
-            : entity.Comp.Air.Pressure - environment.Pressure;
+        // DeltaV begin - Use release pressure instead of delta P
+        // var deltaP = environment == null
+        //     ? entity.Comp.Air.Pressure
+        //     : entity.Comp.Air.Pressure - environment.Pressure;
+        //
+        // // Cap deltaP by the maximum output pressure of the tank.
+        // if (deltaP < entity.Comp.SafetyPressure)
+        //     deltaP = Math.Min(entity.Comp.ReleasePressure, deltaP);
+        // DeltaV end - Use release pressure instead of delta P
 
-        // Cap deltaP by the maximum output pressure of the tank.
-        if (deltaP < entity.Comp.SafetyPressure)
-            deltaP = Math.Min(entity.Comp.ReleasePressure, deltaP);
-
-        var removed = _atmosphereSystem.FlowGas(entity.Comp.Air, deltaP, dt, ReleaseArea);
+        var removed = _atmosphereSystem.FlowGas(entity.Comp.Air, entity.Comp.ReleasePressure, dt, ReleaseArea); // DeltaV - Use release pressure instead of delta P
 
         if (removed == null)
             return;
