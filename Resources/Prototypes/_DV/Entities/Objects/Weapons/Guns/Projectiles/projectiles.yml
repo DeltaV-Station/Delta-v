@@ -66,7 +66,7 @@
     damage: 22 # 5 hits to stun sounds reasonable
 
 - type: entity
-  parent: BulletPistolIncendiary
+  parent: [SolutionVapor, SolutionSmall, BulletPistolIncendiary]
   id: BulletLighterIncendiary
   name: welding fuel bullet
   description: a superheated jet of welding fuel, coming right at you.

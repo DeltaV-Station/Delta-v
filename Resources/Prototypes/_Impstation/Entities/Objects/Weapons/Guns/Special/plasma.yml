@@ -1,6 +1,6 @@
 - type: entity
   name: Adder
-  parent: BaseItem
+  parent: [SolutionGun, BaseItem]
   id: WeaponPlasmaAdder
   description: While not the intended product of Cybersun's research, the Adder's liquid-ammo platform is a fearsome technology. Uses Echion, produced from advanced synthesizers.
   components:

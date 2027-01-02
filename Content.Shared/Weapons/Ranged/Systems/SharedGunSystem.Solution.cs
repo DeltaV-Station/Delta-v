@@ -27,6 +27,9 @@ public partial class SharedGunSystem
             ent.Comp.Shots--;
         }
 
+        DirtyField(ent.AsNullable(), nameof(SolutionAmmoProviderComponent.Shots)); // DeltaV - fix ammo counter mispredict
+        DirtyField(ent.AsNullable(), nameof(SolutionAmmoProviderComponent.MaxShots)); // DeltaV - fix ammo counter mispredict
+
         UpdateSolutionShots(ent);
         UpdateSolutionAppearance(ent);
     }
