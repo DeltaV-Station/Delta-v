@@ -136,3 +136,23 @@
     graph: WeakThermomachineBoard
     deconstructionTarget: null
     node: saunaheater
+
+# Metempsychotic Machine
+- type: entity
+  id: MetempsychoticMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: metempsychotic machine machine board
+  description: A machine printed circuit board for a cloning pod
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: MetempsychoticMachine
+    stackRequirements:
+      Manipulator: 2
+      Glass: 1
+      Cable: 1
+  - type: ReverseEngineering
+    difficulty: 3
+    recipes:
+    - MetempsychoticMachineCircuitboard
