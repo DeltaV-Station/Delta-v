@@ -37,13 +37,16 @@
   - MagazineBoxLightRifleUranium
   - MagazineBoxRifleUranium
   - BoxShotgunUranium
+  - MagazinePistolSpecialUranium
   - SpeedLoaderSpecialUranium
   - MagazineBoxSpecialUranium
   - MagazinePistolHighCapacityUranium
+  - SpeedLoaderSpecialUranium
   # Incendiary
   - BoxShotgunIncendiary
   - MagazineRifleIncendiary
   - MagazinePistolIncendiary
+  - MagazinePistolSpecialIncendiary
   - MagazinePistolSubMachineGunIncendiary
   - MagazineLightRifleIncendiary
   - SpeedLoaderMagnumIncendiary
@@ -52,10 +55,11 @@
   - MagazineBoxMagnumIncendiary
   - MagazineBoxLightRifleIncendiary
   - MagazineBoxRifleIncendiary
-  - SpeedLoaderSpecialUranium
   - MagazineBoxSpecialIncendiary
-  - MagazineBoxSpecialHoly
   - MagazinePistolHighCapacityIncendiary
+  # Holy
+  - MagazineBoxSpecialHoly
+  - MagazinePistolSpecialHoly
 
 - type: technology
   id: EnergyGuns

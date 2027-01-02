@@ -29,6 +29,7 @@
   - SpeedLoaderSpecial
   - SpeedLoaderSpecialEmpty
   - MagazinePistolSpecial
+  - MagazinePistolSpecialEmpty
   - BoxBeanbag
   - BoxShellTranquilizer
   - MagazineShotgunBeanbag
@@ -45,6 +46,7 @@
   id: SecurityRubberAmmoStatic
   recipes:
   - MagazinePistolRubber
+  - MagazinePistolSpecialRubber
   - SpeedLoaderMagnumRubber
   - SpeedLoaderSpecialRubber
   - MagazineRifleRubber
@@ -70,6 +72,10 @@
   recipes:
   - BoxShellSoulbreaker
   - SpeedLoaderSpecialUranium
+  - MagazinePistolSpecialUranium
+  - MagazinePistolSpecialLernaea
+  - MagazinePistolSpecialIncendiary
+  - MagazinePistolSpecialHoly
   - MagazineBoxSpecialIncendiary
   - MagazineBoxSpecialUranium
   - MagazineBoxSpecialHoly
