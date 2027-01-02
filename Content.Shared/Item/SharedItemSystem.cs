@@ -8,6 +8,7 @@ using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared._DV.Psionics.Events; // Delta-V - Telekinesis
 
 namespace Content.Shared.Item;
 

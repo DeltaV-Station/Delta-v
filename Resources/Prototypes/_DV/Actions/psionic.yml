@@ -228,3 +228,23 @@
     - state: shatter-lights
   - type: InstantAction
     event: !type:PsychokineticScreamPowerActionEvent
+
+- type: entity
+  parent: BasePsionicAction
+  id: ActionTelekinesis
+  name: Telekinesis
+  description: Pull an item towards you with an invisible force.
+  components:
+  - type: Action
+    useDelay: 30
+    checkCanInteract: false
+  - type: Sprite
+    sprite: _DV/Effects/arcs.rsi
+    layers:
+    - state: skiaswipe
+  - type: TargetAction
+    range: 0
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:TelekinesisPowerActionEvent
