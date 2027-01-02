@@ -1,0 +1,19 @@
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterSpectreSheet
+  name: ghost sheet
+  suffix: Syndicate, Stealth
+  description: Spooky!!!
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Misc/ghostsheet.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Misc/ghostsheet.rsi
+  - type: IdentityBlocker
+  - type: ClothingGrantComponent
+    component:
+    - type: Stealth
+      minVisibility: 0.04
+    - type: StealthOnMove
+      passiveVisibilityRate: -0.4
+      movementVisibilityRate: 0.3
