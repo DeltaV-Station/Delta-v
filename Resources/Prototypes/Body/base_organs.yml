@@ -284,6 +284,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindableBrain # DeltaV - Added new parent "OrganGrindableBrain"
   id: OrganBaseBrain
   name: brain
   abstract: true
@@ -319,6 +320,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindableEyes # DeltaV - Added new parent "OrganGrindableEyes"
   id: OrganBaseEyes
   name: eyes
   abstract: true
@@ -344,6 +346,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindable # DeltaV - Added new parent "OrganGrindable"
   id: OrganBaseTongue
   name: tongue
   abstract: true
@@ -359,6 +362,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindable # DeltaV - Added new parent "OrganGrindable"
   id: OrganBaseAppendix
   name: appendix
   abstract: true
@@ -374,6 +378,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindable # DeltaV - Added new parent "OrganGrindable"
   id: OrganBaseEars
   name: ears
   abstract: true
@@ -389,6 +394,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindable # DeltaV - Added new parent "OrganGrindable"
   id: OrganBaseLungs
   name: lungs
   abstract: true
@@ -424,6 +430,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindableHeart # DeltaV - Added new parent "OrganGrindableHeart
   id: OrganBaseHeart
   name: heart
   abstract: true
@@ -442,6 +449,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindable # DeltaV - Added new parent "OrganGrindable"
   id: OrganBaseStomach
   name: stomach
   abstract: true
@@ -476,6 +484,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindable # DeltaV - Added new parent "OrganGrindable"
   id: OrganBaseLiver
   name: liver
   abstract: true
@@ -496,6 +505,7 @@
   parent:
   - OrganBase
   - OrganBaseChildInternal
+  - OrganGrindable # DeltaV - Added new parent "OrganGrindable"
   id: OrganBaseKidneys
   name: kidneys
   abstract: true

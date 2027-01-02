@@ -1,0 +1,58 @@
+- type: entity
+  abstract: true
+  id: OrganGrindable
+  name: OrganGrindable
+  components:
+  - type: Extractable
+    juiceSolution:
+        maxVol: 15
+        reagents:
+          - ReagentId: Protein
+            Quantity: 15
+
+- type: entity
+  abstract: true
+  parent: OrganGrindable
+  id: OrganGrindableBrain
+  name: GrindableBrain
+  components:
+  - type: Extractable
+    juiceSolution:
+        maxVol: 20
+        reagents:
+          - ReagentId: Protein
+            Quantity: 15
+          - ReagentId: GreyMatter
+            Quantity: 5
+
+- type: entity
+  abstract: true
+  parent: OrganGrindable
+  id: OrganGrindableEyes
+  name: OrganGrindableEyes
+  components:
+  - type: Extractable
+    juiceSolution:
+         maxVol: 7
+         reagents:
+           - ReagentId: Water
+             Quantity: 3
+           - ReagentId: Blood
+             Quantity: 2
+           - ReagentId: Protein
+             Quantity: 2
+
+- type: entity
+  abstract: true
+  parent: OrganGrindable
+  id: OrganGrindableHeart
+  name: GrindableHeart
+  components:
+  - type: Extractable
+    juiceSolution:
+        maxVol: 20
+        reagents:
+          - ReagentId: Blood
+            Quantity: 8
+          - ReagentId: Protein
+            Quantity: 12
