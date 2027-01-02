@@ -1,4 +1,5 @@
 using Content.Server.Cargo.Systems;
+using Content.Server.NukeOps;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Shared.Cargo.Components;
@@ -41,6 +42,14 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
         if (ent.Comp.Used)
         {
             var popup = Loc.GetString("shipyard-console-error-single-use");
+            Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
+            Audio.PlayPvs(ent.Comp.DenySound, ent);
+            return;
+        }
+
+        if (vessel.WarOnly && !ent.Comp.WarDeclared)
+        {
+            var popup = Loc.GetString("shipyard-console-error-war-only");
             Popup.PopupEntity(popup, ent, user, PopupType.SmallCaution);
             Audio.PlayPvs(ent.Comp.DenySound, ent);
             return;
@@ -152,5 +161,11 @@ public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
             return null;
 
         return (station, bank);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnWarDeclared(Entity<ShipyardConsoleComponent> ent, ref WarDeclaredEvent args)
+    {
+        ent.Comp.WarDeclared = true;
     }
 }

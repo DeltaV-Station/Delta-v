@@ -6,3 +6,14 @@
   path: /Maps/Shuttles/infiltrator.yml
   categories:
   - NuclearOperative
+
+# Placeholder just to demo warOnly
+- type: vessel
+  id: WarInfiltrator
+  name: WarInfiltrator
+  description: An iconic ship used by nuclear operatives.
+  tokenPrice: 1
+  warOnly: true
+  path: /Maps/Shuttles/infiltrator.yml
+  categories:
+  - NuclearOperative

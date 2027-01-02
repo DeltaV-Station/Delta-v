@@ -78,4 +78,10 @@ public sealed partial class ShipyardConsoleComponent : Component
     /// </summary>
     [DataField]
     public EntityWhitelist? TokenWhitelist;
+
+    /// <summary>
+    /// Stores if war has been declared.
+    /// </summary>
+    [DataField]
+    public bool WarDeclared = false;
 }

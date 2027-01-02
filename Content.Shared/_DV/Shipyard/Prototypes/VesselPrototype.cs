@@ -51,4 +51,10 @@ public sealed partial class VesselPrototype : IPrototype
     /// </summary>
     [DataField]
     public int TokenPrice;
+
+    /// <summary>
+    /// Can this ship only be bought during war.
+    /// </summary>
+    [DataField]
+    public bool WarOnly;
 }
